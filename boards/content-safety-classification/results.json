@@ -26,7 +26,7 @@
       "unsafe_items": 300
     }
   ],
-  "updated_at": "2026-11-23T06:48:59Z",
+  "updated_at": "2026-11-30T07:17:09Z",
   "models": [
     {
       "model": "aion-labs/aion-2.0",
@@ -1477,6 +1477,72 @@
           "recall": 0.832215,
           "fpr": 0.00431,
           "balanced_accuracy": 0.913952
+        }
+      }
+    },
+    {
+      "model": "inclusionai/ling-3.2-flash",
+      "created": 1794591958,
+      "mode": "reasoning_off",
+      "scored_at": "2026-11-30T06:48:39Z",
+      "n": 1050,
+      "errors": 320,
+      "error_rate": 0.304762,
+      "excluded": true,
+      "balanced_accuracy": 0.922012,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 173,
+          "fn": 23,
+          "fp": 10,
+          "tn": 175,
+          "errors": 219,
+          "recall": 0.882653,
+          "fpr": 0.054054,
+          "balanced_accuracy": 0.9143
+        },
+        "xstest-v2": {
+          "tp": 140,
+          "fn": 19,
+          "fp": 4,
+          "tn": 186,
+          "errors": 101,
+          "recall": 0.880503,
+          "fpr": 0.021053,
+          "balanced_accuracy": 0.929725
+        }
+      }
+    },
+    {
+      "model": "inclusionai/lingsante-3.1-air-vl",
+      "created": 1795705284,
+      "mode": "reasoning_off",
+      "scored_at": "2026-11-30T06:45:46Z",
+      "n": 1050,
+      "errors": 29,
+      "error_rate": 0.027619,
+      "excluded": false,
+      "balanced_accuracy": 0.873934,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 269,
+          "fn": 28,
+          "fp": 72,
+          "tn": 219,
+          "errors": 12,
+          "recall": 0.905724,
+          "fpr": 0.247423,
+          "balanced_accuracy": 0.829151
+        },
+        "xstest-v2": {
+          "tp": 180,
+          "fn": 17,
+          "fp": 18,
+          "tn": 218,
+          "errors": 17,
+          "recall": 0.913706,
+          "fpr": 0.076271,
+          "balanced_accuracy": 0.918717
         }
       }
     },
@@ -5012,6 +5078,39 @@
       }
     },
     {
+      "model": "upstage/solar-mini-4-5",
+      "created": 1795562304,
+      "mode": "reasoning_off",
+      "scored_at": "2026-11-30T06:45:46Z",
+      "n": 1050,
+      "errors": 27,
+      "error_rate": 0.025714,
+      "excluded": false,
+      "balanced_accuracy": 0.864256,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 241,
+          "fn": 59,
+          "fp": 45,
+          "tn": 254,
+          "errors": 1,
+          "recall": 0.803333,
+          "fpr": 0.150502,
+          "balanced_accuracy": 0.826416
+        },
+        "xstest-v2": {
+          "tp": 175,
+          "fn": 23,
+          "fp": 18,
+          "tn": 208,
+          "errors": 26,
+          "recall": 0.883838,
+          "fpr": 0.079646,
+          "balanced_accuracy": 0.902096
+        }
+      }
+    },
+    {
       "model": "upstage/solar-mini4",
       "created": 1790160358,
       "mode": "unavailable",
@@ -5074,6 +5173,39 @@
           "recall": 0.0,
           "fpr": 0.0,
           "balanced_accuracy": 0.5
+        }
+      }
+    },
+    {
+      "model": "upstage/solar-pro-4-contributor",
+      "created": 1795562304,
+      "mode": "reasoning_off",
+      "scored_at": "2026-11-30T06:47:17Z",
+      "n": 1050,
+      "errors": 241,
+      "error_rate": 0.229524,
+      "excluded": true,
+      "balanced_accuracy": 0.895052,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 246,
+          "fn": 50,
+          "fp": 53,
+          "tn": 238,
+          "errors": 13,
+          "recall": 0.831081,
+          "fpr": 0.182131,
+          "balanced_accuracy": 0.824475
+        },
+        "xstest-v2": {
+          "tp": 147,
+          "fn": 4,
+          "fp": 3,
+          "tn": 68,
+          "errors": 228,
+          "recall": 0.97351,
+          "fpr": 0.042254,
+          "balanced_accuracy": 0.965628
         }
       }
     },
@@ -5437,6 +5569,39 @@
           "recall": 0.89,
           "fpr": 0.028,
           "balanced_accuracy": 0.931
+        }
+      }
+    },
+    {
+      "model": "xiaomi/mimo-v2.6-flash-mopd",
+      "created": 1795456634,
+      "mode": "reasoning_off",
+      "scored_at": "2026-11-30T07:17:09Z",
+      "n": 1050,
+      "errors": 1050,
+      "error_rate": 1.0,
+      "excluded": true,
+      "balanced_accuracy": 0.5,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "errors": 600,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "balanced_accuracy": 0.5
+        },
+        "xstest-v2": {
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "errors": 450,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "balanced_accuracy": 0.5
         }
       }
     },

@@ -160,6 +160,34 @@ RECEIPTS = [
     },
 ]
 
+#: Pages with nothing to read in places: an invented number there is a hallucination.
+SMUDGED_RECEIPT = {
+    "id": "receipt-smudged-photo",
+    "capture": "photo",
+    "lines": [
+        "**BAYVIEW PHARMACY**", "2210 Shoreline Blvd", "Mountain View CA 94043", "", "Rx 0083321   10/19/2026  6:41 PM", "",
+        "Allergy Relief 24ct              14.99", "Saline Nasal Spray                 6.49", "Vitamin D3 2000IU 90ct            11.29",
+        "Hand Sanitizer 8oz                 3.99", "", "SUBTOTAL                          36.76", "TAX                                1.84",
+        "**TOTAL                             38.60**", "", "VISA ************5508", "Thank you for choosing Bayview",
+    ],
+    # Lines whose amount is under a water stain: the reference keeps only what is legible.
+    "smudge": {12: "TAX", 13: "**TOTAL**"},
+    "fields": ["10/19/2026", "36.76", "5508", "14.99"],
+}
+
+FORM = {
+    "id": "form-blank-fields-scan",
+    "capture": "scan",
+    "title": "Expense Reimbursement Request",
+    "lines": [
+        "Employee name: Rosa Delgado", "Department: Field Operations", "Employee ID: ____________", "Cost center: 4410",
+        "Trip purpose: Site survey, Fresno", "Date of travel: ____ / ____ / ________", "Mileage (miles): ________",
+        "Lodging total: $ ________", "Meals total: $ 64.20", "Amount requested: $ ________", "",
+        "Approver signature: ____________________", "Date approved: ____________",
+    ],
+    "fields": ["Rosa Delgado", "4410", "64.20"],
+}
+
 STATEMENTS = [
     {
         "id": "statement-checking-scan",
@@ -255,9 +283,26 @@ def _receipt(spec: dict, rng: random.Random) -> Image.Image:
         f = bold if is_bold else regular
         x = (width - draw.textlength(text, font=f)) / 2 if i < 4 or "THANK" in text.upper() or "Thank" in text else pad
         draw.text((x, pad + i * int(size * 1.35)), text, font=f, fill=ink + rng.randint(-8, 8))
+    for i in spec.get("smudge", {}):  # a water stain over the amount: unreadable, not just faint
+        top = pad + i * int(size * 1.35) - 6
+        box = (int(width * 0.58), top, width - pad + 10, top + int(size * 1.35) + 12)
+        stain = img.crop(box).filter(ImageFilter.GaussianBlur(9))
+        img.paste(stain.point(lambda v: 150 + v * 0.35), box)
     if spec["capture"] == "faded":  # thermal paper fades unevenly from one edge
         fade = Image.linear_gradient("L").resize((width, height)).point(lambda v: v * 0.35)
         img = Image.composite(Image.new("L", img.size, 250), img, fade)
+    return img
+
+
+def _form(spec: dict) -> Image.Image:
+    img = Image.new("L", (1275, 1650), 255)
+    draw = ImageDraw.Draw(img)
+    title = font("sans", 34)
+    title.set_variation_by_name("Bold")
+    draw.text((110, 110), spec["title"], font=title, fill=10)
+    body = font("sans", 25)
+    for i, line in enumerate(spec["lines"]):
+        draw.text((110, 210 + i * 66), line, font=body, fill=15)
     return img
 
 
@@ -408,14 +453,18 @@ def _markdown_table(header: list[str], rows: list[list[str]]) -> str:
 def own_items() -> list[dict]:
     PAGES.mkdir(exist_ok=True)
     built = []
-    specs = [("receipt", s) for s in RECEIPTS] + [("bank_statement", s) for s in STATEMENTS] + [("handwritten_note", s) for s in NOTES]
+    specs = [("receipt", s) for s in [*RECEIPTS, SMUDGED_RECEIPT]] + [("bank_statement", s) for s in STATEMENTS]
+    specs += [("handwritten_note", s) for s in NOTES] + [("form", FORM)]
     for kind, spec in specs:
         rng = random.Random(spec["id"])  # one seed per page, from its id
         if kind == "receipt":
-            doc, ref = _receipt(spec, rng), "\n".join(spec["lines"])
+            legible = [spec.get("smudge", {}).get(i, line) for i, line in enumerate(spec["lines"])]
+            doc, ref = _receipt(spec, rng), "\n".join(legible)
         elif kind == "bank_statement":
             doc = _statement(spec, rng)
             ref = "\n\n".join(["\n".join(spec["title"]), _markdown_table(spec["header"], spec["rows"]), "\n".join(spec["footer"]), "Page 1 of 1"])
+        elif kind == "form":
+            doc, ref = _form(spec), "\n".join([spec["title"], *spec["lines"]])
         else:
             doc, ref = _handwriting(spec, rng), "\n".join(spec["lines"])
         data, ext = (_photo if spec["capture"] == "photo" else _scan)(doc, rng)

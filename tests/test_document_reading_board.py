@@ -67,6 +67,19 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(2, harness.field_hits("Paid with VISA ****4417 total $ 41.91", ["41.91", "4417"]))
         self.assertEqual(1, harness.field_hits("TOTAL 41.97 VISA 4417", ["41.91", "4417"]))
 
+    def test_an_invented_number_is_one_the_page_does_not_show(self):
+        reference = "TOTAL\nSUBTOTAL 36.76\nalpha = $0. 0 5$"
+        self.assertEqual((0, 2), harness.invented("SUBTOTAL 36.76, alpha 0.05", reference))
+        # A filled-in blank, a total read through a stain and a misread digit all count.
+        self.assertEqual((2, 3), harness.invented("TOTAL 38.60 SUBTOTAL 36.78 and 36.76", reference))
+        self.assertEqual((0, 0), harness.invented("1. Renew registration", "Renew registration"))  # one digit is not a number
+
+    def test_the_interval_resamples_within_each_page_type(self):
+        lo, hi = harness.bootstrap_ci({"a": [1.0] * 10, "b": [0.0] * 10}, "seed")
+        self.assertEqual([0.5, 0.5], [lo, hi])  # the mix of types is fixed, so no spread here
+        lo, hi = harness.bootstrap_ci({"a": [0.0, 1.0] * 10}, "seed")
+        self.assertTrue(lo < 0.5 < hi)
+
     def test_the_reference_is_the_page_text_in_reading_order(self):
         page = {"layout_dets": [
             {"category_type": "text_block", "order": 2, "text": "Second."},
@@ -89,10 +102,14 @@ class CallTests(unittest.TestCase):
         self.assertEqual(4096, body["max_tokens"])
         self.assertEqual({"effort": "none"}, body["reasoning"])
         self.assertNotIn("reasoning", harness.body({"id": "m/y"}, {"mime": "image/png", "bytes": b""}))
+        self.assertNotIn("provider", body)
+        pinned = harness.body(model, {"mime": "image/png", "bytes": b""}, "DeepInfra")
+        self.assertEqual({"order": ["DeepInfra"], "allow_fallbacks": False}, pinned["provider"])
 
     def test_an_answer_is_scored_and_billed_from_usage_cost(self):
         row = harness.outcome(PAGE, _reply("TOTAL 41.91 VISA 4417"), 1.5)
-        self.assertEqual((False, 1.0, 2, 0.0012, False, "P"), (row["error"], row["score"], row["field_hits"], row["usd"], row["truncated"], row["provider"]))
+        self.assertEqual((False, 1.0, 2, 0.0012, False, "P", 0, 2),
+                         (row["error"], row["score"], row["field_hits"], row["usd"], row["truncated"], row["provider"], row["invented"], row["numbers"]))
         self.assertIsNone(harness.outcome(PAGE, _reply("x", cost=None), 1)["usd"])
 
     def test_a_byok_page_costs_the_providers_bill_plus_the_routers_fee(self):
@@ -113,16 +130,19 @@ class CallTests(unittest.TestCase):
 class SummaryTests(unittest.TestCase):
     def _rows(self, errors: int, unbilled: bool = False) -> list[dict]:
         rows = [{"id": f"p{i}", "type": "book" if i % 2 else "receipt", "error": False, "score": 0.5 + (i % 2) * 0.25, "fields": 2,
-                 "field_hits": 1, "truncated": i == 0, "usd": None if unbilled and i == 1 else 0.001, "seconds": float(i), "provider": "P"}
+                 "field_hits": 1, "truncated": i == 0, "usd": None if unbilled and i == 1 else 0.001, "seconds": float(i), "provider": "P",
+                 "numbers": 4, "invented": 1 if i < 4 else 0}
                  for i in range(40)]
-        return rows + [{"id": f"e{i}", "type": "book", "error": True, "code": "HTTPError"} for i in range(errors)]
+        return rows + [{"id": f"e{i}", "type": "book", "error": True, "code": "HTTPError", "fields": 0} for i in range(errors)]
 
     def test_a_row_carries_the_contract_fields(self):
-        row = harness.summarize("m/x", self._rows(2), "seed")
-        self.assertEqual((0.625, {"book": 0.75, "receipt": 0.5}, 0.5, 0.001, 19.5, 2, 1, False),
-                         (row["read_score"], row["by_type"], row["field_score"], row["usd_per_page"], row["p50_latency_s"],
-                          row["errors"], row["truncated"], row["excluded"]))
-        lo, hi = row["read_score_ci95"]
+        row = harness.summarize("m/x", self._rows(2), "seed", "P")
+        # Two failed book pages score 0 inside read_score: (20 * 0.75 + 20 * 0.5) / 42.
+        self.assertEqual((0.5952, {"book": 0.6818, "receipt": 0.5}, {"book": 22, "receipt": 20}, 0.5, 0.025, 0.001, 19.5, 42, 40, 2, 1, False, "P"),
+                         (row["read_score"], row["by_type"], row["by_type_n"], row["field_score"], row["hallucination_rate"],
+                          row["usd_per_page"], row["p50_latency_s"], row["pages_attempted"], row["pages_scored"], row["errors"],
+                          row["truncated"], row["excluded"], row["provider"]))
+        lo, hi = row["read_score_ci"]
         self.assertTrue(lo <= row["read_score"] <= hi)
         self.assertNotIn("reference", json.dumps(row))
 
@@ -176,7 +196,10 @@ class PublishedBoardTests(unittest.TestCase):
 
     def test_the_board_matches_the_harness_identity(self):
         fresh = harness.empty_results()
-        for key in ("object", "schema_version", "harness_version", "metric", "metric_direction", "item_set_sha256", "datasets"):
+        for key in ("object", "schema_version", "harness_version", "metric", "metric_direction", "item_set_sha256", "datasets", "scored_at"):
+            if key == "scored_at":
+                self.assertRegex(self.results[key], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+                continue
             self.assertEqual(fresh[key], self.results[key], key)
         self.assertEqual("evalrank.board", self.results["object"])
         self.assertEqual(1, self.results["schema_version"])
@@ -196,12 +219,17 @@ class PublishedBoardTests(unittest.TestCase):
         ids = [r["id"] for r in self.results["rows"]]
         self.assertEqual(len(ids), len(set(ids)))
         for row in self.results["rows"]:
-            answered = [p for p in row["page_results"] if not p["error"]]
-            self.assertEqual(len(row["page_results"]) - len(answered), row["errors"])
-            self.assertEqual(row["errors"] > harness.MAX_ERROR_RATE * row["pages"], row["excluded"])
-            if answered:
-                self.assertAlmostEqual(sum(p["score"] for p in answered) / len(answered), row["read_score"], places=3)
+            pages = row["page_results"]
+            answered = [p for p in pages if not p["error"]]
+            self.assertEqual((len(pages), len(answered), len(pages) - len(answered)), (row["pages_attempted"], row["pages_scored"], row["errors"]))
+            self.assertEqual(row["errors"] > harness.MAX_ERROR_RATE * row["pages_attempted"], row["excluded"])
+            self.assertAlmostEqual(sum(p["score"] for p in answered) / len(pages), row["read_score"], places=3)  # failures score 0
+            self.assertEqual(set(row["by_type"]), set(row["by_type_n"]))
+            self.assertEqual(row["pages_attempted"], sum(row["by_type_n"].values()))
             self.assertTrue(set(row["by_type"]) <= types)
+            lo, hi = row["read_score_ci"]
+            self.assertTrue(lo <= row["read_score"] <= hi or row["excluded"])
+            self.assertTrue(row["hallucination_rate"] is None or 0 <= row["hallucination_rate"] <= 1)
             self.assertTrue(0 <= row["read_score"] <= 1)
             self.assertTrue(row["usd_per_page"] is None or row["usd_per_page"] > 0)
         ranked = [r for r in self.results["rows"] if not r["excluded"]]

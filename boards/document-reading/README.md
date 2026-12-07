@@ -11,22 +11,28 @@ from a few hundred to a few thousand tokens. So EvalRank runs this board itself 
 
 ## Method
 
-- **Pages** (`items.json`, 50):
+- **Pages** (`items.json`, 52):
   - 40 English [OmniDocBench](https://huggingface.co/datasets/opendatalab/OmniDocBench) pages
     (Apache-2.0, opendatalab), 6 each of academic papers, books, colorful textbooks, exam papers,
     magazines and slides, plus 4 newspapers. Pages are picked by a fixed rule
     (`build_dataset.py`): first by the sha256 of the file name among the pages whose reference
     runs 300 to 6,000 characters and that have no figure or masked region. A figure's own text
     (axes, labels) has no reference, so it would count against a model that reads it.
-  - 10 pages EvalRank renders with Pillow from known text (`pages/`, Apache-2.0):
-    - 4 receipts: flat scans, faded thermal paper and phone photos;
+  - 12 pages EvalRank renders with Pillow from known text (`pages/`, Apache-2.0):
+    - 5 receipts: flat scans, faded thermal paper and phone photos, one with its tax and total under
+      a water stain;
     - 3 ruled bank and card statements;
-    - 3 handwritten notes.
+    - 3 handwritten notes;
+    - 1 expense form with blank fields.
+
+    The stain and the blanks have nothing to read, so a number there is invented.
 
     The photos are tilted in perspective on a desk, shaded, blurred and recompressed as JPEG.
 - **Request:** the product prompt `PROMPT` (copy every word verbatim as markdown, tables as
   markdown tables), one page per call, `max_tokens` 4096, reasoning off where the model allows it,
-  and OpenRouter's default routing.
+  and one provider per model. The first page goes out on OpenRouter's default routing; every page is
+  then pinned to the host that served it (`provider.order`, `allow_fallbacks: false`), so the row's
+  price is one host's price.
   - A photo is sent as JPEG at up to 2048 px.
   - A PDF-like page is sent as PNG at 150 dpi: OmniDocBench scans are scaled to fit 1754 px.
 - **Reference:** an OmniDocBench page's reference is built at run time from its layout annotations
@@ -40,20 +46,26 @@ from a few hundred to a few thousand tokens. So EvalRank runs this board itself 
   - kept: case, digits and punctuation.
 
   So `N_{2}O`, `N₂O` and `N2O` read the same, and so do a markdown table and an HTML table. A page
-  scores 1 − Levenshtein distance ÷ the longer length. The board metric is `read_score`, the mean
-  over answered pages: a unit interval, higher is better.
+  scores 1 − Levenshtein distance ÷ the longer length. A failed page scores 0. The board metric is
+  `read_score`, the mean over every page attempted: a unit interval, higher is better.
 - **Beside it:**
-  - `by_type`: the mean per page type.
-  - `read_score_ci95`: a seeded bootstrap interval over pages. Rows whose intervals overlap are a
-    tie, not a ranking.
+  - `by_type` and `by_type_n`: the mean per page type and its page count.
+  - `read_score_ci`: a seeded 95% bootstrap interval that resamples pages within each type. Rows
+    whose intervals overlap are a tie, not a ranking.
+  - `hallucination_rate`: the share of numbers of two or more digits in the replies that appear
+    nowhere on the page (separators ignored). This counts a filled-in blank, a total read through
+    the stain and a misread digit. On a receipt, an invented number is worse than a missing one.
   - `field_score`: the share of key fields read exactly on EvalRank's pages. These are the totals,
     dates, account numbers and amounts a user acts on; one wrong digit barely moves `read_score`.
   - `truncated`: pages that hit the token limit. They are scored as returned.
-  - `providers`: who served the model.
-- **Errors:** a failed call or an empty reply is an error, not a zero. A row with more than 5% failed
-  pages is published with `excluded: true`, never ranked, and retried (3 runs in all).
+  - `scored_at`, at the top level and on each row: when it was scored.
+  - `provider`: the pinned host.
+- **Errors:** a failed call or an empty reply scores 0 and counts in `errors`, out of
+  `pages_attempted`; `pages_scored` are the pages answered. A row with more than 5% failed pages is
+  published with `excluded: true`, never ranked, and retried (3 runs in all).
 - **Price:** `usd_per_page` is what OpenRouter billed (`usage.cost`) divided by the pages answered:
-  the bill, never a list price. `p50_latency_s` is the median wall time of a call.
+  the bill, never a list price. When a call runs on a provider key the account brought (BYOK), the
+  provider's bill is added (`cost_details.upstream_inference_cost`). `p50_latency_s` is the median wall time of a call.
 - **Identity:** `results.json` records `item_set_sha256` (the page ids, types, image digests, fields,
   prompt and limits), the harness version and the sha256 of `items.json`. A change to any of them
   starts a new board.
@@ -83,7 +95,7 @@ Models are scored cheapest first until the run's budget is billed. Left out, and
   (glare, curl, low light) are the next pages to add.
 - OmniDocBench is public, so a model may have seen its pages. `by_type` shows EvalRank's private
   pages beside it.
-- 50 pages separate models only coarsely. Read `read_score_ci95` before calling a winner.
+- 52 pages separate models only coarsely. Read `read_score_ci` before calling a winner.
 
 ## Refresh
 

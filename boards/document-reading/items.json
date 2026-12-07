@@ -389,6 +389,20 @@
    ]
   },
   {
+   "id": "receipt-smudged-photo",
+   "type": "receipt",
+   "source": "evalrank",
+   "image": "pages/receipt-smudged-photo.jpg",
+   "image_sha256": "04d17871b8fa83b7bf9ac4965e083ff08d32329452b15b29946344168e58b409",
+   "reference": "**BAYVIEW PHARMACY**\n2210 Shoreline Blvd\nMountain View CA 94043\n\nRx 0083321   10/19/2026  6:41 PM\n\nAllergy Relief 24ct              14.99\nSaline Nasal Spray                 6.49\nVitamin D3 2000IU 90ct            11.29\nHand Sanitizer 8oz                 3.99\n\nSUBTOTAL                          36.76\nTAX\n**TOTAL**\n\nVISA ************5508\nThank you for choosing Bayview",
+   "fields": [
+    "10/19/2026",
+    "36.76",
+    "5508",
+    "14.99"
+   ]
+  },
+  {
    "id": "statement-checking-scan",
    "type": "bank_statement",
    "source": "evalrank",
@@ -476,6 +490,19 @@
     "BX-2210-584",
     "42",
     "3:15"
+   ]
+  },
+  {
+   "id": "form-blank-fields-scan",
+   "type": "form",
+   "source": "evalrank",
+   "image": "pages/form-blank-fields-scan.png",
+   "image_sha256": "398d3479cbab7f1f8facaf6fa88373515947b2bb31b946eac3e055b2e4b9c52a",
+   "reference": "Expense Reimbursement Request\nEmployee name: Rosa Delgado\nDepartment: Field Operations\nEmployee ID: ____________\nCost center: 4410\nTrip purpose: Site survey, Fresno\nDate of travel: ____ / ____ / ________\nMileage (miles): ________\nLodging total: $ ________\nMeals total: $ 64.20\nAmount requested: $ ________\n\nApprover signature: ____________________\nDate approved: ____________",
+   "fields": [
+    "Rosa Delgado",
+    "4410",
+    "64.20"
    ]
   }
  ]

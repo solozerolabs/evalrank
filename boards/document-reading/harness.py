@@ -43,7 +43,7 @@ HERE = Path(__file__).resolve().parent
 ITEMS = HERE / "items.json"
 CACHE = HERE / ".cache"
 OPENROUTER = "https://openrouter.ai/api/v1"
-HARNESS_VERSION = "1"
+HARNESS_VERSION = "2"
 DATASET_ID = "evalrank-document-reading"
 #: The product's own page prompt, word for word: the board measures what a user gets.
 PROMPT = """You transcribe one page of a document. Copy every word on the page \
@@ -117,6 +117,29 @@ _UNIFY = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "
 def normalize(text: str) -> str:
     """The page's words and symbols, without layout: markdown and HTML markup, math delimiters and
     every whitespace are removed; case, digits and punctuation are kept."""
+    return "".join(_plain(text).split())
+
+
+_NUMBER = re.compile(r"\d(?:[\d,.]*\d)?")
+
+
+def numbers(text: str) -> list[str]:
+    """Every number of two or more digits in ``text``, as its digits (separators dropped)."""
+    found = (re.sub(r"\D", "", n) for n in _NUMBER.findall(_plain(text)))
+    return [n for n in found if len(n) >= 2]
+
+
+def invented(output: str, reference: str) -> tuple[int, int]:
+    """(numbers in the reply that are nowhere on the page, numbers in the reply). A number counts
+    as on the page when its digits appear in the page's text with separators dropped, so "0.05"
+    matches a reference that spells it "0. 0 5". A filled-in blank, a total read through a smudge
+    and a misread digit all count: each puts a number on the page that is not there."""
+    page = re.sub(r"[,.]", "", normalize(reference))
+    found = numbers(output)
+    return sum(n not in page for n in found), len(found)
+
+
+def _plain(text: str) -> str:
     text = unicodedata.normalize("NFKC", text).translate(_UNIFY)
     text = re.sub(r"<br\s*/?>", " ", text, flags=re.I)
     text = _TAG.sub(" ", text)
@@ -128,8 +151,7 @@ def normalize(text: str) -> str:
     text = _LATEX_DROP.sub("", text)
     text = _LATEX_SYMBOL.sub(lambda m: _LATEX_SYMBOLS[m.group(1)], text)
     text = re.sub(r"[{}^_]", "", text)
-    text = _RUN.sub(r"\1\1\1", text)
-    return "".join(text.split())
+    return _RUN.sub(r"\1\1\1", text)
 
 
 def levenshtein(a: str, b: str) -> int:
@@ -172,12 +194,17 @@ def field_hits(output: str, fields: list[str]) -> int:
     return sum(normalize(f) in out for f in fields)
 
 
-def bootstrap_ci(scores: list[float], seed: str) -> list[float]:
-    """95% interval of the mean over pages, resampled with a seed fixed by the page set."""
+def bootstrap_ci(by_type: dict[str, list[float]], seed: str) -> list[float]:
+    """95% interval of the mean over pages, resampling pages within each page type (so every
+    resample keeps the board's mix of types), with a seed fixed by the page set."""
+    scores = [s for group in by_type.values() for s in group]
     if not scores:
         return [0.0, 0.0]
     rng = random.Random(seed)
-    means = sorted(statistics.fmean(rng.choices(scores, k=len(scores))) for _ in range(BOOTSTRAP))
+    groups = [group for _, group in sorted(by_type.items())]
+    means = sorted(
+        statistics.fmean([s for group in groups for s in rng.choices(group, k=len(group))]) for _ in range(BOOTSTRAP)
+    )
     return [round(means[int(0.025 * BOOTSTRAP)], 4), round(means[int(0.975 * BOOTSTRAP) - 1], 4)]
 
 
@@ -300,7 +327,7 @@ class Unavailable(Exception):
     """No provider serves the model for this request (a 404): the row is skipped, not scored."""
 
 
-def body(model: dict, page: dict) -> dict:
+def body(model: dict, page: dict, provider: str | None = None) -> dict:
     url = f"data:{page['mime']};base64,{base64.b64encode(page['bytes']).decode()}"
     request: dict = {
         "model": model["id"],
@@ -313,6 +340,8 @@ def body(model: dict, page: dict) -> dict:
     if "reasoning" in set(model.get("supported_parameters") or ()):
         efforts = (model.get("reasoning") or {}).get("supported_efforts")
         request["reasoning"] = {"effort": "none"} if not efforts or "none" in efforts else {"effort": efforts[-1], "exclude": True}
+    if provider:  # one host for every page, so the bill matches what a pinned caller pays
+        request["provider"] = {"order": [provider], "allow_fallbacks": False}
     return request
 
 
@@ -337,33 +366,45 @@ def complete(api_key: str, request: dict) -> dict:
     raise last
 
 
-def read_page(api_key: str, model: dict, page: dict) -> dict:
-    """One page's outcome. The reply text stays in the local cache, never in the results."""
-    key = hashlib.sha256(json.dumps([model["id"], page["image_sha256"], PROMPT, MAX_TOKENS, PAGE_EDGE]).encode()).hexdigest()
-    path = CACHE / "replies" / f"{key}.json"
+def _cache_path(model: dict, page: dict, provider: str | None) -> Path:
+    parts = [model["id"], page["image_sha256"], PROMPT, MAX_TOKENS, PAGE_EDGE] + ([provider] if provider else [])
+    return CACHE / "replies" / f"{hashlib.sha256(json.dumps(parts).encode()).hexdigest()}.json"
+
+
+def read_page(api_key: str, model: dict, page: dict, provider: str | None = None) -> dict:
+    """One page's outcome, on ``provider`` when pinned. The reply text stays in the local cache,
+    never in the results; an unpinned cached reply that the pinned host served is reused."""
+    path = _cache_path(model, page, provider)
+    unpinned = _cache_path(model, page, None)
     start = time.monotonic()
-    if path.exists():
-        cached = json.loads(path.read_text(encoding="utf-8"))
+    cached = next((json.loads(p.read_text(encoding="utf-8")) for p in (path, unpinned) if p.exists()), None)
+    if cached and (provider is None or cached["reply"].get("provider") == provider):
         reply, seconds = cached["reply"], cached["seconds"]
     else:
         try:
-            reply = complete(api_key, body(model, page))
+            reply = complete(api_key, body(model, page, provider))
         except Unavailable:
             raise
         except Exception as exc:  # noqa: BLE001 - a failed page is an error, never a crash
-            return {"id": page["id"], "type": page["type"], "error": True, "code": type(exc).__name__}
+            return _error(page, type(exc).__name__)
         seconds = round(time.monotonic() - start, 2)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"reply": reply, "seconds": seconds}), encoding="utf-8")
     return outcome(page, reply, seconds)
 
 
+def _error(page: dict, code: str) -> dict:
+    return {"id": page["id"], "type": page["type"], "error": True, "code": code, "fields": len(page.get("fields") or [])}
+
+
 def outcome(page: dict, reply: dict, seconds: float) -> dict:
     choice = (reply.get("choices") or [{}])[0]
     text = (choice.get("message") or {}).get("content")
     usd = billed_usd(reply.get("usage") or {})
+    invented_found, numbers_found = (0, 0)
     if not isinstance(text, str) or (not text.strip() and choice.get("finish_reason") != "length"):
-        return {"id": page["id"], "type": page["type"], "error": True, "code": "no_text"}
+        return _error(page, "no_text")
+    invented_found, numbers_found = invented(text, page["reference"])
     return {
         "id": page["id"],
         "type": page["type"],
@@ -375,6 +416,8 @@ def outcome(page: dict, reply: dict, seconds: float) -> dict:
         "usd": usd,
         "seconds": seconds,
         "provider": reply.get("provider"),
+        "numbers": numbers_found,
+        "invented": invented_found,
     }
 
 
@@ -390,41 +433,48 @@ def billed_usd(usage: dict) -> float | None:
     return round(float(cost) + float(upstream), 9)
 
 
-def summarize(model_id: str, rows: list[dict], seed: str) -> dict:
+def summarize(model_id: str, rows: list[dict], seed: str, provider: str | None = None) -> dict:
+    """One row. A failed page scores 0 inside ``read_score`` (never dropped, or a flaky model would
+    look accurate); price and latency are over the pages answered."""
     answered = [r for r in rows if not r["error"]]
     n = len(answered)
-    errors = len(rows) - n
     bills = [r["usd"] for r in answered if r["usd"] is not None]
     types: dict[str, list[float]] = {}
-    for r in answered:
-        types.setdefault(r["type"], []).append(r["score"])
-    fields = sum(r["fields"] for r in answered)
-    scores = [r["score"] for r in answered]
+    for r in rows:
+        types.setdefault(r["type"], []).append(0.0 if r["error"] else r["score"])
+    fields = sum(r["fields"] for r in rows)
+    found = sum(r["numbers"] for r in answered)
     return {
         "id": model_id,
-        "read_score": round(statistics.fmean(scores), 4) if n else 0.0,
-        "read_score_ci95": bootstrap_ci(scores, seed),
+        "read_score": round(statistics.fmean(s for group in types.values() for s in group), 4) if rows else 0.0,
+        "read_score_ci": bootstrap_ci(types, seed),
         "by_type": {t: round(statistics.fmean(s), 4) for t, s in sorted(types.items())},
-        "field_score": round(sum(r["field_hits"] for r in answered) / fields, 4) if fields else None,
+        "by_type_n": {t: len(s) for t, s in sorted(types.items())},
+        "field_score": round(sum(r.get("field_hits", 0) for r in rows) / fields, 4) if fields else None,
+        "hallucination_rate": round(sum(r["invented"] for r in answered) / found, 4) if found else None,
         # An unreadable bill on any answered page leaves the row unpriced, never free.
         "usd_per_page": round(sum(bills) / n, 6) if n and len(bills) == n else None,
         "billed_usd": round(sum(bills), 6),
         "p50_latency_s": round(statistics.median(r["seconds"] for r in answered), 2) if n else None,
-        "pages": len(rows),
-        "errors": errors,
+        "pages_attempted": len(rows),
+        "pages_scored": n,
+        "errors": len(rows) - n,
         "truncated": sum(r["truncated"] for r in answered),
-        "excluded": errors > MAX_ERROR_RATE * len(rows),
-        "providers": sorted({r["provider"] for r in answered if r.get("provider")}),
+        "excluded": len(rows) - n > MAX_ERROR_RATE * len(rows),
+        "provider": provider,
         "scored_at": datetime.now(UTC).strftime(STAMP),
-        "page_results": [{k: r[k] for k in ("id", "error", "score", "field_hits", "truncated") if k in r} for r in rows],
+        "page_results": [{k: r[k] for k in ("id", "error", "score", "field_hits", "invented", "truncated") if k in r} for r in rows],
     }
 
 
 def score_model(api_key: str, model: dict, pages: list[dict], *, concurrency: int, seed: str) -> dict:
-    first = read_page(api_key, model, pages[0])  # a 404 stops here, before any spend
+    """The first page goes out unpinned (a 404 stops here, before any spend); every page is then
+    pinned to the provider that served it, so the row has one host and one price."""
+    first = read_page(api_key, model, pages[0])
+    provider = None if first["error"] else first.get("provider")
     with concurrent.futures.ThreadPoolExecutor(concurrency) as pool:
-        rest = list(pool.map(lambda p: read_page(api_key, model, p), pages[1:]))
-    return summarize(model["id"], [first, *rest], seed)
+        rows = list(pool.map(lambda p: read_page(api_key, model, p, provider), pages))
+    return summarize(model["id"], rows, seed, provider)
 
 
 # --- Board file ---------------------------------------------------------------------------------
@@ -441,7 +491,7 @@ def empty_results() -> dict:
         "item_set_sha256": item_set_sha256(spec),
         "datasets": {DATASET_ID: hashlib.sha256(ITEMS.read_bytes()).hexdigest()},
         "pages": len(spec["items"]),
-        "updated_at": None,
+        "scored_at": None,
         "rows": [],
     }
 
@@ -474,7 +524,7 @@ def merge(results: dict, rows: list[dict]) -> dict:
         row["attempts"] = before.get("attempts", 1) + 1 if before and before["excluded"] else 1
         by_id[row["id"]] = row
     ordered = sorted(by_id.values(), key=lambda r: (r["excluded"], -r["read_score"], r["id"]))
-    return {**results, "rows": ordered, "updated_at": datetime.now(UTC).strftime(STAMP)}
+    return {**results, "rows": ordered, "scored_at": datetime.now(UTC).strftime(STAMP)}
 
 
 def main(argv: list[str] | None = None) -> int:

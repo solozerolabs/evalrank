@@ -2,7 +2,7 @@
   "$schema": "../schemas/benchmark-research-provenance.schema.json",
   "object": "benchmark_research_provenance",
   "schema_version": "1",
-  "manifest_version": "2026-12-06.3",
+  "manifest_version": "2026-12-07.1",
   "families": [
     {
       "benchmark_family_id": "livecodebench",
@@ -13557,6 +13557,151 @@
           "research_flag": null,
           "basis": "direct_source",
           "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. Generated GLB files and renders are not published; one republished from a rerun carries the same attribution.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness calls models through fal's public queue API and judges through the public OpenRouter chat API with the operator's own keys; no third-party environment terms restrict the published scores. The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. Retaining the fetched results.json bytes is permitted by the license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "evalrank-sound-generation",
+      "checked_on": "2026-12-07",
+      "sources": [
+        {
+          "source_id": "board",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/tree/main/boards/sound-generation"
+        },
+        {
+          "source_id": "results",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/sound-generation/results.json"
+        },
+        {
+          "source_id": "items",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/sound-generation/items.json"
+        },
+        {
+          "source_id": "license",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/LICENSE"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The board runs every active fal text-to-audio endpoint with a commercial license whose input schema takes a text prompt and a length from at most 1 s to at least 10 s and that is not a music, song or speech model, discovered each run with no hand list. Each endpoint makes 40 sound effects from EvalRank's own prompts (items.json: UI, transition, impact, foley and ambience cues, 8 of each, every one with a target length), with the request shaped from the endpoint's own fal input schema the way a product sends it (the prompt, the target length the schema allows, one sample, the safety checker on).",
+          "source_ids": [
+            "board",
+            "items"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "A clip passes only when fal delivered an audio file, it is audible and not clipped, its trimmed length fits the target, at least 2 of a 3-vendor audio panel pick its own description out of 4 options or none, and (for clips long enough to score) its Audiobox Aesthetics production quality meets the bar. The board metric is sound_pass_rate: the share of the 40 prompts whose clip passes, a unit interval, higher is better. A clip that could not be judged is an error, not a fail; a row with too many errors is published but excluded. Each run also checks the panel on decoy clips and refuses to write the board when it matches descriptions it should not. results.json records the item-set and prompt digests and the panel.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "Each row is one fal endpoint under a fixed request shape, so it resolves to a model configuration and ranks the sound-generation cell's model-configuration group; its entity name is fal's display name for the endpoint. It is the cell's only family, so the group publishes at most an explorer view: the top-set and single-winner floors (3 and 4 families) are not met and no winner is claimed.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "No public leaderboard ranks text-to-sound-effect models on fal's pool (checked 2026-12-07); EvalRank runs its own board.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness is boards/sound-generation/harness.py in this repository, Apache-2.0.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The prompts (items.json) are EvalRank's own, written for this board, and items.json declares them CC0-1.0; no audio reference is used.",
+          "source_ids": [
+            "items"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. The item set is EvalRank's own CC0-1.0 data, which permits commercial use without conditions.",
+          "source_ids": [
+            "license",
+            "items"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. Generated sound files are not published; one republished from a rerun carries the same attribution.",
           "source_ids": [
             "license"
           ]

@@ -1,0 +1,60 @@
+name: Sound-generation board
+
+on:
+  schedule:
+    - cron: "41 10 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sound-generation-board
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Require the fal and OpenRouter keys
+        env:
+          FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$FAL_API_KEY" ] || [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::FAL_API_KEY or OPENROUTER_API_KEY is not set; the board cannot refresh and will go stale"
+            exit 1
+          fi
+      - name: Install ffmpeg and Audiobox Aesthetics
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+          pip install -q audiobox_aesthetics==0.0.4 requests
+      - name: Score new candidates
+        env:
+          FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        working-directory: boards/sound-generation
+        # A scheduled run scores only endpoints fal added since the last run (and retries an
+        # excluded row), the cheapest first within $5, and never restarts the board: a quiet
+        # week is $0. A manual run may rescore a changed board.
+        run: python3 harness.py run --results results.json --budget-usd 5 ${{ github.event_name == 'schedule' && '--keep-board' || '' }}
+      - name: Test the board
+        run: python3 -m unittest tests.test_sound_generation_board
+      - name: Commit the board
+        run: |
+          if git diff --quiet -- boards/sound-generation/results.json; then
+            echo "no new candidates"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add boards/sound-generation/results.json
+          git commit -m "chore(boards): refresh the sound-generation board"
+          git pull --rebase origin main
+          git push

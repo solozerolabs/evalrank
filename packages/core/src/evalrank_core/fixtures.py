@@ -111,6 +111,7 @@ _USE_CASE_ROWS = (
     ("image-edit", "Image editing", "Edit a given image to follow a text instruction", ("model",)),
     ("document-reading", "Document reading", "Transcribe a scanned or photographed document page to text", ("model",)),
     ("mesh-generation", "3D model generation", "Turn one product photo into a textured 3D model", ("model",)),
+    ("sound-generation", "Sound generation", "Generate a short sound effect (UI, transition, impact, foley, ambience) from a text prompt at a target length", ("model",)),
 )
 
 

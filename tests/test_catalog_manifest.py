@@ -52,6 +52,7 @@ EXPECTED_CELL_IDS = (
     "image-edit",
     "document-reading",
     "mesh-generation",
+    "sound-generation",
 )
 
 EXPECTED_FAMILY_IDS = (
@@ -189,6 +190,7 @@ EXPECTED_FAMILY_IDS = (
     "ugi-refusal",
     "lmarena-image-edit",
     "evalrank-mesh-generation",
+    "evalrank-sound-generation",
 )
 
 # MTEB families each expose an embedder + a reranker feed (both retrieval
@@ -251,6 +253,7 @@ EXPECTED_FEED_IDS = tuple(
         "evalrank-stylised-clip": ("evalrank-stylised-clip-board-discovery",),
         "evalrank-talking-avatar": ("evalrank-talking-avatar-board-discovery",),
         "evalrank-mesh-generation": ("evalrank-mesh-generation-board-discovery",),
+        "evalrank-sound-generation": ("evalrank-sound-generation-board-discovery",),
         "music-arena-instrumental": ("music-arena-instrumental-discovery",),
         "artificialanalysis-big-bench-audio": ("artificialanalysis-big-bench-audio-discovery",),
         "artificialanalysis-full-duplex-bench": ("artificialanalysis-full-duplex-bench-discovery",),
@@ -496,7 +499,7 @@ class CatalogManifestTests(unittest.TestCase):
 
         self.assertEqual("evalrank_manifest", payload["object"])
         self.assertEqual("1", payload["schema_version"])
-        self.assertEqual("2026-12-06.3", payload["manifest_version"])
+        self.assertEqual("2026-12-07.1", payload["manifest_version"])
         for key, id_key in (
             ("cells", "cell_id"),
             ("ranking_groups", "ranking_group_id"),
@@ -1552,6 +1555,39 @@ class CatalogManifestTests(unittest.TestCase):
             self.assertEqual(avatar[key], feed[key])
         self.assertEqual("evalrank-mesh-generation-tasks", feed["lineage"]["task_lineage_id"])
 
+    def test_sound_generation_ranks_only_on_evalranks_own_board(self):
+        payload = manifest()
+        families = {row["benchmark_family_id"]: row for row in payload["benchmark_families"]}
+        feeds = {row["feed_id"]: row for row in payload["feeds"]}
+        groups = {row["ranking_group_id"]: row for row in payload["ranking_groups"]}
+        group_id = "rg-sound-generation-model-configuration-direct-prompt-model-configuration-v1"
+        feed = feeds["evalrank-sound-generation-board-discovery"]
+        self.assertEqual("active", families["evalrank-sound-generation"]["state"])
+        self.assertEqual(
+            [group_id],
+            [row["ranking_group_id"] for row in payload["ranking_groups"] if row["cell_id"] == "sound-generation"],
+        )
+        # One family, like mesh-generation: explorer only.
+        self.assertEqual(groups[
+            "rg-mesh-generation-model-configuration-direct-prompt-model-configuration-v1"
+        ]["eligibility"], groups[group_id]["eligibility"])
+        bound = {
+            row["benchmark_family_id"]
+            for row in payload["feeds"]
+            if row["state"] == "active" and "sound-generation" in row["candidate_cells"]
+        }
+        self.assertEqual({"evalrank-sound-generation"}, bound)
+        self.assertEqual("evalrank-sound-generation-board-json-v1", feed["adapter_id"])
+        self.assertEqual("higher", feed["metric_direction"])
+        self.assertEqual([group_id], feed["ranking_group_ids"])
+        # Rights, cadence and retention copy the other EvalRank-run board feeds; the prompts
+        # are EvalRank's own CC0-1.0 data.
+        mesh = feeds["evalrank-mesh-generation-board-discovery"]
+        self.assertEqual({**mesh["rights"], "task_data_license": "CC0-1.0"}, feed["rights"])
+        for key in ("cadence", "retention"):
+            self.assertEqual(mesh[key], feed[key])
+        self.assertEqual("evalrank-sound-generation-tasks", feed["lineage"]["task_lineage_id"])
+
     def test_web_search_ranks_only_on_evalranks_own_board(self):
         payload = manifest()
         families = {row["benchmark_family_id"]: row for row in payload["benchmark_families"]}
@@ -1610,7 +1646,7 @@ class CatalogManifestTests(unittest.TestCase):
         self.assertTrue(all("rank_eligible_count" not in row for row in cells))
         self.assertTrue(all("eligibility" not in row for row in cells))
         self.assertNotIn("safety-robustness", EXPECTED_CELL_IDS)
-        new_cells = {row["cell_id"]: row for row in cells[-18:]}
+        new_cells = {row["cell_id"]: row for row in cells[-19:]}
         self.assertEqual(
             {
                 "professional-deliverable-creation": {
@@ -1725,6 +1761,11 @@ class CatalogManifestTests(unittest.TestCase):
                     "definition": "Turn one product photo into a textured 3D model",
                     "entity_kinds": ["model"],
                 },
+                "sound-generation": {
+                    "name": "Sound generation",
+                    "definition": "Generate a short sound effect (UI, transition, impact, foley, ambience) from a text prompt at a target length",
+                    "entity_kinds": ["model"],
+                },
             },
             {
                 cell_id: {
@@ -1739,7 +1780,7 @@ class CatalogManifestTests(unittest.TestCase):
     def test_every_cell_has_explicit_ordered_ranking_group_eligibility(self):
         payload = manifest()
         cell_ids = {cell["cell_id"] for cell in payload["cells"]}
-        self.assertEqual(57, len(payload["ranking_groups"]))
+        self.assertEqual(58, len(payload["ranking_groups"]))
         group_keys = set()
         covered_cells = set()
 
@@ -1806,12 +1847,12 @@ class CatalogManifestTests(unittest.TestCase):
         new_groups = {
             group["cell_id"]: group
             for group in payload["ranking_groups"]
-            if group["cell_id"] in set(EXPECTED_CELL_IDS[-18:-13])
+            if group["cell_id"] in set(EXPECTED_CELL_IDS[-19:-14])
         }
         # instruction-following, content-safety-classification (2026-10-21), image-generation
         # (2026-10-30), video-generation, talking-avatar, music-generation and speech-to-text
         # (2026-11-14) are checked below and by the general eligibility loop above.
-        self.assertEqual(set(EXPECTED_CELL_IDS[-18:-13]), set(new_groups))
+        self.assertEqual(set(EXPECTED_CELL_IDS[-19:-14]), set(new_groups))
         groups_by_id = {group["ranking_group_id"]: group for group in payload["ranking_groups"]}
         self.assertEqual(
             groups_by_id["rg-image-generation-arena-system-crowd-pairwise-arena-system-v1"]["eligibility"],
@@ -2062,10 +2103,12 @@ class CatalogManifestTests(unittest.TestCase):
                 "lmarena-image-edit",
                 # 2026-12-06: the mesh-generation cell's one family, EvalRank's own board.
                 "evalrank-mesh-generation",
+                # 2026-12-07: the sound-generation cell's one family, EvalRank's own board.
+                "evalrank-sound-generation",
             },
             active,
         )
-        self.assertEqual(134, len(families))
+        self.assertEqual(135, len(families))
         self.assertEqual(EXPECTED_FAMILY_IDS, tuple(row["benchmark_family_id"] for row in families))
         self.assertTrue(all(row["rank_eligible_count"] is None for row in families))
         self.assertTrue(all(set(row["candidate_cells"]) <= cell_ids for row in families))
@@ -2159,7 +2202,7 @@ class CatalogManifestTests(unittest.TestCase):
             declared_correlations,
         )
         feeds = manifest()["feeds"]
-        self.assertEqual(147, len(feeds))
+        self.assertEqual(148, len(feeds))
         self.assertEqual(EXPECTED_FEED_IDS, tuple(row["feed_id"] for row in feeds))
 
     def test_itbench_is_not_executable_without_exact_configuration_identity(self):
@@ -2660,6 +2703,7 @@ class CatalogManifestTests(unittest.TestCase):
                 "ugi-refusal-discovery": "lower",
                 "lmarena-image-edit-discovery": "higher",
                 "evalrank-mesh-generation-board-discovery": "higher",
+                "evalrank-sound-generation-board-discovery": "higher",
             },
             recovered_directions,
         )

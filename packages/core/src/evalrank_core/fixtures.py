@@ -109,6 +109,7 @@ _USE_CASE_ROWS = (
     ("speech-to-text", "Speech to text", "Transcribe speech in audio to text", ("model",)),
     ("web-search", "Web search", "Find the official web page for a query through a search API", ("model",)),
     ("image-edit", "Image editing", "Edit a given image to follow a text instruction", ("model",)),
+    ("document-reading", "Document reading", "Transcribe a scanned or photographed document page to text", ("model",)),
 )
 
 

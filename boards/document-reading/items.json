@@ -1,0 +1,482 @@
+{
+ "license": "Apache-2.0",
+ "attribution": "OmniDocBench pages and references (opendatalab, Apache-2.0); EvalRank document-reading pages (solozerolabs/evalrank)",
+ "omnidocbench": {
+  "revision": "aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec",
+  "url": "https://huggingface.co/datasets/opendatalab/OmniDocBench/resolve/aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec",
+  "license": "Apache-2.0",
+  "json_sha256": "a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496"
+ },
+ "items": [
+  {
+   "id": "omnidocbench-03d45bce124a",
+   "type": "academic_literature",
+   "source": "omnidocbench",
+   "image": "images/docstructbench_llm-raw-scihub-o.O-j.ergon.2004.09.009.pdf_13.jpg",
+   "image_sha256": "6b2321180692237f1b390fb27f0bd2fd54a6a4ba3aa7cf32eee99b5193d9a518",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-07a7e6e9297c",
+   "type": "academic_literature",
+   "source": "omnidocbench",
+   "image": "images/docstructbench_llm-raw-scihub-o.O-j.msec.2003.09.055.pdf_1.jpg",
+   "image_sha256": "88f671e04f05046f37d0a5515385b151d644cde846f39159e7dbf19137324644",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-07d9a6320b5f",
+   "type": "academic_literature",
+   "source": "omnidocbench",
+   "image": "images/docstructbench_llm-raw-scihub-o.O-s00374-006-0103-8.pdf_11.jpg",
+   "image_sha256": "0bed0f0421e3f19a0081ff2722833057c67c387a3d46a69aac79b6c9f91626d3",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-0834d944e398",
+   "type": "academic_literature",
+   "source": "omnidocbench",
+   "image": "images/docstructbench_llm-raw-scihub-o.O-s00128-008-9367-z.pdf_4.jpg",
+   "image_sha256": "b239f0347a86b489a082ed4bd66e6d2328d3260f1ed05731de7edd930208491d",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-0a8e4438f99a",
+   "type": "academic_literature",
+   "source": "omnidocbench",
+   "image": "images/page-1ce383cc-63a3-43c9-b6f2-7498a952b65c.png",
+   "image_sha256": "841c5e310d8596439d0a90d22372b7984ffb4e9d13e0d5b38481a694eae50eb6",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-103f77156f41",
+   "type": "academic_literature",
+   "source": "omnidocbench",
+   "image": "images/docstructbench_llm-raw-scihub-o.O-s00128-007-9344-y.pdf_5.jpg",
+   "image_sha256": "9e2cff4c53603e4c3f18af32d6e62adce498e3c59b33ac45117b816ed8ea54db",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-01dc90c9465b",
+   "type": "book",
+   "source": "omnidocbench",
+   "image": "images/book_en_6.Complex.Analysis.-.Elias.M..Stein_page_051.png",
+   "image_sha256": "80466ece4ca426e3ed7f8ec478633011d8518bc781d2454d4ac414d1b1a151dd",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-1666bf237091",
+   "type": "book",
+   "source": "omnidocbench",
+   "image": "images/book_en_国外数学教材-数论-Melvyn B. Nathanson—Elementary Methods in Number Theory_0100.png",
+   "image_sha256": "d4aae8d95f7ad968edc5fc3579c724f41fbc6434534b6c25a71b38843e25c321",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-1a3e3203db4d",
+   "type": "book",
+   "source": "omnidocbench",
+   "image": "images/docstructbench_llm-raw-the-eye-o.O-TraneGuide.pdf_7.jpg",
+   "image_sha256": "509bf65fb7c3846e9fb5e38b01164b4c6b7b0a69546666d9d40fc63f072f3558",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-1acdccc7217c",
+   "type": "book",
+   "source": "omnidocbench",
+   "image": "images/yanbaor2_ey-global-fintech-adoption-index.pdf_30.jpg",
+   "image_sha256": "9e5e1307e23035768da3c71c37d2f85ad4a08ccc892d0126b8b1795a9cf442e5",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-1cb0863c8907",
+   "type": "book",
+   "source": "omnidocbench",
+   "image": "images/page-37a801d0-4422-4ddb-8b45-73b259396212.png",
+   "image_sha256": "0adfcc7180363bdd483df84fdaceac5e81dcdf322199d91b2c1b70640b676e4e",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-20594a25f98a",
+   "type": "book",
+   "source": "omnidocbench",
+   "image": "images/yanbaopptmerge_d346b889f1d85c61950a71d4b0ac2752.pdf_89.jpg",
+   "image_sha256": "806031964e14c88a62c03447dae096bd9fd3e79200bd8619e1e1e2e2f0ccae6e",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-25dc92773e03",
+   "type": "colorful_textbook",
+   "source": "omnidocbench",
+   "image": "images/color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点五年级英语下册_课本_人教新起点英语5B电子课本_page_027.png",
+   "image_sha256": "39aed341a8302e272166b95d450d30723a55ac8a1b30af43ac9d57b5b40f3fd1",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-2b434eedf0be",
+   "type": "colorful_textbook",
+   "source": "omnidocbench",
+   "image": "images/jiaocaineedrop_biz-96816.pdf_48.jpg",
+   "image_sha256": "863ade5bb26845ef34b8c07471f73f520569f7350e59526f3b3ef4d513222e8a",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-2fa32ac39e7d",
+   "type": "colorful_textbook",
+   "source": "omnidocbench",
+   "image": "images/color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点五年级英语下册_课本_人教新起点英语5B电子课本_page_011.png",
+   "image_sha256": "d3e3c30b691f7ba43381e83fbbfe5fd6807910e62942d719d0919351f1326e25",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-400230d72b58",
+   "type": "colorful_textbook",
+   "source": "omnidocbench",
+   "image": "images/jiaocai_jiaocai_en_595.jpg",
+   "image_sha256": "148f45434605998aca3510e69895f34e3a4cd7168bd46317c6fa01cd1ba7ac4a",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-4192e1119695",
+   "type": "colorful_textbook",
+   "source": "omnidocbench",
+   "image": "images/color_textbook_zhonggaokao_小学_KET听说读写逐项突破_KET听说读写逐项突破之轻松搞定KET写作25分 【10讲 褚连一】_第05讲第五课写作Part7详解_第五课写作Part7详解_page_001.png",
+   "image_sha256": "200dcd5d29a8e69b75601e63546fad54418414a0d621b8eb15b190c686b1b914",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-48f6bc6ff80d",
+   "type": "colorful_textbook",
+   "source": "omnidocbench",
+   "image": "images/jiaocaineedrop_ced6f3c05e1dfefa8455fa60aacdd2d76ffd79489b631c2dbde22a74e927544b.pdf_84.jpg",
+   "image_sha256": "2ff6034d9a905532ccfc365fd3fca076be57bafbbbb418c271a0f82b3caff8d5",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-0724570f53ab",
+   "type": "exam_paper",
+   "source": "omnidocbench",
+   "image": "images/exam_paper_en-file-putnam-archive_2011_Problems_2011_page_001.png",
+   "image_sha256": "6ca241a5ea416d543a8fdff9d78a11c425ea9ab9856a4220fa1427eedc9d05b5",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-0e70c65c8aee",
+   "type": "exam_paper",
+   "source": "omnidocbench",
+   "image": "images/exam_paper_en-file-putnam-archive_2003_Solutions_2003s_page_001.png",
+   "image_sha256": "10404b1890795b9ec83fd2465f8e1b26c2362474a6e8bcc10a6c512bbc93abc2",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-166e2900b4ac",
+   "type": "exam_paper",
+   "source": "omnidocbench",
+   "image": "images/exam_paper_en-file-putnam-archive_2013_Problems_2013_page_002.png",
+   "image_sha256": "5bf98977353643999616d974a9fe3168b56dc770a60181bc2aa8d849b464d91d",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-226efcd03487",
+   "type": "exam_paper",
+   "source": "omnidocbench",
+   "image": "images/exam_paper_en-file-putnam-archive_2008_Solutions_2008s_page_004.png",
+   "image_sha256": "e1df9ffaa5a12c8ba0de55108ce6f8de5b9f523af5f54accfcc43d6ed76f0d54",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-247a19c29d21",
+   "type": "exam_paper",
+   "source": "omnidocbench",
+   "image": "images/exam_paper_en-file-putnam-archive_2009_Solutions_2009s_page_003.png",
+   "image_sha256": "bfc6bdf631c08d172d18a0f8dc761385e13829a29d95503fdbba521b731da5c9",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-247d9d1c4687",
+   "type": "exam_paper",
+   "source": "omnidocbench",
+   "image": "images/exam_paper_en-file-putnam-archive_2011_Solutions_2011s_page_003.png",
+   "image_sha256": "757de4d69efc00502dc884f1e2da5f016b6951b20bb97f1288291e660e97846f",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-077a5674a570",
+   "type": "magazine",
+   "source": "omnidocbench",
+   "image": "images/yanbaor2_ey-icl-barking-and-dagenham-case-study.pdf_10.jpg",
+   "image_sha256": "14ef66b5fdc897bdd38addaa8590899e0dfefe1612a518bc44d38e5148af0b12",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-199711daeb04",
+   "type": "magazine",
+   "source": "omnidocbench",
+   "image": "images/yanbaor2_yanbaoPPT_1517.jpg",
+   "image_sha256": "b31a63fb72ee2b5165cbbdd743c7e2a2ed6c2a1fb106d07cc90eed66b60e0046",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-39f6acb91fc6",
+   "type": "magazine",
+   "source": "omnidocbench",
+   "image": "images/yanbaor2_ey-digital-state-tax-article.pdf_0.jpg",
+   "image_sha256": "e5075e9524c1e959c5b3ad81df753cb46fd3b99f94d0b5853b0d2e99ad542924",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-68914645a5e0",
+   "type": "magazine",
+   "source": "omnidocbench",
+   "image": "images/yanbaor2_ey-icl-harnessing-the-power-of-data.pdf_13.jpg",
+   "image_sha256": "29da7ed23c482cfd5edf0182d0c915b37f71f385dc81e10f0a6ff63505bef975",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-71fae3703e35",
+   "type": "magazine",
+   "source": "omnidocbench",
+   "image": "images/docstructbench_enbook-zlib-o.O-21353024.pdf_39.jpg",
+   "image_sha256": "c459bb2a736bee58b858c7f7c82fe401e9b08e5c5d4300e75cdc7350f52e9d4d",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-746e121efdba",
+   "type": "magazine",
+   "source": "omnidocbench",
+   "image": "images/docstructbench_llm-raw-the-eye-o.O-Something%27s%20Cooking.pdf_4.jpg",
+   "image_sha256": "362878d7910186ab3a7570b8ef06709b0ba7a29a718d19821b13a3bd2c0dcf84",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-01b3c741b065",
+   "type": "PPT2PDF",
+   "source": "omnidocbench",
+   "image": "images/PPT_ch7_page_136.png",
+   "image_sha256": "9dcbf54a42f97ec64a804ed454d5dc480c395b78cc7b106646cbc4d1d1730027",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-042a3a1abeaf",
+   "type": "PPT2PDF",
+   "source": "omnidocbench",
+   "image": "images/PPT_StewartCalcET7e_03_02_page_010.png",
+   "image_sha256": "68c8f81d4329677b0256f70e33b162cde7b603e9ebf149e47459c6cb9d76f26f",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-0b79b57cef82",
+   "type": "PPT2PDF",
+   "source": "omnidocbench",
+   "image": "images/PPT_StewartCalcET7e_03_02_page_007.png",
+   "image_sha256": "2fea47743eed2bae256a65649009d6d9e9412578c5b85857f5d266cd07de6c2f",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-0b8ee7d4d5e1",
+   "type": "PPT2PDF",
+   "source": "omnidocbench",
+   "image": "images/PPT_PresentationSpecification_page_010.png",
+   "image_sha256": "270087ff55290eacb8ef19bc9e37844e022001658f71b77e85525a880fe04be0",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-0d6872823f52",
+   "type": "PPT2PDF",
+   "source": "omnidocbench",
+   "image": "images/PPT_ch7_page_034.png",
+   "image_sha256": "3c6e256a735ed276cb4c0550268fc172a5c5f47c7c467d06a55cf8c0db8b9614",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-10e5a41c00b9",
+   "type": "PPT2PDF",
+   "source": "omnidocbench",
+   "image": "images/PPT_lay_linalg5_01_05_page_003.png",
+   "image_sha256": "43d0ff9edeabba376429edc4cbeb53ccbfca6d905a87c39fdc44231402083050",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-027ac8cdd458",
+   "type": "newspaper",
+   "source": "omnidocbench",
+   "image": "images/newspaper_fe5ed29024932fad071afc53807b16ba_4.jpg",
+   "image_sha256": "b340eef3517f8efc8f0c593f35d36a0a37179f2b83a5ea85812302d189a262b8",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-8901b0340217",
+   "type": "newspaper",
+   "source": "omnidocbench",
+   "image": "images/newspaper_d7fe1132386670993aae3dabc6247bc9_1.jpg",
+   "image_sha256": "97e2737cbcafc48ea699e78648ad1c3502569adf12def8a3d774e1487e49fe11",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-addc60ace077",
+   "type": "newspaper",
+   "source": "omnidocbench",
+   "image": "images/newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_1.jpg",
+   "image_sha256": "f2f5c28a99d2ee6ffcea9aa92e7f578e408d2310647d4228a3ee2e8ce8381a78",
+   "fields": []
+  },
+  {
+   "id": "omnidocbench-cceffd556dec",
+   "type": "newspaper",
+   "source": "omnidocbench",
+   "image": "images/newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_18.jpg",
+   "image_sha256": "37b5322bc57c91fb31fda702c95555522cd70b92498181d607eedc0dc246b502",
+   "fields": []
+  },
+  {
+   "id": "receipt-grocery-scan",
+   "type": "receipt",
+   "source": "evalrank",
+   "image": "pages/receipt-grocery-scan.png",
+   "image_sha256": "4ee81b1a1cd87e2e445aab75415c840cceebf35f136afbbcb7cd13b32ea9ea79",
+   "reference": "**GREENLEAF MARKET**\n418 Alder Street\nPortland, OR 97204\nTel (503) 555-0142\n\n03/14/2026  10:42 AM\nStore 0217  Reg 04  Trans 58812\n\nOrganic Bananas      1.29 lb  @0.79   1.02\nWhole Milk 1 gal                 4.49\nSourdough Loaf                   5.99\nEggs Large 12ct                  3.89\nCheddar Block 8oz                4.25\nBaby Spinach 5oz                 3.49\nCoffee Beans 12oz              12.99\nGreek Yogurt 32oz                5.79\n\nSUBTOTAL                        41.91\nTAX 0.0%                         0.00\n**TOTAL                          41.91**\n\nVISA ************4417           41.91\nAUTH 083341\n\nITEMS SOLD 8\nTHANK YOU FOR SHOPPING LOCAL",
+   "fields": [
+    "03/14/2026",
+    "41.91",
+    "4417",
+    "083341",
+    "12.99"
+   ]
+  },
+  {
+   "id": "receipt-cafe-photo",
+   "type": "receipt",
+   "source": "evalrank",
+   "image": "pages/receipt-cafe-photo.jpg",
+   "image_sha256": "2402fc4a42435fee113d67a00268eb2c766e8c2e8fc1683d320e42b074ad536b",
+   "reference": "**THE COPPER KETTLE**\nCafe & Bakery\n72 Harbour Road, Bristol BS1 5TT\nVAT No. GB 284 9317 06\n\nTable 6   Covers 2   Server: Priya\n21/09/2026 13:17\n\n2 x Flat White            @3.40   6.80\n1 x Avocado Toast                9.50\n1 x Smoked Salmon Bagel          11.25\n1 x Lemon Drizzle Slice           3.75\n\nSubtotal                         31.30\nService 12.5%                     3.91\n**Total                           35.21**\n\nCard (Mastercard **8821)          35.21\nVAT included 20%                  5.87\n\nCheck 00451  Thank you, see you soon!",
+   "fields": [
+    "21/09/2026",
+    "35.21",
+    "8821",
+    "3.91",
+    "5.87"
+   ]
+  },
+  {
+   "id": "receipt-hardware-faded",
+   "type": "receipt",
+   "source": "evalrank",
+   "image": "pages/receipt-hardware-faded.png",
+   "image_sha256": "b4a5efb00b6aa4f0a998a57b4289c21d0c9471a0e9b89f5e69f4d2f50eb49bb3",
+   "reference": "**NORTHSIDE HARDWARE CO.**\n1200 W Fullerton Ave\nChicago IL 60614\n\nSALE  #  4471-0938\n11/02/2026  4:58 PM\n\n2  WOOD SCREW #8x1-1/4 100PK  @6.97  13.94\n1  DRILL BIT SET 21PC             24.99\n3  PAINTERS TAPE 1.88IN @7.48    22.44\n1  LED BULB A19 4PK               11.98\n1  EXTENSION CORD 25FT            16.47\n\nSUBTOTAL                          89.82\nSALES TAX 10.25%                   9.21\n**TOTAL                             99.03**\n\nCASH                             100.00\nCHANGE                             0.97\n\nRETURNS WITHIN 90 DAYS WITH RECEIPT",
+   "fields": [
+    "11/02/2026",
+    "99.03",
+    "9.21",
+    "4471-0938",
+    "0.97"
+   ]
+  },
+  {
+   "id": "receipt-fuel-photo",
+   "type": "receipt",
+   "source": "evalrank",
+   "image": "pages/receipt-fuel-photo.jpg",
+   "image_sha256": "2bb3bb016c0062f5446489567be5425f4e0198bce2095e5649dd4f09f3bb4770",
+   "reference": "**RIVERBEND FUEL STOP**\nExit 41, Hwy 9\nMillbrook NY 12545\n\nDate: 2026-07-30   Time: 07:12\nPump: 06   Invoice: 552918\n\nProduct: Unleaded 87\nGallons:        12.384\nPrice/Gal:      $3.459\nFuel Sale:      $42.84\n\nCoffee 20oz                 $2.29\n\n**TOTAL               $45.13**\n\nDEBIT  XXXXXXXXXXXX0356\nApproval: 61C7Q2\n\nHave a safe trip!",
+   "fields": [
+    "2026-07-30",
+    "45.13",
+    "12.384",
+    "0356",
+    "61C7Q2"
+   ]
+  },
+  {
+   "id": "statement-checking-scan",
+   "type": "bank_statement",
+   "source": "evalrank",
+   "image": "pages/statement-checking-scan.png",
+   "image_sha256": "8ebd283b6335589fafd9a381e0fd0f4543ac8bee49fef4094074d0eb2b21826f",
+   "reference": "**Cedar Valley Credit Union**\nChecking Account Statement\nAccount: 4108-22-7719   Period: 01 Oct 2026 - 31 Oct 2026\nMember: Dana R. Whitfield\n\n| Date | Description | Withdrawals | Deposits | Balance |\n| --- | --- | --- | --- | --- |\n| 10/01 | Opening balance |  |  | 2,418.36 |\n| 10/02 | Payroll - Brightwave Inc |  | 3,250.00 | 5,668.36 |\n| 10/03 | Rent - Maple Court Apts | 1,675.00 |  | 3,993.36 |\n| 10/07 | Card 4417 Greenleaf Market | 41.91 |  | 3,951.45 |\n| 10/09 | Transfer to Savings 3302 | 500.00 |  | 3,451.45 |\n| 10/12 | Portland General Electric | 88.17 |  | 3,363.28 |\n| 10/16 | Payroll - Brightwave Inc |  | 3,250.00 | 6,613.28 |\n| 10/19 | Check 1043 | 220.00 |  | 6,393.28 |\n| 10/23 | Comcast Xfinity | 79.99 |  | 6,313.29 |\n| 10/28 | Dividend |  | 4.12 | 6,317.41 |\n| 10/31 | Closing balance |  |  | 6,317.41 |\n\nTotal withdrawals 2,605.07   Total deposits 6,504.12\n\nPage 1 of 1",
+   "fields": [
+    "4108-22-7719",
+    "6,317.41",
+    "1,675.00",
+    "2,605.07",
+    "6,504.12",
+    "88.17"
+   ]
+  },
+  {
+   "id": "statement-card-photo",
+   "type": "bank_statement",
+   "source": "evalrank",
+   "image": "pages/statement-card-photo.jpg",
+   "image_sha256": "df9e144896887dad1cc87ea19b0f6130b3492017ad237815b231d0573fb0b9de",
+   "reference": "**Harborline Bank Visa Signature**\nStatement closing date: November 18, 2026\nCard ending 2093   Payment due: December 13, 2026\n\n| Trans date | Merchant | Category | Amount |\n| --- | --- | --- | --- |\n| 10/20 | Delta Air Lines 0062 | Travel | 412.60 |\n| 10/22 | Whole Foods Market #10234 | Groceries | 96.38 |\n| 10/25 | Uber Trip | Transport | 23.15 |\n| 10/29 | Netflix.com | Streaming | 15.49 |\n| 11/02 | Payment - Thank you | Payment | -850.00 |\n| 11/06 | Shell Oil 57442 | Fuel | 48.02 |\n| 11/11 | Amazon Mktp US | Shopping | 67.91 |\n| 11/15 | Annual fee | Fees | 95.00 |\n\nNew balance: $1,284.77   Minimum payment due: $35.00\n\nPage 1 of 1",
+   "fields": [
+    "2093",
+    "1,284.77",
+    "35.00",
+    "412.60",
+    "-850.00",
+    "December 13, 2026"
+   ]
+  },
+  {
+   "id": "statement-savings-scan",
+   "type": "bank_statement",
+   "source": "evalrank",
+   "image": "pages/statement-savings-scan.png",
+   "image_sha256": "5b96f14d146774bfb292f051f60cdb105785ebddfa8eea485113d59ae865368c",
+   "reference": "**Northgate Savings Bank**\nQuarterly Savings Statement   Q3 2026\nAccount 3302-55-0418   Interest rate 3.85% APY\n\n| Month | Opening | Deposits | Interest | Closing |\n| --- | --- | --- | --- | --- |\n| July | 12,040.00 | 500.00 | 38.71 | 12,578.71 |\n| August | 12,578.71 | 500.00 | 40.44 | 13,119.15 |\n| September | 13,119.15 | 750.00 | 42.18 | 13,911.33 |\n\nInterest paid this quarter: 121.33\nYear-to-date interest: 342.90\n\nPage 1 of 1",
+   "fields": [
+    "3302-55-0418",
+    "13,911.33",
+    "121.33",
+    "342.90",
+    "3.85%"
+   ]
+  },
+  {
+   "id": "note-meeting-scan",
+   "type": "handwritten_note",
+   "source": "evalrank",
+   "image": "pages/note-meeting-scan.png",
+   "image_sha256": "caac7ed9d233e7439431006f73ad59d10ddbf85ba3976598d456080edf697952",
+   "reference": "Mon 9 Nov - vendor call w/ Kestrel Labs\n- quote came in at $18,400 / yr\n- wants 2 yr term, we said 1 yr\n- SLA 99.9%, credits after 43 min\n- send contract to legal by Fri 13th\n\nFollow up: ask Omar about SSO pricing\nCall back: (617) 555-0193",
+   "fields": [
+    "18,400",
+    "99.9%",
+    "(617) 555-0193",
+    "Kestrel"
+   ]
+  },
+  {
+   "id": "note-todo-photo",
+   "type": "handwritten_note",
+   "source": "evalrank",
+   "image": "pages/note-todo-photo.jpg",
+   "image_sha256": "4c4e590300dc0c1745fb915e7eb735372ec3c79954b8bb671784fbe3b5597771",
+   "reference": "To do this week\n\n1. Renew car registration (due 11/30)\n2. Pay plumber $260 - invoice #7714\n3. Book dentist for Maya\n4. Return library books\n5. Transfer $1,200 to savings\n6. Order printer ink (HP 67XL)",
+   "fields": [
+    "11/30",
+    "$260",
+    "7714",
+    "$1,200",
+    "67XL"
+   ]
+  },
+  {
+   "id": "note-phone-message-scan",
+   "type": "handwritten_note",
+   "source": "evalrank",
+   "image": "pages/note-phone-message-scan.png",
+   "image_sha256": "4004ac20862c2e551b1020bea6ae3cc81b0c069f7be12237f4e75e267b60d32d",
+   "reference": "WHILE YOU WERE OUT\n\nFor: Mr. Alvarez\nFrom: Janet Cole, Brightstone Insurance\nPhone: 212-555-0168 ext 42\nDate: Dec 2   Time: 3:15 pm\n\nRe: claim no. BX-2210-584\nAdjuster visit moved to Thurs 10am.\nPlease call to confirm.",
+   "fields": [
+    "212-555-0168",
+    "BX-2210-584",
+    "42",
+    "3:15"
+   ]
+  }
+ ]
+}

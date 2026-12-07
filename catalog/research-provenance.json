@@ -2,7 +2,7 @@
   "$schema": "../schemas/benchmark-research-provenance.schema.json",
   "object": "benchmark_research_provenance",
   "schema_version": "1",
-  "manifest_version": "2026-12-06.1",
+  "manifest_version": "2026-12-06.2",
   "families": [
     {
       "benchmark_family_id": "livecodebench",
@@ -12646,6 +12646,170 @@
           "research_flag": null,
           "basis": "direct_source",
           "statement": "The harness calls each search API through Monid's public pay-per-call gateway with the operator's own key; no third-party environment terms restrict the published scores. The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. Retaining the fetched results.json bytes is permitted by the license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "evalrank-document-reading",
+      "checked_on": "2026-12-06",
+      "sources": [
+        {
+          "source_id": "board",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/tree/main/boards/document-reading"
+        },
+        {
+          "source_id": "results",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/document-reading/results.json"
+        },
+        {
+          "source_id": "items",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/document-reading/items.json"
+        },
+        {
+          "source_id": "license",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/LICENSE"
+        },
+        {
+          "source_id": "omnidocbench",
+          "kind": "official_dataset",
+          "url": "https://huggingface.co/datasets/opendatalab/OmniDocBench"
+        },
+        {
+          "source_id": "omnidocbench_paper",
+          "kind": "primary_paper",
+          "url": "https://arxiv.org/abs/2412.07626"
+        },
+        {
+          "source_id": "omnidocbench_license",
+          "kind": "official_repository",
+          "url": "https://github.com/opendatalab/OmniDocBench/blob/main/LICENSE"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The board runs every OpenRouter model that takes an image and returns text, is priced (prompt at most $0.50 and completion at most $2 per million tokens), was released within 365 days and can answer with reasoning off, discovered each run with no hand list. Each model reads 50 pages, one chat call per page with a fixed transcription prompt and max_tokens 4096: 40 English OmniDocBench pages stratified by source type (academic papers, books, textbooks, exam papers, magazines, slides, newspapers; pages with figures or masked regions are out) and 10 pages EvalRank renders (receipts as flat scans, faded thermal paper and phone photos; ruled bank and card statements; handwritten notes).",
+          "source_ids": [
+            "board",
+            "items",
+            "omnidocbench"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "Reply and reference are normalized (markdown and HTML markup, math delimiters, LaTeX style commands and every whitespace removed; case, digits and punctuation kept) and a page scores 1 minus the Levenshtein distance over the longer length. The board metric is read_score, the mean over answered pages, a unit interval, higher is better; by_type, a bootstrap interval, field_score (exact key fields on EvalRank's pages), usd_per_page (OpenRouter's billed usage.cost over answered pages), p50 latency, errors and truncations are published beside it. A row with more than 5% failed pages is published but excluded.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "Each row is one OpenRouter model id under a fixed prompt and request, so it resolves to a model configuration and ranks the document-reading cell's model-configuration group. It is the cell's only family, so the group publishes at most an explorer view: the top-set and single-winner floors (3 and 4 families) are not met and no winner is claimed.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "No public source fits this cell (checked 2026-12-06): OmniDocBench and olmOCR-Bench publish leaderboards for dedicated document parsers and a few frontier models, not every model a router sells, and neither publishes the billed cost per page. So EvalRank runs its own board on OmniDocBench pages.",
+          "source_ids": [
+            "omnidocbench",
+            "omnidocbench_paper"
+          ]
+        },
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness is boards/document-reading/harness.py in this repository, Apache-2.0.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "OmniDocBench is licensed Apache-2.0 (opendatalab); its page images and annotations are fetched from a pinned revision at run time and never republished here, and every published result attributes it. EvalRank's own rendered pages and their references (items.json, pages/) are Apache-2.0.",
+          "source_ids": [
+            "omnidocbench_license",
+            "items",
+            "license"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. OmniDocBench (Apache-2.0) and EvalRank's own pages permit commercial use with attribution.",
+          "source_ids": [
+            "license",
+            "omnidocbench_license"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. Each row publishes a score, field hits and truncation per page, never the models' transcriptions or the reference text.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness calls each model through OpenRouter's public API with the operator's own key; no third-party environment terms restrict the published scores. The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
           "source_ids": [
             "board",
             "license"

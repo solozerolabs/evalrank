@@ -50,6 +50,7 @@ EXPECTED_CELL_IDS = (
     "speech-to-text",
     "web-search",
     "image-edit",
+    "document-reading",
 )
 
 EXPECTED_FAMILY_IDS = (
@@ -180,6 +181,7 @@ EXPECTED_FAMILY_IDS = (
     "artificialanalysis-speech-arena",
     "aa-speech-to-text",
     "evalrank-web-search",
+    "evalrank-document-reading",
     "lmarena-text-factuality",
     "evalrank-site-translation",
     "aa-intelligence-index-cost-per-task",
@@ -242,6 +244,7 @@ EXPECTED_FEED_IDS = tuple(
         ),
         "evalrank-content-safety": ("evalrank-content-safety-board-discovery",),
         "evalrank-web-search": ("evalrank-web-search-board-discovery",),
+        "evalrank-document-reading": ("evalrank-document-reading-board-discovery",),
         "evalrank-site-translation": ("evalrank-site-translation-board-discovery",),
         "evalrank-stylised-clip": ("evalrank-stylised-clip-board-discovery",),
         "evalrank-talking-avatar": ("evalrank-talking-avatar-board-discovery",),
@@ -490,7 +493,7 @@ class CatalogManifestTests(unittest.TestCase):
 
         self.assertEqual("evalrank_manifest", payload["object"])
         self.assertEqual("1", payload["schema_version"])
-        self.assertEqual("2026-12-06.1", payload["manifest_version"])
+        self.assertEqual("2026-12-06.2", payload["manifest_version"])
         for key, id_key in (
             ("cells", "cell_id"),
             ("ranking_groups", "ranking_group_id"),
@@ -1546,6 +1549,22 @@ class CatalogManifestTests(unittest.TestCase):
             self.assertEqual(avatar[key], feed[key])
         self.assertEqual("evalrank-web-search-tasks", feed["lineage"]["task_lineage_id"])
 
+    def test_document_reading_ranks_only_on_evalranks_own_board(self):
+        payload = manifest()
+        feeds = {row["feed_id"]: row for row in payload["feeds"]}
+        groups = {row["ranking_group_id"]: row for row in payload["ranking_groups"]}
+        group_id = "rg-document-reading-model-configuration-direct-prompt-model-configuration-v1"
+        feed = feeds["evalrank-document-reading-board-discovery"]
+        self.assertEqual([group_id], [row["ranking_group_id"] for row in payload["ranking_groups"] if row["cell_id"] == "document-reading"])
+        # One family, like web-search: explorer only.
+        self.assertEqual(groups["rg-web-search-model-configuration-direct-prompt-model-configuration-v1"]["eligibility"], groups[group_id]["eligibility"])
+        bound = {row["benchmark_family_id"] for row in payload["feeds"] if row["state"] == "active" and "document-reading" in row["candidate_cells"]}
+        self.assertEqual({"evalrank-document-reading"}, bound)
+        self.assertEqual(("evalrank-document-reading-board-json-v1", "higher", [group_id]), (feed["adapter_id"], feed["metric_direction"], feed["ranking_group_ids"]))
+        avatar = feeds["evalrank-talking-avatar-board-discovery"]
+        for key in ("rights", "cadence", "retention"):
+            self.assertEqual(avatar[key], feed[key])
+
     def test_manifest_is_the_exact_public_taxonomy(self):
         payload = manifest()
         cells = payload["cells"]
@@ -1557,7 +1576,7 @@ class CatalogManifestTests(unittest.TestCase):
         self.assertTrue(all("rank_eligible_count" not in row for row in cells))
         self.assertTrue(all("eligibility" not in row for row in cells))
         self.assertNotIn("safety-robustness", EXPECTED_CELL_IDS)
-        new_cells = {row["cell_id"]: row for row in cells[-16:]}
+        new_cells = {row["cell_id"]: row for row in cells[-17:]}
         self.assertEqual(
             {
                 "professional-deliverable-creation": {
@@ -1662,6 +1681,11 @@ class CatalogManifestTests(unittest.TestCase):
                     "definition": "Edit a given image to follow a text instruction",
                     "entity_kinds": ["model"],
                 },
+                "document-reading": {
+                    "name": "Document reading",
+                    "definition": "Transcribe a scanned or photographed document page to text",
+                    "entity_kinds": ["model"],
+                },
             },
             {
                 cell_id: {
@@ -1676,7 +1700,7 @@ class CatalogManifestTests(unittest.TestCase):
     def test_every_cell_has_explicit_ordered_ranking_group_eligibility(self):
         payload = manifest()
         cell_ids = {cell["cell_id"] for cell in payload["cells"]}
-        self.assertEqual(55, len(payload["ranking_groups"]))
+        self.assertEqual(56, len(payload["ranking_groups"]))
         group_keys = set()
         covered_cells = set()
 
@@ -1743,12 +1767,12 @@ class CatalogManifestTests(unittest.TestCase):
         new_groups = {
             group["cell_id"]: group
             for group in payload["ranking_groups"]
-            if group["cell_id"] in set(EXPECTED_CELL_IDS[-16:-11])
+            if group["cell_id"] in set(EXPECTED_CELL_IDS[-17:-12])
         }
         # instruction-following, content-safety-classification (2026-10-21), image-generation
         # (2026-10-30), video-generation, talking-avatar, music-generation and speech-to-text
         # (2026-11-14) are checked below and by the general eligibility loop above.
-        self.assertEqual(set(EXPECTED_CELL_IDS[-16:-11]), set(new_groups))
+        self.assertEqual(set(EXPECTED_CELL_IDS[-17:-12]), set(new_groups))
         groups_by_id = {group["ranking_group_id"]: group for group in payload["ranking_groups"]}
         self.assertEqual(
             groups_by_id["rg-image-generation-arena-system-crowd-pairwise-arena-system-v1"]["eligibility"],
@@ -1987,6 +2011,8 @@ class CatalogManifestTests(unittest.TestCase):
                 "aa-speech-to-text",
                 # 2026-11-14: the web-search cell's one family, EvalRank's own web-search board.
                 "evalrank-web-search",
+                # 2026-12-06: the document-reading cell's one family, EvalRank's own board.
+                "evalrank-document-reading",
                 # 2026-10-29: the multilingual model-configuration group's family, EvalRank's
                 # own open site-translation board (covers ar/he/hi/th, reasoning off).
                 "evalrank-site-translation",
@@ -1998,7 +2024,7 @@ class CatalogManifestTests(unittest.TestCase):
             },
             active,
         )
-        self.assertEqual(132, len(families))
+        self.assertEqual(133, len(families))
         self.assertEqual(EXPECTED_FAMILY_IDS, tuple(row["benchmark_family_id"] for row in families))
         self.assertTrue(all(row["rank_eligible_count"] is None for row in families))
         self.assertTrue(all(set(row["candidate_cells"]) <= cell_ids for row in families))
@@ -2092,7 +2118,7 @@ class CatalogManifestTests(unittest.TestCase):
             declared_correlations,
         )
         feeds = manifest()["feeds"]
-        self.assertEqual(145, len(feeds))
+        self.assertEqual(146, len(feeds))
         self.assertEqual(EXPECTED_FEED_IDS, tuple(row["feed_id"] for row in feeds))
 
     def test_itbench_is_not_executable_without_exact_configuration_identity(self):
@@ -2585,6 +2611,7 @@ class CatalogManifestTests(unittest.TestCase):
                 "artificialanalysis-speech-arena-discovery": "higher",
                 "aa-speech-to-text-discovery": "lower",
                 "evalrank-web-search-board-discovery": "higher",
+                "evalrank-document-reading-board-discovery": "higher",
                 "lmarena-text-factuality-discovery": "higher",
                 "evalrank-site-translation-board-discovery": "higher",
                 "aa-intelligence-index-cost-per-task-benchmarkheaven-discovery": "lower",

@@ -45,7 +45,7 @@ CACHE = HERE / ".cache"
 OPENROUTER = "https://openrouter.ai/api/v1"
 HARNESS_VERSION = "2"
 DATASET_ID = "evalrank-document-reading"
-#: The product's own page prompt, word for word: the board measures what a user gets.
+#: The fixed transcription prompt, published here: the board measures what this prompt yields.
 PROMPT = """You transcribe one page of a document. Copy every word on the page \
 verbatim as markdown, in reading order: headings as headings, tables as markdown tables, lists \
 as lists, handwriting as best you can read it. Do not summarize, translate, correct or add \
@@ -280,7 +280,7 @@ def load_pages(spec: dict) -> list[dict]:
 
 
 def as_pdf_page(png: bytes) -> tuple[bytes, str]:
-    """An OmniDocBench scan (~200 dpi) as the product renders a PDF page: 150 dpi PNG."""
+    """An OmniDocBench scan (~200 dpi) as a PDF page is rendered for reading: 150 dpi PNG."""
     from PIL import Image  # noqa: PLC0415 - only a live run needs Pillow
 
     with Image.open(io.BytesIO(png)) as img:

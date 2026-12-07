@@ -47,7 +47,7 @@ STRATA = {
     "newspaper": 4,
 }
 #: A page is eligible when its reference is this long (a near-empty slide says little; a page past
-#: the upper bound may not fit the product's 4096-token reply).
+#: the upper bound may not fit the board's 4096-token reply).
 MIN_CHARS, MAX_CHARS = 300, 6000
 
 FONTS_COMMIT = "4662aa00aa3cbe69de11428b65ead922c2ab9683"  # google/fonts
@@ -307,7 +307,7 @@ def _form(spec: dict) -> Image.Image:
 
 
 def _statement(spec: dict, rng: random.Random) -> Image.Image:
-    w, h = 1275, 1650  # US letter at 150 dpi, as the product renders a PDF page
+    w, h = 1275, 1650  # US letter at 150 dpi, as a PDF page is rendered for reading
     img = Image.new("L", (w, h), 255)
     draw = ImageDraw.Draw(img)
     y = 90

@@ -28,7 +28,7 @@ from a few hundred to a few thousand tokens. So EvalRank runs this board itself 
     The stain and the blanks have nothing to read, so a number there is invented.
 
     The photos are tilted in perspective on a desk, shaded, blurred and recompressed as JPEG.
-- **Request:** the product prompt `PROMPT` (copy every word verbatim as markdown, tables as
+- **Request:** the fixed transcription prompt `PROMPT`, published here (copy every word verbatim as markdown, tables as
   markdown tables), one page per call, `max_tokens` 4096, reasoning off where the model allows it,
   and one provider per model. The first page goes out on OpenRouter's default routing; every page is
   then pinned to the host that served it (`provider.order`, `allow_fallbacks: false`), so the row's
@@ -93,8 +93,9 @@ Models are scored cheapest first until the run's budget is billed. Left out, and
 - English only. OmniDocBench's Chinese pages are left out until a reader needs them.
 - EvalRank's photographed pages are rendered, not real phone photos. Real photos
   (glare, curl, low light) are the next pages to add.
-- OmniDocBench is public, so a model may have seen its pages. `by_type` shows EvalRank's private
-  pages beside it.
+- OmniDocBench is public, so a model may have seen its pages. EvalRank's own pages were rendered
+  for this board, not taken from a public benchmark, but their text is public here too, so a model
+  trained after they were published may have seen them.
 - 52 pages separate models only coarsely. Read `read_score_ci` before calling a winner.
 
 ## Refresh

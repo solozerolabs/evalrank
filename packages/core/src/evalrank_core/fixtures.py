@@ -110,6 +110,7 @@ _USE_CASE_ROWS = (
     ("web-search", "Web search", "Find the official web page for a query through a search API", ("model",)),
     ("image-edit", "Image editing", "Edit a given image to follow a text instruction", ("model",)),
     ("document-reading", "Document reading", "Transcribe a scanned or photographed document page to text", ("model",)),
+    ("mesh-generation", "3D model generation", "Turn one product photo into a textured 3D model", ("model",)),
 )
 
 

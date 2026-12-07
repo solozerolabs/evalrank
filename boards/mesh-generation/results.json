@@ -1,0 +1,29 @@
+{
+  "object": "evalrank_mesh_generation_board",
+  "schema_version": "1",
+  "harness_version": "1+clip1",
+  "metric": "mesh_score",
+  "metric_direction": "higher",
+  "prompt_sha256": "dff6a2fe209bbf4424e2bce42c54f5275c9f0eed554432a5abaf66a7dfc345c0",
+  "item_set_sha256": "e4dd74d9206aedad702e86c6da23a29ae43273b6909535c32c0eda6c83887951",
+  "faces": 50000,
+  "views": 4,
+  "judges": [
+    "anthropic/claude-sonnet-5.5",
+    "google/gemini-3.8-flash",
+    "openai/gpt-6.1-terra-pro"
+  ],
+  "judge_effort": "low",
+  "datasets": [
+    {
+      "dataset_id": "evalrank-mesh-generation",
+      "url": "boards/mesh-generation/items.json",
+      "sha256": "b05761a7404fcdc9d7b1c648ad7fa61e16d8ead1fd74feafddf5fb1ffcfe82c8",
+      "license": "Apache-2.0",
+      "attribution": "EvalRank mesh-generation board product photos (solozerolabs/evalrank)",
+      "items": 10
+    }
+  ],
+  "updated_at": null,
+  "models": []
+}

@@ -2,7 +2,7 @@
   "$schema": "../schemas/benchmark-research-provenance.schema.json",
   "object": "benchmark_research_provenance",
   "schema_version": "1",
-  "manifest_version": "2026-12-06.2",
+  "manifest_version": "2026-12-06.3",
   "families": [
     {
       "benchmark_family_id": "livecodebench",
@@ -13444,6 +13444,151 @@
           "statement": "Direct source-owner permission authorizes redistribution of trajectories associated with this source.",
           "source_ids": [
             "release"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "evalrank-mesh-generation",
+      "checked_on": "2026-12-06",
+      "sources": [
+        {
+          "source_id": "board",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/tree/main/boards/mesh-generation"
+        },
+        {
+          "source_id": "results",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/mesh-generation/results.json"
+        },
+        {
+          "source_id": "items",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/mesh-generation/items.json"
+        },
+        {
+          "source_id": "license",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/LICENSE"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The board runs every active fal image-to-3d endpoint with a commercial license whose input schema takes one image, a polycount input and a safety checker (no Tencent open-weight family, no multi-view endpoint), discovered each run with no hand list. Each endpoint turns 10 of EvalRank's own product photos (sha256-pinned in items.json: a bottle, a box, a shoe, a mug, a tote bag, a jar, a phone case, a plant pot, a candle and a soft toy) into 10 GLB files, with the request shaped from the endpoint's own fal input schema the way a product sends it (about 50k faces, PBR off, textured, the safety checker on, GLB out).",
+          "source_ids": [
+            "board",
+            "items"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "Each delivered GLB is rendered headlessly from 4 views (front, right, back and a raised three-quarter view) by a pinned three.js toon-shaded studio, and a three-vendor vision panel compares the views with the photo and scores shape, label legibility and scale 0 to 2 each (median per criterion). A refusal or a file that is not a GLB scores 0. The board metric is mesh_score: the mean over judged twins of (shape + legibility + scale) / 6, a unit interval, higher is better; each row also publishes pass_rate, the share of judged twins with a 2 on both shape and legibility. A row with more than one unjudged twin is published but excluded. results.json records the item-set and prompt digests (the prompt digest covers the renderer) and the panel.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "Each row is one fal endpoint under a fixed request shape, so it resolves to a model configuration and ranks the mesh-generation cell's model-configuration group; its entity name is fal's display name for the endpoint. It is the cell's only family, so the group publishes at most an explorer view: the top-set and single-winner floors (3 and 4 families) are not met and no winner is claimed.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "No public source fits this cell (checked 2026-12-06): the 3D Arena space on Hugging Face covers 31 systems, none of the current Tripo, Rodin 2.5, Hi3D v3 or Hunyuan 3.x endpoints, and no public ranking covers fal's image-to-3d pool. EvalRank therefore runs this board itself.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness is boards/mesh-generation/harness.py with its renderer (render.mjs, render.html) in this repository, Apache-2.0.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The product photos (items.json, photos/) are EvalRank's own generated data, Apache-2.0.",
+          "source_ids": [
+            "items",
+            "license"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. The item set is EvalRank's own Apache-2.0 data, which permits commercial use with attribution.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. Generated GLB files and renders are not published; one republished from a rerun carries the same attribution.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness calls models through fal's public queue API and judges through the public OpenRouter chat API with the operator's own keys; no third-party environment terms restrict the published scores. The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. Retaining the fetched results.json bytes is permitted by the license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
           ]
         }
       ]

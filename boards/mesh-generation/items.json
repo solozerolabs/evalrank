@@ -1,0 +1,86 @@
+{
+  "license": "Apache-2.0",
+  "attribution": "EvalRank mesh-generation board product photos (solozerolabs/evalrank)",
+  "photos": [
+    {
+      "id": "bottle",
+      "file": "photos/bottle.png",
+      "content_type": "image/png",
+      "sha256": "ce2028c97f3198d79a49802bb6a953773461c81ea89e15163254abcf5bc1c04d",
+      "product": "A glass bottle of olive oil with a cream paper label reading OLIVA in bold serif.",
+      "label": "OLIVA"
+    },
+    {
+      "id": "box",
+      "file": "photos/box.png",
+      "content_type": "image/png",
+      "sha256": "0a9b2fdd5215dfb42747ecd259b53ade4ae730699902de8c96518de692c5d7e3",
+      "product": "A kraft cardboard gift box with a printed green logo reading LEAF & CO on the lid.",
+      "label": "LEAF & CO"
+    },
+    {
+      "id": "shoe",
+      "file": "photos/shoe.png",
+      "content_type": "image/png",
+      "sha256": "648640d80addaaa658dce2ac33379f80eebcddce1f718a0e415959095e98c983",
+      "product": "A white leather sneaker with a red heel tab.",
+      "label": null
+    },
+    {
+      "id": "mug",
+      "file": "photos/mug.png",
+      "content_type": "image/png",
+      "sha256": "c4a2be8205e44646fdcfe7fcac4ca5215c8618dad519b74dd3e6998301169ca2",
+      "product": "A matte blue ceramic coffee mug with the word MORNING printed in white.",
+      "label": "MORNING"
+    },
+    {
+      "id": "bag",
+      "file": "photos/bag.png",
+      "content_type": "image/png",
+      "sha256": "8b2bcb1e12570c273e49f65ebd8d39c530b9f10a14f51fb7d13f47d454d51b2f",
+      "product": "A canvas tote bag with a screen-printed orange sun and the word SUNNY.",
+      "label": "SUNNY"
+    },
+    {
+      "id": "jar",
+      "file": "photos/jar.png",
+      "content_type": "image/png",
+      "sha256": "933f20dc053fc593efd9c010729812e636de2f16ca27e0aaa17c23fa93069751",
+      "product": "A glass jar of honey with a hexagon label reading BEE KIND and a wooden lid.",
+      "label": "BEE KIND"
+    },
+    {
+      "id": "phonecase",
+      "file": "photos/phonecase.png",
+      "content_type": "image/png",
+      "sha256": "5f55e8da73db9f1b55185bc4d17c1ab58517db64298337ab24b286375a65fd57",
+      "product": "A pastel pink phone case with a small embossed flower, lying flat.",
+      "label": null
+    },
+    {
+      "id": "pot",
+      "file": "photos/pot.png",
+      "content_type": "image/png",
+      "sha256": "cfeb7773d70a2df9dc150d3002d3e4b0c1b6f39f9d5918735a97b935bb73d3d9",
+      "product": "A terracotta plant pot holding a small round cactus.",
+      "label": null
+    },
+    {
+      "id": "candle",
+      "file": "photos/candle.png",
+      "content_type": "image/png",
+      "sha256": "5d76f9d2e2a641cad78f995a16f08dee12b6550a5e609811ecefd1166958aa86",
+      "product": "A white soy candle in an amber glass tumbler with a black label reading CALM.",
+      "label": "CALM"
+    },
+    {
+      "id": "plush",
+      "file": "photos/plush.png",
+      "content_type": "image/png",
+      "sha256": "33f1b67fbfe16f645dfdbd0f63b32bca45ce8a162190b24cc5036aa9f8d5aa3e",
+      "product": "A soft knitted teddy bear toy sitting upright.",
+      "label": null
+    }
+  ]
+}

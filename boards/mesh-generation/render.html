@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- The mesh-generation board's renderer: one GLB, toon-shaded in a small studio, shot from fixed views.
+     The look is a product explainer's: every material redrawn as a toon material on a 4-step ramp, a sky
+     gradient, a warm key light with a soft shadow, a cool rim. render.mjs serves this page and the GLB,
+     calls window.shoot(views) and saves what it returns. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl" width="512" height="512"></canvas>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const SIZE = 512, D2R = Math.PI / 180;
+const RAMP = new THREE.DataTexture(new Uint8Array([92, 150, 205, 255]), 4, 1, THREE.RedFormat);
+RAMP.minFilter = RAMP.magFilter = THREE.NearestFilter; RAMP.needsUpdate = true;
+// A loaded material redrawn in the toon look; keeps its colour, texture and vertex colours.
+const toon = m => new THREE.MeshToonMaterial({ color: m.color, map: m.map || null, gradientMap: RAMP, vertexColors: !!m.vertexColors,
+  transparent: m.transparent, opacity: m.opacity, side: m.side });
+
+function sky(top, bottom) {
+  const c = document.createElement("canvas"); c.width = 4; c.height = 256; const g = c.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, top); gr.addColorStop(1, bottom); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+window.shoot = async (views) => {
+  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(SIZE, SIZE, false); renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+  const scene = new THREE.Scene(); scene.background = sky("#8cc4ff", "#eaf5ff");
+  const gltf = await new GLTFLoader().loadAsync("./model.glb");
+  const model = gltf.scene;
+  model.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
+    m.material = Array.isArray(m.material) ? m.material.map(toon) : toon(m.material); } });
+  // Uniform scale to a 1-unit longest side, standing on the floor at the origin: proportions are the model's own.
+  let box = new THREE.Box3().setFromObject(model); const size = box.getSize(new THREE.Vector3());
+  model.scale.multiplyScalar(1 / Math.max(size.x, size.y, size.z, 1e-6));
+  box = new THREE.Box3().setFromObject(model); const centre = box.getCenter(new THREE.Vector3());
+  model.position.sub(new THREE.Vector3(centre.x, box.min.y, centre.z)); scene.add(model);
+  box = new THREE.Box3().setFromObject(model); const sphere = box.getBoundingSphere(new THREE.Sphere());
+  scene.add(new THREE.HemisphereLight("#ffffff", "#b9c6d8", 0.95));
+  const sun = new THREE.DirectionalLight("#fff1dc", 2.3); sun.position.set(0.9, 1.6, 1.2); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4; sun.shadow.intensity = 0.7; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+  Object.assign(sun.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.1, far: 10 }); scene.add(sun, sun.target);
+  const rim = new THREE.DirectionalLight("#cfe4ff", 0.9); rim.position.set(-0.8, 0.9, -1.2); scene.add(rim);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ color: "#27406b", opacity: 0.3 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const fov = 30, camera = new THREE.PerspectiveCamera(fov, 1, 0.01, 100);
+  const distance = sphere.radius / Math.sin(fov * D2R / 2) * 1.08;
+  const out = {};
+  for (const view of views) {
+    const yaw = view.yaw * D2R, pitch = view.pitch * D2R;
+    camera.position.set(sphere.center.x + distance * Math.cos(pitch) * Math.sin(yaw), sphere.center.y + distance * Math.sin(pitch),
+      sphere.center.z + distance * Math.cos(pitch) * Math.cos(yaw));
+    camera.lookAt(sphere.center); camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+    out[view.id] = renderer.domElement.toDataURL("image/jpeg", 0.9);
+  }
+  return out;
+};
+window.ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "evalrank-mesh-generation-renderer",
+  "private": true,
+  "description": "The mesh-generation board's pinned renderer: three.js toon shading in headless Chromium.",
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.65.0",
+    "three": "0.187.0"
+  }
+}

@@ -20,7 +20,7 @@ import {
   type UseCaseCatalog,
 } from "./index.ts";
 
-test("the public catalog manifest owns the exact 36-cell taxonomy", () => {
+test("the public catalog manifest owns the exact 37-cell taxonomy", () => {
   const manifest = catalogManifest();
   const expected = [
     "coding-general",
@@ -59,6 +59,7 @@ test("the public catalog manifest owns the exact 36-cell taxonomy", () => {
     "text-to-speech",
     "speech-to-text",
     "web-search",
+    "image-edit",
   ];
 
   assert.deepEqual(manifest.cells.map((cell) => cell.cell_id), expected);

@@ -2,7 +2,7 @@
   "$schema": "../schemas/benchmark-research-provenance.schema.json",
   "object": "benchmark_research_provenance",
   "schema_version": "1",
-  "manifest_version": "2026-11-22.1",
+  "manifest_version": "2026-12-06.1",
   "families": [
     {
       "benchmark_family_id": "livecodebench",
@@ -13166,6 +13166,106 @@
           "statement": "Apache-2.0 permits derivative works, so a refusal rate derived from W/10 may be published with attribution to the UGI Leaderboard.",
           "source_ids": [
             "ugi_space"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "lmarena-image-edit",
+      "checked_on": "2026-12-06",
+      "sources": [
+        {
+          "source_id": "release",
+          "kind": "official_site",
+          "url": "https://lmarena.ai/leaderboard/image-edit"
+        },
+        {
+          "source_id": "dataset",
+          "kind": "official_dataset",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The dataset distributes leaderboard rows only; no harness code ships with this feed, so the recorded value marks the field not applicable to the hub data view.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The official lmarena-ai leaderboard-dataset card declares the CC-BY-4.0 license, covering the published LMArena image-edit leaderboard rows.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "CC-BY-4.0 grants use and distribution rights without a noncommercial restriction.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "CC-BY-4.0 permits redistribution of the published leaderboard data with attribution, so ingested result records may be redistributed.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "Ingesting the published CC-BY-4.0 dataset involves no execution environment and imposes no additional environment terms.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "CC-BY-4.0 grants reproduction rights for the published data, permitting retained copies with attribution.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "CC-BY-4.0 grants public display and distribution rights for the data and derivative material, permitting publication of independently derived scores with attribution.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "The feed ingests crowd pairwise vote aggregates for the image-edit arena's overall category from the leaderboard dataset's image_edit parquet (65 overall models, published 2026-11-29, checked 2026-12-06). Image-edit battles show two edits of one input image made from one instruction for a blind side-by-side vote, which matches the image-edit cell. They are separate battles from the text-to-image arena, so the family declares its own correlated_family_group lmarena-image-edit. The agentic and multi_image_edit categories are different tasks and are not ingested.",
+          "source_ids": [
+            "dataset",
+            "release"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Direct source-owner permission authorizes redistribution of trajectories associated with this source.",
+          "source_ids": [
+            "release"
           ]
         }
       ]

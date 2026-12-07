@@ -49,6 +49,7 @@ EXPECTED_CELL_IDS = (
     "text-to-speech",
     "speech-to-text",
     "web-search",
+    "image-edit",
 )
 
 EXPECTED_FAMILY_IDS = (
@@ -183,6 +184,7 @@ EXPECTED_FAMILY_IDS = (
     "evalrank-site-translation",
     "aa-intelligence-index-cost-per-task",
     "ugi-refusal",
+    "lmarena-image-edit",
 )
 
 # MTEB families each expose an embedder + a reranker feed (both retrieval
@@ -488,7 +490,7 @@ class CatalogManifestTests(unittest.TestCase):
 
         self.assertEqual("evalrank_manifest", payload["object"])
         self.assertEqual("1", payload["schema_version"])
-        self.assertEqual("2026-11-22.1", payload["manifest_version"])
+        self.assertEqual("2026-12-06.1", payload["manifest_version"])
         for key, id_key in (
             ("cells", "cell_id"),
             ("ranking_groups", "ranking_group_id"),
@@ -1480,6 +1482,39 @@ class CatalogManifestTests(unittest.TestCase):
             self.assertEqual(cyber[key], feed[key])
         self.assertEqual("aa-speech-to-text-tasks", feed["lineage"]["task_lineage_id"])
 
+    def test_image_edit_ranks_only_on_the_lmarena_image_edit_arena(self):
+        payload = manifest()
+        families = {row["benchmark_family_id"]: row for row in payload["benchmark_families"]}
+        feeds = {row["feed_id"]: row for row in payload["feeds"]}
+        groups = {row["ranking_group_id"]: row for row in payload["ranking_groups"]}
+        group_id = "rg-image-edit-arena-system-crowd-pairwise-arena-system-v1"
+        feed = feeds["lmarena-image-edit-discovery"]
+        self.assertEqual("active", families["lmarena-image-edit"]["state"])
+        self.assertEqual(
+            [group_id],
+            [row["ranking_group_id"] for row in payload["ranking_groups"] if row["cell_id"] == "image-edit"],
+        )
+        # Same eligibility as the image-generation arena group it mirrors.
+        self.assertEqual(
+            groups["rg-image-generation-arena-system-crowd-pairwise-arena-system-v1"]["eligibility"],
+            groups[group_id]["eligibility"],
+        )
+        bound = {
+            row["benchmark_family_id"]
+            for row in payload["feeds"]
+            if row["state"] == "active" and "image-edit" in row["candidate_cells"]
+        }
+        self.assertEqual({"lmarena-image-edit"}, bound)
+        self.assertEqual("lmarena-image-edit-hf-parquet-v1", feed["adapter_id"])
+        self.assertEqual("higher", feed["metric_direction"])
+        self.assertEqual([group_id], feed["ranking_group_ids"])
+        # Rights, cadence and retention copy the text-to-image feed (same CC-BY-4.0 dataset).
+        t2i = feeds["lmarena-text-to-image-discovery"]
+        for key in ("rights", "cadence", "retention"):
+            self.assertEqual(t2i[key], feed[key])
+        # Separate battles from text-to-image: its own correlated-family group.
+        self.assertEqual("lmarena-image-edit", feed["lineage"]["correlated_family_group"])
+
     def test_web_search_ranks_only_on_evalranks_own_board(self):
         payload = manifest()
         families = {row["benchmark_family_id"]: row for row in payload["benchmark_families"]}
@@ -1522,7 +1557,7 @@ class CatalogManifestTests(unittest.TestCase):
         self.assertTrue(all("rank_eligible_count" not in row for row in cells))
         self.assertTrue(all("eligibility" not in row for row in cells))
         self.assertNotIn("safety-robustness", EXPECTED_CELL_IDS)
-        new_cells = {row["cell_id"]: row for row in cells[-15:]}
+        new_cells = {row["cell_id"]: row for row in cells[-16:]}
         self.assertEqual(
             {
                 "professional-deliverable-creation": {
@@ -1622,6 +1657,11 @@ class CatalogManifestTests(unittest.TestCase):
                     "definition": "Find the official web page for a query through a search API",
                     "entity_kinds": ["model"],
                 },
+                "image-edit": {
+                    "name": "Image editing",
+                    "definition": "Edit a given image to follow a text instruction",
+                    "entity_kinds": ["model"],
+                },
             },
             {
                 cell_id: {
@@ -1636,7 +1676,7 @@ class CatalogManifestTests(unittest.TestCase):
     def test_every_cell_has_explicit_ordered_ranking_group_eligibility(self):
         payload = manifest()
         cell_ids = {cell["cell_id"] for cell in payload["cells"]}
-        self.assertEqual(54, len(payload["ranking_groups"]))
+        self.assertEqual(55, len(payload["ranking_groups"]))
         group_keys = set()
         covered_cells = set()
 
@@ -1703,12 +1743,12 @@ class CatalogManifestTests(unittest.TestCase):
         new_groups = {
             group["cell_id"]: group
             for group in payload["ranking_groups"]
-            if group["cell_id"] in set(EXPECTED_CELL_IDS[-15:-10])
+            if group["cell_id"] in set(EXPECTED_CELL_IDS[-16:-11])
         }
         # instruction-following, content-safety-classification (2026-10-21), image-generation
         # (2026-10-30), video-generation, talking-avatar, music-generation and speech-to-text
         # (2026-11-14) are checked below and by the general eligibility loop above.
-        self.assertEqual(set(EXPECTED_CELL_IDS[-15:-10]), set(new_groups))
+        self.assertEqual(set(EXPECTED_CELL_IDS[-16:-11]), set(new_groups))
         groups_by_id = {group["ranking_group_id"]: group for group in payload["ranking_groups"]}
         self.assertEqual(
             groups_by_id["rg-image-generation-arena-system-crowd-pairwise-arena-system-v1"]["eligibility"],
@@ -1953,10 +1993,12 @@ class CatalogManifestTests(unittest.TestCase):
                 # 2026-10-31: the Artificial Analysis cost-per-task board, a cost family that
                 # binds no cell and supplies measured per-effort cost multipliers.
                 "aa-intelligence-index-cost-per-task",
+                # 2026-12-06: the image-edit cell's one family, LMArena image edit.
+                "lmarena-image-edit",
             },
             active,
         )
-        self.assertEqual(131, len(families))
+        self.assertEqual(132, len(families))
         self.assertEqual(EXPECTED_FAMILY_IDS, tuple(row["benchmark_family_id"] for row in families))
         self.assertTrue(all(row["rank_eligible_count"] is None for row in families))
         self.assertTrue(all(set(row["candidate_cells"]) <= cell_ids for row in families))
@@ -2039,6 +2081,7 @@ class CatalogManifestTests(unittest.TestCase):
                 "lmarena-non-english": "lmarena-creative-writing",
                 "lmarena-vision": "lmarena-vision",
                 "lmarena-text-to-image": "lmarena-text-to-image",
+                "lmarena-image-edit": "lmarena-image-edit",
                 "lmarena-text-to-video": "lmarena-text-to-video",
                 "lmarena-image-to-video": "lmarena-image-to-video",
                 "lmarena-text-factuality": "lmarena-text-factuality",
@@ -2049,7 +2092,7 @@ class CatalogManifestTests(unittest.TestCase):
             declared_correlations,
         )
         feeds = manifest()["feeds"]
-        self.assertEqual(144, len(feeds))
+        self.assertEqual(145, len(feeds))
         self.assertEqual(EXPECTED_FEED_IDS, tuple(row["feed_id"] for row in feeds))
 
     def test_itbench_is_not_executable_without_exact_configuration_identity(self):
@@ -2547,6 +2590,7 @@ class CatalogManifestTests(unittest.TestCase):
                 "aa-intelligence-index-cost-per-task-benchmarkheaven-discovery": "lower",
                 # A refusal rate on unrestricted creative writing (shadow, a filter input).
                 "ugi-refusal-discovery": "lower",
+                "lmarena-image-edit-discovery": "higher",
             },
             recovered_directions,
         )

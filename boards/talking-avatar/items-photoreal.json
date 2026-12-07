@@ -15,6 +15,20 @@
       "file": "stills/studio.jpg",
       "content_type": "image/jpeg",
       "sha256": "ac6746ff04053fc8d8023dfdc60b4bc2b559c34313f6c14104dbb80b6d9b87ae"
+    },
+    {
+      "id": "studio_webcam",
+      "file": "stills/studio_webcam.jpg",
+      "content_type": "image/jpeg",
+      "sha256": "83f66fa6e7f640519e83c412c6274fe0fd9c30f7aa65df48e859d8d3bc848fe7",
+      "note": "the studio still as a bad webcam frame: off-centre crop, 720 px, darker and flatter, blurred, noisy, heavy JPEG"
+    },
+    {
+      "id": "cyclist",
+      "file": "stills/cyclist.jpg",
+      "content_type": "image/jpeg",
+      "sha256": "811b07c9b27aa6609b49fb80f36de9384adae1b7fc363d7239ca9a7af773b40b",
+      "note": "full beard over the lips, glasses with screen glare, dim evening light"
     }
   ],
   "lines": [

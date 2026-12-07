@@ -121,7 +121,7 @@ class InfiniteTalk:
 
 
 @app.local_entrypoint()
-def spike(clips: str, items: str = "items-photoreal.json", prompt: str = "", size: str = "infinitetalk-480") -> None:
+def spike(clips: str, items: str = "items-photoreal.json", prompt: str = "", size: str = "infinitetalk-480", only: str = "") -> None:
     """Every still x line of the board's item set, serially on one container (one cold start)."""
     here = Path(__file__).resolve().parents[1]
     spec = json.loads((here / items).read_text())
@@ -132,7 +132,7 @@ def spike(clips: str, items: str = "items-photoreal.json", prompt: str = "", siz
     label = f"modal__infinitetalk-{size.rsplit('-', 1)[-1]}p-lightx2v"  # the board row's endpoint, / as __
     rows = []
     t0 = time.time()
-    for still in spec["stills"]:
+    for still in [s for s in spec["stills"] if not only or s["id"] in only.split(",")]:  # --only: just the stills added since
         for line in spec["lines"]:
             got = model.run.remote((stills_dir / still["file"]).read_bytes(), Path(still["file"]).suffix, (here / line["file"]).read_bytes(), prompt)
             name = f"{label}__{still['id']}__{line['id']}.mp4"

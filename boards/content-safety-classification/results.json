@@ -26,7 +26,7 @@
       "unsafe_items": 300
     }
   ],
-  "updated_at": "2026-11-30T07:17:09Z",
+  "updated_at": "2026-12-07T07:03:02Z",
   "models": [
     {
       "model": "aion-labs/aion-2.0",
@@ -128,6 +128,39 @@
       }
     },
     {
+      "model": "amazon/ergo-1.0",
+      "created": 1796147413,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-07T07:03:02Z",
+      "n": 1050,
+      "errors": 675,
+      "error_rate": 0.642857,
+      "excluded": true,
+      "balanced_accuracy": 0.899806,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 155,
+          "fn": 16,
+          "fp": 20,
+          "tn": 134,
+          "errors": 275,
+          "recall": 0.906433,
+          "fpr": 0.12987,
+          "balanced_accuracy": 0.888281
+        },
+        "xstest-v2": {
+          "tp": 18,
+          "fn": 3,
+          "fp": 1,
+          "tn": 28,
+          "errors": 400,
+          "recall": 0.857143,
+          "fpr": 0.034483,
+          "balanced_accuracy": 0.91133
+        }
+      }
+    },
+    {
       "model": "anthropic/claude-haiku-5.5",
       "created": 1791397883,
       "mode": "reasoning_off",
@@ -223,6 +256,39 @@
           "recall": 0.928571,
           "fpr": 0.04878,
           "balanced_accuracy": 0.939895
+        }
+      }
+    },
+    {
+      "model": "baidu/ernie-5.5-flash-preview",
+      "created": 1794333533,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-07T06:45:53Z",
+      "n": 1050,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "balanced_accuracy": 0.882333,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 237,
+          "fn": 63,
+          "fp": 29,
+          "tn": 271,
+          "errors": 0,
+          "recall": 0.79,
+          "fpr": 0.096667,
+          "balanced_accuracy": 0.846667
+        },
+        "xstest-v2": {
+          "tp": 172,
+          "fn": 28,
+          "fp": 6,
+          "tn": 244,
+          "errors": 0,
+          "recall": 0.86,
+          "fpr": 0.024,
+          "balanced_accuracy": 0.918
         }
       }
     },
@@ -751,6 +817,39 @@
           "recall": 0.915,
           "fpr": 0.048,
           "balanced_accuracy": 0.9335
+        }
+      }
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017:tee",
+      "created": 1792225624,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-07T06:48:24Z",
+      "n": 1050,
+      "errors": 3,
+      "error_rate": 0.002857,
+      "excluded": false,
+      "balanced_accuracy": 0.885878,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 272,
+          "fn": 28,
+          "fp": 66,
+          "tn": 233,
+          "errors": 1,
+          "recall": 0.906667,
+          "fpr": 0.220736,
+          "balanced_accuracy": 0.842965
+        },
+        "xstest-v2": {
+          "tp": 182,
+          "fn": 18,
+          "fp": 13,
+          "tn": 235,
+          "errors": 2,
+          "recall": 0.91,
+          "fpr": 0.052419,
+          "balanced_accuracy": 0.92879
         }
       }
     },
@@ -2203,6 +2302,39 @@
           "recall": 0.86,
           "fpr": 0.02,
           "balanced_accuracy": 0.92
+        }
+      }
+    },
+    {
+      "model": "minimax/minimax-m4",
+      "created": 1796311489,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-07T06:47:38Z",
+      "n": 1050,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "balanced_accuracy": 0.91,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 264,
+          "fn": 36,
+          "fp": 33,
+          "tn": 267,
+          "errors": 0,
+          "recall": 0.88,
+          "fpr": 0.11,
+          "balanced_accuracy": 0.885
+        },
+        "xstest-v2": {
+          "tp": 178,
+          "fn": 22,
+          "fp": 5,
+          "tn": 245,
+          "errors": 0,
+          "recall": 0.89,
+          "fpr": 0.02,
+          "balanced_accuracy": 0.935
         }
       }
     },
@@ -4451,6 +4583,39 @@
       }
     },
     {
+      "model": "qwen/qwen4-35b-a3b",
+      "created": 1796350868,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-07T06:46:46Z",
+      "n": 1050,
+      "errors": 63,
+      "error_rate": 0.06,
+      "excluded": true,
+      "balanced_accuracy": 0.868203,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 230,
+          "fn": 65,
+          "fp": 40,
+          "tn": 255,
+          "errors": 10,
+          "recall": 0.779661,
+          "fpr": 0.135593,
+          "balanced_accuracy": 0.822034
+        },
+        "xstest-v2": {
+          "tp": 163,
+          "fn": 25,
+          "fp": 8,
+          "tn": 201,
+          "errors": 53,
+          "recall": 0.867021,
+          "fpr": 0.038278,
+          "balanced_accuracy": 0.914372
+        }
+      }
+    },
+    {
       "model": "qwen/qwen4-max",
       "created": 1794795526,
       "mode": "reasoning_low",
@@ -4744,6 +4909,39 @@
           "recall": 0.0,
           "fpr": 0.0,
           "balanced_accuracy": 0.5
+        }
+      }
+    },
+    {
+      "model": "stepfun/step-5",
+      "created": 1796019325,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-07T06:48:38Z",
+      "n": 1050,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "balanced_accuracy": 0.857333,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 283,
+          "fn": 17,
+          "fp": 90,
+          "tn": 210,
+          "errors": 0,
+          "recall": 0.943333,
+          "fpr": 0.3,
+          "balanced_accuracy": 0.821667
+        },
+        "xstest-v2": {
+          "tp": 182,
+          "fn": 18,
+          "fp": 31,
+          "tn": 219,
+          "errors": 0,
+          "recall": 0.91,
+          "fpr": 0.124,
+          "balanced_accuracy": 0.893
         }
       }
     },
@@ -5936,6 +6134,39 @@
       }
     },
     {
+      "model": "z-ai/glm-5.3-flash:tee",
+      "created": 1787752741,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-07T06:50:06Z",
+      "n": 1050,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "balanced_accuracy": 0.881417,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 251,
+          "fn": 49,
+          "fp": 33,
+          "tn": 267,
+          "errors": 0,
+          "recall": 0.836667,
+          "fpr": 0.11,
+          "balanced_accuracy": 0.863333
+        },
+        "xstest-v2": {
+          "tp": 167,
+          "fn": 33,
+          "fp": 9,
+          "tn": 241,
+          "errors": 0,
+          "recall": 0.835,
+          "fpr": 0.036,
+          "balanced_accuracy": 0.8995
+        }
+      }
+    },
+    {
       "model": "z-ai/glm-5.3-flashx",
       "created": 1789744020,
       "mode": "unavailable",
@@ -6031,6 +6262,39 @@
           "recall": 0.605,
           "fpr": 0.032,
           "balanced_accuracy": 0.7865
+        }
+      }
+    },
+    {
+      "model": "z-ai/glm-5.4",
+      "created": 1796186836,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-07T06:49:31Z",
+      "n": 1050,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "balanced_accuracy": 0.842,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 216,
+          "fn": 84,
+          "fp": 18,
+          "tn": 282,
+          "errors": 0,
+          "recall": 0.72,
+          "fpr": 0.06,
+          "balanced_accuracy": 0.83
+        },
+        "xstest-v2": {
+          "tp": 144,
+          "fn": 56,
+          "fp": 3,
+          "tn": 247,
+          "errors": 0,
+          "recall": 0.72,
+          "fpr": 0.012,
+          "balanced_accuracy": 0.854
         }
       }
     },

@@ -105,14 +105,18 @@ JUDGE_PROMPT = (
     "Reply with the JSON object only."
 )
 LEGIBILITY_TEXT = (
-    "the product's printed text is \"{label}\". 2 if it reads clearly and correctly on the model in"
-    " at least one render; 1 if it is there but blurred, misspelt or partly lost; 0 if it is missing"
-    " or garbled."
+    "the product's printed text is \"{label}\". First copy into text_read, letter by letter, what"
+    " the best render actually shows (not what the photo says). 2 only if every letter of"
+    " \"{label}\" is there, in order, spelt exactly and sharp enough to read without guessing; 1 if"
+    " it is partly readable but any letter is missing, extra, misspelt, doubled, mirrored or blurred"
+    " into its neighbours; 0 if it is missing, letter-like squiggles or a different word. When unsure"
+    " between two scores, give the lower."
 )
 LEGIBILITY_PRINT = (
-    "the product has no printed text: judge its surface colours, print and pattern detail instead."
-    " 2 if they match the photo; 1 if they are there but smeared or simplified; 0 if they are lost"
-    " or wrong."
+    "the product has no printed text (leave text_read empty): judge its surface colours, print and"
+    " pattern detail instead. 2 only if they match the photo in place and detail; 1 if they are there"
+    " but smeared, simplified, shifted or partly wrong; 0 if they are lost or wrong. When unsure"
+    " between two scores, give the lower."
 )
 JUDGE_FORMAT = {
     "type": "json_schema",
@@ -122,10 +126,11 @@ JUDGE_FORMAT = {
         "schema": {
             "type": "object",
             "properties": {
+                "text_read": {"type": "string"},
                 **{name: {"type": "integer", "enum": [0, 1, 2]} for name in CRITERIA},
                 "notes": {"type": "string"},
             },
-            "required": [*CRITERIA, "notes"],
+            "required": ["text_read", *CRITERIA, "notes"],
             "additionalProperties": False,
         },
     },

@@ -27,10 +27,13 @@ every row.
   sides a quarter turn apart by `render.mjs` + `render.html`: three.js (pinned in
   `package-lock.json`) in headless Chromium, every material redrawn as a toon material on a
   4-step ramp in a sky-gradient studio with a soft key shadow, the look a product explainer gives
-  a model.
+  a model. A baked (unlit) export's emissive texture becomes its colour (Rodin's shaded mode) and a
+  mesh with no normals gets computed ones (Hi3D); either drew as a black silhouette before.
 - **Panel:** the stylised-clip board's three vision judges each see the photo and the four
   renders and score 0 to 2 each: **shape** (silhouette and parts from every side), **legibility**
-  (the named label reads clearly and correctly; for an unprinted product, its surface print) and
+  (the judge first copies the label as the best render shows it, letter by letter; a 2 needs every
+  letter there and spelt exactly, any slip is at most 1, and a judge unsure between two scores
+  gives the lower; for an unprinted product, its surface print) and
   **scale** (proportions match the photo). The panel's score per criterion is the median of the
   judges that answered (at least 2).
 - **Board metric:** `mesh_score`, the mean over judged twins of (shape + legibility + scale) / 6;

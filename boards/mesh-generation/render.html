@@ -18,8 +18,10 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 const SIZE = 512, D2R = Math.PI / 180;
 const RAMP = new THREE.DataTexture(new Uint8Array([92, 150, 205, 255]), 4, 1, THREE.RedFormat);
 RAMP.minFilter = RAMP.magFilter = THREE.NearestFilter; RAMP.needsUpdate = true;
-// A loaded material redrawn in the toon look; keeps its colour, texture and vertex colours.
-const toon = m => new THREE.MeshToonMaterial({ color: m.color, map: m.map || null, gradientMap: RAMP, vertexColors: !!m.vertexColors,
+// A loaded material redrawn in the toon look; keeps its colour, texture and vertex colours. A baked
+// (unlit) export carries its colour as an emissive texture on a black base (Rodin's shaded mode).
+const baked = m => !m.map && !!m.emissiveMap;
+const toon = m => new THREE.MeshToonMaterial({ color: baked(m) ? 0xffffff : m.color, map: m.map || m.emissiveMap || null, gradientMap: RAMP, vertexColors: !!m.vertexColors,
   transparent: m.transparent, opacity: m.opacity, side: m.side });
 
 function sky(top, bottom) {
@@ -37,6 +39,7 @@ window.shoot = async (views) => {
   const gltf = await new GLTFLoader().loadAsync("./model.glb");
   const model = gltf.scene;
   model.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
+    if (!m.geometry.attributes.normal) m.geometry.computeVertexNormals();  // Hi3D ships none: lit black otherwise
     m.material = Array.isArray(m.material) ? m.material.map(toon) : toon(m.material); } });
   // Uniform scale to a 1-unit longest side, standing on the floor at the origin: proportions are the model's own.
   let box = new THREE.Box3().setFromObject(model); const size = box.getSize(new THREE.Vector3());

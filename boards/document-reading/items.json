@@ -1,11 +1,18 @@
 {
  "license": "Apache-2.0",
- "attribution": "OmniDocBench pages and references (opendatalab, Apache-2.0); EvalRank document-reading pages (solozerolabs/evalrank)",
+ "attribution": "OmniDocBench pages and references (opendatalab, Apache-2.0); CORD v2 receipt photos and annotations (NAVER Clova, CC-BY-4.0); EvalRank document-reading pages (solozerolabs/evalrank)",
  "omnidocbench": {
   "revision": "aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec",
   "url": "https://huggingface.co/datasets/opendatalab/OmniDocBench/resolve/aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec",
   "license": "Apache-2.0",
   "json_sha256": "a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496"
+ },
+ "cord": {
+  "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+  "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98",
+  "license": "CC-BY-4.0",
+  "parquet": "data/test-00000-of-00001-9c204eb3f4e11791.parquet",
+  "parquet_sha256": "51c65f1788faff392abe2a0b55b023eb23e9be551c509138eaa3a832514224e7"
  },
  "items": [
   {
@@ -503,6 +510,136 @@
     "Rosa Delgado",
     "4410",
     "64.20"
+   ]
+  },
+  {
+   "id": "cord-test-002",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 2,
+   "note": "folded, a hand's shadow across the items, dark room",
+   "image_sha256": "571ac6af26e75de8c06747a8c536c778f19a4562879090813571eddc74603d34",
+   "fields": [
+    "28,000"
+   ]
+  },
+  {
+   "id": "cord-test-005",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 5,
+   "note": "held up in a hand, small in a 4096 px frame",
+   "image_sha256": "0b63b666b54ea615d1d05733ee2c6fc24f20e1a6c77b333872fa80fff28b2c48",
+   "fields": [
+    "31.000"
+   ]
+  },
+  {
+   "id": "cord-test-011",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 11,
+   "note": "dim, glare, under a plastic sheet",
+   "image_sha256": "d92479ab212713e7a65e56aacc5e68c0713597476608cbc394d997971043010b",
+   "fields": [
+    "230,000"
+   ]
+  },
+  {
+   "id": "cord-test-012",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 12,
+   "note": "crumpled, faded blue print, a thumb over the edge",
+   "image_sha256": "b5f8a3a9a5431b8e38a8e5a16011d6a5a457f7ae4c4ef31da77e589c0b1ad882",
+   "fields": [
+    "120,000"
+   ]
+  },
+  {
+   "id": "cord-test-020",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 20,
+   "note": "held by two fingers, dim, faded",
+   "image_sha256": "6213439292eb4c2ad7e04afab6bb5bc7d1d5925d18dc392c36f233d394ca7c19",
+   "fields": [
+    "377,859"
+   ]
+  },
+  {
+   "id": "cord-test-023",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 23,
+   "note": "green light",
+   "image_sha256": "fd95d923b0bbed4f81238a7932b1088b4f12335689d333d455704404577c4490",
+   "fields": [
+    "63,000"
+   ]
+  },
+  {
+   "id": "cord-test-032",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 32,
+   "note": "a hard shadow over half the receipt",
+   "image_sha256": "1ff069117e26f1742907192475affdfb5b997e12dc6a1209156d1d10c1c9b94e",
+   "fields": [
+    "24.000"
+   ]
+  },
+  {
+   "id": "cord-test-036",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 36,
+   "note": "creased, held in a hand",
+   "image_sha256": "d01a1be5ce3dac70b0ddddb246a17c32c077360cb00eee25b42a4dac7be13a8d",
+   "fields": [
+    "40,000"
+   ]
+  },
+  {
+   "id": "cord-test-045",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 45,
+   "note": "crumpled, on a patterned cloth",
+   "image_sha256": "67503d672ef23dc9805f78218172feece7f6138716651bf2a5cb3100cec5fe54",
+   "fields": []
+  },
+  {
+   "id": "cord-test-056",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 56,
+   "note": "far away on a wooden desk, warm cast",
+   "image_sha256": "bd0f59b52e491495518284f614d567f839b31c27c6067e53c79557cd1cf8c387",
+   "fields": [
+    "8,999"
+   ]
+  },
+  {
+   "id": "cord-test-068",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 68,
+   "note": "curled in a palm, dot-matrix print",
+   "image_sha256": "e7f54a6d84378dfc718d38432883e0673d30b46ff3ca59ba32ba1b47e4c762b0",
+   "fields": [
+    "20,000"
+   ]
+  },
+  {
+   "id": "cord-test-085",
+   "type": "receipt_photo",
+   "source": "cord",
+   "row": 85,
+   "note": "long and curled in a hand, 17 items",
+   "image_sha256": "6d7603d5045a6b875a17b1dcfa403625e7d53056d792980deecbc6a6aa7b3836",
+   "fields": [
+    "197.450"
    ]
   }
  ]

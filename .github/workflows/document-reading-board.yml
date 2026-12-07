@@ -29,8 +29,8 @@ jobs:
             echo "::error::OPENROUTER_API_KEY is not set; the board cannot refresh and will go stale"
             exit 1
           fi
-      - name: Install Pillow (OmniDocBench pages are rescaled to 150 dpi)
-        run: python3 -m pip install "pillow==12.2.0"
+      - name: Install Pillow and pyarrow (pages are rescaled; CORD photos come in a parquet file)
+        run: python3 -m pip install "pillow==12.2.0" "pyarrow==24.0.0"
       - name: Score new, retried and stale models
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

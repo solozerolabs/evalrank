@@ -92,6 +92,15 @@ class ScoringTests(unittest.TestCase):
         ref = harness.reference(page)
         self.assertEqual("Running head\n\nSecond.\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n$$\nE=mc^2\n$$", ref)
 
+    def test_a_cord_reference_is_its_printed_rows_top_to_bottom_words_left_to_right(self):
+        def word(text, row, x, y):
+            return {"text": text, "row_id": row, "quad": {"x1": x, "y1": y, "y2": y, "y3": y + 10, "y4": y + 10}}
+        truth = {"valid_line": [  # a row's words may sit in different annotated lines (name, then price)
+            {"words": [word("28,000", 7, 300, 200), word("TOTAL", 7, 10, 202)]},
+            {"words": [word("TEA", 3, 40, 100), word("1", 3, 10, 100), word("28,000", 9, 300, 100)]},
+        ]}
+        self.assertEqual("1 TEA\n28,000\nTOTAL 28,000", harness.cord_reference(truth))
+
 
 class CallTests(unittest.TestCase):
     def test_the_body_sends_the_product_prompt_the_page_and_reasoning_off(self):
@@ -203,6 +212,15 @@ class PublishedBoardTests(unittest.TestCase):
             self.assertEqual(fresh[key], self.results[key], key)
         self.assertEqual("evalrank.board", self.results["object"])
         self.assertEqual(1, self.results["schema_version"])
+
+    def test_cord_pages_are_pinned_to_one_revision_and_their_rows(self):
+        cord = self.spec["cord"]
+        self.assertEqual(("CC-BY-4.0", 40, 64), (cord["license"], len(cord["revision"]), len(cord["parquet_sha256"])))
+        self.assertIn(cord["revision"], cord["url"])
+        photos = [i for i in self.spec["items"] if i["source"] == "cord"]
+        self.assertEqual({"receipt_photo"}, {i["type"] for i in photos})
+        self.assertEqual(len(photos), len({i["row"] for i in photos}))
+        self.assertTrue(all(len(i["image_sha256"]) == 64 for i in photos))
 
     def test_every_own_page_matches_its_pinned_digest(self):
         for item in self.spec["items"]:

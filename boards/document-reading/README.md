@@ -11,7 +11,7 @@ from a few hundred to a few thousand tokens. So EvalRank runs this board itself 
 
 ## Method
 
-- **Pages** (`items.json`, 52):
+- **Pages** (`items.json`, 64):
   - 40 English [OmniDocBench](https://huggingface.co/datasets/opendatalab/OmniDocBench) pages
     (Apache-2.0, opendatalab), 6 each of academic papers, books, colorful textbooks, exam papers,
     magazines and slides, plus 4 newspapers. Pages are picked by a fixed rule
@@ -28,6 +28,13 @@ from a few hundred to a few thousand tokens. So EvalRank runs this board itself 
     The stain and the blanks have nothing to read, so a number there is invented.
 
     The photos are tilted in perspective on a desk, shaded, blurred and recompressed as JPEG.
+  - 12 real phone photos of receipts (`receipt_photo`) from the test split of
+    [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) (CC-BY-4.0, NAVER Clova),
+    picked by hand for how phone photos go wrong: a hand's shadow, dim rooms, glare, a green cast,
+    crumpled and curled paper, a receipt held small in a big frame. They are Indonesian shop
+    receipts: item names, prices and totals in Latin script. CORD blurs the shop's name and address,
+    so the visible text is the annotated text; rows whose printed text is left unannotated (a
+    border print, an unblurred header) are not picked.
 - **Request:** the fixed transcription prompt `PROMPT`, published here (copy every word verbatim as markdown, tables as
   markdown tables), one page per call, `max_tokens` 4096, reasoning off where the model allows it,
   and one provider per model. The first page goes out on OpenRouter's default routing; every page is
@@ -39,7 +46,9 @@ from a few hundred to a few thousand tokens. So EvalRank runs this board itself 
   in reading order: text blocks, titles, captions, tables and display formulas. Headers, footers
   and page numbers are included, because the prompt asks for every word. The page images and the
   annotations are fetched from a pinned revision and checked against their sha256. Neither is
-  republished here.
+  republished here. A CORD photo's reference is its annotated words, one line per printed row,
+  rows top to bottom and words left to right; the photo and its annotations are read from the
+  split's parquet file at a pinned revision, checked against their sha256, and never republished.
 - **Score:** reply and reference are normalized first (`normalize`):
   - removed: markdown and HTML markup, table rules, math delimiters, LaTeX style commands, braces
     and every whitespace;
@@ -55,7 +64,8 @@ from a few hundred to a few thousand tokens. So EvalRank runs this board itself 
   - `hallucination_rate`: the share of numbers of two or more digits in the replies that appear
     nowhere on the page (separators ignored). This counts a filled-in blank, a total read through
     the stain and a misread digit. On a receipt, an invented number is worse than a missing one.
-  - `field_score`: the share of key fields read exactly on EvalRank's pages. These are the totals,
+  - `field_score`: the share of key fields read exactly on EvalRank's pages and the CORD photos'
+    totals (as annotated; one photo whose annotation differs from the print has none). These are the totals,
     dates, account numbers and amounts a user acts on; one wrong digit barely moves `read_score`.
   - `truncated`: pages that hit the token limit. They are scored as returned.
   - `scored_at`, at the top level and on each row: when it was scored.
@@ -90,13 +100,15 @@ Models are scored cheapest first until the run's budget is billed. Left out, and
 
 ## Limits
 
-- English only. OmniDocBench's Chinese pages are left out until a reader needs them.
-- EvalRank's photographed pages are rendered, not real phone photos. Real photos
-  (glare, curl, low light) are the next pages to add.
-- OmniDocBench is public, so a model may have seen its pages. EvalRank's own pages were rendered
+- English only, apart from the CORD receipts' Indonesian item names. OmniDocBench's Chinese pages
+  are left out until a reader needs them.
+- The 12 real photos are all short receipts from one country's shops, and CORD's annotations have
+  the odd slip (a misread word, a row split in two), which costs every model the same few
+  characters. Photos of long documents (a lease, a form, a letter) are not covered yet.
+- OmniDocBench and CORD are public, so a model may have seen their pages. EvalRank's own pages were rendered
   for this board, not taken from a public benchmark, but their text is public here too, so a model
   trained after they were published may have seen them.
-- 52 pages separate models only coarsely. Read `read_score_ci` before calling a winner.
+- 64 pages separate models only coarsely. Read `read_score_ci` before calling a winner.
 
 ## Refresh
 
@@ -107,12 +119,12 @@ Models are scored cheapest first until the run's budget is billed. Left out, and
 3. rows older than 28 days, since the providers behind an id drift.
 
 It stops when $3 is billed. It needs the `OPENROUTER_API_KEY` repository secret and installs Pillow,
-which scales the pages.
+which scales the pages, and pyarrow, which reads CORD's parquet file.
 
 ## Rebuild the pages
 
-`python3 build_dataset.py` needs Pillow. It downloads the pinned OmniDocBench annotations and pages,
-plus three OFL fonts from a pinned `google/fonts` commit, and rewrites `items.json` and `pages/`.
+`python3 build_dataset.py` needs Pillow and pyarrow. It downloads the pinned OmniDocBench
+annotations and pages, CORD's test split (234 MB), plus three OFL fonts from a pinned `google/fonts` commit, and rewrites `items.json` and `pages/`.
 Rendering is seeded per page, so the same Pillow version gives the same bytes.
 
 ## Rights
@@ -120,4 +132,6 @@ Rendering is seeded per page, so the same Pillow version gives the same bytes.
 - The harness, `items.json` and `pages/` are Apache-2.0.
 - OmniDocBench pages and annotations are Apache-2.0 (opendatalab, [paper](https://arxiv.org/abs/2412.07626)). They are attributed in
   every result and never republished here.
+- CORD v2 photos and annotations are CC-BY-4.0 (NAVER Clova, [repository](https://github.com/clovaai/cord), whose README states the licence).
+  They are attributed in `items.json` and never republished here.
 - `results.json` publishes scores per page, never a model's transcription or a reference.

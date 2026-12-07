@@ -8,9 +8,11 @@ allows it, OpenRouter's default routing. The reply and the page's reference are 
 OpenRouter billed (``usage.cost``) divided by the pages answered: the bill, never a list price.
 
 Pages come from OmniDocBench (fetched from a pinned revision and checked against their sha256;
-references built from its layout annotations; neither is committed here) and from EvalRank's own
-rendered receipts, statements and handwritten notes in ``pages/``, which also carry key fields
-(totals, dates, account numbers) scored as exact matches in ``field_score``.
+references built from its layout annotations; neither is committed here), from CORD v2 (real phone
+photos of receipts, fetched the same way, references built from its word annotations) and from
+EvalRank's own rendered receipts, statements and handwritten notes in ``pages/``. EvalRank's and
+CORD's pages carry key fields (totals, dates, account numbers) scored as exact matches in
+``field_score``.
 
     OPENROUTER_API_KEY=... python3 harness.py candidates
     OPENROUTER_API_KEY=... python3 harness.py run --results results.json --budget 3
@@ -256,10 +258,35 @@ def reference(page: dict) -> str:
     return "\n\n".join(body for _, body in sorted(blocks, key=lambda b: b[0]))
 
 
+def cord_reference(ground_truth: dict) -> str:
+    """A CORD receipt's annotated words in reading order: one line per printed row (``row_id``),
+    rows top to bottom by their mean height, words left to right. Blurred (masked) text has no
+    words, so it is not in the reference either."""
+    rows: dict[int, list[dict]] = {}
+    for line in ground_truth["valid_line"]:
+        for word in line["words"]:
+            rows.setdefault(word["row_id"], []).append(word)
+
+    def y(word: dict) -> float:
+        return sum(word["quad"][k] for k in ("y1", "y2", "y3", "y4")) / 4
+
+    ordered = sorted(rows.values(), key=lambda words: sum(map(y, words)) / len(words))
+    return "\n".join(" ".join(w["text"] for w in sorted(words, key=lambda w: w["quad"]["x1"])) for words in ordered)
+
+
+def cord_rows(spec: dict) -> list[dict]:
+    """CORD's pinned test split as ``{"image": {"bytes": ...}, "ground_truth": str}`` rows."""
+    import pyarrow.parquet as pq  # noqa: PLC0415 - only a live run needs pyarrow
+
+    cord = spec["cord"]
+    raw = _cached(f"{cord['url']}/{cord['parquet']}", cord["parquet_sha256"])
+    return pq.read_table(io.BytesIO(raw)).to_pylist()
+
+
 def load_pages(spec: dict) -> list[dict]:
     """Every page with its image bytes, MIME type and reference text."""
     odb = spec["omnidocbench"]
-    annotations = None
+    annotations = cord = None
     pages = []
     for item in spec["items"]:
         page = dict(item)
@@ -270,6 +297,13 @@ def load_pages(spec: dict) -> list[dict]:
             name = item["image"].removeprefix("images/")
             page["reference"] = reference(annotations[name])
             page["bytes"], page["mime"] = as_pdf_page(_cached(f"{odb['url']}/{urllib.parse.quote(item['image'])}", item["image_sha256"]))
+        elif item["source"] == "cord":
+            cord = cord or cord_rows(spec)
+            row = cord[item["row"]]
+            if hashlib.sha256(row["image"]["bytes"]).hexdigest() != item["image_sha256"]:
+                raise ValueError(f"{item['id']} does not match its pinned sha256")
+            page["reference"] = cord_reference(json.loads(row["ground_truth"]))
+            page["bytes"], page["mime"] = as_photo(row["image"]["bytes"])
         else:
             data = (HERE / item["image"]).read_bytes()
             if hashlib.sha256(data).hexdigest() != item["image_sha256"]:
@@ -288,6 +322,17 @@ def as_pdf_page(png: bytes) -> tuple[bytes, str]:
         out = io.BytesIO()
         img.convert("RGB").save(out, "PNG")
     return out.getvalue(), "image/png"
+
+
+def as_photo(image: bytes) -> tuple[bytes, str]:
+    """A phone photo as EvalRank's own photos are sent: JPEG, at most 2048 px."""
+    from PIL import Image  # noqa: PLC0415 - only a live run needs Pillow
+
+    with Image.open(io.BytesIO(image)) as img:
+        img.thumbnail((2048, 2048))
+        out = io.BytesIO()
+        img.convert("RGB").save(out, "JPEG", quality=90)
+    return out.getvalue(), "image/jpeg"
 
 
 # --- OpenRouter ---------------------------------------------------------------------------------

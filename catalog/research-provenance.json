@@ -12711,6 +12711,16 @@
           "source_id": "omnidocbench_license",
           "kind": "official_repository",
           "url": "https://github.com/opendatalab/OmniDocBench/blob/main/LICENSE"
+        },
+        {
+          "source_id": "cord",
+          "kind": "official_dataset",
+          "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2"
+        },
+        {
+          "source_id": "cord_license",
+          "kind": "official_repository",
+          "url": "https://github.com/clovaai/cord"
         }
       ],
       "claims": [
@@ -12718,18 +12728,19 @@
           "topic": "scope",
           "research_flag": null,
           "basis": "direct_source",
-          "statement": "The board runs every OpenRouter model that takes an image and returns text, is priced (prompt at most $0.50 and completion at most $2 per million tokens), was released within 365 days and can answer with reasoning off, discovered each run with no hand list. Each model reads 52 pages, one chat call per page with a fixed transcription prompt and max_tokens 4096: 40 English OmniDocBench pages stratified by source type (academic papers, books, textbooks, exam papers, magazines, slides, newspapers; pages with figures or masked regions are out) and 12 pages EvalRank renders (receipts as flat scans, faded thermal paper and phone photos, one with its total under a stain; ruled bank and card statements; handwritten notes; a form with blank fields). Every page of a model is pinned to the provider that served its first page.",
+          "statement": "The board runs every OpenRouter model that takes an image and returns text, is priced (prompt at most $0.50 and completion at most $2 per million tokens), was released within 365 days and can answer with reasoning off, discovered each run with no hand list. Each model reads 64 pages, one chat call per page with a fixed transcription prompt and max_tokens 4096: 40 English OmniDocBench pages stratified by source type (academic papers, books, textbooks, exam papers, magazines, slides, newspapers; pages with figures or masked regions are out) and 12 pages EvalRank renders (receipts as flat scans, faded thermal paper and phone photos, one with its total under a stain; ruled bank and card statements; handwritten notes; a form with blank fields) and 12 real phone photos of Indonesian shop receipts from the CORD v2 test split (shadows, dim light, glare, crumpled and curled paper), whose reference is their annotated words in reading order. Every page of a model is pinned to the provider that served its first page.",
           "source_ids": [
             "board",
             "items",
-            "omnidocbench"
+            "omnidocbench",
+            "cord"
           ]
         },
         {
           "topic": "scope",
           "research_flag": null,
           "basis": "direct_source",
-          "statement": "Reply and reference are normalized (markdown and HTML markup, math delimiters, LaTeX style commands and every whitespace removed; case, digits and punctuation kept) and a page scores 1 minus the Levenshtein distance over the longer length. A failed page scores 0. The board metric is read_score, the mean over every page attempted, a unit interval, higher is better; by_type and by_type_n, a bootstrap interval resampled within page types, field_score (exact key fields on EvalRank's pages), hallucination_rate (numbers in the replies that appear nowhere on the page), usd_per_page (OpenRouter's billed usage.cost over answered pages, a provider key's bill included), the pinned provider, p50 latency, pages attempted and scored, errors and truncations are published beside it. A row with more than 5% failed pages is published but excluded.",
+          "statement": "Reply and reference are normalized (markdown and HTML markup, math delimiters, LaTeX style commands and every whitespace removed; case, digits and punctuation kept) and a page scores 1 minus the Levenshtein distance over the longer length. A failed page scores 0. The board metric is read_score, the mean over every page attempted, a unit interval, higher is better; by_type and by_type_n, a bootstrap interval resampled within page types, field_score (exact key fields on EvalRank's pages and the CORD photos' totals), hallucination_rate (numbers in the replies that appear nowhere on the page), usd_per_page (OpenRouter's billed usage.cost over answered pages, a provider key's bill included), the pinned provider, p50 latency, pages attempted and scored, errors and truncations are published beside it. A row with more than 5% failed pages is published but excluded.",
           "source_ids": [
             "board",
             "results"
@@ -12769,21 +12780,24 @@
           "topic": "task_data_license",
           "research_flag": null,
           "basis": "direct_source",
-          "statement": "OmniDocBench is licensed Apache-2.0 (opendatalab); its page images and annotations are fetched from a pinned revision at run time and never republished here, and every published result attributes it. EvalRank's own rendered pages and their references (items.json, pages/) are Apache-2.0.",
+          "statement": "OmniDocBench is licensed Apache-2.0 (opendatalab); its page images and annotations are fetched from a pinned revision at run time and never republished here, and every published result attributes it. CORD v2 is licensed CC-BY-4.0 (NAVER Clova); its photos and annotations are read from the test split's parquet file at a pinned revision at run time, never republished, and attributed in items.json. EvalRank's own rendered pages and their references (items.json, pages/) are Apache-2.0.",
           "source_ids": [
             "omnidocbench_license",
             "items",
-            "license"
+            "license",
+            "cord",
+            "cord_license"
           ]
         },
         {
           "topic": "commercial_use",
           "research_flag": null,
           "basis": "direct_source",
-          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. OmniDocBench (Apache-2.0) and EvalRank's own pages permit commercial use with attribution.",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. OmniDocBench (Apache-2.0), CORD v2 (CC-BY-4.0) and EvalRank's own pages permit commercial use with attribution.",
           "source_ids": [
             "license",
-            "omnidocbench_license"
+            "omnidocbench_license",
+            "cord_license"
           ]
         },
         {

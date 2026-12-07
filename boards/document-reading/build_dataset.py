@@ -1,18 +1,23 @@
 """Builds the document-reading board's page set: ``items.json`` and the rendered pages in ``pages/``.
 
-Two sources:
+Three sources:
 
 - **OmniDocBench** (Apache-2.0, opendatalab): 40 English pages, stratified by ``data_source``,
   picked by a fixed rule from a pinned revision. Its reference is built from the page's layout
   annotations in reading order. The page image is fetched (and checked against its pinned sha256)
   at run time, never committed.
+- **CORD v2** (CC-BY-4.0, NAVER Clova): 12 real phone photos of Indonesian receipts from the
+  test split of a pinned revision, picked by hand for the ways a phone photo goes wrong (below).
+  The reference is built from CORD's word annotations at run time; the photo is fetched (inside
+  the split's parquet, checked against its sha256) and never committed.
 - **EvalRank pages** (Apache-2.0): 11 pages rendered here with Pillow from the text below, so the
   reference and the key fields are known exactly: receipts (flat scans, faded thermal paper and
   phone photos), bank and card statements with ruled tables, handwritten notes.
   Rendering differs across Pillow/FreeType versions, so the rendered files are committed and the
   board pins their sha256; this script is how they were made.
 
-    python3 build_dataset.py   # needs Pillow; downloads OmniDocBench.json and three OFL fonts
+    python3 build_dataset.py   # needs Pillow and pyarrow; downloads OmniDocBench.json, CORD's
+                               # test split (234 MB) and three OFL fonts
 """
 
 from __future__ import annotations
@@ -27,7 +32,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from harness import reference
+from harness import cord_reference, cord_rows, reference
 
 HERE = Path(__file__).resolve().parent
 PAGES = HERE / "pages"
@@ -50,6 +55,32 @@ STRATA = {
 #: the upper bound may not fit the board's 4096-token reply).
 MIN_CHARS, MAX_CHARS = 300, 6000
 
+CORD_REVISION = "7f0115a4b758a71d6473b8d085751692da2fef98"
+CORD = {
+    "revision": CORD_REVISION,
+    "url": f"https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/{CORD_REVISION}",
+    "license": "CC-BY-4.0",
+    "parquet": "data/test-00000-of-00001-9c204eb3f4e11791.parquet",
+    "parquet_sha256": "51c65f1788faff392abe2a0b55b023eb23e9be551c509138eaa3a832514224e7",
+}
+#: Test-split rows, picked by eye: legible to a person, and no printed text left unannotated (a
+#: border print or an unblurred header would count against a model that reads it).
+CORD_PICKS = {
+    2: "folded, a hand's shadow across the items, dark room",
+    5: "held up in a hand, small in a 4096 px frame",
+    11: "dim, glare, under a plastic sheet",
+    12: "crumpled, faded blue print, a thumb over the edge",
+    20: "held by two fingers, dim, faded",
+    23: "green light",
+    32: "a hard shadow over half the receipt",
+    36: "creased, held in a hand",
+    45: "crumpled, on a patterned cloth",
+    56: "far away on a wooden desk, warm cast",
+    68: "curled in a palm, dot-matrix print",
+    85: "long and curled in a hand, 17 items",
+}
+#: Rows whose annotated total differs from the printed one (row 45 prints 88.000, annotated 88,000).
+CORD_TOTAL_MISREAD = {45}
 FONTS_COMMIT = "4662aa00aa3cbe69de11428b65ead922c2ab9683"  # google/fonts
 FONTS = {
     "mono": ("ofl/courierprime/CourierPrime-Regular.ttf", "72f793376f8e2841656bf21d77a5de010f2929bd6956a22ee848ad0c7eb978af"),
@@ -482,14 +513,34 @@ def own_items() -> list[dict]:
     return built
 
 
+def cord_items() -> list[dict]:
+    rows = cord_rows({"cord": CORD})
+    items = []
+    for row, why in CORD_PICKS.items():
+        truth = json.loads(rows[row]["ground_truth"])
+        total = (truth["gt_parse"].get("total") or {}).get("total_price")
+        assert cord_reference(truth), row
+        items.append({
+            "id": f"cord-test-{row:03d}",
+            "type": "receipt_photo",
+            "source": "cord",
+            "row": row,
+            "note": why,
+            "image_sha256": hashlib.sha256(rows[row]["image"]["bytes"]).hexdigest(),
+            "fields": [total] if isinstance(total, str) and row not in CORD_TOTAL_MISREAD else [],
+        })
+    return items
+
+
 def main() -> None:
     raw = _fetch(f"{OMNIDOCBENCH}/OmniDocBench.json")
-    items = omnidocbench_items(raw) + own_items()
+    items = omnidocbench_items(raw) + own_items() + cord_items()
     doc = {
         "license": "Apache-2.0",
-        "attribution": "OmniDocBench pages and references (opendatalab, Apache-2.0); EvalRank document-reading pages (solozerolabs/evalrank)",
+        "attribution": "OmniDocBench pages and references (opendatalab, Apache-2.0); CORD v2 receipt photos and annotations (NAVER Clova, CC-BY-4.0); EvalRank document-reading pages (solozerolabs/evalrank)",
         "omnidocbench": {"revision": OMNIDOCBENCH_REVISION, "url": OMNIDOCBENCH, "license": "Apache-2.0",
                          "json_sha256": hashlib.sha256(raw).hexdigest()},
+        "cord": CORD,
         "items": items,
     }
     (HERE / "items.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

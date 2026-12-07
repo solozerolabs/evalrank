@@ -639,6 +639,10 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
         return 0
 
     results = load_results(args.results)
+    if args.command == "gpu-row" and args.results.name == "results.json":
+        # ponytail: the stylised board's consumers read every row as a fal endpoint with a bill
+        print("error: GPU rows go on the photoreal set only (--items items-photoreal.json)", file=sys.stderr)
+        return 2
     if args.command == "gpu-row":
         row = gpu_row({"endpoint": args.endpoint, "name": args.name}, args.clips, json.loads(args.gpu), fal_key=fal_key, api_key=api_key)
         _save(_merge(results, [row]), args.results)

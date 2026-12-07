@@ -11,7 +11,6 @@ the lightx2v step-distill LoRA, 4 steps (the repo's own fast recipe).
 clip the wall seconds of generation, which ``harness.py gpu-row`` turns into $/reel.
 """
 
-from __future__ import annotations
 
 import json
 import time
@@ -32,15 +31,17 @@ image = (
     .pip_install("torch==2.4.1", "torchvision==0.19.1", "torchaudio==2.4.1", "xformers==0.0.28", index_url="https://download.pytorch.org/whl/cu121")
     .pip_install(
         "https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.4cxx11abiFALSE-cp311-cp311-linux_x86_64.whl",
-        "opencv-python-headless>=4.9.0.80", "diffusers>=0.31.0", "transformers>=4.49.0,<4.52", "tokenizers>=0.20.3", "accelerate>=1.1.1",
+        "opencv-python-headless>=4.9.0.80", "diffusers==0.34.0", "transformers>=4.49.0,<4.52", "tokenizers>=0.20.3", "accelerate==1.1.1",
         "tqdm", "imageio", "easydict", "ftfy", "dashscope", "imageio-ffmpeg", "scikit-image", "loguru", "numpy>=1.23.5,<2",
-        "xfuser>=0.4.1", "pyloudnorm", "optimum-quanto==0.2.6", "scenedetect", "moviepy==1.0.3", "decord", "librosa", "soundfile",
+        "xfuser==0.4.1", "pyloudnorm", "optimum-quanto==0.2.6", "scenedetect", "moviepy==1.0.3", "decord", "librosa", "soundfile",
         "misaki[en]", "kokoro", "einops", "huggingface_hub[hf_transfer]",
         # pin torch here too: flash-attn and xfuser would otherwise pull the latest torch over 2.4.1
         "torch==2.4.1", "torchvision==0.19.1", "torchaudio==2.4.1", "xformers==0.0.28",
         extra_index_url="https://download.pytorch.org/whl/cu121",
     )
-    .run_commands(f"git clone https://github.com/MeiGen-AI/InfiniteTalk.git /it && cd /it && git checkout {REPO_SHA}")
+    .run_commands(f"git clone https://github.com/MeiGen-AI/InfiniteTalk.git /it && cd /it && git checkout {REPO_SHA}"
+                  # ponytail: an unused import that Python 3.11 removed (Modal 1.7 needs 3.11+)
+                  " && sed -i '/^from inspect import ArgSpec$/d' wan/multitalk.py")
     .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "PYTHONPATH": "/it"})
 )
 app = modal.App("evalrank-infinitetalk-spike", image=image)
@@ -60,6 +61,8 @@ def download() -> None:
 
 @app.cls(gpu=GPU, volumes={W: weights}, timeout=3600, scaledown_window=60)
 class InfiniteTalk:
+    size: str = modal.parameter(default="infinitetalk-480")  # or infinitetalk-720 (same 480P base, the repo's own recipe)
+
     @modal.enter()
     def load(self) -> None:
         import os
@@ -70,7 +73,7 @@ class InfiniteTalk:
         sys.argv = [
             "generate_infinitetalk.py", "--ckpt_dir", str(W / "Wan2.1-I2V-14B-480P"), "--wav2vec_dir", str(W / "chinese-wav2vec2-base"),
             "--infinitetalk_dir", str(W / "InfiniteTalk/single/infinitetalk.safetensors"), "--lora_dir", str(W / LORA), "--lora_scale", "1.0",
-            "--size", "infinitetalk-480", "--sample_steps", str(STEPS), "--sample_text_guide_scale", str(TEXT_CFG),
+            "--size", self.size, "--sample_steps", str(STEPS), "--sample_text_guide_scale", str(TEXT_CFG),
             "--sample_audio_guide_scale", str(AUDIO_CFG), "--sample_shift", str(SHIFT), "--mode", "streaming", "--motion_frame", "9",
             "--offload_model", "False", "--input_json", "unused.json",
         ]
@@ -118,21 +121,36 @@ class InfiniteTalk:
 
 
 @app.local_entrypoint()
-def spike(clips: str, items: str = "items-photoreal.json", prompt: str = "") -> None:
+def spike(clips: str, items: str = "items-photoreal.json", prompt: str = "", size: str = "infinitetalk-480") -> None:
     """Every still x line of the board's item set, serially on one container (one cold start)."""
     here = Path(__file__).resolve().parents[1]
     spec = json.loads((here / items).read_text())
     stills_dir = (here / items).parent / spec.get("stills_dir", "../stylised-clip")
     out = Path(clips)
     out.mkdir(parents=True, exist_ok=True)
-    model = InfiniteTalk()
+    model = InfiniteTalk(size=size)
+    label = f"modal__infinitetalk-{size.rsplit('-', 1)[-1]}p-lightx2v"  # the board row's endpoint, / as __
     rows = []
     t0 = time.time()
     for still in spec["stills"]:
         for line in spec["lines"]:
             got = model.run.remote((stills_dir / still["file"]).read_bytes(), Path(still["file"]).suffix, (here / line["file"]).read_bytes(), prompt)
-            name = f"modal__infinitetalk__{still['id']}__{line['id']}.mp4"
+            name = f"{label}__{still['id']}__{line['id']}.mp4"
             (out / name).write_bytes(got.pop("mp4"))
             rows.append({"still_id": still["id"], "line_id": line["id"], "line_seconds": line["seconds"], **got, "returned_at": time.time()})
             print(name, got)
-    (out / "timings.json").write_text(json.dumps({"gpu": GPU, "steps": STEPS, "lora": LORA, "repo_sha": REPO_SHA, "invoked_at": t0, "clips": rows}, indent=2))
+    (out / "timings.json").write_text(json.dumps({"gpu": GPU, "size": size, "steps": STEPS, "lora": LORA, "repo_sha": REPO_SHA, "invoked_at": t0, "clips": rows}, indent=2))
+
+
+@app.function(gpu="T4")
+def check_imports() -> None:
+    """Cheap-GPU smoke test of the pinned stack before a GPU minute is spent."""
+    import os
+    import sys
+
+    os.chdir("/it")
+    sys.argv = ["x"]
+    import generate_infinitetalk  # noqa: F401
+    import torch
+
+    print("imports ok", torch.__version__)

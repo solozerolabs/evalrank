@@ -156,22 +156,53 @@ class RowTests(unittest.TestCase):
         self.assertEqual("avatar_score", fresh["metric"])
 
 
+ITEM_SETS = ("items.json", "items-photoreal.json")
+
+
 class ItemTests(unittest.TestCase):
+    def setUp(self):
+        self.addCleanup(setattr, harness, "ITEMS", harness.ITEMS)
+
     def test_stills_and_lines_match_their_pinned_digests(self):
-        self.assertIsNone(harness._verify_items())
+        for name in ITEM_SETS:
+            harness.ITEMS = BOARD / name
+            self.assertIsNone(harness._verify_items(), name)
 
     def test_speech_spans_sit_inside_each_line(self):
-        for line in harness.items()["lines"]:
-            spans = line["speech"]
-            self.assertTrue(all(0 <= a < b <= line["seconds"] for a, b in spans), line["id"])
-            self.assertEqual(spans, sorted(spans))
+        for name in ITEM_SETS:
+            harness.ITEMS = BOARD / name
+            for line in harness.items()["lines"]:
+                spans = line["speech"]
+                self.assertTrue(all(0 <= a < b <= line["seconds"] for a, b in spans), line["id"])
+                self.assertEqual(spans, sorted(spans))
+
+    def test_the_photoreal_set_is_its_own_board(self):
+        stylised = harness.empty_results()
+        harness.ITEMS = BOARD / "items-photoreal.json"
+        photoreal = harness.empty_results()
+        self.assertNotEqual(stylised["item_set_sha256"], photoreal["item_set_sha256"])
+        self.assertEqual("evalrank-talking-avatar-photoreal", photoreal["datasets"][0]["dataset_id"])
+        self.assertEqual(BOARD, harness.stills_dir())
+        self.assertTrue(any("voice" in line for line in harness.items()["lines"]), "one line in a non-stock voice")
 
     def test_the_published_board_is_consistent_with_its_clips(self):
-        path = BOARD / "results.json"
-        if not path.exists():
-            self.skipTest("no board yet")
-        board = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(hashlib.sha256((BOARD / "items.json").read_bytes()).hexdigest(), board["datasets"][0]["sha256"])
+        for items_name, results_name in (("items.json", "results.json"), ("items-photoreal.json", "results-photoreal.json")):
+            path = BOARD / results_name
+            if path.exists():
+                self._consistent(BOARD / items_name, json.loads(path.read_text(encoding="utf-8")))
+
+    def test_a_gpu_row_prices_a_reel_warm_and_cold(self):
+        path = BOARD / "results-photoreal.json"
+        rows = [r for r in json.loads(path.read_text(encoding="utf-8"))["models"] if "gpu" in r] if path.exists() else []
+        for row in rows:
+            g = row["gpu"]
+            warm = harness.REEL_SECONDS * g["gpu_seconds_per_video_second"] * g["usd_per_gpu_second"]
+            self.assertAlmostEqual(g["usd_per_reel_30s_warm"], warm, delta=0.01)
+            self.assertGreater(g["usd_per_reel_30s_cold"], g["usd_per_reel_30s_warm"])
+            self.assertNotIn("billing", row, "a GPU row is never read as a fal bill")
+
+    def _consistent(self, items_path, board):
+        self.assertEqual(hashlib.sha256(items_path.read_bytes()).hexdigest(), board["datasets"][0]["sha256"])
         for row in board["models"]:
             judged = [c for c in row["clip_results"] if not c["error"]]
             self.assertEqual(row["passed"], sum(c["passed"] for c in judged), row["endpoint"])

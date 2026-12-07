@@ -41,6 +41,14 @@ jobs:
         # excluded row), at most 2, and never restarts the board: a quiet week is $0. A manual
         # run scores every unscored discovered endpoint.
         run: python3 harness.py run --results results.json --workers 2 --concurrency 8 ${{ github.event_name == 'schedule' && '--max-models 2 --keep-board' || '' }}
+      - name: Score new candidates on the photoreal set
+        env:
+          FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        working-directory: boards/talking-avatar
+        # The scheduled run scores at most 2 endpoints this set has not scored (4 clips each,
+        # about $1-2 a model), so the photoreal set fills in over the weeks.
+        run: python3 harness.py --items items-photoreal.json run --results results-photoreal.json --workers 2 --concurrency 4 ${{ github.event_name == 'schedule' && '--max-models 2 --keep-board' || '' }}
       - name: Re-measure prices
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
@@ -53,13 +61,13 @@ jobs:
         run: python3 -m unittest tests.test_talking_avatar_board
       - name: Commit the board
         run: |
-          if git diff --quiet -- boards/talking-avatar/results.json; then
+          if git diff --quiet -- boards/talking-avatar/results.json boards/talking-avatar/results-photoreal.json; then
             echo "no new candidates"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add boards/talking-avatar/results.json
+          git add boards/talking-avatar/results.json boards/talking-avatar/results-photoreal.json
           git commit -m "chore(boards): refresh the talking-avatar board"
           git pull --rebase origin main
           git push

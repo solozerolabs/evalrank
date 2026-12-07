@@ -1,7 +1,7 @@
 # Talking-avatar board
 
 An open EvalRank board that ranks **audio-driven talking-avatar models**: a still of a stylised
-character plus a recorded spoken line becomes a lip-synced vertical clip, the kind a small
+character (or, in the photoreal set below, a person) plus a recorded spoken line becomes a lip-synced vertical clip, the kind a small
 business drops into a social reel. It is the only family of the `talking-avatar` cell
 (`catalog/manifest.json`, family `evalrank-talking-avatar`).
 
@@ -53,6 +53,34 @@ H3 Max lip-sync refuses a line under 5 s.
   judge prompt, schema, frame rate), the transcriber, word-error ceiling and panel. A change to
   any of them, or to `HARNESS_VERSION` (which includes the stylised-clip harness version whose
   fal, whisper and panel plumbing this board loads), starts a new board.
+
+## Photoreal set (`items-photoreal.json`, `results-photoreal.json`)
+
+A second version of the board for the other way a small business uses an avatar: the owner's
+own face, from a webcam or phone, speaking in the owner's own (cloned) voice. The stylised stills
+cannot tell which model is best at that: a model can refuse cartoons and be the best on people.
+
+- **Clips** (4 per model): 2 synthetic photoreal stills, a phone-selfie baker and a webcam
+  potter (`stills/`, FLUX1.1 [pro] ultra in raw mode; no real person) x 2 lines: `own_voice`,
+  spoken by Kyutai Pocket TTS 4.0.1 in a designed voice (the engine that speaks an owner's
+  clone), and the stock `exclaim` line.
+- Same checks, metric and pass bar; with 4 clips a passer needs 4 of 4.
+- Its own identity (`item_set_sha256`, `dataset_id` `evalrank-talking-avatar-photoreal`), so
+  neither version ever restarts the other.
+- **Rented-GPU rows.** A model with no fal endpoint can still be measured: run it on a
+  serverless GPU (`gpu_spike/`), then `harness.py --items items-photoreal.json gpu-row` judges
+  its clips with the same checks and stores a `gpu` price instead of a fal `billing` window:
+  GPU $/s, measured GPU seconds per video second, cold start, and $ per 30 s reel warm and cold
+  (cold adds the cold start and the idle seconds the container stays billed). A GPU row is not
+  a fal endpoint, so it never becomes a pick on its own.
+
+```sh
+python3 harness.py --items items-photoreal.json run --results results-photoreal.json --models a/x,b/y
+modal run gpu_spike/infinitetalk_modal.py::spike --clips /tmp/it
+python3 harness.py --items items-photoreal.json gpu-row --results results-photoreal.json \
+  --clips /tmp/it --endpoint modal/infinitetalk-480p-lightx2v --name "InfiniteTalk 480p (Modal H100)" \
+  --gpu '{"provider": "modal", "gpu": "H100", "usd_per_gpu_second": 0.001097, "idle_s": 60, "price_source": "..."}'
+```
 
 ## Check validation
 

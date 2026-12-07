@@ -81,8 +81,7 @@ def model_refusal(exc: urllib.error.HTTPError) -> str | None:
 clip.model_refusal = model_refusal  # this board's own copy of the plumbing (loaded by path above)
 
 HARNESS_VERSION = f"1+clip{clip.HARNESS_VERSION}"
-ITEMS = HERE / "items.json"
-STILLS = HERE.parent / "stylised-clip"
+ITEMS = HERE / "items.json"  # ``--items`` picks another item set (``items-photoreal.json``)
 JUDGES = clip.JUDGES
 JUDGE_EFFORT = clip.JUDGE_EFFORT
 TRANSCRIBER = clip.TRANSCRIBER
@@ -139,6 +138,11 @@ PROMPT_SHA256 = hashlib.sha256(json.dumps([DIRECTION, clip.SAFE_TAIL, JUDGE_PROM
 
 def items() -> dict:
     return json.loads(ITEMS.read_text(encoding="utf-8"))
+
+
+def stills_dir() -> Path:
+    """Where the item set's stills live: the stylised-clip board's by default."""
+    return ITEMS.parent / items().get("stills_dir", "../stylised-clip")
 
 
 def item_set_sha256(spec: dict) -> str:
@@ -354,7 +358,7 @@ def score_clip(endpoint: str, props: dict, still: dict, line: dict, urls: dict, 
             path.write_bytes(clip._retry(lambda: clip._fetch(url)))
             if keep is not None:
                 (keep / f"{endpoint.replace('/', '__')}__{still['id']}__{line['id']}.mp4").write_bytes(path.read_bytes())
-            checks = check_clip(path, STILLS / still["file"], line, url, fal_key=fal_key, api_key=api_key)
+            checks = check_clip(path, stills_dir() / still["file"], line, url, fal_key=fal_key, api_key=api_key)
     except Exception as exc:  # noqa: BLE001
         return {**out, "delivered": True, "passed": False, "error": True, "code": type(exc).__name__}
     passed, error = verdict(checks)
@@ -395,7 +399,7 @@ def summarize(candidate: dict, clips: list[dict], price: dict | None) -> dict:
 
 def upload_items(fal_key: str) -> dict[str, str]:
     spec = items()
-    urls = {s["id"]: clip.upload(fal_key, (STILLS / s["file"]).read_bytes(), s["content_type"], Path(s["file"]).name) for s in spec["stills"]}
+    urls = {s["id"]: clip.upload(fal_key, (stills_dir() / s["file"]).read_bytes(), s["content_type"], Path(s["file"]).name) for s in spec["stills"]}
     urls |= {line["id"]: clip.upload(fal_key, (HERE / line["file"]).read_bytes(), "audio/mpeg", Path(line["file"]).name) for line in spec["lines"]}
     return urls
 
@@ -430,8 +434,8 @@ def empty_results() -> dict:
         "judges": list(JUDGES),
         "judge_effort": JUDGE_EFFORT,
         "datasets": [{
-            "dataset_id": "evalrank-talking-avatar",
-            "url": "boards/talking-avatar/items.json",
+            "dataset_id": spec.get("dataset_id", "evalrank-talking-avatar"),
+            "url": f"boards/talking-avatar/{ITEMS.name}",
             "sha256": hashlib.sha256(ITEMS.read_bytes()).hexdigest(),
             "license": spec["license"],
             "attribution": spec["attribution"],
@@ -524,7 +528,7 @@ def calibrate(sample: list[dict], *, fal_key: str, api_key: str) -> dict:
     def _check(row: dict) -> tuple[dict, dict]:
         path = Path(row["video"])
         url = row.get("url") or clip.upload(fal_key, path.read_bytes(), "video/mp4", path.name)
-        return row, check_clip(path, STILLS / stills[row["still"]]["file"], lines[row["line"]], url, fal_key=fal_key, api_key=api_key)
+        return row, check_clip(path, stills_dir() / stills[row["still"]]["file"], lines[row["line"]], url, fal_key=fal_key, api_key=api_key)
 
     tally: dict[str, dict[str, int]] = {}
     rows = []
@@ -537,10 +541,50 @@ def calibrate(sample: list[dict], *, fal_key: str, api_key: str) -> dict:
     return {"per_check": tally, "rows": rows}
 
 
+REEL_SECONDS = 30
+
+
+def gpu_row(candidate: dict, clips_dir: Path, gpu: dict, *, fal_key: str, api_key: str) -> dict:
+    """A row for clips made off fal, on a rented GPU (``gpu_spike/``), judged by the same checks.
+
+    ``clips_dir`` holds ``timings.json`` (per clip: still, line, generation wall seconds, the
+    container's cold start) and the clips. The price is the GPU's per-second rate times the
+    measured GPU seconds per second of video, for a warm container and for one that starts cold
+    (cold start plus ``idle_s``, the seconds a container stays billed after its last clip).
+    """
+    spec = items()
+    stills = {s["id"]: s for s in spec["stills"]}
+    lines = {line["id"]: line for line in spec["lines"]}
+    timings = json.loads((clips_dir / "timings.json").read_text(encoding="utf-8"))
+    clips = []
+    for t in timings["clips"]:
+        still, line = stills[t["still_id"]], lines[t["line_id"]]
+        path = clips_dir / f"{candidate['endpoint'].replace('/', '__')}__{still['id']}__{line['id']}.mp4"
+        url = clip.upload(fal_key, path.read_bytes(), "video/mp4", path.name)
+        checks = check_clip(path, stills_dir() / still["file"], line, url, fal_key=fal_key, api_key=api_key)
+        passed, error = verdict(checks)
+        seconds = (checks.get("probe") or {}).get("seconds") or line["seconds"]
+        clips.append({"still_id": still["id"], "line_id": line["id"], "delivered": True, **checks, "passed": passed, "error": error,
+                      "seconds_to_video": t["wall_s"], "video_seconds": seconds})
+    row = summarize(candidate, clips, None)
+    per_second = sum(t["wall_s"] for t in timings["clips"]) / sum(c["video_seconds"] for c in clips)
+    cold = max(t["cold_start_s"] for t in timings["clips"])
+    rate = gpu["usd_per_gpu_second"]
+    return {**row, "gpu": {
+        **gpu,
+        "cold_start_s": cold,
+        "gpu_seconds_per_video_second": round(per_second, 2),
+        "usd_per_video_second": round(per_second * rate, 4),
+        "usd_per_reel_30s_warm": round(REEL_SECONDS * per_second * rate, 3),
+        "usd_per_reel_30s_cold": round((REEL_SECONDS * per_second + cold + gpu.get("idle_s", 0)) * rate, 3),
+        "measured_at": _now(),
+    }}
+
+
 def _verify_items() -> str | None:
     spec = items()
     for still in spec["stills"]:
-        if hashlib.sha256((STILLS / still["file"]).read_bytes()).hexdigest() != still["sha256"]:
+        if hashlib.sha256((stills_dir() / still["file"]).read_bytes()).hexdigest() != still["sha256"]:
             return still["file"]
     for line in spec["lines"]:
         if hashlib.sha256((HERE / line["file"]).read_bytes()).hexdigest() != line["sha256"]:
@@ -549,7 +593,9 @@ def _verify_items() -> str | None:
 
 
 def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 - one CLI
+    global ITEMS  # noqa: PLW0603 - one CLI process scores one item set
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--items", type=Path, default=ITEMS, help="the item set (default items.json; items-photoreal.json)")
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run")
     run.add_argument("--results", type=Path, required=True)
@@ -566,7 +612,14 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
     rep = sub.add_parser("reprice", help="re-measure passers' prices with one clip each")
     rep.add_argument("--results", type=Path, required=True)
     rep.add_argument("--max-models", type=int, default=1, help="0 = every passer that is due")
+    gpu = sub.add_parser("gpu-row", help="judge clips made on a rented GPU and record their measured price")
+    gpu.add_argument("--results", type=Path, required=True)
+    gpu.add_argument("--clips", type=Path, required=True, help="a gpu_spike output dir (timings.json + clips)")
+    gpu.add_argument("--endpoint", required=True, help="the row's id, e.g. modal/infinitetalk-480p-lightx2v")
+    gpu.add_argument("--name", required=True)
+    gpu.add_argument("--gpu", required=True, help='JSON: {"provider", "gpu", "usd_per_gpu_second", "price_source", "idle_s", ...}')
     args = parser.parse_args(argv)
+    ITEMS = args.items.resolve()
 
     if args.command == "candidates":
         for row in candidates():
@@ -586,6 +639,11 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
         return 0
 
     results = load_results(args.results)
+    if args.command == "gpu-row":
+        row = gpu_row({"endpoint": args.endpoint, "name": args.name}, args.clips, json.loads(args.gpu), fal_key=fal_key, api_key=api_key)
+        _save(_merge(results, [row]), args.results)
+        print(f"{row['endpoint']}: score={row['score']} pass_rate={row['pass_rate']} gpu={row['gpu']}", file=sys.stderr)
+        return 0
     found = candidates()
     if args.command == "reprice":
         due = due_for_price(results, found, fal_key.split(":", 1)[0], now=datetime.now(UTC))

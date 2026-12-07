@@ -1,0 +1,230 @@
+{
+  "object": "evalrank_talking_avatar_board",
+  "schema_version": "1",
+  "harness_version": "1+clip1",
+  "metric": "avatar_score",
+  "metric_direction": "higher",
+  "prompt_sha256": "7714f45ae2c3677291d55f21aac2f57f323440dfa7639f250d27d507afb50c0e",
+  "item_set_sha256": "94cab47c635d2c4316e9617d64a419878365a3b504c7235abd7342620eb1f49a",
+  "transcriber": "fal-ai/whisper",
+  "max_wer": 0.2,
+  "judges": [
+    "anthropic/claude-sonnet-5.5",
+    "google/gemini-3.8-flash",
+    "openai/gpt-6.1-terra-pro"
+  ],
+  "judge_effort": "low",
+  "datasets": [
+    {
+      "dataset_id": "evalrank-talking-avatar-photoreal",
+      "url": "boards/talking-avatar/items-photoreal.json",
+      "sha256": "ba24538322dba794a67a9725a808ff2b0fd983a6909e8f284d6d1d91d5779be0",
+      "license": "Apache-2.0",
+      "attribution": "EvalRank talking-avatar board: synthetic photoreal stills (FLUX1.1 [pro] ultra, raw mode; no real person) and lines (solozerolabs/evalrank)",
+      "items": 4
+    }
+  ],
+  "updated_at": "2026-12-07T03:51:08Z",
+  "models": [
+    {
+      "model": "HeyGen Avatar 6 Turbo Image to Video",
+      "endpoint": "heygen/avatar-6/turbo/image-to-video",
+      "score": 0.8,
+      "pass_rate": 1.0,
+      "clips": 4,
+      "passed": 4,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 4,
+        "format": 4,
+        "line": 4,
+        "no_text": 4,
+        "identity": 4,
+        "lips": 4
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 43.0,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "units",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-07T03:51:08Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
+        "started_at": "2026-12-07T03:49:56Z",
+        "finished_at": "2026-12-07T03:52:08Z",
+        "video_seconds": 20.64
+      },
+      "attempts": 1
+    },
+    {
+      "model": "H3 Max Turbo Image to Video",
+      "endpoint": "minimax/h3-max-turbo/image-to-video",
+      "score": 0.75,
+      "pass_rate": 1.0,
+      "clips": 4,
+      "passed": 4,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 4,
+        "format": 4,
+        "line": 4,
+        "no_text": 4,
+        "identity": 4,
+        "lips": 4
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 16.3,
+      "list_price": {
+        "unit_price": 0.025,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-07T03:50:59Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
+        "started_at": "2026-12-07T03:49:55Z",
+        "finished_at": "2026-12-07T03:51:59Z",
+        "video_seconds": 22.083
+      },
+      "attempts": 1
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "license": "Apache-2.0",
+  "attribution": "EvalRank talking-avatar board: synthetic photoreal stills (FLUX1.1 [pro] ultra, raw mode; no real person) and lines (solozerolabs/evalrank)",
+  "dataset_id": "evalrank-talking-avatar-photoreal",
+  "stills_dir": ".",
+  "stills": [
+    {
+      "id": "baker",
+      "file": "stills/baker.jpg",
+      "content_type": "image/jpeg",
+      "sha256": "1c1cdea19976b4cc9642c3c117f3e28e59a78c1e4c193183d7be2f7b04453073"
+    },
+    {
+      "id": "studio",
+      "file": "stills/studio.jpg",
+      "content_type": "image/jpeg",
+      "sha256": "ac6746ff04053fc8d8023dfdc60b4bc2b559c34313f6c14104dbb80b6d9b87ae"
+    }
+  ],
+  "lines": [
+    {
+      "id": "own_voice",
+      "file": "audio/own_voice.mp3",
+      "sha256": "c2ab27dd5e1d24f4097ffdc0dce9e35479583170897c68224e94a10fed1ac32a",
+      "seconds": 6.21,
+      "speech": [
+        [
+          0.0,
+          1.14
+        ],
+        [
+          2.13,
+          3.0
+        ],
+        [
+          3.89,
+          6.21
+        ]
+      ],
+      "voice": "designed voice (Qwen3-TTS VoiceDesign, from a written description) spoken by Kyutai Pocket TTS 4.0.1: the engine that speaks an owner's cloned voice",
+      "line": "Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+    },
+    {
+      "id": "exclaim",
+      "file": "audio/exclaim.mp3",
+      "sha256": "ef445318d6b440f03b4f4da0ee5092dcc3e43b8ff0de550c4d82663ced6d1369",
+      "seconds": 4.35,
+      "speech": [
+        [
+          0.0,
+          3.15
+        ],
+        [
+          3.33,
+          3.97
+        ]
+      ],
+      "line": "Three customers signed up while I was asleep! Three!"
+    }
+  ]
+}

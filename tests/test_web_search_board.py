@@ -79,6 +79,8 @@ class ParseAndScoreTests(unittest.TestCase):
                 {"id": "c", "error": True, "code": "http_502"}]
         row = harness.summarize(candidate, rows)
         self.assertEqual((0.75, 0.5, 1, False, 0.002, 2.0), (row["score"], row["hit_at_1"], row["errors"], row["excluded"], row["usd_per_call"], row["seconds_p50"]))
+        self.assertEqual(2.8, row["seconds_p90"])  # inclusive p90 of answered calls (numpy's default)
+        self.assertEqual(1.0, harness.summarize(candidate, rows[:1])["seconds_p90"])
         self.assertNotIn("usd", row["query_results"][0])
         unbilled = harness.summarize(candidate, [rows[0], {**rows[1], "usd": None}])
         self.assertIsNone(unbilled["usd_per_call"])

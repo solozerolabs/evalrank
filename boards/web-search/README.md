@@ -35,7 +35,8 @@ board itself and publishes every row.
 - **Price:** `usd_per_call` is the mean of what the gateway billed per answered call
   (`billing.reportedCost`, or `cost` on a polled run): the bill, not a list price (a direct row: the list price, `price_source: "list"`).
   `list_usd` is the gateway's listed price at discovery, for reference. `seconds_p50` is the
-  median wall time through the gateway.
+  median wall time through the gateway; `seconds_p90` its 90th percentile (inclusive method), the
+  slow call a waiting person feels.
 - **Identity:** `results.json` records the item-set digest, the harness version and the result
   limit; a change to any of them starts a new board.
 

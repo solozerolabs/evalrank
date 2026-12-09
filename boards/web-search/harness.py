@@ -244,6 +244,15 @@ def direct_run(candidate: dict, values: dict, deadline_s: float = 60) -> tuple[o
     return output, candidate["list_usd"], time.monotonic() - start
 
 
+def p90(seconds: list[float]) -> float | None:
+    """The 90th-percentile wall time (inclusive, numpy's default): the slow call a person waits on."""
+    # ponytail: answered calls only; a timeout is an error with no seconds. Count it at the
+    # deadline once a ranked row ever times out (none has: every error so far is an HTTP code).
+    if len(seconds) < 2:
+        return seconds[0] if seconds else None
+    return round(statistics.quantiles(seconds, n=10, method="inclusive")[-1], 2)
+
+
 def summarize(candidate: dict, rows: list[dict]) -> dict:
     answered = [r for r in rows if not r["error"]]
     errors = len(rows) - len(answered)
@@ -261,6 +270,7 @@ def summarize(candidate: dict, rows: list[dict]) -> dict:
         "errors": errors,
         "excluded": errors > MAX_ERRORS,
         "seconds_p50": round(statistics.median(r["seconds"] for r in answered), 2) if n else None,
+        "seconds_p90": p90([r["seconds"] for r in answered]),
         # An unreadable bill on any answered call leaves the row unpriced, never free.
         "usd_per_call": round(billed / n, 6) if n and len(bills) == n else None,
         "billed_usd": None if "direct" in candidate else round(billed, 6),  # a direct call bills nothing here
@@ -388,7 +398,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         results = merge(results, [row])
         args.results.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
-        print(f"{row['model']}: score={row['score']} errors={row['errors']} p50={row['seconds_p50']}s usd/call={row['usd_per_call']}", file=sys.stderr)
+        print(f"{row['model']}: score={row['score']} errors={row['errors']} p50={row['seconds_p50']}s p90={row['seconds_p90']}s usd/call={row['usd_per_call']}", file=sys.stderr)
     print(f"{len(results['models'])} endpoints on the board", file=sys.stderr)
     return 0
 

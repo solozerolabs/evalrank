@@ -2,7 +2,7 @@
   "$schema": "../schemas/evalrank-manifest.schema.json",
   "object": "evalrank_manifest",
   "schema_version": "1",
-  "manifest_version": "2026-12-07.1",
+  "manifest_version": "2026-12-09.1",
   "ranking_group_dimensions": [
     "cell_id",
     "entity_kind",
@@ -395,6 +395,15 @@
       "cell_id": "sound-generation",
       "name": "Sound generation",
       "definition": "Generate a short sound effect (UI, transition, impact, foley, ambience) from a text prompt at a target length",
+      "entity_kinds": [
+        "model"
+      ],
+      "state": "active"
+    },
+    {
+      "cell_id": "reranking",
+      "name": "Reranking",
+      "definition": "Order a knowledge base's search candidates by relevance to a question with a reranker",
       "entity_kinds": [
         "model"
       ],
@@ -2717,6 +2726,48 @@
         }
       },
       "quarantine_reason": null
+    },
+    {
+      "ranking_group_id": "rg-reranking-model-configuration-direct-prompt-model-configuration-v1",
+      "cell_id": "reranking",
+      "entity_kind": "model_configuration",
+      "interaction_policy": "direct_prompt",
+      "configuration_passport_class": "model-configuration-v1",
+      "state": "active",
+      "rank_eligible_count": null,
+      "claim_ceiling": "single_winner",
+      "eligibility": {
+        "calibration_status": "unvalidated",
+        "explorer": {
+          "minimum_families": 1,
+          "minimum_overlap": 1
+        },
+        "top_set": {
+          "minimum_families": 3,
+          "minimum_overlap": 2
+        },
+        "single_winner": {
+          "minimum_families": 4,
+          "minimum_overlap": 3
+        },
+        "native_effect_policy": "family-native-likelihoods-only",
+        "missing_configuration_policy": "exclude-from-ranking-group-and-disclose",
+        "block_bootstrap": {
+          "replicates": 10000,
+          "seed_derivation": "uint64be(sha256(restricted_jcs({aggregation_input_digest,methodology_version}))[0:8])&9007199254740991"
+        },
+        "bootstrap_coverage_target": 0.95,
+        "superiority_threshold": 0.95,
+        "practical_effect_floor": {
+          "mode": "native-metric-calibrated",
+          "status": "unvalidated"
+        },
+        "leave_one_family_out": {
+          "required_for_single_winner": true,
+          "stable_top_set_required": true
+        }
+      },
+      "quarantine_reason": null
     }
   ],
   "benchmark_families": [
@@ -4913,6 +4964,22 @@
       "display_name": "Sound-generation board (EvalRank)",
       "candidate_cells": [
         "sound-generation"
+      ],
+      "entity_kinds": [
+        "model_configuration"
+      ],
+      "state": "active",
+      "rank_eligible_count": null,
+      "correlation_status": "unknown",
+      "correlated_family_group": null,
+      "research_flags": [],
+      "quarantine_reason": null
+    },
+    {
+      "benchmark_family_id": "evalrank-reranking",
+      "display_name": "Reranking board (EvalRank)",
+      "candidate_cells": [
+        "reranking"
       ],
       "entity_kinds": [
         "model_configuration"
@@ -7340,55 +7407,6 @@
       "quarantine_reason": null
     },
     {
-      "feed_id": "mteb-beir-reranking-discovery",
-      "benchmark_family_id": "mteb-beir",
-      "adapter_id": "mteb-mteb-beir-cross-encoder-v1",
-      "metric_direction": "higher",
-      "candidate_cells": [
-        "rag-retrieval"
-      ],
-      "entity_kind": "component_configuration",
-      "interaction_policy": "retrieval",
-      "configuration_passport_class": "component-configuration-v1",
-      "state": "active",
-      "rank_eligible_count": null,
-      "rights": {
-        "status": "approved",
-        "harness_code_license": "Apache-2.0",
-        "task_data_license": null,
-        "commercial_use": "allowed",
-        "result_redistribution": "allowed",
-        "trajectory_redistribution": "allowed",
-        "environment_terms": "allowed",
-        "artifact_retention": "allowed",
-        "derived_score_publication": "allowed"
-      },
-      "cadence": {
-        "status": "validated",
-        "mode": "periodic",
-        "stale_after_seconds": 2592000,
-        "stop_recommending_after_seconds": 15552000,
-        "as_of": null,
-        "upstream_version": null
-      },
-      "retention": {
-        "store_artifact_bytes": false,
-        "maximum_days": null
-      },
-      "lineage": {
-        "validation_status": "declared",
-        "task_lineage_id": "mteb-beir-tasks",
-        "environment_lineage_id": "mteb-beir-environments",
-        "grader_lineage_id": "mteb-beir-graders",
-        "correlation_status": "declared",
-        "correlated_family_group": "mteb-beir"
-      },
-      "ranking_group_ids": [
-        "rg-rag-retrieval-component-configuration-retrieval-component-configuration-v1"
-      ],
-      "quarantine_reason": null
-    },
-    {
       "feed_id": "crag-discovery",
       "benchmark_family_id": "crag",
       "adapter_id": null,
@@ -9596,107 +9614,9 @@
       "quarantine_reason": null
     },
     {
-      "feed_id": "mteb-eng-v2-reranking-discovery",
-      "benchmark_family_id": "mteb-eng-v2",
-      "adapter_id": "mteb-mteb-eng-v2-cross-encoder-v1",
-      "metric_direction": "higher",
-      "candidate_cells": [
-        "rag-retrieval"
-      ],
-      "entity_kind": "component_configuration",
-      "interaction_policy": "retrieval",
-      "configuration_passport_class": "component-configuration-v1",
-      "state": "active",
-      "rank_eligible_count": null,
-      "rights": {
-        "status": "approved",
-        "harness_code_license": "Apache-2.0",
-        "task_data_license": null,
-        "commercial_use": "allowed",
-        "result_redistribution": "allowed",
-        "trajectory_redistribution": "allowed",
-        "environment_terms": "allowed",
-        "artifact_retention": "allowed",
-        "derived_score_publication": "allowed"
-      },
-      "cadence": {
-        "status": "validated",
-        "mode": "periodic",
-        "stale_after_seconds": 2592000,
-        "stop_recommending_after_seconds": 15552000,
-        "as_of": null,
-        "upstream_version": null
-      },
-      "retention": {
-        "store_artifact_bytes": false,
-        "maximum_days": null
-      },
-      "lineage": {
-        "validation_status": "declared",
-        "task_lineage_id": "mteb-eng-v2-tasks",
-        "environment_lineage_id": "mteb-eng-v2-environments",
-        "grader_lineage_id": "mteb-eng-v2-graders",
-        "correlation_status": "declared",
-        "correlated_family_group": "mteb-eng-v2"
-      },
-      "ranking_group_ids": [
-        "rg-rag-retrieval-component-configuration-retrieval-component-configuration-v1"
-      ],
-      "quarantine_reason": null
-    },
-    {
       "feed_id": "mteb-longembed-embedding-discovery",
       "benchmark_family_id": "mteb-longembed",
       "adapter_id": "mteb-mteb-longembed-dense-v1",
-      "metric_direction": "higher",
-      "candidate_cells": [
-        "rag-retrieval"
-      ],
-      "entity_kind": "component_configuration",
-      "interaction_policy": "retrieval",
-      "configuration_passport_class": "component-configuration-v1",
-      "state": "active",
-      "rank_eligible_count": null,
-      "rights": {
-        "status": "approved",
-        "harness_code_license": "Apache-2.0",
-        "task_data_license": null,
-        "commercial_use": "allowed",
-        "result_redistribution": "allowed",
-        "trajectory_redistribution": "allowed",
-        "environment_terms": "allowed",
-        "artifact_retention": "allowed",
-        "derived_score_publication": "allowed"
-      },
-      "cadence": {
-        "status": "validated",
-        "mode": "periodic",
-        "stale_after_seconds": 2592000,
-        "stop_recommending_after_seconds": 15552000,
-        "as_of": null,
-        "upstream_version": null
-      },
-      "retention": {
-        "store_artifact_bytes": false,
-        "maximum_days": null
-      },
-      "lineage": {
-        "validation_status": "declared",
-        "task_lineage_id": "mteb-longembed-tasks",
-        "environment_lineage_id": "mteb-longembed-environments",
-        "grader_lineage_id": "mteb-longembed-graders",
-        "correlation_status": "declared",
-        "correlated_family_group": "mteb-longembed"
-      },
-      "ranking_group_ids": [
-        "rg-rag-retrieval-component-configuration-retrieval-component-configuration-v1"
-      ],
-      "quarantine_reason": null
-    },
-    {
-      "feed_id": "mteb-longembed-reranking-discovery",
-      "benchmark_family_id": "mteb-longembed",
-      "adapter_id": "mteb-mteb-longembed-cross-encoder-v1",
       "metric_direction": "higher",
       "candidate_cells": [
         "rag-retrieval"
@@ -9792,55 +9712,6 @@
       "quarantine_reason": null
     },
     {
-      "feed_id": "mteb-followir-reranking-discovery",
-      "benchmark_family_id": "mteb-followir",
-      "adapter_id": "mteb-mteb-followir-cross-encoder-v1",
-      "metric_direction": "higher",
-      "candidate_cells": [
-        "rag-retrieval"
-      ],
-      "entity_kind": "component_configuration",
-      "interaction_policy": "retrieval",
-      "configuration_passport_class": "component-configuration-v1",
-      "state": "active",
-      "rank_eligible_count": null,
-      "rights": {
-        "status": "approved",
-        "harness_code_license": "Apache-2.0",
-        "task_data_license": null,
-        "commercial_use": "allowed",
-        "result_redistribution": "allowed",
-        "trajectory_redistribution": "allowed",
-        "environment_terms": "allowed",
-        "artifact_retention": "allowed",
-        "derived_score_publication": "allowed"
-      },
-      "cadence": {
-        "status": "validated",
-        "mode": "periodic",
-        "stale_after_seconds": 2592000,
-        "stop_recommending_after_seconds": 15552000,
-        "as_of": null,
-        "upstream_version": null
-      },
-      "retention": {
-        "store_artifact_bytes": false,
-        "maximum_days": null
-      },
-      "lineage": {
-        "validation_status": "declared",
-        "task_lineage_id": "mteb-followir-tasks",
-        "environment_lineage_id": "mteb-followir-environments",
-        "grader_lineage_id": "mteb-followir-graders",
-        "correlation_status": "declared",
-        "correlated_family_group": "mteb-followir"
-      },
-      "ranking_group_ids": [
-        "rg-rag-retrieval-component-configuration-retrieval-component-configuration-v1"
-      ],
-      "quarantine_reason": null
-    },
-    {
       "feed_id": "mteb-rar-b-embedding-discovery",
       "benchmark_family_id": "mteb-rar-b",
       "adapter_id": "mteb-mteb-rar-b-dense-v1",
@@ -9890,107 +9761,9 @@
       "quarantine_reason": null
     },
     {
-      "feed_id": "mteb-rar-b-reranking-discovery",
-      "benchmark_family_id": "mteb-rar-b",
-      "adapter_id": "mteb-mteb-rar-b-cross-encoder-v1",
-      "metric_direction": "higher",
-      "candidate_cells": [
-        "rag-retrieval"
-      ],
-      "entity_kind": "component_configuration",
-      "interaction_policy": "retrieval",
-      "configuration_passport_class": "component-configuration-v1",
-      "state": "active",
-      "rank_eligible_count": null,
-      "rights": {
-        "status": "approved",
-        "harness_code_license": "Apache-2.0",
-        "task_data_license": null,
-        "commercial_use": "allowed",
-        "result_redistribution": "allowed",
-        "trajectory_redistribution": "allowed",
-        "environment_terms": "allowed",
-        "artifact_retention": "allowed",
-        "derived_score_publication": "allowed"
-      },
-      "cadence": {
-        "status": "validated",
-        "mode": "periodic",
-        "stale_after_seconds": 2592000,
-        "stop_recommending_after_seconds": 15552000,
-        "as_of": null,
-        "upstream_version": null
-      },
-      "retention": {
-        "store_artifact_bytes": false,
-        "maximum_days": null
-      },
-      "lineage": {
-        "validation_status": "declared",
-        "task_lineage_id": "mteb-rar-b-tasks",
-        "environment_lineage_id": "mteb-rar-b-environments",
-        "grader_lineage_id": "mteb-rar-b-graders",
-        "correlation_status": "declared",
-        "correlated_family_group": "mteb-rar-b"
-      },
-      "ranking_group_ids": [
-        "rg-rag-retrieval-component-configuration-retrieval-component-configuration-v1"
-      ],
-      "quarantine_reason": null
-    },
-    {
       "feed_id": "mteb-multilingual-v2-embedding-discovery",
       "benchmark_family_id": "mteb-multilingual-v2",
       "adapter_id": "mteb-mteb-multilingual-v2-dense-v1",
-      "metric_direction": "higher",
-      "candidate_cells": [
-        "rag-retrieval"
-      ],
-      "entity_kind": "component_configuration",
-      "interaction_policy": "retrieval",
-      "configuration_passport_class": "component-configuration-v1",
-      "state": "active",
-      "rank_eligible_count": null,
-      "rights": {
-        "status": "approved",
-        "harness_code_license": "Apache-2.0",
-        "task_data_license": null,
-        "commercial_use": "allowed",
-        "result_redistribution": "allowed",
-        "trajectory_redistribution": "allowed",
-        "environment_terms": "allowed",
-        "artifact_retention": "allowed",
-        "derived_score_publication": "allowed"
-      },
-      "cadence": {
-        "status": "validated",
-        "mode": "periodic",
-        "stale_after_seconds": 2592000,
-        "stop_recommending_after_seconds": 15552000,
-        "as_of": null,
-        "upstream_version": null
-      },
-      "retention": {
-        "store_artifact_bytes": false,
-        "maximum_days": null
-      },
-      "lineage": {
-        "validation_status": "declared",
-        "task_lineage_id": "mteb-multilingual-v2-tasks",
-        "environment_lineage_id": "mteb-multilingual-v2-environments",
-        "grader_lineage_id": "mteb-multilingual-v2-graders",
-        "correlation_status": "declared",
-        "correlated_family_group": "mteb-multilingual-v2"
-      },
-      "ranking_group_ids": [
-        "rg-rag-retrieval-component-configuration-retrieval-component-configuration-v1"
-      ],
-      "quarantine_reason": null
-    },
-    {
-      "feed_id": "mteb-multilingual-v2-reranking-discovery",
-      "benchmark_family_id": "mteb-multilingual-v2",
-      "adapter_id": "mteb-mteb-multilingual-v2-cross-encoder-v1",
       "metric_direction": "higher",
       "candidate_cells": [
         "rag-retrieval"
@@ -12189,6 +11962,55 @@
       },
       "ranking_group_ids": [
         "rg-sound-generation-model-configuration-direct-prompt-model-configuration-v1"
+      ],
+      "quarantine_reason": null
+    },
+    {
+      "feed_id": "evalrank-reranking-board-discovery",
+      "benchmark_family_id": "evalrank-reranking",
+      "adapter_id": "evalrank-reranking-board-json-v1",
+      "metric_direction": "higher",
+      "candidate_cells": [
+        "reranking"
+      ],
+      "entity_kind": "model_configuration",
+      "interaction_policy": "direct_prompt",
+      "configuration_passport_class": "model-configuration-v1",
+      "state": "active",
+      "rank_eligible_count": null,
+      "rights": {
+        "status": "approved",
+        "harness_code_license": "Apache-2.0",
+        "task_data_license": "Apache-2.0",
+        "commercial_use": "allowed",
+        "result_redistribution": "allowed",
+        "trajectory_redistribution": "allowed",
+        "environment_terms": "allowed",
+        "artifact_retention": "allowed",
+        "derived_score_publication": "allowed"
+      },
+      "cadence": {
+        "status": "validated",
+        "mode": "periodic",
+        "stale_after_seconds": 1209600,
+        "stop_recommending_after_seconds": 7776000,
+        "as_of": null,
+        "upstream_version": null
+      },
+      "retention": {
+        "store_artifact_bytes": true,
+        "maximum_days": null
+      },
+      "lineage": {
+        "validation_status": "declared",
+        "task_lineage_id": "evalrank-reranking-tasks",
+        "environment_lineage_id": "evalrank-reranking-environments",
+        "grader_lineage_id": "evalrank-reranking-graders",
+        "correlation_status": "unknown",
+        "correlated_family_group": null
+      },
+      "ranking_group_ids": [
+        "rg-reranking-model-configuration-direct-prompt-model-configuration-v1"
       ],
       "quarantine_reason": null
     }

@@ -78,6 +78,8 @@ PRIVATE_INTERNAL_EXEMPT_FILES = {
     "scripts/check_public_boundary.py",
     "tests/test_public_boundary.py",
     "tests/test_repo_docs.py",
+    # Synthetic bakery notes: a recipe pipes "a stripe of frangipane".
+    "boards/reranking/items.json",
 }
 
 SCANNED_FILENAMES = {"Makefile"}

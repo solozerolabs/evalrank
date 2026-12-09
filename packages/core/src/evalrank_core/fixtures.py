@@ -112,6 +112,7 @@ _USE_CASE_ROWS = (
     ("document-reading", "Document reading", "Transcribe a scanned or photographed document page to text", ("model",)),
     ("mesh-generation", "3D model generation", "Turn one product photo into a textured 3D model", ("model",)),
     ("sound-generation", "Sound generation", "Generate a short sound effect (UI, transition, impact, foley, ambience) from a text prompt at a target length", ("model",)),
+    ("reranking", "Reranking", "Order a knowledge base's search candidates by relevance to a question with a reranker", ("model",)),
 )
 
 

@@ -53,6 +53,7 @@ EXPECTED_CELL_IDS = (
     "document-reading",
     "mesh-generation",
     "sound-generation",
+    "reranking",
 )
 
 EXPECTED_FAMILY_IDS = (
@@ -191,10 +192,12 @@ EXPECTED_FAMILY_IDS = (
     "lmarena-image-edit",
     "evalrank-mesh-generation",
     "evalrank-sound-generation",
+    "evalrank-reranking",
 )
 
-# MTEB families each expose an embedder + a reranker feed (both retrieval
-# components) rather than a single ``-discovery`` feed.
+# MTEB families expose an embedder feed (a retrieval component) rather than a
+# single ``-discovery`` feed. Their cross-encoder sections score no reranker
+# OpenRouter serves, so rerankers rank on EvalRank's own reranking board.
 _MTEB_FAMILY_IDS = (
     "mteb-beir",
     "mteb-eng-v2",
@@ -254,6 +257,7 @@ EXPECTED_FEED_IDS = tuple(
         "evalrank-talking-avatar": ("evalrank-talking-avatar-board-discovery",),
         "evalrank-mesh-generation": ("evalrank-mesh-generation-board-discovery",),
         "evalrank-sound-generation": ("evalrank-sound-generation-board-discovery",),
+        "evalrank-reranking": ("evalrank-reranking-board-discovery",),
         "music-arena-instrumental": ("music-arena-instrumental-discovery",),
         "artificialanalysis-big-bench-audio": ("artificialanalysis-big-bench-audio-discovery",),
         "artificialanalysis-full-duplex-bench": ("artificialanalysis-full-duplex-bench-discovery",),
@@ -263,7 +267,7 @@ EXPECTED_FEED_IDS = tuple(
             "core-bench-v1-1-ood-discovery",
         ),
         **{
-            fam: (f"{fam}-embedding-discovery", f"{fam}-reranking-discovery")
+            fam: (f"{fam}-embedding-discovery",)
             for fam in _MTEB_FAMILY_IDS
         },
         **_AGGREGATED_FAMILY_FEEDS,
@@ -499,7 +503,7 @@ class CatalogManifestTests(unittest.TestCase):
 
         self.assertEqual("evalrank_manifest", payload["object"])
         self.assertEqual("1", payload["schema_version"])
-        self.assertEqual("2026-12-07.1", payload["manifest_version"])
+        self.assertEqual("2026-12-09.1", payload["manifest_version"])
         for key, id_key in (
             ("cells", "cell_id"),
             ("ranking_groups", "ranking_group_id"),
@@ -1555,6 +1559,33 @@ class CatalogManifestTests(unittest.TestCase):
             self.assertEqual(avatar[key], feed[key])
         self.assertEqual("evalrank-mesh-generation-tasks", feed["lineage"]["task_lineage_id"])
 
+    def test_reranking_ranks_only_on_evalranks_own_board(self):
+        payload = manifest()
+        families = {row["benchmark_family_id"]: row for row in payload["benchmark_families"]}
+        feeds = {row["feed_id"]: row for row in payload["feeds"]}
+        group_id = "rg-reranking-model-configuration-direct-prompt-model-configuration-v1"
+        feed = feeds["evalrank-reranking-board-discovery"]
+        self.assertEqual("active", families["evalrank-reranking"]["state"])
+        self.assertEqual(
+            [group_id],
+            [row["ranking_group_id"] for row in payload["ranking_groups"] if row["cell_id"] == "reranking"],
+        )
+        bound = {
+            row["benchmark_family_id"]
+            for row in payload["feeds"]
+            if row["state"] == "active" and "reranking" in row["candidate_cells"]
+        }
+        self.assertEqual({"evalrank-reranking"}, bound)
+        self.assertEqual("evalrank-reranking-board-json-v1", feed["adapter_id"])
+        self.assertEqual([group_id], feed["ranking_group_ids"])
+        # Rights, cadence and retention copy the web-search board's: both are EvalRank's own
+        # Apache-2.0 data and results.
+        web = feeds["evalrank-web-search-board-discovery"]
+        for key in ("rights", "cadence", "retention"):
+            self.assertEqual(web[key], feed[key])
+        # No MTEB cross-encoder feed is left: none scored a served reranker.
+        self.assertFalse([f for f in feeds if f.startswith("mteb-") and f.endswith("-reranking-discovery")])
+
     def test_sound_generation_ranks_only_on_evalranks_own_board(self):
         payload = manifest()
         families = {row["benchmark_family_id"]: row for row in payload["benchmark_families"]}
@@ -1646,7 +1677,7 @@ class CatalogManifestTests(unittest.TestCase):
         self.assertTrue(all("rank_eligible_count" not in row for row in cells))
         self.assertTrue(all("eligibility" not in row for row in cells))
         self.assertNotIn("safety-robustness", EXPECTED_CELL_IDS)
-        new_cells = {row["cell_id"]: row for row in cells[-19:]}
+        new_cells = {row["cell_id"]: row for row in cells[-20:]}
         self.assertEqual(
             {
                 "professional-deliverable-creation": {
@@ -1761,6 +1792,11 @@ class CatalogManifestTests(unittest.TestCase):
                     "definition": "Turn one product photo into a textured 3D model",
                     "entity_kinds": ["model"],
                 },
+                "reranking": {
+                    "name": "Reranking",
+                    "definition": "Order a knowledge base's search candidates by relevance to a question with a reranker",
+                    "entity_kinds": ["model"],
+                },
                 "sound-generation": {
                     "name": "Sound generation",
                     "definition": "Generate a short sound effect (UI, transition, impact, foley, ambience) from a text prompt at a target length",
@@ -1780,7 +1816,7 @@ class CatalogManifestTests(unittest.TestCase):
     def test_every_cell_has_explicit_ordered_ranking_group_eligibility(self):
         payload = manifest()
         cell_ids = {cell["cell_id"] for cell in payload["cells"]}
-        self.assertEqual(58, len(payload["ranking_groups"]))
+        self.assertEqual(59, len(payload["ranking_groups"]))
         group_keys = set()
         covered_cells = set()
 
@@ -1847,12 +1883,12 @@ class CatalogManifestTests(unittest.TestCase):
         new_groups = {
             group["cell_id"]: group
             for group in payload["ranking_groups"]
-            if group["cell_id"] in set(EXPECTED_CELL_IDS[-19:-14])
+            if group["cell_id"] in set(EXPECTED_CELL_IDS[-20:-15])
         }
         # instruction-following, content-safety-classification (2026-10-21), image-generation
         # (2026-10-30), video-generation, talking-avatar, music-generation and speech-to-text
         # (2026-11-14) are checked below and by the general eligibility loop above.
-        self.assertEqual(set(EXPECTED_CELL_IDS[-19:-14]), set(new_groups))
+        self.assertEqual(set(EXPECTED_CELL_IDS[-20:-15]), set(new_groups))
         groups_by_id = {group["ranking_group_id"]: group for group in payload["ranking_groups"]}
         self.assertEqual(
             groups_by_id["rg-image-generation-arena-system-crowd-pairwise-arena-system-v1"]["eligibility"],
@@ -2105,10 +2141,12 @@ class CatalogManifestTests(unittest.TestCase):
                 "evalrank-mesh-generation",
                 # 2026-12-07: the sound-generation cell's one family, EvalRank's own board.
                 "evalrank-sound-generation",
+                # 2026-12-09: the reranking cell's one family, EvalRank's own board.
+                "evalrank-reranking",
             },
             active,
         )
-        self.assertEqual(135, len(families))
+        self.assertEqual(136, len(families))
         self.assertEqual(EXPECTED_FAMILY_IDS, tuple(row["benchmark_family_id"] for row in families))
         self.assertTrue(all(row["rank_eligible_count"] is None for row in families))
         self.assertTrue(all(set(row["candidate_cells"]) <= cell_ids for row in families))
@@ -2202,7 +2240,7 @@ class CatalogManifestTests(unittest.TestCase):
             declared_correlations,
         )
         feeds = manifest()["feeds"]
-        self.assertEqual(148, len(feeds))
+        self.assertEqual(143, len(feeds))
         self.assertEqual(EXPECTED_FEED_IDS, tuple(row["feed_id"] for row in feeds))
 
     def test_itbench_is_not_executable_without_exact_configuration_identity(self):
@@ -2648,17 +2686,11 @@ class CatalogManifestTests(unittest.TestCase):
                 "video-mme-discovery": "higher",
                 "webdev-arena-discovery": "higher",
                 "mteb-beir-embedding-discovery": "higher",
-                "mteb-beir-reranking-discovery": "higher",
                 "mteb-eng-v2-embedding-discovery": "higher",
-                "mteb-eng-v2-reranking-discovery": "higher",
                 "mteb-longembed-embedding-discovery": "higher",
-                "mteb-longembed-reranking-discovery": "higher",
                 "mteb-followir-embedding-discovery": "higher",
-                "mteb-followir-reranking-discovery": "higher",
                 "mteb-rar-b-embedding-discovery": "higher",
-                "mteb-rar-b-reranking-discovery": "higher",
                 "mteb-multilingual-v2-embedding-discovery": "higher",
-                "mteb-multilingual-v2-reranking-discovery": "higher",
                 "lmarena-creative-writing-discovery": "higher",
                 "lmarena-instruction-following-discovery": "higher",
                 "eqbench-creative-writing-v3-discovery": "higher",
@@ -2704,15 +2736,16 @@ class CatalogManifestTests(unittest.TestCase):
                 "lmarena-image-edit-discovery": "higher",
                 "evalrank-mesh-generation-board-discovery": "higher",
                 "evalrank-sound-generation-board-discovery": "higher",
+                "evalrank-reranking-board-discovery": "higher",
             },
             recovered_directions,
         )
         feed_counts = Counter(feed["benchmark_family_id"] for feed in payload["feeds"])
         self.assertEqual(2, feed_counts.pop("core-bench-reproducibility"))
         self.assertEqual(2, feed_counts.pop("itbench"))
-        # Each MTEB family exposes an embedder + a reranker feed.
+        # Each MTEB family exposes one embedder feed.
         for mteb_family in _MTEB_FAMILY_IDS:
-            self.assertEqual(2, feed_counts.pop(mteb_family))
+            self.assertEqual(1, feed_counts.pop(mteb_family))
         # Families whose scores are also published by an aggregator carry that
         # aggregator's feed alongside their own discovery feed.
         for aggregated_family, expected_feeds in _AGGREGATED_FAMILY_FEEDS.items():

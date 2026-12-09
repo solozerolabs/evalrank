@@ -1,0 +1,52 @@
+name: Reranking board
+
+on:
+  schedule:
+    - cron: "41 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reranking-board
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Require the OpenRouter key
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::OPENROUTER_API_KEY is not set; the board cannot refresh and will go stale"
+            exit 1
+          fi
+      - name: Score every served reranker
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        working-directory: boards/reranking
+        # Every run re-scores every reranker OpenRouter serves (about $2): new ones join, a
+        # silently changed model shows, and none goes stale.
+        run: python3 harness.py run --results results.json
+      - name: Test the board
+        run: python3 -m unittest tests.test_reranking_board
+      - name: Commit the board
+        run: |
+          if git diff --quiet -- boards/reranking/results.json; then
+            echo "nothing new"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add boards/reranking/results.json
+          git commit -m "chore(boards): refresh the reranking board"
+          git pull --rebase origin main
+          git push

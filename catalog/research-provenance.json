@@ -2,7 +2,7 @@
   "$schema": "../schemas/benchmark-research-provenance.schema.json",
   "object": "benchmark_research_provenance",
   "schema_version": "1",
-  "manifest_version": "2026-12-07.1",
+  "manifest_version": "2026-12-09.1",
   "families": [
     {
       "benchmark_family_id": "livecodebench",
@@ -13711,6 +13711,151 @@
           "research_flag": null,
           "basis": "direct_source",
           "statement": "The harness calls models through fal's public queue API and judges through the public OpenRouter chat API with the operator's own keys; no third-party environment terms restrict the published scores. The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. Retaining the fetched results.json bytes is permitted by the license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "evalrank-reranking",
+      "checked_on": "2026-12-09",
+      "sources": [
+        {
+          "source_id": "board",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/tree/main/boards/reranking"
+        },
+        {
+          "source_id": "results",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/reranking/results.json"
+        },
+        {
+          "source_id": "items",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/reranking/items.json"
+        },
+        {
+          "source_id": "license",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/LICENSE"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The board runs every reranker OpenRouter serves (its rerank catalogue, discovered each run with no hand list; ':free' ids are out: rate-limited and may train on the text). Each item is an owner's question about a synthetic business's knowledge base (EvalRank's knowledge-search fixture: Rosa's Bakery, with paraphrase, multi-fact, multi-hop, conflicting-version, Japanese and planted-instruction cases) with the candidate passages a real knowledge search (dense qwen3-embedding-8b plus full text, fused) handed its reranker, in that fused order, and which belong to the note the question is about.",
+          "source_ids": [
+            "board",
+            "items"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "A reranker reorders each item's candidates through OpenRouter's rerank API; the item scores nDCG@10 (linear gain, binary relevance). A call that fails or takes longer than 2 s scores the fused order, what the search serves when its reranker does not answer in time. The board metric is rerank_ndcg_at_10, the mean over items, a unit interval, higher is better; baseline is the fused order's own score. A row with more than 10% failed calls is published but excluded. Every served reranker is re-scored weekly.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "Each row is one OpenRouter rerank model id under a fixed request, so it resolves to a model configuration and ranks the reranking cell's model-configuration group; its entity name is the OpenRouter id with the slash spaced. It is the cell's only family, so the group publishes at most an explorer view: the top-set and single-winner floors (3 and 4 families) are not met and no winner is claimed.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "No public source fits this cell (checked 2026-12-09; do not re-research without a new source): MTEB's results repository scores none of the served rerankers (only open-weight cross-encoders, on image-document tasks); Agentset's reranker board is HTML-only GPT-judged Elo covering 6 of 13 and missing Cohere Rerank 5 and MongoDB rerank-3; AIMultiple covers one and is paywalled; vendor posts use their own suites. Public IR sets (BEIR, MS MARCO) are in the vendors' training data and mostly non-commercial or share-alike. EvalRank therefore runs this board itself on synthetic, uncontaminated data.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness is boards/reranking/harness.py in this repository, Apache-2.0.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The 180 questions, 277 passages and relevance labels (items.json) are a synthetic business's notes written for EvalRank as its own data, Apache-2.0.",
+          "source_ids": [
+            "items",
+            "license"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. The item set is EvalRank's own Apache-2.0 data, which permits commercial use with attribution.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. Each row publishes the nDCG@10, latency and fallback code per item, never the rerankers' raw scores.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness calls each reranker through OpenRouter's public rerank API with the operator's own key; no third-party environment terms restrict the published scores. The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
           "source_ids": [
             "board",
             "license"

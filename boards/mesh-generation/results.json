@@ -24,7 +24,7 @@
       "items": 10
     }
   ],
-  "updated_at": "2026-12-07T10:36:10Z",
+  "updated_at": "2026-12-09T10:54:42Z",
   "models": [
     {
       "model": "Hyper3d",
@@ -1553,6 +1553,159 @@
         "started_at": "2026-12-07T10:16:36Z",
         "finished_at": "2026-12-07T10:24:17Z",
         "twins": 10
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Meshy 7.5 Image to 3D",
+      "endpoint": "meshy/v7.5/image-to-3d",
+      "score": 0.9074,
+      "pass_rate": 0.6667,
+      "twins": 10,
+      "passed": 6,
+      "errors": 1,
+      "excluded": false,
+      "criteria": {
+        "shape": 1.8889,
+        "legibility": 1.6667,
+        "scale": 1.8889
+      },
+      "refusals": [],
+      "seconds_to_glb_p50": 369.6,
+      "faces": 50000,
+      "list_price": {
+        "unit_price": 0.8,
+        "unit": "units",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-09T10:54:42Z",
+      "twin_results": [
+        {
+          "photo_id": "bottle",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "glb": true,
+          "shape": 2,
+          "legibility": 2,
+          "scale": 2,
+          "points": 1.0
+        },
+        {
+          "photo_id": "box",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "glb": true,
+          "shape": 2,
+          "legibility": 1,
+          "scale": 1,
+          "points": 0.6667
+        },
+        {
+          "photo_id": "shoe",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "glb": true,
+          "shape": 2,
+          "legibility": 2,
+          "scale": 2,
+          "points": 1.0
+        },
+        {
+          "photo_id": "mug",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "glb": true,
+          "shape": 2,
+          "legibility": 1,
+          "scale": 2,
+          "points": 0.8333
+        },
+        {
+          "photo_id": "bag",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "glb": true,
+          "shape": 2,
+          "legibility": 2,
+          "scale": 2,
+          "points": 1.0
+        },
+        {
+          "photo_id": "jar",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "glb": true,
+          "shape": 2,
+          "legibility": 2,
+          "scale": 2,
+          "points": 1.0
+        },
+        {
+          "photo_id": "phonecase",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "glb": true,
+          "shape": 1,
+          "legibility": 1,
+          "scale": 2,
+          "points": 0.6667
+        },
+        {
+          "photo_id": "pot",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "glb": true,
+          "shape": 2,
+          "legibility": 2,
+          "scale": 2,
+          "points": 1.0
+        },
+        {
+          "photo_id": "candle",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "glb": true,
+          "shape": 2,
+          "legibility": 2,
+          "scale": 2,
+          "points": 1.0
+        },
+        {
+          "photo_id": "plush",
+          "passed": false,
+          "error": true,
+          "code": "TimeoutError",
+          "delivered": null,
+          "glb": null,
+          "shape": null,
+          "legibility": null,
+          "scale": null,
+          "points": null
+        }
+      ],
+      "billing": {
+        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
+        "started_at": "2026-12-09T10:26:21Z",
+        "finished_at": "2026-12-09T10:55:42Z",
+        "twins": 9
       },
       "attempts": 1
     },

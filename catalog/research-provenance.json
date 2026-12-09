@@ -12558,7 +12558,7 @@
           "topic": "scope",
           "research_flag": null,
           "basis": "direct_source",
-          "statement": "The board runs every general web search API sold through Monid's pay-per-call gateway, discovered each run with no hand list (Monid's discover endpoint, then its inspect endpoint for the input schema; news, image, local, scholar and AI-answer verticals and any endpoint listed above $0.01 a call (or billed above it on its first query) are out). The request is shaped from the endpoint's own input schema: the query in its required or query field and 5 results where it takes a count; every other input keeps the vendor's default. Each endpoint answers EvalRank's 51 queries (38 '<vendor> MCP server' discovery queries, 13 coding research questions), each labelled with its official hosts.",
+          "statement": "The board runs every general web search API sold through Monid's pay-per-call gateway, discovered each run with no hand list, plus the search APIs the gateway does not sell that the harness lists as direct (Serper), called with their own key (Monid's discover endpoint, then its inspect endpoint for the input schema; news, image, local, scholar and AI-answer verticals and any endpoint listed above $0.01 a call (or billed above it on its first query) are out). The request is shaped from the endpoint's own input schema: the query in its required or query field and 5 results where it takes a count; every other input keeps the vendor's default. Each endpoint answers EvalRank's 51 queries (38 '<vendor> MCP server' discovery queries, 13 coding research questions), each labelled with its official hosts.",
           "source_ids": [
             "board",
             "items"
@@ -12568,7 +12568,7 @@
           "topic": "scope",
           "research_flag": null,
           "basis": "direct_source",
-          "statement": "A query scores the reciprocal rank of the first official result in the top 5 (1, 1/2, ... 1/5, else 0). The board metric is search_score, the mean over answered queries (MRR@5), a unit interval, higher is better; hit_at_1 is published beside it. A failed call is an error, not a miss; a row with more than 3 errors is published but excluded. Each row also publishes the request it sent, the p50 latency, and usd_per_call, the mean of what the gateway billed per call.",
+          "statement": "A query scores the reciprocal rank of the first official result in the top 5 (1, 1/2, ... 1/5, else 0). The board metric is search_score, the mean over answered queries (MRR@5), a unit interval, higher is better; hit_at_1 is published beside it. A failed call is an error, not a miss; a row with more than 3 errors is published but excluded. Each row also publishes the request it sent, the p50 latency, and usd_per_call, the mean of what the gateway billed per call (a direct row: the vendor's published list price, marked price_source list).",
           "source_ids": [
             "board",
             "results"

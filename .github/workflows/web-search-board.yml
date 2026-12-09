@@ -32,6 +32,8 @@ jobs:
       - name: Score new and stale endpoints
         env:
           MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
+          # A DIRECT API (harness.py) is scored only while its key is set.
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
         working-directory: boards/web-search
         # A scheduled run scores at most 3 endpoints: ones the gateway added since the last run,
         # an excluded row's retry, then the stalest row older than 28 days (~$0.50). A manual run

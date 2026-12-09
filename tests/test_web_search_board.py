@@ -7,6 +7,7 @@ import importlib.util
 import json
 import sys
 import unittest
+import unittest.mock
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -83,6 +84,49 @@ class ParseAndScoreTests(unittest.TestCase):
         self.assertIsNone(unbilled["usd_per_call"])
         bad = harness.summarize(candidate, [{"id": str(i), "error": True, "code": "x"} for i in range(4)])
         self.assertTrue(bad["excluded"])
+
+
+class DirectTests(unittest.TestCase):
+    """A search API the gateway does not sell: a candidate only with its key, called directly."""
+
+    def test_a_direct_api_is_a_candidate_only_when_its_key_is_set(self):
+        class NoGateway:
+            def call(self, *_a, **_kw):
+                return {"results": []}
+
+        serper = harness.DIRECT[0]
+        with unittest.mock.patch.dict("os.environ", {}, clear=True):
+            self.assertEqual([], harness.candidates(NoGateway()))
+        with unittest.mock.patch.dict("os.environ", {"SERPER_API_KEY": "k"}, clear=True):
+            self.assertEqual(["serper/search"], [c["model"] for c in harness.candidates(NoGateway())])
+        self.assertEqual({"q": "x", "num": 5}, harness.fill(serper["request"], "x"))
+
+    def test_a_direct_call_sends_its_key_header_and_prices_at_the_list_price(self):
+        sent = {}
+
+        class Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_a):
+                return False
+
+            def read(self):
+                return json.dumps({"organic": [{"link": "https://a.example"}]}).encode()
+
+        def urlopen(req, timeout):
+            sent.update(url=req.full_url, key=req.get_header("X-api-key"), body=json.loads(req.data))
+            return Resp()
+
+        serper = harness.DIRECT[0]
+        with unittest.mock.patch.dict("os.environ", {"SERPER_API_KEY": "k"}), unittest.mock.patch.object(
+            harness.urllib.request, "urlopen", urlopen
+        ):
+            output, usd, _seconds = harness.direct_run(serper, {"q": "x", "num": 5})
+        self.assertEqual(("https://google.serper.dev/search", "k", {"q": "x", "num": 5}), (sent["url"], sent["key"], sent["body"]))
+        self.assertEqual((["https://a.example"], 0.001), (harness.result_urls(output), usd))
+        row = harness.summarize(serper, [{"id": "a", "error": False, "rr": 1.0, "usd": usd, "seconds": 1.0}])
+        self.assertEqual((serper["direct"], "list", 0.001), (row["direct"], row["price_source"], row["usd_per_call"]))
 
 
 class RefreshTests(unittest.TestCase):

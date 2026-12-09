@@ -52,6 +52,19 @@ MAX_ATTEMPTS = 3
 RESCORE_DAYS = 28
 QUERY = "{query}"  # the placeholder a published request carries where the query goes
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
+#: Search APIs the gateway does not sell, called directly with their own key: each is a
+#: candidate only when its key is set. A direct call returns no bill, so ``usd_per_call`` is the
+#: vendor's published per-query list price at its smallest pack, and the row says so.
+DIRECT = (
+    {
+        "model": "serper/search",
+        "provider": "serper",
+        "endpoint": "/search",
+        "direct": {"url": "https://google.serper.dev/search", "header": "X-API-KEY", "key": "SERPER_API_KEY"},
+        "request": {"kind": "body", "input": {"q": QUERY, "num": LIMIT}},
+        "list_usd": 0.001,  # serper.dev pricing: 50,000 queries for $50 (2026-12-09)
+    },
+)
 
 
 def items() -> dict:
@@ -212,7 +225,23 @@ def candidates(monid: Monid) -> list[dict]:
             "request": request,
             "list_usd": listed_usd(hit.get("price")),
         })
-    return found
+    sold = {c["model"] for c in found}
+    return found + [dict(c) for c in DIRECT if os.environ.get(c["direct"]["key"]) and c["model"] not in sold]
+
+
+def direct_run(candidate: dict, values: dict, deadline_s: float = 60) -> tuple[object, float, float]:
+    """A ``DIRECT`` candidate's ``(output, list price, seconds)``; raises on a failed call."""
+    direct = candidate["direct"]
+    req = urllib.request.Request(
+        direct["url"],
+        data=json.dumps(values).encode(),
+        method="POST",
+        headers={direct["header"]: os.environ[direct["key"]], "Content-Type": "application/json"},
+    )
+    start = time.monotonic()
+    with urllib.request.urlopen(req, timeout=deadline_s) as resp:  # noqa: S310 - a DIRECT https url
+        output = json.loads(resp.read() or b"{}")
+    return output, candidate["list_usd"], time.monotonic() - start
 
 
 def summarize(candidate: dict, rows: list[dict]) -> dict:
@@ -234,8 +263,10 @@ def summarize(candidate: dict, rows: list[dict]) -> dict:
         "seconds_p50": round(statistics.median(r["seconds"] for r in answered), 2) if n else None,
         # An unreadable bill on any answered call leaves the row unpriced, never free.
         "usd_per_call": round(billed / n, 6) if n and len(bills) == n else None,
-        "billed_usd": round(billed, 6),
+        "billed_usd": None if "direct" in candidate else round(billed, 6),  # a direct call bills nothing here
         "list_usd": candidate["list_usd"],
+        # A direct row: how a consumer calls it without the gateway, and that its price is listed.
+        **({"direct": candidate["direct"], "price_source": "list"} if "direct" in candidate else {}),
         "scored_at": datetime.now(UTC).strftime(STAMP),
         "query_results": [{k: v for k, v in r.items() if k != "usd"} for r in rows],
     }
@@ -244,9 +275,11 @@ def summarize(candidate: dict, rows: list[dict]) -> dict:
 def score_model(candidate: dict, monid: Monid, *, concurrency: int) -> dict:
     def one(item: dict) -> dict:
         try:
-            output, usd, seconds = monid.run(
-                candidate["provider"], candidate["endpoint"], candidate["request"]["kind"], fill(candidate["request"], item["query"])
-            )
+            values = fill(candidate["request"], item["query"])
+            if "direct" in candidate:
+                output, usd, seconds = direct_run(candidate, values)
+            else:
+                output, usd, seconds = monid.run(candidate["provider"], candidate["endpoint"], candidate["request"]["kind"], values)
         except (urllib.error.URLError, TimeoutError, RuntimeError, KeyError, ValueError, OSError) as exc:
             code = f"http_{exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
             return {"id": item["id"], "error": True, "code": code}

@@ -16,7 +16,7 @@
    "items": 51
   }
  ],
- "updated_at": "2026-12-09T10:33:03Z",
+ "updated_at": "2026-12-09T23:03:04Z",
  "models": [
   {
    "model": "surf/search/web",
@@ -3834,6 +3834,394 @@
      "rr": 1.0,
      "results": 5,
      "seconds": 13.59
+    }
+   ],
+   "attempts": 1
+  },
+  {
+   "model": "serper/search",
+   "provider": "serper",
+   "endpoint": "/search",
+   "request": {
+    "kind": "body",
+    "input": {
+     "q": "{query}",
+     "num": 5
+    }
+   },
+   "score": 0.8644,
+   "hit_at_1": 0.8039,
+   "queries": 51,
+   "errors": 0,
+   "excluded": false,
+   "seconds_p50": 1.18,
+   "usd_per_call": 0.001,
+   "billed_usd": null,
+   "list_usd": 0.001,
+   "direct": {
+    "url": "https://google.serper.dev/search",
+    "header": "X-API-KEY",
+    "key": "SERPER_API_KEY"
+   },
+   "price_source": "list",
+   "scored_at": "2026-12-09T23:03:04Z",
+   "query_results": [
+    {
+     "id": "discovery-github",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.27
+    },
+    {
+     "id": "discovery-linear",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 2.17
+    },
+    {
+     "id": "discovery-notion",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 2.72
+    },
+    {
+     "id": "discovery-slack",
+     "error": false,
+     "rr": 0.5,
+     "results": 5,
+     "seconds": 0.82
+    },
+    {
+     "id": "discovery-sentry",
+     "error": false,
+     "rr": 0.25,
+     "results": 5,
+     "seconds": 0.91
+    },
+    {
+     "id": "discovery-atlassian",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.8
+    },
+    {
+     "id": "discovery-figma",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.72
+    },
+    {
+     "id": "discovery-vercel",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.99
+    },
+    {
+     "id": "discovery-cloudflare",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.11
+    },
+    {
+     "id": "discovery-neon",
+     "error": false,
+     "rr": 0.0,
+     "results": 5,
+     "seconds": 0.96
+    },
+    {
+     "id": "discovery-mongodb",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.89
+    },
+    {
+     "id": "discovery-hubspot",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.99
+    },
+    {
+     "id": "discovery-zapier",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.47
+    },
+    {
+     "id": "discovery-intercom",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.88
+    },
+    {
+     "id": "discovery-shopify",
+     "error": false,
+     "rr": 0.3333,
+     "results": 5,
+     "seconds": 1.29
+    },
+    {
+     "id": "discovery-twilio",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.88
+    },
+    {
+     "id": "discovery-resend",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.99
+    },
+    {
+     "id": "discovery-firecrawl",
+     "error": false,
+     "rr": 0.3333,
+     "results": 5,
+     "seconds": 1.12
+    },
+    {
+     "id": "discovery-browserbase",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.38
+    },
+    {
+     "id": "discovery-apify",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.5
+    },
+    {
+     "id": "discovery-datadog",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.43
+    },
+    {
+     "id": "discovery-grafana",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.91
+    },
+    {
+     "id": "discovery-pagerduty",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 2.06
+    },
+    {
+     "id": "discovery-airtable",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.82
+    },
+    {
+     "id": "discovery-webflow",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.93
+    },
+    {
+     "id": "discovery-miro",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.18
+    },
+    {
+     "id": "discovery-pulumi",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.07
+    },
+    {
+     "id": "discovery-algolia",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.67
+    },
+    {
+     "id": "discovery-klaviyo",
+     "error": false,
+     "rr": 0.0,
+     "results": 5,
+     "seconds": 1.39
+    },
+    {
+     "id": "discovery-plaid",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.7
+    },
+    {
+     "id": "discovery-calendly",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.29
+    },
+    {
+     "id": "discovery-postman",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.85
+    },
+    {
+     "id": "discovery-sanity",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.93
+    },
+    {
+     "id": "discovery-upstash",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.06
+    },
+    {
+     "id": "discovery-render",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.05
+    },
+    {
+     "id": "discovery-posthog",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 3.01
+    },
+    {
+     "id": "discovery-clerk",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.92
+    },
+    {
+     "id": "discovery-elevenlabs",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.05
+    },
+    {
+     "id": "research-nextjs-16-middleware-cookies",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.39
+    },
+    {
+     "id": "research-expo-eas-build-ios",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.42
+    },
+    {
+     "id": "research-tailwind-css-v4-dark",
+     "error": false,
+     "rr": 0.3333,
+     "results": 5,
+     "seconds": 2.95
+    },
+    {
+     "id": "research-prisma-migrate-deploy-shadow",
+     "error": false,
+     "rr": 0.5,
+     "results": 5,
+     "seconds": 1.26
+    },
+    {
+     "id": "research-react-19-useactionstate-form",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.76
+    },
+    {
+     "id": "research-fastapi-dependency-async-sqlalchemy",
+     "error": false,
+     "rr": 0.3333,
+     "results": 5,
+     "seconds": 1.69
+    },
+    {
+     "id": "research-vite-environment-variables-importmetaenv",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.22
+    },
+    {
+     "id": "research-playwright-wait-for-load",
+     "error": false,
+     "rr": 0.5,
+     "results": 5,
+     "seconds": 0.99
+    },
+    {
+     "id": "research-drizzle-orm-postgres-enum",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.56
+    },
+    {
+     "id": "research-cloudflare-workers-durable-objects",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 2.2
+    },
+    {
+     "id": "research-pnpm-workspace-catalog-protocol",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 1.22
+    },
+    {
+     "id": "research-github-actions-setup-node-cache",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.74
+    },
+    {
+     "id": "research-uv-export-requirementstxt-from",
+     "error": false,
+     "rr": 1.0,
+     "results": 5,
+     "seconds": 0.76
     }
    ],
    "attempts": 1

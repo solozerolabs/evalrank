@@ -24,7 +24,7 @@
       "items": 8
     }
   ],
-  "updated_at": "2026-12-12T23:52:03Z",
+  "updated_at": "2026-12-12T23:59:29Z",
   "models": [
     {
       "model": "HappyHorse 1.0",
@@ -2011,9 +2011,9 @@
       "attempts": 1,
       "billing": {
         "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T19:49:40Z",
-        "finished_at": "2026-11-14T19:53:20Z",
-        "video_seconds": 5.184
+        "started_at": "2026-12-12T23:58:24Z",
+        "finished_at": "2026-12-13T00:00:29Z",
+        "video_seconds": 5.167
       }
     },
     {
@@ -2437,8 +2437,8 @@
       ],
       "billing": {
         "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T19:56:44Z",
-        "finished_at": "2026-11-14T19:58:18Z",
+        "started_at": "2026-12-12T23:58:24Z",
+        "finished_at": "2026-12-12T23:59:58Z",
         "video_seconds": 5.042
       }
     }

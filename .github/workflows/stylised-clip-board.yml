@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "23 8 * * 2"
   workflow_dispatch:
+    inputs:
+      full_board:
+        description: "Score every unscored candidate and renew all due passers (uncapped spend)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,22 +38,25 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - name: Score new candidates
+        if: github.event_name == 'schedule' || inputs.full_board
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         working-directory: boards/stylised-clip
         # A scheduled run scores only models the arena ranks above the best passer (nothing
         # else can become the pick), at most 2, and never restarts the board: a quiet week is
-        # $0. A manual run scores every unscored discovered model.
+        # $0. Only full_board scores every unscored discovered model.
         run: python3 harness.py run --results results.json --workers 2 --concurrency 8 ${{ github.event_name == 'schedule' && '--above-best --max-models 2 --keep-board' || '' }}
       - name: Re-measure prices
+        id: prices
+        continue-on-error: true
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         working-directory: boards/stylised-clip
-        # One clip per passer whose fal bill is missing or over 28 days old (best first); the
-        # scheduled run re-measures one (~$1), a manual run every one that is due.
-        run: python3 harness.py reprice --results results.json --max-models ${{ github.event_name == 'schedule' && '1' || '0' }}
+        # A manual run defaults to one due leader. Weekly runs can use the same
+        # single clip for another expired passer when the leader is fresh.
+        run: python3 harness.py reprice --results results.json ${{ inputs.full_board && '--max-models 0' || github.event_name == 'schedule' && '--max-models 1' || '--leader-only' }}
       - name: Test the board
         run: python3 -m unittest tests.test_stylised_clip_board
       - name: Commit the board
@@ -63,3 +71,6 @@ jobs:
           git commit -m "chore(boards): refresh the stylised-clip board"
           git pull --rebase origin main
           git push
+      - name: Report failed price renewal after preserving completed measurements
+        if: steps.prices.outcome == 'failure'
+        run: exit 1

@@ -73,7 +73,8 @@ MIN_SECONDS = 4.5
 MAX_ERRORS = 1
 MAX_ATTEMPTS = 3  # an excluded row is retried this many runs in all, then left for a person
 PASS_BAR = 0.875  # 7 of 8: the pass rate a consumer picking one clip model requires (7 of 8)
-REPRICE_DAYS = 28  # a passer's measured price is re-measured after this many days
+PRICE_LIFETIME = timedelta(days=28)
+RENEWAL_LEAD = timedelta(days=8)  # weekly check plus a day for downstream readers
 CLIP_TIMEOUT_SECONDS = 900
 REQUEST_TIMEOUT_SECONDS = 180
 RETRIES = 4
@@ -689,15 +690,21 @@ def pick(results: dict, candidates: list[dict], wanted: set[str], *, rescore: bo
     ]
 
 
-def due_for_price(results: dict, candidates: list[dict], key_id: str, *, now: datetime) -> list[dict]:
-    """Passers, best first, whose price is missing, from another key, or over ``REPRICE_DAYS`` old."""
-    def stale(row: dict) -> bool:
+def due_for_price(results: dict, candidates: list[dict], key_id: str, *, now: datetime, leader_only: bool = False) -> list[dict]:
+    """Renew the best passer before the next weekly check. Others wait for expiry."""
+    ranked = passers(results, candidates)
+    due = []
+    for index, row in enumerate(ranked[:1] if leader_only else ranked):
         bill = row.get("billing")
-        if not bill or bill["key_id"] != key_id:
-            return True
-        age = now - datetime.strptime(bill["finished_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
-        return age > timedelta(days=REPRICE_DAYS)
-    return [row for row in passers(results, candidates) if stale(row)]
+        if bill and bill["key_id"] == key_id:
+            finished = datetime.strptime(bill["finished_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+            deadline = finished + PRICE_LIFETIME
+            if index == 0:
+                deadline -= RENEWAL_LEAD
+            if now < deadline:
+                continue
+        due.append(row)
+    return due
 
 
 def reprice_row(row: dict, still_url: str, *, fal_key: str) -> dict:
@@ -770,6 +777,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("candidates")
     rep = sub.add_parser("reprice", help="re-measure passers' prices with one clip each")
     rep.add_argument("--results", type=Path, required=True)
+    rep.add_argument("--leader-only", action="store_true", help="only renew the best passer if due")
     rep.add_argument("--max-models", type=int, default=1, help="0 = every passer that is due")
     args = parser.parse_args(argv)
 
@@ -795,24 +803,26 @@ def main(argv: list[str] | None = None) -> int:
     results = load_results(args.results)
     found = candidates()
     if args.command == "reprice":
-        due = due_for_price(results, found, fal_key.split(":", 1)[0], now=datetime.now(UTC))
+        due = due_for_price(results, found, fal_key.split(":", 1)[0], now=datetime.now(UTC), leader_only=args.leader_only)
         due = due[: args.max_models] if args.max_models else due
         if not due:
             print("no prices due", file=sys.stderr)
             return 0
         first = items()["stills"][0]
         still_url = upload(fal_key, (HERE / first["file"]).read_bytes(), first["content_type"], Path(first["file"]).name)
+        failed = False
         for row in due:
             try:
                 merge(results, [reprice_row(row, still_url, fal_key=fal_key)])
             except Exception as exc:  # noqa: BLE001 - one model's failure never stops the run
+                failed = True
                 print(f"{row['endpoint']}: reprice failed ({type(exc).__name__}: {exc})", file=sys.stderr)
                 continue
             tmp = args.results.with_suffix(".json.tmp")
             tmp.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             tmp.replace(args.results)
             print(f"{row['endpoint']}: repriced", file=sys.stderr)
-        return 0
+        return int(failed)
     if args.keep_board and args.results.exists() and not results["models"] and json.loads(args.results.read_text(encoding="utf-8"))["models"]:
         print("error: the board's prompt, items or panel changed; rescoring every model is a manual run", file=sys.stderr)
         return 3

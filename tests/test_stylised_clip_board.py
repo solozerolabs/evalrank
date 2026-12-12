@@ -7,6 +7,7 @@ import importlib.util
 import json
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -193,6 +194,39 @@ class PriceTests(unittest.TestCase):
         self.assertEqual([], harness.due_for_price(self._results(fresh), self.CANDIDATES, "board", now=now))
         self.assertEqual(2, len(harness.due_for_price(self._results(fresh), self.CANDIDATES, "other", now=now)))
         self.assertEqual(2, len(harness.due_for_price(self._results({**fresh, "finished_at": "2026-11-01T00:00:00Z"}), self.CANDIDATES, "board", now=now)))
+
+
+    def test_only_the_leader_renews_before_the_next_weekly_run(self):
+        from datetime import UTC, datetime, timedelta
+        start = datetime(2026, 11, 14, 20, tzinfo=UTC)
+        results = self._results({"key_id": "board", "finished_at": "2026-11-14T20:00:00Z"})
+
+        def due(at, leader_only=False):
+            return [row["endpoint"] for row in harness.due_for_price(
+                results, self.CANDIDATES, "board", now=at, leader_only=leader_only
+            )]
+
+        self.assertEqual([], due(start + timedelta(days=20, seconds=-1)))
+        self.assertEqual(["pick"], due(start + timedelta(days=20)))
+        self.assertEqual(["pick"], due(datetime(2026, 12, 8, 8, tzinfo=UTC)))
+        expired = start + timedelta(days=28)
+        self.assertEqual(["pick", "low"], due(expired))
+        self.assertEqual(["pick"], due(expired, leader_only=True))
+        results["models"][0]["billing"] = {"key_id": "board", "finished_at": "2026-12-12T20:00:00Z"}
+        self.assertEqual([], due(expired, leader_only=True))
+        self.assertEqual(["low"], due(expired))
+
+    def test_failed_renewal_is_reported_without_retrying_or_charging_for_the_next_passer(self):
+        with (
+            patch.dict(harness.os.environ, FAL_API_KEY="test:key", OPENROUTER_API_KEY="test"),
+            patch.object(harness, "load_results", return_value=self._results()),
+            patch.object(harness, "candidates", return_value=self.CANDIDATES),
+            patch.object(harness, "upload", return_value=URL),
+            patch.object(harness, "reprice_row", side_effect=TimeoutError) as reprice,
+        ):
+            self.assertNotEqual(0, harness.main(["reprice", "--results", "unused.json", "--leader-only"]))
+            reprice.assert_called_once()
+            self.assertEqual("pick", reprice.call_args.args[0]["endpoint"])
 
 
 class PickTests(unittest.TestCase):

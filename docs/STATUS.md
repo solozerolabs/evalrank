@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-09
 
+Board update (2026-12-12): The stylised-clip board renews its leading passer before expiry within the weekly one-clip price budget.
+
 Portable contract status: the seven-path receipt-first launch contract, Python/TypeScript clients, CLI, MCP adapter, schemas, and stdlib reference server are implemented locally. A release candidate now pins and conforms to the contract; deployment remains separate private work and this repo does not claim a live service.
 
 ## Product Contract

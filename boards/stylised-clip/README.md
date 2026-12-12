@@ -88,7 +88,10 @@ changes.
 models the arena ranks above the best passer (nothing else can become the pick), at most 2,
 retries an excluded row up to 3 runs in all, refuses rather than rescoring every model when the
 prompt, items or judge panel changed, and re-measures one passer's price (best first, when its
-bill is missing or over 28 days old; about $1). A quiet week costs $0; a manual run has no cap.
+bill is missing or 28 days old; about $1). The best passer renews eight days early to cover
+the next weekly interval and one day for readers to pick up the result. A quiet week costs $0.
+Manual dispatch defaults to just the best passer if due. Select `full_board` for an uncapped
+run. Failed renewals fail the job after saving successful measurements.
 It needs the repository secrets `FAL_API_KEY` (the board's own key) and `OPENROUTER_API_KEY`;
 a scheduled run without them fails, so a stale board is never silent. A model costs its fal
 price for 40 s of video (about $2 to $10) plus a few cents of judging.

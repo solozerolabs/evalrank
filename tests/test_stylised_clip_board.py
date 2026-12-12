@@ -196,6 +196,15 @@ class PriceTests(unittest.TestCase):
         self.assertEqual(2, len(harness.due_for_price(self._results({**fresh, "finished_at": "2026-11-01T00:00:00Z"}), self.CANDIDATES, "board", now=now)))
 
 
+    def test_dispatch_uses_latest_results_and_defaults_to_a_single_leader(self):
+        workflow = (ROOT / ".github/workflows/stylised-clip-board.yml").read_text()
+        self.assertIn("if: github.ref == 'refs/heads/main'", workflow)
+        checkout = workflow.split("uses: actions/checkout@", 1)[1].split("- uses:", 1)[0]
+        self.assertIn("ref: refs/heads/main", checkout)
+        self.assertIn("default: false", workflow.split("full_board:", 1)[1].split("permissions:", 1)[0])
+        self.assertIn("if: github.event_name == 'schedule' || inputs.full_board", workflow)
+        self.assertIn("github.event_name == 'schedule' && '--max-models 1' || '--leader-only'", workflow)
+
     def test_only_the_leader_renews_before_the_next_weekly_run(self):
         from datetime import UTC, datetime, timedelta
         start = datetime(2026, 11, 14, 20, tzinfo=UTC)

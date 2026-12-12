@@ -24,7 +24,7 @@
       "items": 8
     }
   ],
-  "updated_at": "2026-11-14T20:05:04Z",
+  "updated_at": "2026-12-12T23:52:03Z",
   "models": [
     {
       "model": "HappyHorse 1.0",
@@ -1866,8 +1866,8 @@
       "attempts": 1,
       "billing": {
         "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T19:48:35Z",
-        "finished_at": "2026-11-14T19:50:40Z",
+        "started_at": "2026-12-12T23:50:48Z",
+        "finished_at": "2026-12-12T23:53:03Z",
         "video_seconds": 5.035
       }
     },

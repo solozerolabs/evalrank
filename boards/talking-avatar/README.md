@@ -101,13 +101,15 @@ or a prompt changes.
 
 ## Refresh
 
-`.github/workflows/talking-avatar-board.yml` runs weekly. With no arena to rank a new endpoint
-first, a scheduled run scores only endpoints fal added since the last run (and retries an
-excluded row), at most 2, refuses rather than rescoring every model when the prompt, items or
-panel changed, and re-measures one passer's price (best first, when its bill is missing or over
-28 days old; well under $1). A quiet week costs $0; a manual run has no cap. It needs the
-repository secrets `FAL_API_KEY` (the board's own key) and `OPENROUTER_API_KEY`; a scheduled
-run without them fails, so a stale board is never silent.
+`.github/workflows/talking-avatar-board.yml` runs weekly. It scores at most two new or
+retryable endpoints per item set. It then measures at most one due passing endpoint on each
+of the stylised and photoreal sets. Board leaders renew eight days before their 28-day
+billing windows expire. A quiet week costs $0.
+
+The manual workflow defaults to price renewal only. Use its optional `endpoint` input to
+prioritize a serving endpoint when it differs from the board leader. Only eligible, due
+endpoints can generate a paid probe. Select `full_board` to also score new candidates. The
+workflow needs `FAL_API_KEY` (the board's own key) and `OPENROUTER_API_KEY`.
 
 ```sh
 FAL_API_KEY=... OPENROUTER_API_KEY=... python3 harness.py run --results results.json

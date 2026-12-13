@@ -150,6 +150,19 @@ class RowTests(unittest.TestCase):
         due = harness.due_for_price(results, found, "fal_sk_board", now=datetime(2026, 11, 14, tzinfo=UTC))
         self.assertEqual(["a/x", "b/x", "c/x"], sorted(r["endpoint"] for r in due))
 
+    def test_serving_endpoint_renews_early_even_when_another_model_leads(self):
+        now = datetime(2026, 12, 12, tzinfo=UTC)
+        bill = {"key_id": "board", "finished_at": "2026-11-22T00:00:00Z"}
+        rows = [
+            {"endpoint": endpoint, "score": score, "pass_rate": pass_rate, "excluded": False, "billing": bill}
+            for endpoint, score, pass_rate in (("a/leader", 0.9, 1), ("b/serving", 0.8, 1), ("c/failed", 0.7, 0))
+        ]
+        found = [{"endpoint": row["endpoint"]} for row in rows]
+        results = {"models": rows}
+        self.assertEqual([rows[0]], harness.due_for_price(results, found, "board", now=now))
+        self.assertEqual([rows[1]], harness.due_for_price(results, found, "board", now=now, endpoint="b/serving"))
+        self.assertEqual([], harness.due_for_price(results, found, "board", now=now, endpoint="c/failed"))
+
     def test_a_changed_prompt_or_item_set_starts_a_new_board(self):
         fresh = harness.empty_results()
         self.assertEqual(fresh["prompt_sha256"], harness.PROMPT_SHA256)

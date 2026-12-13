@@ -690,9 +690,10 @@ def pick(results: dict, candidates: list[dict], wanted: set[str], *, rescore: bo
     ]
 
 
-def due_for_price(results: dict, candidates: list[dict], key_id: str, *, now: datetime, leader_only: bool = False) -> list[dict]:
-    """Renew the best passer before the next weekly check. Others wait for expiry."""
-    ranked = passers(results, candidates)
+def renewal_rows(ranked: list[dict], key_id: str, *, now: datetime, leader_only: bool = False, endpoint: str = "") -> list[dict]:
+    """Prioritize the named passing endpoint, or default to the board leader."""
+    if endpoint:
+        ranked = [row for row in ranked if row["endpoint"] == endpoint]
     due = []
     for index, row in enumerate(ranked[:1] if leader_only else ranked):
         bill = row.get("billing")
@@ -705,6 +706,10 @@ def due_for_price(results: dict, candidates: list[dict], key_id: str, *, now: da
                 continue
         due.append(row)
     return due
+
+
+def due_for_price(results: dict, candidates: list[dict], key_id: str, *, now: datetime, leader_only: bool = False, endpoint: str = "") -> list[dict]:
+    return renewal_rows(passers(results, candidates), key_id, now=now, leader_only=leader_only, endpoint=endpoint)
 
 
 def reprice_row(row: dict, still_url: str, *, fal_key: str) -> dict:
@@ -777,6 +782,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("candidates")
     rep = sub.add_parser("reprice", help="re-measure passers' prices with one clip each")
     rep.add_argument("--results", type=Path, required=True)
+    rep.add_argument("--endpoint", default="", help="renew only this passing endpoint when due")
     rep.add_argument("--leader-only", action="store_true", help="only renew the best passer if due")
     rep.add_argument("--max-models", type=int, default=1, help="0 = every passer that is due")
     args = parser.parse_args(argv)
@@ -803,7 +809,7 @@ def main(argv: list[str] | None = None) -> int:
     results = load_results(args.results)
     found = candidates()
     if args.command == "reprice":
-        due = due_for_price(results, found, fal_key.split(":", 1)[0], now=datetime.now(UTC), leader_only=args.leader_only)
+        due = due_for_price(results, found, fal_key.split(":", 1)[0], now=datetime.now(UTC), leader_only=args.leader_only, endpoint=args.endpoint)
         due = due[: args.max_models] if args.max_models else due
         if not due:
             print("no prices due", file=sys.stderr)

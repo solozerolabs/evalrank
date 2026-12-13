@@ -48,7 +48,7 @@ import threading
 import time
 import urllib.error
 import urllib.parse
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -89,7 +89,6 @@ MAX_WER = clip.MAX_WER
 MAX_ERRORS = 1
 MAX_ATTEMPTS = 3
 PASS_BAR = 0.875  # 7 of 8: one flaky refusal never evicts a working avatar model
-REPRICE_DAYS = 28
 FPS = 4  # frames per second the panel sees: enough to see a mouth open and close
 SHORTER_OK = 0.25  # seconds a clip may run shorter than the line (encoder padding)
 IMAGE_KEYS = ("image_url", "start_image_url")
@@ -480,16 +479,8 @@ def pick(results: dict, found: list[dict], wanted: set[str], *, rescore: bool) -
     ]
 
 
-def due_for_price(results: dict, found: list[dict], key_id: str, *, now: datetime) -> list[dict]:
-    """Passers, best first, whose price is missing, from another key, or over ``REPRICE_DAYS`` old."""
-    def stale(row: dict) -> bool:
-        bill = row.get("billing")
-        if not bill or bill["key_id"] != key_id:
-            return True
-        age = now - datetime.strptime(bill["finished_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
-        return age > timedelta(days=REPRICE_DAYS)
-    return [row for row in passers(results, found) if stale(row)]
-
+def due_for_price(results: dict, found: list[dict], key_id: str, *, now: datetime, endpoint: str = "") -> list[dict]:
+    return clip.renewal_rows(passers(results, found), key_id, now=now, endpoint=endpoint)
 
 def reprice_row(row: dict, urls: dict, *, fal_key: str) -> dict:
     """One clip (the first still and line) on the board key: a fresh ``billing`` window."""
@@ -610,6 +601,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
     cal.add_argument("--sample", type=Path, required=True)
     sub.add_parser("candidates")
     rep = sub.add_parser("reprice", help="re-measure passers' prices with one clip each")
+    rep.add_argument("--endpoint", default="", help="renew only this passing endpoint when due")
     rep.add_argument("--results", type=Path, required=True)
     rep.add_argument("--max-models", type=int, default=1, help="0 = every passer that is due")
     gpu = sub.add_parser("gpu-row", help="judge clips made on a rented GPU and record their measured price")
@@ -650,21 +642,23 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
         return 0
     found = candidates()
     if args.command == "reprice":
-        due = due_for_price(results, found, fal_key.split(":", 1)[0], now=datetime.now(UTC))
+        due = due_for_price(results, found, fal_key.split(":", 1)[0], now=datetime.now(UTC), endpoint=args.endpoint)
         due = due[: args.max_models] if args.max_models else due
         if not due:
             print("no prices due", file=sys.stderr)
             return 0
         urls = upload_items(fal_key)
+        failed = False
         for row in due:
             try:
                 results = _merge(results, [reprice_row(row, urls, fal_key=fal_key)])
             except Exception as exc:  # noqa: BLE001 - one model's failure never stops the run
+                failed = True
                 print(f"{row['endpoint']}: reprice failed ({type(exc).__name__}: {exc})", file=sys.stderr)
                 continue
             _save(results, args.results)
             print(f"{row['endpoint']}: repriced", file=sys.stderr)
-        return 0
+        return int(failed)
     if args.keep_board and args.results.exists() and not results["models"] and json.loads(args.results.read_text(encoding="utf-8"))["models"]:
         print("error: the board's prompt, items or panel changed; rescoring every model is a manual run", file=sys.stderr)
         return 3

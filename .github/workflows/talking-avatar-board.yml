@@ -4,6 +4,15 @@ on:
   schedule:
     - cron: "41 9 * * 2"
   workflow_dispatch:
+    inputs:
+      full_board:
+        description: "Score new candidates as well as renewing prices"
+        type: boolean
+        default: false
+      endpoint:
+        description: "Optional passing endpoint to renew"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -14,10 +23,13 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/heads/main
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: "3.12"
@@ -33,6 +45,7 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - name: Score new candidates
+        if: github.event_name == 'schedule' || inputs.full_board
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -42,6 +55,7 @@ jobs:
         # run scores every unscored discovered endpoint.
         run: python3 harness.py run --results results.json --workers 2 --concurrency 8 ${{ github.event_name == 'schedule' && '--max-models 2 --keep-board' || '' }}
       - name: Score new candidates on the photoreal set
+        if: github.event_name == 'schedule' || inputs.full_board
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -49,14 +63,24 @@ jobs:
         # The scheduled run scores at most 2 endpoints this set has not scored (4 clips each,
         # about $1-2 a model), so the photoreal set fills in over the weeks.
         run: python3 harness.py --items items-photoreal.json run --results results-photoreal.json --workers 2 --concurrency 4 ${{ github.event_name == 'schedule' && '--max-models 2 --keep-board' || '' }}
-      - name: Re-measure prices
+      - name: Re-measure stylised prices
+        id: stylised_prices
+        continue-on-error: true
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          RENEW_ENDPOINT: ${{ inputs.endpoint }}
         working-directory: boards/talking-avatar
-        # One clip per passer whose fal bill is missing or over 28 days old (best first); the
-        # scheduled run re-measures one (~$1), a manual run every one that is due.
-        run: python3 harness.py reprice --results results.json --max-models ${{ github.event_name == 'schedule' && '1' || '0' }}
+        run: python3 harness.py reprice --results results.json --endpoint "$RENEW_ENDPOINT"
+      - name: Re-measure photoreal prices
+        id: photoreal_prices
+        continue-on-error: true
+        env:
+          FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          RENEW_ENDPOINT: ${{ inputs.endpoint }}
+        working-directory: boards/talking-avatar
+        run: python3 harness.py --items items-photoreal.json reprice --results results-photoreal.json --endpoint "$RENEW_ENDPOINT"
       - name: Test the board
         run: python3 -m unittest tests.test_talking_avatar_board
       - name: Commit the board
@@ -71,3 +95,6 @@ jobs:
           git commit -m "chore(boards): refresh the talking-avatar board"
           git pull --rebase origin main
           git push
+      - name: Report failed price renewal after preserving completed measurements
+        if: steps.stylised_prices.outcome == 'failure' || steps.photoreal_prices.outcome == 'failure'
+        run: exit 1

@@ -5,6 +5,10 @@ on:
     - cron: "23 8 * * 2"
   workflow_dispatch:
     inputs:
+      endpoint:
+        description: "Optional passing endpoint to renew"
+        type: string
+        default: ""
       full_board:
         description: "Score every unscored candidate and renew all due passers (uncapped spend)"
         type: boolean
@@ -57,10 +61,11 @@ jobs:
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          RENEW_ENDPOINT: ${{ inputs.endpoint }}
         working-directory: boards/stylised-clip
         # A manual run defaults to one due leader. Weekly runs can use the same
         # single clip for another expired passer when the leader is fresh.
-        run: python3 harness.py reprice --results results.json ${{ inputs.full_board && '--max-models 0' || github.event_name == 'schedule' && '--max-models 1' || '--leader-only' }}
+        run: python3 harness.py reprice --results results.json --endpoint "$RENEW_ENDPOINT" ${{ inputs.full_board && '--max-models 0' || github.event_name == 'schedule' && '--max-models 1' || '--leader-only' }}
       - name: Test the board
         run: python3 -m unittest tests.test_stylised_clip_board
       - name: Commit the board

@@ -139,8 +139,8 @@ class RowTests(unittest.TestCase):
     def test_a_weekly_run_scores_only_new_and_retryable_endpoints(self):
         results = {"models": [{"endpoint": "a/x", "excluded": False}, {"endpoint": "b/x", "excluded": True, "attempts": 1}, {"endpoint": "c/x", "excluded": True, "attempts": 3}]}
         found = [{"endpoint": e} for e in ("a/x", "b/x", "c/x", "d/x")]
-        self.assertEqual(["b/x", "d/x"], [c["endpoint"] for c in harness.pick(results, found, set(), rescore=False)])
-        self.assertEqual(["a/x"], [c["endpoint"] for c in harness.pick(results, found, {"a/x"}, rescore=False)])
+        self.assertEqual(["b/x", "d/x"], [c["endpoint"] for c in harness.clip.pick(results, found, set(), rescore=False)])
+        self.assertEqual(["a/x"], [c["endpoint"] for c in harness.clip.pick(results, found, {"a/x"}, rescore=False)])
 
     def test_prices_are_due_when_missing_from_another_key_or_old(self):
         bill = lambda key, at: {"key_id": key, "started_at": at, "finished_at": at, "video_seconds": 40}  # noqa: E731

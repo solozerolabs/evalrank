@@ -679,27 +679,23 @@ def passers(results: dict, candidates: list[dict]) -> list[dict]:
     return sorted(rows, key=lambda r: rank[r["endpoint"]])
 
 
-def pick(results: dict, candidates: list[dict], wanted: set[str], *, rescore: bool, above_best: bool = False) -> list[dict]:
-    """Candidates to score: unscored ones, plus excluded ones under ``MAX_ATTEMPTS``.
-
-    ``above_best`` keeps only models the arena ranks above the best passer: nothing else can
-    become the pick, so a scheduled run spends only when something could change it.
-    Naming endpoints or ``--rescore`` overrides these rules; that is a person deciding to spend.
-    """
-    todo = [c for c in candidates if (c["endpoint"] in wanted if wanted else True)]
-    if rescore or wanted:
-        return todo
-    if above_best:
-        best = next(iter(passers(results, candidates)), None)
-        rank = {c["endpoint"]: c["arena_rank"] for c in candidates}
-        if best is not None:
-            todo = [c for c in todo if c["arena_rank"] < rank[best["endpoint"]]]
+def pick(results: dict, candidates: list[dict], wanted: set[str], *, rescore: bool, max_models: int = 0) -> list[dict]:
+    """Visit candidates in discovery order. Only task measurements can rule out a challenger."""
     rows = {row["endpoint"]: row for row in results["models"]}
-    return [
-        c for c in todo
-        if c["endpoint"] not in rows
-        or (rows[c["endpoint"]]["excluded"] and rows[c["endpoint"]].get("attempts", 1) < MAX_ATTEMPTS)
-    ]
+    todo = []
+    for candidate in candidates:
+        endpoint = candidate["endpoint"]
+        if wanted and endpoint not in wanted:
+            continue
+        row = rows.get(endpoint)
+        if row and not (wanted or rescore) and (
+            not row["excluded"] or row.get("attempts", 1) >= MAX_ATTEMPTS
+        ):
+            continue
+        todo.append(candidate)
+        if len(todo) == max_models:
+            break
+    return todo
 
 
 def renewal_rows(ranked: list[dict], key_id: str, *, now: datetime, leader_only: bool = False, endpoint: str = "") -> list[dict]:
@@ -785,7 +781,6 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--models", default="", help="comma-separated fal endpoints; default: every unscored candidate")
     run.add_argument("--rescore", action="store_true")
     run.add_argument("--max-models", type=int, default=0, help="score at most this many models (the weekly cost cap)")
-    run.add_argument("--above-best", action="store_true", help="only models the arena ranks above the best passer")
     run.add_argument("--keep-board", action="store_true", help="refuse instead of starting a new board when the prompt, items or panel changed")
     run.add_argument("--concurrency", type=int, default=8, help="clips in flight per model")
     run.add_argument("--workers", type=int, default=2, help="models scored in parallel")
@@ -845,9 +840,7 @@ def main(argv: list[str] | None = None) -> int:
         print("error: the board's prompt, items or panel changed; rescoring every model is a manual run", file=sys.stderr)
         return 3
     wanted = {name for name in args.models.split(",") if name}
-    todo = pick(results, found, wanted, rescore=args.rescore, above_best=args.above_best)
-    if args.max_models:
-        todo = todo[: args.max_models]
+    todo = pick(results, found, wanted, rescore=args.rescore, max_models=args.max_models)
     if not todo:
         print("no candidates to score", file=sys.stderr)
         return 0

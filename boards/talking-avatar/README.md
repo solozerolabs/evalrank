@@ -112,6 +112,12 @@ retryable endpoints per item set. It then measures at most one due passing endpo
 of the stylised and photoreal sets. Board leaders renew eight days before their 28-day
 billing windows expire. A quiet week costs $0.
 
+Scoring exceptions and excluded rows share the three-attempt limit per endpoint and item set.
+The board records exceptions in `failed_attempts` without replacing a measurement or refreshing
+its date. The workflow saves completed scores and attempt counts before reporting failure.
+Use `run --models <endpoint>` with the appropriate results file to retry an exhausted endpoint.
+
+
 The manual workflow defaults to price renewal only. Use its optional `endpoint` input to
 prioritize a serving endpoint when it differs from the board leader. Only eligible, due
 endpoints can generate a paid probe. Select `full_board` to also score new candidates. The

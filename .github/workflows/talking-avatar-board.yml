@@ -46,6 +46,8 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - name: Score new candidates
+        id: score
+        continue-on-error: true
         if: github.event_name == 'schedule' || inputs.full_board
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
@@ -56,6 +58,8 @@ jobs:
         # run scores every unscored discovered endpoint.
         run: python3 harness.py run --results results.json --workers 2 --concurrency 8 ${{ github.event_name == 'schedule' && '--max-models 2 --keep-board' || '' }}
       - name: Score new candidates on the photoreal set
+        id: photoreal_score
+        continue-on-error: true
         if: github.event_name == 'schedule' || inputs.full_board
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
@@ -96,6 +100,6 @@ jobs:
           git commit -m "chore(boards): refresh the talking-avatar board"
           git pull --rebase origin main
           git push
-      - name: Report failed price renewal after preserving completed measurements
-        if: steps.stylised_prices.outcome == 'failure' || steps.photoreal_prices.outcome == 'failure'
+      - name: Report failed refresh after saving attempts and measurements
+        if: steps.score.outcome == 'failure' || steps.photoreal_score.outcome == 'failure' || steps.stylised_prices.outcome == 'failure' || steps.photoreal_prices.outcome == 'failure'
         run: exit 1

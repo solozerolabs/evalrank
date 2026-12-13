@@ -96,6 +96,12 @@ retries an excluded row up to 3 runs in all, refuses rather than rescoring every
 prompt, items or judge panel changed, and re-measures one passer's price (best first, when its
 bill is missing or 28 days old; about $1). The best passer renews eight days early to cover
 the next weekly interval and one day for readers to pick up the result. A quiet week costs $0.
+
+Scoring exceptions and excluded rows share the three-attempt limit per endpoint and item set.
+The board records exceptions in `failed_attempts` without replacing a measurement or refreshing
+its date. The workflow saves completed scores and attempt counts before reporting failure.
+Use `run --models <endpoint>` with the appropriate results file to retry an exhausted endpoint.
+
 Manual dispatch defaults to just the best passer if due. Select `full_board` for an uncapped
 run. Use the manual workflow's `endpoint` input to renew an eligible serving endpoint when it
 differs from the board leader. Failed renewals fail the job after saving successful measurements.

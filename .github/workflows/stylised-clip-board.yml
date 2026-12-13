@@ -52,10 +52,8 @@ jobs:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         working-directory: boards/stylised-clip
-        # A scheduled run scores only models the arena ranks above the best passer (nothing
-        # else can become the pick), at most 2, and never restarts the board: a quiet week is
-        # $0. Only full_board scores every unscored discovered model.
-        run: python3 harness.py run --results results.json --workers 2 --concurrency 8 ${{ github.event_name == 'schedule' && '--above-best --max-models 2 --keep-board' || '' }}
+        # Arena orders discovery. Cap weekly scoring even when many new models appear.
+        run: python3 harness.py run --results results.json --workers 2 --concurrency 8 ${{ github.event_name == 'schedule' && '--max-models 2 --keep-board' || '' }}
       - name: Re-measure prices
         id: prices
         continue-on-error: true

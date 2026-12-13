@@ -90,8 +90,8 @@ reads the half-open window through the next minute after completion. Use a dedic
 for a concurrent manual run to keep its bill separate.
 
 
-`.github/workflows/stylised-clip-board.yml` runs weekly. A scheduled run scores only discovered
-models the arena ranks above the best passer (nothing else can become the pick), at most 2,
+`.github/workflows/stylised-clip-board.yml` runs weekly. A scheduled run scores up to two eligible
+models in Arena order, including newcomers ranked below an existing passer. It
 retries an excluded row up to 3 runs in all, refuses rather than rescoring every model when the
 prompt, items or judge panel changed, and re-measures one passer's price (best first, when its
 bill is missing or 28 days old; about $1). The best passer renews eight days early to cover

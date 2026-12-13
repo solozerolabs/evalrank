@@ -87,7 +87,6 @@ JUDGE_EFFORT = clip.JUDGE_EFFORT
 TRANSCRIBER = clip.TRANSCRIBER
 MAX_WER = clip.MAX_WER
 MAX_ERRORS = 1
-MAX_ATTEMPTS = 3
 PASS_BAR = 0.875  # 7 of 8: one flaky refusal never evicts a working avatar model
 FPS = 4  # frames per second the panel sees: enough to see a mouth open and close
 SHORTER_OK = 0.25  # seconds a clip may run shorter than the line (encoder padding)
@@ -463,22 +462,6 @@ def passers(results: dict, found: list[dict]) -> list[dict]:
     return sorted(rows, key=lambda r: (-r["score"], r["endpoint"]))
 
 
-def pick(results: dict, found: list[dict], wanted: set[str], *, rescore: bool) -> list[dict]:
-    """Candidates to score: unscored ones, plus excluded ones under ``MAX_ATTEMPTS``.
-
-    With no arena to rank them first, a new endpoint can only be judged by scoring it, so a
-    weekly run scores only endpoints it has never scored (capped by ``--max-models``).
-    """
-    todo = [c for c in found if (c["endpoint"] in wanted if wanted else True)]
-    if rescore or wanted:
-        return todo
-    rows = {row["endpoint"]: row for row in results["models"]}
-    return [
-        c for c in todo
-        if c["endpoint"] not in rows or (rows[c["endpoint"]]["excluded"] and rows[c["endpoint"]].get("attempts", 1) < MAX_ATTEMPTS)
-    ]
-
-
 def due_for_price(results: dict, found: list[dict], key_id: str, *, now: datetime, endpoint: str = "") -> list[dict]:
     return clip.renewal_rows(passers(results, found), key_id, now=now, endpoint=endpoint)
 
@@ -494,11 +477,6 @@ def reprice_row(row: dict, urls: dict, *, fal_key: str) -> dict:
         path.write_bytes(clip._retry(lambda: clip._fetch(url)))
         seconds = clip.probe(path)["seconds"] or line["seconds"]
     return {**row, "billing": clip.billing(fal_key, started, [{"delivered": True, "video_seconds": seconds}])}
-
-
-def attempts(results: dict, row: dict) -> int:
-    prior = next((r for r in results["models"] if r["endpoint"] == row["endpoint"]), None)
-    return prior.get("attempts", 1) + 1 if prior and prior["excluded"] else 1
 
 
 def _save(results: dict, path: Path) -> None:
@@ -662,8 +640,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
     if args.keep_board and args.results.exists() and not results["models"] and json.loads(args.results.read_text(encoding="utf-8"))["models"]:
         print("error: the board's prompt, items or panel changed; rescoring every model is a manual run", file=sys.stderr)
         return 3
-    todo = pick(results, found, {name for name in args.models.split(",") if name}, rescore=args.rescore)
-    todo = todo[: args.max_models] if args.max_models else todo
+    todo = clip.pick(results, found, {name for name in args.models.split(",") if name}, rescore=args.rescore, max_models=args.max_models)
     if not todo:
         print("no candidates to score", file=sys.stderr)
         return 0
@@ -680,7 +657,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
             print(f"{candidate['endpoint']}: failed ({type(exc).__name__}: {exc}); not recorded", file=sys.stderr)
             return
         with lock:
-            row["attempts"] = attempts(results, row)
+            row["attempts"] = clip.attempts(results, row)
             results = _merge(results, [row])
             _save(results, args.results)
             print(

@@ -174,9 +174,16 @@ class PriceTests(unittest.TestCase):
         row = lambda e, score: {"endpoint": e, "excluded": False, "score": score, "billing": billing}
         return {"models": [row("pick", 0.875), row("low", 1.0), row("fail", 0.5)]}
 
-    def test_a_scheduled_run_scores_only_models_above_the_best_passer(self):
-        todo = harness.pick(self._results(), self.CANDIDATES, set(), rescore=False, above_best=True)
-        self.assertEqual(["top"], [c["endpoint"] for c in todo])
+    def test_discovery_visits_lower_ranked_challengers_within_the_weekly_cap(self):
+        results = self._results()
+        results["models"] = results["models"][:1]
+        def next_batch():
+            return harness.pick(results, self.CANDIDATES, set(), rescore=False, max_models=2)
+
+        batch = next_batch()
+        self.assertEqual(["top", "low"], [c["endpoint"] for c in batch])
+        results["models"].extend(dict(c, excluded=False, score=1.0) for c in batch)
+        self.assertEqual(["fail"], [c["endpoint"] for c in next_batch()])
 
     def test_billing_is_the_board_key_window_over_delivered_seconds(self):
         bill = harness.billing("fal_sk_board:secret", "2026-11-14T19:00:00Z", [

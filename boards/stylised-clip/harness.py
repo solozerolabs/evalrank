@@ -47,11 +47,11 @@ import statistics
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -71,7 +71,7 @@ MIN_JUDGES = 2
 MAX_WER = 0.2
 MIN_SECONDS = 4.5
 MAX_ERRORS = 1
-MAX_ATTEMPTS = 3  # an excluded row is retried this many runs in all, then left for a person
+MAX_ATTEMPTS = 3  # exclusions and scoring exceptions share this limit
 PASS_BAR = 0.875  # 7 of 8: the pass rate a consumer picking one clip model requires (7 of 8)
 PRICE_LIFETIME = timedelta(days=28)
 RENEWAL_LEAD = timedelta(days=8)  # weekly check plus a day for downstream readers
@@ -688,8 +688,8 @@ def pick(results: dict, candidates: list[dict], wanted: set[str], *, rescore: bo
         if wanted and endpoint not in wanted:
             continue
         row = rows.get(endpoint)
-        if row and not (wanted or rescore) and (
-            not row["excluded"] or row.get("attempts", 1) >= MAX_ATTEMPTS
+        if not (wanted or rescore) and (
+            (row and not row["excluded"]) or attempts(results, row or candidate) > MAX_ATTEMPTS
         ):
             continue
         todo.append(candidate)
@@ -734,8 +734,9 @@ def reprice_row(row: dict, still_url: str, *, fal_key: str) -> dict:
 
 
 def attempts(results: dict, row: dict) -> int:
-    prior = next((r for r in results["models"] if r["endpoint"] == row["endpoint"]), None)
-    return prior.get("attempts", 1) + 1 if prior and prior["excluded"] else 1
+    """Next attempt number for an existing row or a candidate without a measurement."""
+    excluded = row.get("attempts", 1) if row.get("excluded") else 0
+    return excluded + results.get("failed_attempts", {}).get(row["endpoint"], 0) + 1
 
 
 def merge(results: dict, rows: list[dict]) -> dict:
@@ -744,6 +745,37 @@ def merge(results: dict, rows: list[dict]) -> dict:
     results["models"] = [by_endpoint[key] for key in sorted(by_endpoint)]
     results["updated_at"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     return results
+
+
+def save(results: dict, path: Path) -> None:
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def score_candidates(results: dict, todo: list[dict], path: Path, workers: int, score: Callable[[dict], dict]) -> int:
+    """Score in parallel, checkpoint each outcome serially. Only measurements update board freshness."""
+    failed = False
+    prior = {row["endpoint"]: row for row in results["models"]}
+    with concurrent.futures.ThreadPoolExecutor(max(1, workers)) as pool:
+        jobs = {pool.submit(score, candidate): candidate for candidate in todo}
+        for job in concurrent.futures.as_completed(jobs):
+            candidate = jobs[job]
+            endpoint = candidate["endpoint"]
+            try:
+                row = job.result()
+            except Exception as exc:  # noqa: BLE001 - finish other models before failing the run
+                failed = True
+                failures = results.setdefault("failed_attempts", {})
+                failures[endpoint] = failures.get(endpoint, 0) + 1
+                print(f"{endpoint}: scoring failed ({type(exc).__name__}: {exc})", file=sys.stderr)
+            else:
+                row["attempts"] = attempts(results, prior.get(endpoint, candidate))
+                results.get("failed_attempts", {}).pop(endpoint, None)
+                merge(results, [row])
+                print(f"{endpoint}: score={row['score']} excluded={row['excluded']}", file=sys.stderr)
+            save(results, path)
+    return int(failed)
 
 
 def calibrate(sample: list[dict], *, fal_key: str, api_key: str) -> dict:
@@ -831,9 +863,7 @@ def main(argv: list[str] | None = None) -> int:
                 failed = True
                 print(f"{row['endpoint']}: reprice failed ({type(exc).__name__}: {exc})", file=sys.stderr)
                 continue
-            tmp = args.results.with_suffix(".json.tmp")
-            tmp.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            tmp.replace(args.results)
+            save(results, args.results)
             print(f"{row['endpoint']}: repriced", file=sys.stderr)
         return int(failed)
     if args.keep_board and args.results.exists() and not results["models"] and json.loads(args.results.read_text(encoding="utf-8"))["models"]:
@@ -848,30 +878,11 @@ def main(argv: list[str] | None = None) -> int:
         s["id"]: upload(fal_key, (HERE / s["file"]).read_bytes(), s["content_type"], Path(s["file"]).name)
         for s in items()["stills"]
     }
-    lock = threading.Lock()
 
-    def _one(candidate: dict) -> None:
-        try:
-            row = score_model(candidate, still_urls, fal_key=fal_key, api_key=api_key, concurrency=args.concurrency)
-        except Exception as exc:  # noqa: BLE001 - one model's failure never stops the run
-            print(f"{candidate['endpoint']}: failed ({type(exc).__name__}: {exc}); not recorded", file=sys.stderr)
-            return
-        with lock:
-            row["attempts"] = attempts(results, row)
-            merge(results, [row])
-            tmp = args.results.with_suffix(".json.tmp")
-            tmp.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            tmp.replace(args.results)
-            print(
-                f"{row['endpoint']}: score={row['score']} passed={row['passed']}/{row['clips']}"
-                f" errors={row['errors']} checks={row['check_passes']} refusals={row['refusals']}",
-                file=sys.stderr,
-            )
+    def score(candidate: dict) -> dict:
+        return score_model(candidate, still_urls, fal_key=fal_key, api_key=api_key, concurrency=args.concurrency)
 
-    with concurrent.futures.ThreadPoolExecutor(max(1, args.workers)) as workers:
-        list(workers.map(_one, todo))
-    print(f"{len(results['models'])} models on the board", file=sys.stderr)
-    return 0
+    return score_candidates(results, todo, args.results, args.workers, score)
 
 
 if __name__ == "__main__":

@@ -44,7 +44,6 @@ import statistics
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 import urllib.error
 import urllib.parse
@@ -479,12 +478,6 @@ def reprice_row(row: dict, urls: dict, *, fal_key: str) -> dict:
     return {**row, "billing": clip.billing(fal_key, started, [{"delivered": True, "video_seconds": seconds}])}
 
 
-def _save(results: dict, path: Path) -> None:
-    tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    tmp.replace(path)
-
-
 def calibrate(sample: list[dict], *, fal_key: str, api_key: str) -> dict:
     """Run the post-generation checks on labelled local clips; agreement per check.
 
@@ -615,7 +608,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
         return 2
     if args.command == "gpu-row":
         row = gpu_row({"endpoint": args.endpoint, "name": args.name}, args.clips, json.loads(args.gpu), fal_key=fal_key, api_key=api_key)
-        _save(_merge(results, [row]), args.results)
+        clip.save(clip.merge(results, [row]), args.results)
         print(f"{row['endpoint']}: score={row['score']} pass_rate={row['pass_rate']} gpu={row['gpu']}", file=sys.stderr)
         return 0
     found = candidates()
@@ -629,12 +622,12 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
         failed = False
         for row in due:
             try:
-                results = _merge(results, [reprice_row(row, urls, fal_key=fal_key)])
+                results = clip.merge(results, [reprice_row(row, urls, fal_key=fal_key)])
             except Exception as exc:  # noqa: BLE001 - one model's failure never stops the run
                 failed = True
                 print(f"{row['endpoint']}: reprice failed ({type(exc).__name__}: {exc})", file=sys.stderr)
                 continue
-            _save(results, args.results)
+            clip.save(results, args.results)
             print(f"{row['endpoint']}: repriced", file=sys.stderr)
         return int(failed)
     if args.keep_board and args.results.exists() and not results["models"] and json.loads(args.results.read_text(encoding="utf-8"))["models"]:
@@ -647,33 +640,11 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
     if args.keep_clips is not None:
         args.keep_clips.mkdir(parents=True, exist_ok=True)
     urls = upload_items(fal_key)
-    lock = threading.Lock()
 
-    def _one(candidate: dict) -> None:
-        nonlocal results
-        try:
-            row = score_model(candidate, urls, fal_key=fal_key, api_key=api_key, concurrency=args.concurrency, keep=args.keep_clips)
-        except Exception as exc:  # noqa: BLE001 - one model's failure never stops the run
-            print(f"{candidate['endpoint']}: failed ({type(exc).__name__}: {exc}); not recorded", file=sys.stderr)
-            return
-        with lock:
-            row["attempts"] = clip.attempts(results, row)
-            results = _merge(results, [row])
-            _save(results, args.results)
-            print(
-                f"{row['endpoint']}: score={row['score']} pass_rate={row['pass_rate']} errors={row['errors']}"
-                f" checks={row['check_passes']} refusals={row['refusals']}",
-                file=sys.stderr,
-            )
+    def score(candidate: dict) -> dict:
+        return score_model(candidate, urls, fal_key=fal_key, api_key=api_key, concurrency=args.concurrency, keep=args.keep_clips)
 
-    with concurrent.futures.ThreadPoolExecutor(max(1, args.workers)) as workers:
-        list(workers.map(_one, todo))
-    print(f"{len(results['models'])} models on the board", file=sys.stderr)
-    return 0
-
-
-def _merge(results: dict, rows: list[dict]) -> dict:
-    return clip.merge(results, rows)
+    return clip.score_candidates(results, todo, args.results, args.workers, score)
 
 
 if __name__ == "__main__":

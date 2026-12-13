@@ -6,6 +6,8 @@ import hashlib
 import importlib.util
 import json
 import sys
+import tempfile
+from unittest.mock import patch
 import unittest
 from datetime import UTC, datetime
 from pathlib import Path
@@ -21,6 +23,31 @@ IMG, AUD = "https://fal.media/still.png", "https://fal.media/line.mp3"
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_failed_rescore_keeps_prior_measurement_and_saves_success_on_both_sets(self):
+        def score(candidate, *args, **kwargs):
+            if candidate["endpoint"] == "old":
+                raise TimeoutError()
+            return {"endpoint": "new", "excluded": False, "score": 1}
+
+        for items in ("items.json", "items-photoreal.json"):
+            with (
+                self.subTest(items=items),
+                tempfile.TemporaryDirectory() as directory,
+                patch.object(harness, "ITEMS", BOARD / items),
+                patch.dict(harness.os.environ, FAL_API_KEY="test:key", OPENROUTER_API_KEY="test"),
+                patch.object(harness, "candidates", return_value=[{"endpoint": "old"}, {"endpoint": "new"}]),
+                patch.object(harness, "upload_items", return_value={}),
+                patch.object(harness, "score_model", side_effect=score),
+            ):
+                path = Path(directory) / "results.json"
+                prior = {"endpoint": "old", "excluded": False, "score": 0.8}
+                original = {**harness.empty_results(), "models": [prior]}
+                path.write_text(json.dumps(original))
+                self.assertEqual(1, harness.main(["run", "--results", str(path), "--rescore"]))
+                rows = {r["endpoint"]: r for r in harness.load_results(path)["models"]}
+                self.assertEqual(prior, rows["old"])
+                self.assertEqual(1, rows["new"]["score"])
+
     def test_a_still_and_one_audio_file_make_a_candidate(self):
         self.assertTrue(harness.takes_still_and_audio({"image_url": {"type": "string"}, "audio_url": {}}))
         self.assertTrue(harness.takes_still_and_audio({"image_url": {}, "target_audio_url": {"type": "string"}}))

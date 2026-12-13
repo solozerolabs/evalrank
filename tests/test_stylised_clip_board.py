@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 from pathlib import Path
@@ -275,9 +276,39 @@ class PickTests(unittest.TestCase):
         self.assertEqual(["stuck"], [c["endpoint"] for c in harness.pick(self.RESULTS, self.CANDIDATES, {"stuck"}, rescore=False)])
         self.assertEqual(4, len(self._pick(rescore=True)))
 
+    def test_two_crashing_candidates_release_both_weekly_slots_after_three_runs(self):
+        found = [{"endpoint": e} for e in ("a", "b", "c")]
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.dict(harness.os.environ, FAL_API_KEY="test:key", OPENROUTER_API_KEY="test"),
+            patch.object(harness, "candidates", return_value=found),
+            patch.object(harness, "upload", return_value=URL),
+            patch.object(harness, "score_model", side_effect=TimeoutError) as score,
+        ):
+            path = Path(directory) / "results.json"
+            args = ["run", "--results", str(path), "--keep-board", "--max-models", "2"]
+            for _ in range(3):
+                self.assertEqual(1, harness.main(args))
+            self.assertEqual(6, score.call_count)
+            failed = harness.load_results(path)
+            self.assertEqual([], failed["models"])
+            self.assertIsNone(failed["updated_at"])
+            score.reset_mock()
+            score.side_effect = None
+            score.return_value = {"endpoint": "c", "excluded": False, "score": 1}
+            self.assertEqual(0, harness.main(args))
+            self.assertEqual(["c"], [call.args[0]["endpoint"] for call in score.call_args_list])
+            self.assertEqual(0, harness.main(args))
+            score.assert_called_once()
+
+    def test_exclusions_and_exceptions_share_one_budget(self):
+        results = {**self.RESULTS, "failed_attempts": {"flaky": 1}}
+        todo = harness.pick(results, self.CANDIDATES, set(), rescore=False)
+        self.assertEqual(["new"], [row["endpoint"] for row in todo])
+
     def test_attempts_count_only_consecutive_exclusions(self):
-        self.assertEqual(3, harness.attempts(self.RESULTS, {"endpoint": "flaky"}))
-        self.assertEqual(1, harness.attempts(self.RESULTS, {"endpoint": "good"}))
+        self.assertEqual(3, harness.attempts(self.RESULTS, self.RESULTS["models"][1]))
+        self.assertEqual(1, harness.attempts(self.RESULTS, self.RESULTS["models"][0]))
         self.assertEqual(1, harness.attempts(self.RESULTS, {"endpoint": "new"}))
 
 

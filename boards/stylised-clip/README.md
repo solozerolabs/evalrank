@@ -84,6 +84,12 @@ changes.
 
 ## Refresh
 
+The clip and avatar workflows share a queue because they can use the same billing key and
+endpoint. Each paid scoring or repricing batch starts at the next UTC minute. The usage API
+reads the half-open window through the next minute after completion. Use a dedicated key
+for a concurrent manual run to keep its bill separate.
+
+
 `.github/workflows/stylised-clip-board.yml` runs weekly. A scheduled run scores only discovered
 models the arena ranks above the best passer (nothing else can become the pick), at most 2,
 retries an excluded row up to 3 runs in all, refuses rather than rescoring every model when the

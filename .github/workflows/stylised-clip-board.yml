@@ -18,8 +18,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: stylised-clip-board
-  cancel-in-progress: false
+  # Both boards can probe the same endpoint on the same billing key.
+  group: video-board-billing
+  queue: max
 
 jobs:
   refresh:

@@ -598,7 +598,7 @@ def score_model(candidate: dict, still_urls: dict[str, str], *, fal_key: str, ap
     spec = items()
     props = model_inputs(candidate["endpoint"])
     jobs = [(still, line) for still in spec["stills"] for line in spec["lines"]]
-    started = _now()
+    started = begin_billing_window()
     with concurrent.futures.ThreadPoolExecutor(max(1, concurrency)) as pool:
         clips = list(pool.map(
             lambda job: score_clip(candidate["endpoint"], props, job[0], job[1], still_urls[job[0]["id"]], spec["seconds"], fal_key=fal_key, api_key=api_key),
@@ -612,11 +612,23 @@ def _now() -> str:
     return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _next_utc_minute(at: datetime) -> datetime:
+    return at.replace(second=0, microsecond=0) + timedelta(minutes=1)
+
+
+def begin_billing_window() -> str:
+    """Start in a new usage bucket, beyond the preceding run's exclusive end."""
+    now = datetime.now(UTC)
+    starts = _next_utc_minute(now)
+    time.sleep((starts - now).total_seconds())
+    return starts.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def billing(fal_key: str, started: str, clips: list[dict]) -> dict:
     """Where to read this row's price: what fal billed ``key_id`` on the endpoint between
     ``started_at`` and ``finished_at``, over ``video_seconds`` of delivered clips. The board's key
     runs nothing else, so the bill is these clips alone (a reader with a usage key reads it)."""
-    finished = (datetime.now(UTC) + timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    finished = _next_utc_minute(datetime.now(UTC)).strftime("%Y-%m-%dT%H:%M:%SZ")
     seconds = sum(c.get("video_seconds") or 0 for c in clips if c.get("delivered"))
     return {"key_id": fal_key.split(":", 1)[0], "started_at": started, "finished_at": finished, "video_seconds": round(seconds, 3)}
 
@@ -715,7 +727,7 @@ def due_for_price(results: dict, candidates: list[dict], key_id: str, *, now: da
 def reprice_row(row: dict, still_url: str, *, fal_key: str) -> dict:
     """One clip (the first still and line) on the board key: a fresh ``billing`` window."""
     spec = items()
-    started = _now()
+    started = begin_billing_window()
     payload = {"prompt": prompt_for(spec["lines"][0]), **fal_inputs(model_inputs(row["endpoint"]), spec["seconds"], still_url)}
     url = video_url(fal_run(fal_key, row["endpoint"], payload))
     with tempfile.TemporaryDirectory() as tmp:

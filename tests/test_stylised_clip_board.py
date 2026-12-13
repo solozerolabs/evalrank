@@ -186,6 +186,18 @@ class PriceTests(unittest.TestCase):
         self.assertEqual(10.0, bill["video_seconds"])
         self.assertLess(bill["started_at"], bill["finished_at"])
 
+    def test_back_to_back_paid_batches_have_disjoint_usage_minutes(self):
+        from datetime import UTC, datetime
+
+        now = datetime(2026, 12, 12, 7, 41, 24, tzinfo=UTC)
+        with patch.object(harness, "datetime", wraps=datetime) as clock, patch.object(harness.time, "sleep") as sleep:
+            clock.now.return_value = now
+            prior = harness.billing("board:secret", "2026-12-12T07:40:00Z", [])
+            following = harness.begin_billing_window()
+        self.assertEqual("2026-12-12T07:42:00Z", prior["finished_at"])
+        self.assertEqual(prior["finished_at"], following)
+        sleep.assert_called_once_with(36)
+
     def test_prices_are_due_when_missing_from_another_key_or_old(self):
         from datetime import UTC, datetime
         now = datetime(2026, 12, 30, tzinfo=UTC)

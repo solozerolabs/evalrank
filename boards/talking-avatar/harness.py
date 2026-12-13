@@ -407,7 +407,7 @@ def score_model(candidate: dict, urls: dict, *, fal_key: str, api_key: str, conc
     spec = items()
     props = model_inputs(candidate["endpoint"])
     jobs = [(still, line) for still in spec["stills"] for line in spec["lines"]]
-    started = _now()
+    started = clip.begin_billing_window()
     with concurrent.futures.ThreadPoolExecutor(max(1, concurrency)) as pool:
         clips = list(pool.map(lambda job: score_clip(candidate["endpoint"], props, job[0], job[1], urls, fal_key=fal_key, api_key=api_key, keep=keep), jobs))
     row = summarize(candidate, clips, clip.list_price(fal_key, candidate["endpoint"]))
@@ -486,7 +486,7 @@ def reprice_row(row: dict, urls: dict, *, fal_key: str) -> dict:
     """One clip (the first still and line) on the board key: a fresh ``billing`` window."""
     spec = items()
     still, line = spec["stills"][0], spec["lines"][0]
-    started = _now()
+    started = clip.begin_billing_window()
     payload = avatar_inputs(model_inputs(row["endpoint"]), line["seconds"], urls[still["id"]], urls[line["id"]])
     url = clip.video_url(clip.fal_run(fal_key, row["endpoint"], payload))
     with tempfile.TemporaryDirectory() as tmp:

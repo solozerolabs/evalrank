@@ -101,6 +101,12 @@ or a prompt changes.
 
 ## Refresh
 
+The clip and avatar workflows share a queue because they can use the same billing key and
+endpoint. Each paid scoring or repricing batch starts at the next UTC minute. The usage API
+reads the half-open window through the next minute after completion. Use a dedicated key
+for a concurrent manual run to keep its bill separate.
+
+
 `.github/workflows/talking-avatar-board.yml` runs weekly. It scores at most two new or
 retryable endpoints per item set. It then measures at most one due passing endpoint on each
 of the stylised and photoreal sets. Board leaders renew eight days before their 28-day

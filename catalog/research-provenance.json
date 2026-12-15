@@ -2,7 +2,7 @@
   "$schema": "../schemas/benchmark-research-provenance.schema.json",
   "object": "benchmark_research_provenance",
   "schema_version": "1",
-  "manifest_version": "2026-12-09.1",
+  "manifest_version": "2026-12-14.1",
   "families": [
     {
       "benchmark_family_id": "livecodebench",
@@ -13876,6 +13876,145 @@
           "research_flag": null,
           "basis": "direct_source",
           "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "evalrank-company-fit",
+      "checked_on": "2026-12-14",
+      "sources": [
+        {
+          "source_id": "board",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/tree/main/boards/company-fit-decision"
+        },
+        {
+          "source_id": "results",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/company-fit-decision/results.json"
+        },
+        {
+          "source_id": "license",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/LICENSE"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The board asks every candidate the question a prospecting pre-rank asks of each company: could it buy what the seller sells, judged from its home page, answered as a 0-100 fit. Candidates are every OpenRouter text model released in the last 365 days at or under $1/M input and $5/M output tokens (discovered each run, no hand list; ':free', ':batch' and '~' aliases are out), called exactly as the product calls them: temperature 0, the product's default reasoning effort, providers that do not train on the text.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The items are 805 (seller, company) pairs over 24 sellers from a held-out-customer study: for each seller, the companies that became its customers after a cutoff date (66 in all) and the companies that did not, each with its home page as read before the cutoff. The board metric is macro_auc: per seller, the probability a later customer scores above a non-customer (ties count half), averaged over the sellers that have both kinds; a unit interval, higher is better, 0.5 is chance. An unanswered pair scores 0.5. A row with more than 5% unanswered pairs is published but excluded. Jev (TypeSafe System-One) and OpenAI's Decisions API are published beside the rows as unranked baselines.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "Each row is one OpenRouter model id under a fixed request, so it resolves to a model configuration and ranks the company-fit-decision cell's model-configuration group. It is the cell's only family, so the group publishes at most an explorer view: the top-set and single-winner floors are not met and no winner is claimed. With 66 positives the per-row score carries wide uncertainty (a seller-level bootstrap put a 0.14 lead at a 95% interval of about +/-0.13), so near-ties are not separations.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "No public source fits this cell (checked 2026-12-14): sales-intelligence vendors publish no per-model lead-fit scores, and public classification boards do not test buying intent from a home page. EvalRank therefore runs this board itself on private held-out outcomes.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness is private to its operator because it reads the private item set; this repository publishes its method (README.md) and results only.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The item set (sellers, companies, home pages and outcomes) is private and never published; results.json carries its sha256 and the prompt's sha256 only.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by its harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by its harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by its harness and published in this repository under its Apache-2.0 license. Rows publish aggregate scores, error rates and latency only, never per-item answers.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness calls each model through OpenRouter's public API with the operator's own key; no third-party environment terms restrict the published scores. The scores are EvalRank's own results, produced by its harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by its harness and published in this repository under its Apache-2.0 license. Retaining the fetched results.json bytes is permitted by the license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by its harness and published in this repository under its Apache-2.0 license.",
           "source_ids": [
             "license",
             "results"

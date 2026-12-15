@@ -54,6 +54,7 @@ EXPECTED_CELL_IDS = (
     "mesh-generation",
     "sound-generation",
     "reranking",
+    "company-fit-decision",
 )
 
 EXPECTED_FAMILY_IDS = (
@@ -193,6 +194,7 @@ EXPECTED_FAMILY_IDS = (
     "evalrank-mesh-generation",
     "evalrank-sound-generation",
     "evalrank-reranking",
+    "evalrank-company-fit",
 )
 
 # MTEB families expose an embedder feed (a retrieval component) rather than a
@@ -258,6 +260,7 @@ EXPECTED_FEED_IDS = tuple(
         "evalrank-mesh-generation": ("evalrank-mesh-generation-board-discovery",),
         "evalrank-sound-generation": ("evalrank-sound-generation-board-discovery",),
         "evalrank-reranking": ("evalrank-reranking-board-discovery",),
+        "evalrank-company-fit": ("evalrank-company-fit-board-discovery",),
         "music-arena-instrumental": ("music-arena-instrumental-discovery",),
         "artificialanalysis-big-bench-audio": ("artificialanalysis-big-bench-audio-discovery",),
         "artificialanalysis-full-duplex-bench": ("artificialanalysis-full-duplex-bench-discovery",),
@@ -503,7 +506,7 @@ class CatalogManifestTests(unittest.TestCase):
 
         self.assertEqual("evalrank_manifest", payload["object"])
         self.assertEqual("1", payload["schema_version"])
-        self.assertEqual("2026-12-09.1", payload["manifest_version"])
+        self.assertEqual("2026-12-14.1", payload["manifest_version"])
         for key, id_key in (
             ("cells", "cell_id"),
             ("ranking_groups", "ranking_group_id"),
@@ -1586,6 +1589,37 @@ class CatalogManifestTests(unittest.TestCase):
         # No MTEB cross-encoder feed is left: none scored a served reranker.
         self.assertFalse([f for f in feeds if f.startswith("mteb-") and f.endswith("-reranking-discovery")])
 
+    def test_company_fit_ranks_only_on_evalranks_own_board(self):
+        payload = manifest()
+        families = {row["benchmark_family_id"]: row for row in payload["benchmark_families"]}
+        feeds = {row["feed_id"]: row for row in payload["feeds"]}
+        groups = {row["ranking_group_id"]: row for row in payload["ranking_groups"]}
+        group_id = "rg-company-fit-decision-model-configuration-direct-prompt-model-configuration-v1"
+        feed = feeds["evalrank-company-fit-board-discovery"]
+        self.assertEqual("active", families["evalrank-company-fit"]["state"])
+        self.assertEqual(
+            [group_id],
+            [row["ranking_group_id"] for row in payload["ranking_groups"] if row["cell_id"] == "company-fit-decision"],
+        )
+        # One family, like reranking: the same eligibility.
+        self.assertEqual(groups[
+            "rg-reranking-model-configuration-direct-prompt-model-configuration-v1"
+        ]["eligibility"], groups[group_id]["eligibility"])
+        bound = {
+            row["benchmark_family_id"]
+            for row in payload["feeds"]
+            if row["state"] == "active" and "company-fit-decision" in row["candidate_cells"]
+        }
+        self.assertEqual({"evalrank-company-fit"}, bound)
+        self.assertEqual("evalrank-company-fit-board-json-v1", feed["adapter_id"])
+        self.assertEqual("higher", feed["metric_direction"])
+        self.assertEqual([group_id], feed["ranking_group_ids"])
+        # The items are private: only derived scores are published, so no task-data licence.
+        self.assertIsNone(feed["rights"]["task_data_license"])
+        self.assertEqual("allowed", feed["rights"]["derived_score_publication"])
+        self.assertEqual(feeds["evalrank-reranking-board-discovery"]["retention"], feed["retention"])
+        self.assertEqual("evalrank-company-fit-tasks", feed["lineage"]["task_lineage_id"])
+
     def test_sound_generation_ranks_only_on_evalranks_own_board(self):
         payload = manifest()
         families = {row["benchmark_family_id"]: row for row in payload["benchmark_families"]}
@@ -1677,7 +1711,7 @@ class CatalogManifestTests(unittest.TestCase):
         self.assertTrue(all("rank_eligible_count" not in row for row in cells))
         self.assertTrue(all("eligibility" not in row for row in cells))
         self.assertNotIn("safety-robustness", EXPECTED_CELL_IDS)
-        new_cells = {row["cell_id"]: row for row in cells[-20:]}
+        new_cells = {row["cell_id"]: row for row in cells[-21:]}
         self.assertEqual(
             {
                 "professional-deliverable-creation": {
@@ -1797,6 +1831,14 @@ class CatalogManifestTests(unittest.TestCase):
                     "definition": "Order a knowledge base's search candidates by relevance to a question with a reranker",
                     "entity_kinds": ["model"],
                 },
+                "company-fit-decision": {
+                    "name": "Company-fit decision",
+                    "definition": (
+                        "Judge from a company's home page whether it could buy what a seller sells, "
+                        "scoring real later customers above the companies that did not buy"
+                    ),
+                    "entity_kinds": ["model"],
+                },
                 "sound-generation": {
                     "name": "Sound generation",
                     "definition": "Generate a short sound effect (UI, transition, impact, foley, ambience) from a text prompt at a target length",
@@ -1816,7 +1858,7 @@ class CatalogManifestTests(unittest.TestCase):
     def test_every_cell_has_explicit_ordered_ranking_group_eligibility(self):
         payload = manifest()
         cell_ids = {cell["cell_id"] for cell in payload["cells"]}
-        self.assertEqual(59, len(payload["ranking_groups"]))
+        self.assertEqual(60, len(payload["ranking_groups"]))
         group_keys = set()
         covered_cells = set()
 
@@ -1883,12 +1925,12 @@ class CatalogManifestTests(unittest.TestCase):
         new_groups = {
             group["cell_id"]: group
             for group in payload["ranking_groups"]
-            if group["cell_id"] in set(EXPECTED_CELL_IDS[-20:-15])
+            if group["cell_id"] in set(EXPECTED_CELL_IDS[-21:-16])
         }
         # instruction-following, content-safety-classification (2026-10-21), image-generation
         # (2026-10-30), video-generation, talking-avatar, music-generation and speech-to-text
         # (2026-11-14) are checked below and by the general eligibility loop above.
-        self.assertEqual(set(EXPECTED_CELL_IDS[-20:-15]), set(new_groups))
+        self.assertEqual(set(EXPECTED_CELL_IDS[-21:-16]), set(new_groups))
         groups_by_id = {group["ranking_group_id"]: group for group in payload["ranking_groups"]}
         self.assertEqual(
             groups_by_id["rg-image-generation-arena-system-crowd-pairwise-arena-system-v1"]["eligibility"],
@@ -2143,10 +2185,12 @@ class CatalogManifestTests(unittest.TestCase):
                 "evalrank-sound-generation",
                 # 2026-12-09: the reranking cell's one family, EvalRank's own board.
                 "evalrank-reranking",
+                # 2026-12-14: the company-fit-decision cell's one family, EvalRank's own board.
+                "evalrank-company-fit",
             },
             active,
         )
-        self.assertEqual(136, len(families))
+        self.assertEqual(137, len(families))
         self.assertEqual(EXPECTED_FAMILY_IDS, tuple(row["benchmark_family_id"] for row in families))
         self.assertTrue(all(row["rank_eligible_count"] is None for row in families))
         self.assertTrue(all(set(row["candidate_cells"]) <= cell_ids for row in families))
@@ -2240,7 +2284,7 @@ class CatalogManifestTests(unittest.TestCase):
             declared_correlations,
         )
         feeds = manifest()["feeds"]
-        self.assertEqual(143, len(feeds))
+        self.assertEqual(144, len(feeds))
         self.assertEqual(EXPECTED_FEED_IDS, tuple(row["feed_id"] for row in feeds))
 
     def test_itbench_is_not_executable_without_exact_configuration_identity(self):
@@ -2737,6 +2781,7 @@ class CatalogManifestTests(unittest.TestCase):
                 "evalrank-mesh-generation-board-discovery": "higher",
                 "evalrank-sound-generation-board-discovery": "higher",
                 "evalrank-reranking-board-discovery": "higher",
+                "evalrank-company-fit-board-discovery": "higher",
             },
             recovered_directions,
         )

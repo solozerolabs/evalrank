@@ -24,7 +24,7 @@
       "items": 8
     }
   ],
-  "updated_at": "2026-12-12T23:58:38Z",
+  "updated_at": "2026-12-15T10:23:28Z",
   "models": [
     {
       "model": "Bytedance Omnihuman V2",
@@ -2976,9 +2976,9 @@
       ],
       "billing": {
         "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T23:00:29Z",
-        "finished_at": "2026-11-14T23:08:12Z",
-        "video_seconds": 50.048
+        "started_at": "2026-12-15T10:19:00Z",
+        "finished_at": "2026-12-15T10:24:00Z",
+        "video_seconds": 7.292
       },
       "attempts": 1
     },

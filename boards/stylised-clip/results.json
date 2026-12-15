@@ -24,7 +24,7 @@
       "items": 8
     }
   ],
-  "updated_at": "2026-12-12T23:59:29Z",
+  "updated_at": "2026-12-15T08:42:09Z",
   "models": [
     {
       "model": "HappyHorse 1.0",
@@ -594,6 +594,152 @@
     },
     {
       "model": "Dreamina Seedance 2.5 (720p)",
+      "endpoint": "bytedance/seedance-2.5/image-to-video",
+      "score": 0.875,
+      "clips": 8,
+      "passed": 7,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 7
+      },
+      "refusals": [],
+      "seconds_to_video_p50": 115.4,
+      "list_price": {
+        "unit_price": 0.0214,
+        "unit": "1000 tokens",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-15T08:38:14Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too?"
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": false,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too?"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.125,
+          "transcript": " Yeah! Three customers signed up while I was asleep!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too?"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.125,
+          "transcript": " Ha! Three customers signed up while I was asleep!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too?"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep."
+        }
+      ],
+      "arena_rank": 4,
+      "billing": {
+        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
+        "started_at": "2026-12-15T08:35:00Z",
+        "finished_at": "2026-12-15T08:39:00Z",
+        "video_seconds": 40.333
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Dreamina Seedance 2.5 (720p)",
       "endpoint": "bytedance/seedance-2.5/us/image-to-video",
       "score": 0.5,
       "clips": 8,
@@ -731,6 +877,152 @@
           "transcript": null
         }
       ]
+    },
+    {
+      "model": "Kling 2.6 Pro",
+      "endpoint": "fal-ai/kling-video/v2.6/pro/image-to-video",
+      "score": 0.875,
+      "clips": 8,
+      "passed": 7,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 7
+      },
+      "refusals": [],
+      "seconds_to_video_p50": 211.3,
+      "list_price": {
+        "unit_price": 0.07,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-15T08:40:06Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.167,
+          "transcript": " wait it wrote the test too"
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep?"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": false,
+          "wer": 0.167,
+          "transcript": " Wait, it wrote the test too?"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.167,
+          "transcript": " Wait, it wrote the test too?"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.167,
+          "transcript": " Wait, it wrote the test too?"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep."
+        }
+      ],
+      "arena_rank": 29,
+      "billing": {
+        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
+        "started_at": "2026-12-15T08:35:00Z",
+        "finished_at": "2026-12-15T08:41:00Z",
+        "video_seconds": 40.333
+      },
+      "attempts": 1
     },
     {
       "model": "Kling 3.0 Pro",
@@ -1721,8 +2013,8 @@
       ],
       "billing": {
         "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T19:52:20Z",
-        "finished_at": "2026-11-14T19:54:21Z",
+        "started_at": "2026-12-15T08:41:00Z",
+        "finished_at": "2026-12-15T08:43:00Z",
         "video_seconds": 5.035
       }
     },

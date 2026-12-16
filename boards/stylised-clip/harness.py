@@ -3,8 +3,11 @@
 
 Every candidate fal endpoint animates 4 stylised stock stills (felt puppet, gouache, clay, paper
 cut-out) x 2 spoken lines (one calm, one exclaimed): 8 clips, 5 s, vertical, audio on. The input
-is shaped from the endpoint's own fal input schema exactly as a product would send it (image
-key, 9:16, 1080p when offered, audio on, duration rounded UP to an allowed length).
+is shaped from the endpoint's own input schema exactly as a product would send it (image
+key, 9:16, the highest ``<n>p`` up to 1080p, audio on, duration raised to the minimum and rounded
+UP to an allowed length; a clip no length covers is refused). A model Kie also serves, cheaper
+than on fal, is measured there too as its own ``host: "kie"`` row (``kie.py``). Every row bills
+per task: ``billing.tasks`` holds each task's own bill.
 
 A clip PASSES only when every check passes:
 
@@ -24,7 +27,7 @@ ranked, and retried next run.
 The entity name is the LMArena arena name (``candidates.json``, a reviewed map), so a row joins
 the LMArena video families in EvalRank; the fal endpoint is row metadata.
 
-Usage (stdlib + ffmpeg/ffprobe; needs FAL_API_KEY and OPENROUTER_API_KEY)::
+Usage (stdlib + ffmpeg/ffprobe; needs FAL_API_KEY and OPENROUTER_API_KEY; KIE_API_KEY adds Kie)::
 
     python3 harness.py run --results results.json              # score every unscored candidate
     python3 harness.py run --results results.json --models alibaba/wan-3.0/image-to-video
@@ -79,6 +82,8 @@ CLIP_TIMEOUT_SECONDS = 900
 REQUEST_TIMEOUT_SECONDS = 180
 RETRIES = 4
 POLL_SECONDS = 5
+BILL_WAIT_SECONDS = 600  # fal bills a task a little after its result
+BILL_POLL_SECONDS = 30
 
 # The product's motion prompt tail: style lock and no burned-in text.
 SAFE_TAIL = (
@@ -122,13 +127,26 @@ JUDGE_FORMAT = {
 CHECKS = ("delivered", "format", "line", "no_text", "identity")
 _IMAGE_KEYS = ("image_url", "start_image_url")
 _AUDIO_KEYS = ("generate_audio", "audio", "enable_audio", "with_audio")
-_RESOLUTIONS = ("1080p", "720p", "580p", "540p", "480p", "360p")
 _VERTICAL = ("9:16", "auto", "adaptive")
 PROMPT_SHA256 = hashlib.sha256(json.dumps([SAFE_TAIL, JUDGE_PROMPT, JUDGE_FORMAT]).encode()).hexdigest()
 
 
 class Refused(Exception):
-    """fal refused or failed the request; ``args[0]`` is a short code."""
+    """The host refused or failed the request; ``args[0]`` is a short code."""
+
+
+def _load_kie():
+    """``kie.py`` beside this file, loaded by path like this harness itself (boards are not a
+    package) and bound to this module's live namespace. Kie hosts this board only: the boards
+    that reuse this plumbing never pass ``host="kie"``, and a person's likeness (the
+    talking-avatar board) never goes to Kie (legal: Kie offers no DPA)."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("_stylised_clip_kie", HERE / "kie.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.bind(globals())
+    return module
 
 
 def _fetch(url: str, *, headers: dict[str, str] | None = None, data: bytes | None = None, method: str | None = None) -> bytes:
@@ -214,7 +232,7 @@ def join(arena: list[dict], endpoints: list[dict]) -> list[dict]:
         endpoint = match_endpoint(row["model_name"], row.get("organization") or "", endpoints)
         if endpoint and endpoint not in seen:
             seen.add(endpoint)
-            out.append({"arena_name": row["model_name"], "endpoint": endpoint, "arena_rank": row["rank"]})
+            out.append({"arena_name": row["model_name"], "endpoint": endpoint, "arena_rank": row["rank"], "organization": row.get("organization") or ""})
     return out
 
 
@@ -248,6 +266,17 @@ def candidates() -> list[dict]:
     return join(arena_rows(), fal_endpoints())
 
 
+def with_kie(found: list[dict], results: dict) -> list[dict]:
+    """The fal candidates plus each model's Kie offer worth measuring (``kie.candidates``), in
+    arena order, fal before Kie for one model. A Kie read failure leaves Kie out this run."""
+    try:
+        extra = kie.candidates(found, results, seconds=items()["seconds"])
+    except (urllib.error.URLError, OSError, http.client.HTTPException, json.JSONDecodeError, ValueError) as exc:
+        print(f"warning: Kie offers skipped ({type(exc).__name__}: {exc})", file=sys.stderr)
+        return found
+    return sorted([*found, *extra], key=lambda c: (c["arena_rank"], c.get("host", "fal") != "fal"))
+
+
 def item_set_sha256(spec: dict) -> str:
     stills = [(s["id"], s["sha256"]) for s in spec["stills"]]
     lines = [(line["id"], line["direction"], line["line"]) for line in spec["lines"]]
@@ -258,15 +287,54 @@ def prompt_for(line: dict) -> str:
     return f'{line["direction"]} They say: "{line["line"]}"{SAFE_TAIL}'
 
 
-def fal_inputs(props: dict, seconds: float, image_url: str) -> dict:
-    """The request body a product sends this endpoint, shaped from its own input schema.
+def pick_resolution(enum: list) -> object:
+    """The highest ``<n>p`` up to 1080p, compared in any case ("768P"), spelled as the schema
+    spells it; else the schema's first option. The product's own rule (parity cases)."""
+    lines = {v: int(str(v)[:-1]) for v in enum if str(v)[:-1].isdigit() and str(v)[-1] in "pP"}
+    fits = [v for v, n in lines.items() if n <= 1080]  # noqa: PLR2004 - the 1080p ceiling
+    return max(fits, key=lines.__getitem__) if fits else enum[0]
 
-    Raises ``Refused`` when the endpoint cannot take a still or cannot make a vertical clip.
+
+def shape_duration(duration: dict, seconds: float) -> dict:
+    """The ``duration`` a schema allows for a clip of ``seconds``; the product's own rule.
+
+    An enum takes its smallest length that covers the clip; a free length is raised to the
+    schema's minimum and rounded UP to whole seconds unless the type is ``number``. A clip no
+    allowed length covers is refused, so the board never scores a clip a product cannot send.
     """
-    image_key = next((key for key in _IMAGE_KEYS if key in props), None)
+    options = duration.get("enum") or next(
+        (branch.get("enum") for branch in duration.get("anyOf", []) if branch.get("enum")), None
+    )
+    if options:
+        allowed = [v for v in options if str(v).replace(".", "", 1).isdigit()]
+        if not allowed:
+            raise Refused(f"no_numeric_duration: {options}")
+        longer = [v for v in allowed if float(v) >= seconds]
+        if not longer:
+            raise Refused("unsupported_duration")
+        return {"duration": min(longer, key=float)}
+    kind = duration.get("type")
+    value = seconds if kind == "number" else math.ceil(seconds)
+    if isinstance(minimum := duration.get("minimum"), int | float):
+        value = max(value, minimum if kind == "number" else math.ceil(minimum))
+    if isinstance(maximum := duration.get("maximum"), int | float) and value > maximum:
+        raise Refused("unsupported_duration")
+    return {"duration": str(int(value)) if kind == "string" else value}
+
+
+def shape(props: dict, seconds: float, image_url: str, *, image_keys: tuple = _IMAGE_KEYS, audio_keys: tuple = _AUDIO_KEYS) -> dict:
+    """The still, frame, resolution, duration and audio flags one input schema wants.
+
+    The still under the first of ``image_keys`` the schema has (a list when it takes a list);
+    9:16 (or auto/adaptive); ``pick_resolution``; ``shape_duration``; every audio flag on.
+    Raises ``Refused`` when the endpoint cannot take a still, make a vertical clip or cover the
+    clip's length.
+    """
+    image_key = next((key for key in image_keys if key in props), None)
     if image_key is None:
         raise Refused("no_image_input")
-    out: dict = {image_key: image_url}
+    takes_list = isinstance(props[image_key], dict) and props[image_key].get("type") == "array"
+    out: dict = {image_key: [image_url] if takes_list else image_url}
     aspect = props.get("aspect_ratio")
     if isinstance(aspect, dict) and (enum := aspect.get("enum")):
         choice = next((value for value in _VERTICAL if value in enum), None)
@@ -275,28 +343,23 @@ def fal_inputs(props: dict, seconds: float, image_url: str) -> dict:
         out["aspect_ratio"] = choice
     resolution = props.get("resolution")
     if isinstance(resolution, dict) and (enum := resolution.get("enum")):
-        out["resolution"] = next((value for value in _RESOLUTIONS if value in enum), enum[0])
+        out["resolution"] = pick_resolution(enum)
     duration = props.get("duration")
     if isinstance(duration, dict):
-        options = duration.get("enum") or next(
-            (branch.get("enum") for branch in duration.get("anyOf", []) if branch.get("enum")), None
-        )
-        if options:
-            allowed = [value for value in options if str(value).replace(".", "", 1).isdigit()]
-            if not allowed:
-                raise ValueError(f"no numeric duration among {options}")
-            longer = [value for value in allowed if float(value) >= seconds]
-            out["duration"] = min(longer, key=float) if longer else max(allowed, key=float)
-        elif duration.get("type") == "number":
-            out["duration"] = seconds
-        elif duration.get("type") == "string":
-            out["duration"] = str(math.ceil(seconds))
-        else:
-            out["duration"] = math.ceil(seconds)
-    for key in _AUDIO_KEYS:
+        out |= shape_duration(duration, seconds)
+    for key in audio_keys:
         if isinstance(props.get(key), dict) and props[key].get("type") == "boolean":
             out[key] = True
     return out
+
+
+def fal_inputs(props: dict, seconds: float, image_url: str) -> dict:
+    """The request body a product sends this fal endpoint, shaped from its own input schema.
+
+    Exactly the product's own shaping (the shared
+    ``tests/fixtures/media_shaping_parity.json`` cases hold both to it). Raises ``Refused``.
+    """
+    return shape(props, seconds, image_url)
 
 
 def resolve_props(doc: dict) -> dict:
@@ -362,11 +425,23 @@ def model_refusal(exc: urllib.error.HTTPError) -> str | None:
     return None
 
 
-def fal_run(key: str, endpoint: str, payload: dict, *, timeout: float = CLIP_TIMEOUT_SECONDS) -> dict:
-    """Submit to fal's queue, poll, and return the result JSON. ``Refused`` on a refusal."""
+def new_task(seconds: float | None) -> dict:
+    """One host task's bill line: ``{task_id, usd, seconds, wall_s, ok}``; the run fills it."""
+    return {"task_id": None, "usd": None, "seconds": seconds, "wall_s": None, "ok": False}
+
+
+def fal_run(key: str, endpoint: str, payload: dict, *, timeout: float = CLIP_TIMEOUT_SECONDS, task: dict | None = None) -> dict:
+    """Submit to fal's queue, poll, and return the result JSON. ``Refused`` on a refusal.
+
+    ``task`` (from ``new_task``) gets fal's request id once fal accepts the job, the wall time
+    from submit to result, and ``ok`` when fal completed it; ``fill_bills`` adds the bill.
+    """
     headers = _fal_headers(key)
+    started = time.monotonic()
     try:
         submitted = json.loads(_submit(f"{FAL_QUEUE}/{endpoint}", headers, json.dumps(payload).encode()))
+        if task is not None:
+            task["task_id"] = submitted.get("request_id")
         deadline = None  # starts when fal starts the job: time queued behind other jobs is not the model's
         while True:
             status = json.loads(_retry(lambda: _fetch(submitted["status_url"], headers=headers)))
@@ -380,12 +455,59 @@ def fal_run(key: str, endpoint: str, payload: dict, *, timeout: float = CLIP_TIM
             if deadline is not None and time.monotonic() > deadline:
                 raise TimeoutError(f"{endpoint} ran past {timeout} s")
             time.sleep(POLL_SECONDS)
-        return json.loads(_retry(lambda: _fetch(submitted["response_url"], headers=headers)))
+        result = json.loads(_retry(lambda: _fetch(submitted["response_url"], headers=headers)))
+        if task is not None:
+            task["ok"] = True
+        return result
     except urllib.error.HTTPError as exc:
         code = model_refusal(exc)
         if code is not None:
             raise Refused(code) from exc
         raise
+    finally:
+        if task is not None:
+            task["wall_s"] = round(time.monotonic() - started, 1)
+
+
+def fal_bills(key: str, request_ids: list[str]) -> dict[str, float]:
+    """What fal billed each request (the sum of its billing events' ``cost_total``), read with
+    the key that ran it. A request fal has not billed yet, or any read failure, is absent."""
+    out: dict[str, float] = {}
+    for start in range(0, len(request_ids), 50):  # fal takes 1-50 ids per read
+        query = urllib.parse.urlencode({"request_id": ",".join(request_ids[start:start + 50]), "limit": 10000})
+        cursor = ""
+        while True:
+            url = f"{FAL_API}/models/billing-events?{query}" + (f"&cursor={urllib.parse.quote(cursor)}" if cursor else "")
+            try:
+                body = json.loads(_retry(lambda url=url: _fetch(url, headers=_fal_headers(key))))
+            except (urllib.error.HTTPError, OSError, http.client.HTTPException, json.JSONDecodeError):
+                break
+            for event in body.get("billing_events") or []:
+                rid, cost = event.get("request_id"), event.get("cost_total")
+                if isinstance(rid, str) and isinstance(cost, int | float):
+                    out[rid] = round(out.get(rid, 0.0) + float(cost), 6)
+            cursor = body.get("next_cursor") or ""
+            if not body.get("has_more") or not cursor:
+                break
+    return out
+
+
+def fill_bills(tasks: list[dict], fal_key: str, *, wait: float = BILL_WAIT_SECONDS) -> list[dict]:
+    """Add fal's bill to every fal task that has a request id. fal bills a moment after the
+    result, so a completed task's bill is read again for up to ``wait`` seconds; a task fal
+    never bills (a failure, a refund) keeps ``usd: null``."""
+    deadline = time.monotonic() + wait
+    while True:
+        missing = [t["task_id"] for t in tasks if t.get("task_id") and t.get("usd") is None and t.get("host", "fal") == "fal"]
+        if missing:
+            for task_id, usd in fal_bills(fal_key, missing).items():
+                for task in tasks:
+                    if task.get("task_id") == task_id:
+                        task["usd"] = usd
+        unbilled_ok = [t for t in tasks if t.get("ok") and t.get("usd") is None and t.get("host", "fal") == "fal"]
+        if not unbilled_ok or time.monotonic() >= deadline:
+            return tasks
+        time.sleep(BILL_POLL_SECONDS)
 
 
 def _submit(url: str, headers: dict[str, str], body: bytes) -> bytes:
@@ -528,13 +650,31 @@ def check_clip(path: Path, still_path: Path, line: str, url: str, *, fal_key: st
     }
 
 
-def score_clip(endpoint: str, props: dict, still: dict, line: dict, still_url: str, seconds: float, *, fal_key: str, api_key: str) -> dict:
+def generate(host: str, endpoint: str, props: dict, prompt: str, still_url: str, seconds: float, task: dict, *, fal_key: str, kie_key: str = "", name: str = "") -> str:
+    """One generation on ``host``: the shaped request, the run, the video URL. ``Refused``."""
+    if host == "kie":
+        payload = {"prompt": prompt, **kie.kie_inputs(props, seconds, still_url, hints=kie.hints(name))}
+        task["seconds"] = _requested_seconds(payload, seconds)
+        return kie.video_url(kie.run(kie_key, endpoint, payload, timeout=CLIP_TIMEOUT_SECONDS, task=task))
+    payload = {"prompt": prompt, **fal_inputs(props, seconds, still_url)}
+    task["seconds"] = _requested_seconds(payload, seconds)
+    return video_url(fal_run(fal_key, endpoint, payload, task=task))
+
+
+def _requested_seconds(payload: dict, seconds: float) -> float:
+    try:
+        return float(payload.get("duration") or seconds)
+    except (TypeError, ValueError):
+        return float(seconds)
+
+
+def score_clip(endpoint: str, props: dict, still: dict, line: dict, still_url: str, seconds: float, *, fal_key: str, api_key: str, host: str = "fal", kie_key: str = "", name: str = "") -> dict:
     clip = {"still_id": still["id"], "line_id": line["id"]}
+    task = clip["task"] = {**new_task(seconds), "host": host}
     started = time.monotonic()
     try:
-        payload = {"prompt": prompt_for(line), **fal_inputs(props, seconds, still_url)}
-        clip["video_seconds"] = float(payload.get("duration") or seconds)  # replaced by the probe below
-        url = video_url(fal_run(fal_key, endpoint, payload))
+        url = generate(host, endpoint, props, prompt_for(line), still_url, seconds, task, fal_key=fal_key, kie_key=kie_key, name=name)
+        clip["video_seconds"] = task["seconds"]  # replaced by the probe below
     except Refused as exc:
         return {**clip, "delivered": False, "passed": False, "code": str(exc), "error": False}
     except Exception as exc:  # noqa: BLE001 - transport trouble is an error, retried next run
@@ -553,16 +693,18 @@ def score_clip(endpoint: str, props: dict, still: dict, line: dict, still_url: s
     undecided = checks["no_text"] is None and not decided_fail
     passed = not decided_fail and not undecided and bool(checks["no_text"] and checks["identity"])
     clip["video_seconds"] = (checks.get("probe") or {}).get("seconds") or clip["video_seconds"]
+    task["seconds"] = round(clip["video_seconds"], 3)
     return {**clip, "delivered": True, **checks, "passed": passed, "error": undecided}
 
 
-def summarize(endpoint: str, arena_name: str, clips: list[dict], price: dict | None) -> dict:
+def summarize(endpoint: str, arena_name: str, clips: list[dict], price: dict | None, *, host: str = "fal") -> dict:
     judged = [c for c in clips if not c["error"]]
     errors = len(clips) - len(judged)
     passed = sum(c["passed"] for c in judged)
     seconds = [c["seconds_to_video"] for c in clips if "seconds_to_video" in c]
     return {
         "model": arena_name,
+        "host": host,
         "endpoint": endpoint,
         "score": round(passed / len(judged), 4) if judged else 0.0,
         "clips": len(clips),
@@ -594,43 +736,44 @@ def list_price(fal_key: str, endpoint: str) -> dict | None:
     return {k: row.get(k) for k in ("unit_price", "unit", "currency")} if row else None
 
 
-def score_model(candidate: dict, still_urls: dict[str, str], *, fal_key: str, api_key: str, concurrency: int) -> dict:
+def score_model(candidate: dict, still_urls: dict[str, str], *, fal_key: str, api_key: str, concurrency: int, kie_key: str = "") -> dict:
     spec = items()
-    props = model_inputs(candidate["endpoint"])
+    host = candidate.get("host", "fal")
+    props = kie.input_schema(candidate["endpoint"]) if host == "kie" else model_inputs(candidate["endpoint"])
+    if props is None:
+        raise RuntimeError(f"no input schema for {candidate['endpoint']} on {host}")
     jobs = [(still, line) for still in spec["stills"] for line in spec["lines"]]
-    started = begin_billing_window()
     with concurrent.futures.ThreadPoolExecutor(max(1, concurrency)) as pool:
         clips = list(pool.map(
-            lambda job: score_clip(candidate["endpoint"], props, job[0], job[1], still_urls[job[0]["id"]], spec["seconds"], fal_key=fal_key, api_key=api_key),
+            lambda job: score_clip(candidate["endpoint"], props, job[0], job[1], still_urls[job[0]["id"]], spec["seconds"], fal_key=fal_key, api_key=api_key, host=host, kie_key=kie_key, name=candidate["arena_name"]),
             jobs,
         ))
-    row = summarize(candidate["endpoint"], candidate["arena_name"], clips, list_price(fal_key, candidate["endpoint"]))
-    return {**row, "arena_rank": candidate.get("arena_rank"), "billing": billing(fal_key, started, clips)}
+    price = kie.list_price(candidate) if host == "kie" else list_price(fal_key, candidate["endpoint"])
+    row = summarize(candidate["endpoint"], candidate["arena_name"], clips, price, host=host)
+    return {**row, "arena_rank": candidate.get("arena_rank"), "billing": billing([c["task"] for c in clips if "task" in c], fal_key)}
 
 
 def _now() -> str:
     return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _next_utc_minute(at: datetime) -> datetime:
-    return at.replace(second=0, microsecond=0) + timedelta(minutes=1)
+TASK_FIELDS = ("task_id", "usd", "seconds", "wall_s", "ok")
 
 
-def begin_billing_window() -> str:
-    """Start in a new usage bucket, beyond the preceding run's exclusive end."""
-    now = datetime.now(UTC)
-    starts = _next_utc_minute(now)
-    time.sleep((starts - now).total_seconds())
-    return starts.strftime("%Y-%m-%dT%H:%M:%SZ")
+def billing(tasks: list[dict], fal_key: str) -> dict:
+    """The row's bills, one line per task a host accepted: ``{task_id, usd, seconds, wall_s,
+    ok}``. Each bill is the host's own charge for that task (fal's billing events read by
+    request id; Kie's ``creditsConsumed``), so a price is never inferred from a time window.
+    ``billed_at`` dates the bills for renewal."""
+    accepted = [t for t in tasks if t.get("task_id")]
+    fill_bills(accepted, fal_key)
+    return {"tasks": [{k: t.get(k) for k in TASK_FIELDS} for t in accepted], "billed_at": _now()}
 
 
-def billing(fal_key: str, started: str, clips: list[dict]) -> dict:
-    """Where to read this row's price: what fal billed ``key_id`` on the endpoint between
-    ``started_at`` and ``finished_at``, over ``video_seconds`` of delivered clips. The board's key
-    runs nothing else, so the bill is these clips alone (a reader with a usage key reads it)."""
-    finished = _next_utc_minute(datetime.now(UTC)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    seconds = sum(c.get("video_seconds") or 0 for c in clips if c.get("delivered"))
-    return {"key_id": fal_key.split(":", 1)[0], "started_at": started, "finished_at": finished, "video_seconds": round(seconds, 3)}
+def clip_usd(row: dict) -> float | None:
+    """A row's measured price per delivered clip: the mean of its billed successful tasks."""
+    bills = [t["usd"] for t in (row.get("billing") or {}).get("tasks", []) if t.get("ok") and t.get("usd") is not None]
+    return round(sum(bills) / len(bills), 6) if bills else None
 
 
 def empty_results() -> dict:
@@ -672,22 +815,29 @@ def load_results(path: Path) -> dict:
     return current if same else fresh  # a changed prompt, item set, harness or panel starts a new board
 
 
+def row_key(row: dict) -> str:
+    """A row's identity: the fal endpoint, or ``<host>:<endpoint>`` on another host. The same
+    model on two hosts is two rows with the same ``model`` and different ``host``."""
+    host = row.get("host", "fal")
+    return row["endpoint"] if host == "fal" else f"{host}:{row['endpoint']}"
+
+
 def passers(results: dict, candidates: list[dict]) -> list[dict]:
     """Rows a pick could come from, best arena rank first (undiscovered rows drop out)."""
-    rank = {c["endpoint"]: c["arena_rank"] for c in candidates}
-    rows = [r for r in results["models"] if not r["excluded"] and r["score"] >= PASS_BAR and r["endpoint"] in rank]
-    return sorted(rows, key=lambda r: rank[r["endpoint"]])
+    rank = {row_key(c): (c["arena_rank"], c.get("host", "fal") != "fal") for c in candidates}
+    rows = [r for r in results["models"] if not r["excluded"] and r["score"] >= PASS_BAR and row_key(r) in rank]
+    return sorted(rows, key=lambda r: rank[row_key(r)])
 
 
 def pick(results: dict, candidates: list[dict], wanted: set[str], *, rescore: bool, max_models: int = 0) -> list[dict]:
     """Visit candidates in discovery order. Only task measurements can rule out a challenger."""
-    rows = {row["endpoint"]: row for row in results["models"]}
+    rows = {row_key(row): row for row in results["models"]}
     todo = []
     for candidate in candidates:
-        endpoint = candidate["endpoint"]
-        if wanted and endpoint not in wanted:
+        key = row_key(candidate)
+        if wanted and key not in wanted:
             continue
-        row = rows.get(endpoint)
+        row = rows.get(key)
         if not (wanted or rescore) and (
             (row and not row["excluded"]) or attempts(results, row or candidate) > MAX_ATTEMPTS
         ):
@@ -698,16 +848,23 @@ def pick(results: dict, candidates: list[dict], wanted: set[str], *, rescore: bo
     return todo
 
 
-def renewal_rows(ranked: list[dict], key_id: str, *, now: datetime, leader_only: bool = False, endpoint: str = "") -> list[dict]:
+def _billed(row: dict) -> datetime | None:
+    """When the row's price was last measured: its bills' date, when one succeeded and billed."""
+    bill = row.get("billing") or {}
+    if not bill.get("billed_at") or clip_usd(row) is None:
+        return None
+    return datetime.strptime(bill["billed_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+
+
+def renewal_rows(ranked: list[dict], *, now: datetime, leader_only: bool = False, endpoint: str = "") -> list[dict]:
     """Prioritize the named passing endpoint, or default to the board leader."""
     if endpoint:
-        ranked = [row for row in ranked if row["endpoint"] == endpoint]
+        ranked = [row for row in ranked if row["endpoint"] == endpoint or row_key(row) == endpoint]
     due = []
     for index, row in enumerate(ranked[:1] if leader_only else ranked):
-        bill = row.get("billing")
-        if bill and bill["key_id"] == key_id:
-            finished = datetime.strptime(bill["finished_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
-            deadline = finished + PRICE_LIFETIME
+        billed = _billed(row)
+        if billed is not None:
+            deadline = billed + PRICE_LIFETIME
             if index == 0:
                 deadline -= RENEWAL_LEAD
             if now < deadline:
@@ -716,33 +873,41 @@ def renewal_rows(ranked: list[dict], key_id: str, *, now: datetime, leader_only:
     return due
 
 
-def due_for_price(results: dict, candidates: list[dict], key_id: str, *, now: datetime, leader_only: bool = False, endpoint: str = "") -> list[dict]:
-    return renewal_rows(passers(results, candidates), key_id, now=now, leader_only=leader_only, endpoint=endpoint)
+def due_for_price(results: dict, candidates: list[dict], *, now: datetime, leader_only: bool = False, endpoint: str = "") -> list[dict]:
+    return renewal_rows(passers(results, candidates), now=now, leader_only=leader_only, endpoint=endpoint)
 
 
-def reprice_row(row: dict, still_url: str, *, fal_key: str) -> dict:
-    """One clip (the first still and line) on the board key: a fresh ``billing`` window."""
+def reprice_row(row: dict, still_url: str, *, fal_key: str, kie_key: str = "") -> dict:
+    """One clip (the first still and line) on the row's host: a fresh bill."""
     spec = items()
-    started = begin_billing_window()
-    payload = {"prompt": prompt_for(spec["lines"][0]), **fal_inputs(model_inputs(row["endpoint"]), spec["seconds"], still_url)}
-    url = video_url(fal_run(fal_key, row["endpoint"], payload))
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "clip.mp4"
-        path.write_bytes(_retry(lambda: _fetch(url)))
-        seconds = probe(path)["seconds"] or float(payload.get("duration") or spec["seconds"])
-    return {**row, "billing": billing(fal_key, started, [{"delivered": True, "video_seconds": seconds}])}
+    host = row.get("host", "fal")
+    props = kie.input_schema(row["endpoint"]) if host == "kie" else model_inputs(row["endpoint"])
+    if props is None:
+        raise RuntimeError(f"no input schema for {row['endpoint']} on {host}")
+    task = {**new_task(spec["seconds"]), "host": host}
+    try:
+        url = generate(host, row["endpoint"], props, prompt_for(spec["lines"][0]), still_url, spec["seconds"], task, fal_key=fal_key, kie_key=kie_key, name=row.get("model", ""))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "clip.mp4"
+            path.write_bytes(_retry(lambda: _fetch(url)))
+            task["seconds"] = round(probe(path)["seconds"] or task["seconds"], 3)
+    finally:
+        bill = billing([task], fal_key)
+    if clip_usd({"billing": bill}) is None:
+        raise RuntimeError(f"{row['endpoint']}: the renewal clip was not billed")
+    return {**row, "billing": bill}
 
 
 def attempts(results: dict, row: dict) -> int:
     """Next attempt number for an existing row or a candidate without a measurement."""
     excluded = row.get("attempts", 1) if row.get("excluded") else 0
-    return excluded + results.get("failed_attempts", {}).get(row["endpoint"], 0) + 1
+    return excluded + results.get("failed_attempts", {}).get(row_key(row), 0) + 1
 
 
 def merge(results: dict, rows: list[dict]) -> dict:
-    by_endpoint = {row["endpoint"]: row for row in results["models"]}
-    by_endpoint.update({row["endpoint"]: row for row in rows})
-    results["models"] = [by_endpoint[key] for key in sorted(by_endpoint)]
+    by_key = {row_key(row): row for row in results["models"]}
+    by_key.update({row_key(row): row for row in rows})
+    results["models"] = [by_key[key] for key in sorted(by_key)]
     results["updated_at"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     return results
 
@@ -756,24 +921,24 @@ def save(results: dict, path: Path) -> None:
 def score_candidates(results: dict, todo: list[dict], path: Path, workers: int, score: Callable[[dict], dict]) -> int:
     """Score in parallel, checkpoint each outcome serially. Only measurements update board freshness."""
     failed = False
-    prior = {row["endpoint"]: row for row in results["models"]}
+    prior = {row_key(row): row for row in results["models"]}
     with concurrent.futures.ThreadPoolExecutor(max(1, workers)) as pool:
         jobs = {pool.submit(score, candidate): candidate for candidate in todo}
         for job in concurrent.futures.as_completed(jobs):
             candidate = jobs[job]
-            endpoint = candidate["endpoint"]
+            key = row_key(candidate)
             try:
                 row = job.result()
             except Exception as exc:  # noqa: BLE001 - finish other models before failing the run
                 failed = True
                 failures = results.setdefault("failed_attempts", {})
-                failures[endpoint] = failures.get(endpoint, 0) + 1
-                print(f"{endpoint}: scoring failed ({type(exc).__name__}: {exc})", file=sys.stderr)
+                failures[key] = failures.get(key, 0) + 1
+                print(f"{key}: scoring failed ({type(exc).__name__}: {exc})", file=sys.stderr)
             else:
-                row["attempts"] = attempts(results, prior.get(endpoint, candidate))
-                results.get("failed_attempts", {}).pop(endpoint, None)
+                row["attempts"] = attempts(results, prior.get(key, candidate))
+                results.get("failed_attempts", {}).pop(key, None)
                 merge(results, [row])
-                print(f"{endpoint}: score={row['score']} excluded={row['excluded']}", file=sys.stderr)
+                print(f"{key}: score={row['score']} excluded={row['excluded']}", file=sys.stderr)
             save(results, path)
     return int(failed)
 
@@ -810,7 +975,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run")
     run.add_argument("--results", type=Path, required=True)
-    run.add_argument("--models", default="", help="comma-separated fal endpoints; default: every unscored candidate")
+    run.add_argument("--models", default="", help="comma-separated fal endpoints (``kie:<model>`` for Kie); default: every unscored candidate")
     run.add_argument("--rescore", action="store_true")
     run.add_argument("--max-models", type=int, default=0, help="score at most this many models (the weekly cost cap)")
     run.add_argument("--keep-board", action="store_true", help="refuse instead of starting a new board when the prompt, items or panel changed")
@@ -821,7 +986,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("candidates")
     rep = sub.add_parser("reprice", help="re-measure passers' prices with one clip each")
     rep.add_argument("--results", type=Path, required=True)
-    rep.add_argument("--endpoint", default="", help="renew only this passing endpoint when due")
+    rep.add_argument("--endpoint", default="", help="renew only this passing endpoint (``kie:<model>`` for Kie) when due")
     rep.add_argument("--leader-only", action="store_true", help="only renew the best passer if due")
     rep.add_argument("--max-models", type=int, default=1, help="0 = every passer that is due")
     args = parser.parse_args(argv)
@@ -846,9 +1011,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: {still['file']} does not match its pinned sha256", file=sys.stderr)
             return 2
     results = load_results(args.results)
+    kie_key = os.environ.get("KIE_API_KEY", "")
     found = candidates()
+    if kie_key:
+        found = with_kie(found, results)
+    else:
+        print("warning: KIE_API_KEY is not set; Kie offers are not measured", file=sys.stderr)
     if args.command == "reprice":
-        due = due_for_price(results, found, fal_key.split(":", 1)[0], now=datetime.now(UTC), leader_only=args.leader_only, endpoint=args.endpoint)
+        due = due_for_price(results, found, now=datetime.now(UTC), leader_only=args.leader_only, endpoint=args.endpoint)
         due = due[: args.max_models] if args.max_models else due
         if not due:
             print("no prices due", file=sys.stderr)
@@ -858,13 +1028,13 @@ def main(argv: list[str] | None = None) -> int:
         failed = False
         for row in due:
             try:
-                merge(results, [reprice_row(row, still_url, fal_key=fal_key)])
+                merge(results, [reprice_row(row, still_url, fal_key=fal_key, kie_key=kie_key)])
             except Exception as exc:  # noqa: BLE001 - one model's failure never stops the run
                 failed = True
-                print(f"{row['endpoint']}: reprice failed ({type(exc).__name__}: {exc})", file=sys.stderr)
+                print(f"{row_key(row)}: reprice failed ({type(exc).__name__}: {exc})", file=sys.stderr)
                 continue
             save(results, args.results)
-            print(f"{row['endpoint']}: repriced", file=sys.stderr)
+            print(f"{row_key(row)}: repriced", file=sys.stderr)
         return int(failed)
     if args.keep_board and args.results.exists() and not results["models"] and json.loads(args.results.read_text(encoding="utf-8"))["models"]:
         print("error: the board's prompt, items or panel changed; rescoring every model is a manual run", file=sys.stderr)
@@ -880,9 +1050,12 @@ def main(argv: list[str] | None = None) -> int:
     }
 
     def score(candidate: dict) -> dict:
-        return score_model(candidate, still_urls, fal_key=fal_key, api_key=api_key, concurrency=args.concurrency)
+        return score_model(candidate, still_urls, fal_key=fal_key, api_key=api_key, concurrency=args.concurrency, kie_key=kie_key)
 
     return score_candidates(results, todo, args.results, args.workers, score)
+
+
+kie = _load_kie()
 
 
 if __name__ == "__main__":

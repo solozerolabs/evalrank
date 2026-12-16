@@ -28,6 +28,7 @@
   "models": [
     {
       "model": "Hyper3d",
+      "host": "fal",
       "endpoint": "fal-ai/hyper3d/rodin/v2",
       "score": 0.8167,
       "pass_rate": 0.4,
@@ -171,16 +172,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T09:41:39Z",
-        "finished_at": "2026-12-07T09:47:44Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Hyper3D - Rodin V2.5 - Image to 3D",
+      "host": "fal",
       "endpoint": "fal-ai/hyper3d/rodin/v2.5",
       "score": 0.8167,
       "pass_rate": 0.4,
@@ -324,16 +320,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T09:41:39Z",
-        "finished_at": "2026-12-07T09:48:51Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Hyper3D - Rodin V2.5 - Image to 3D - Fast",
+      "host": "fal",
       "endpoint": "fal-ai/hyper3d/rodin/v2.5/fast",
       "score": 0.7167,
       "pass_rate": 0.1,
@@ -477,16 +468,11 @@
           "points": 0.8333
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T09:46:44Z",
-        "finished_at": "2026-12-07T09:50:49Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Meshy 6 Preview",
+      "host": "fal",
       "endpoint": "fal-ai/meshy/v6-preview/image-to-3d",
       "score": 0.8167,
       "pass_rate": 0.4,
@@ -630,16 +616,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T09:47:51Z",
-        "finished_at": "2026-12-07T09:59:03Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Meshy 6",
+      "host": "fal",
       "endpoint": "fal-ai/meshy/v6/image-to-3d",
       "score": 0.85,
       "pass_rate": 0.5,
@@ -783,16 +764,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T09:49:49Z",
-        "finished_at": "2026-12-07T10:05:20Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Hi3D Image to 3D",
+      "host": "fal",
       "endpoint": "hitem3d/hi3d/image-to-3d",
       "score": 0.8833,
       "pass_rate": 0.5,
@@ -936,16 +912,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T09:58:03Z",
-        "finished_at": "2026-12-07T10:08:41Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Hi3D Image to 3D",
+      "host": "fal",
       "endpoint": "hitem3d/hi3d/v3.0/image-to-3d",
       "score": 0.9333,
       "pass_rate": 0.7,
@@ -1089,16 +1060,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T10:04:20Z",
-        "finished_at": "2026-12-07T10:22:28Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Meshy T2.5 Image to 3D",
+      "host": "fal",
       "endpoint": "meshy/t2.5/image-to-3d",
       "score": 0.85,
       "pass_rate": 0.3,
@@ -1242,16 +1208,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T10:07:41Z",
-        "finished_at": "2026-12-07T10:13:07Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Meshy T2 Image to 3D",
+      "host": "fal",
       "endpoint": "meshy/t2/image-to-3d",
       "score": 0.85,
       "pass_rate": 0.4,
@@ -1395,16 +1356,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T10:12:08Z",
-        "finished_at": "2026-12-07T10:17:36Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Meshy 7.1 Image to 3D",
+      "host": "fal",
       "endpoint": "meshy/v7.1/image-to-3d",
       "score": 0.9,
       "pass_rate": 0.6,
@@ -1548,16 +1504,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T10:16:36Z",
-        "finished_at": "2026-12-07T10:24:17Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Meshy 7.5 Image to 3D",
+      "host": "fal",
       "endpoint": "meshy/v7.5/image-to-3d",
       "score": 0.9074,
       "pass_rate": 0.6667,
@@ -1701,16 +1652,11 @@
           "points": null
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-09T10:26:21Z",
-        "finished_at": "2026-12-09T10:55:42Z",
-        "twins": 9
-      },
       "attempts": 1
     },
     {
       "model": "V7 Image to 3D",
+      "host": "fal",
       "endpoint": "meshy/v7/image-to-3d",
       "score": 0.8667,
       "pass_rate": 0.5,
@@ -1854,16 +1800,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T10:21:29Z",
-        "finished_at": "2026-12-07T10:28:10Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Tripo H3.1 Image to 3D",
+      "host": "fal",
       "endpoint": "tripo3d/h3.1/image-to-3d",
       "score": 0.8667,
       "pass_rate": 0.5,
@@ -2007,16 +1948,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T10:23:17Z",
-        "finished_at": "2026-12-07T10:28:36Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Tripo H3.5 Image to 3D",
+      "host": "fal",
       "endpoint": "tripo3d/h3.5/image-to-3d",
       "score": 0.9333,
       "pass_rate": 0.7,
@@ -2160,16 +2096,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T10:27:11Z",
-        "finished_at": "2026-12-07T10:31:56Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Tripo P1 Image to 3D",
+      "host": "fal",
       "endpoint": "tripo3d/p1/image-to-3d",
       "score": 0.7833,
       "pass_rate": 0.4,
@@ -2313,16 +2244,11 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T10:27:37Z",
-        "finished_at": "2026-12-07T10:31:27Z",
-        "twins": 10
-      },
       "attempts": 1
     },
     {
       "model": "Tripo P2 Image to 3D",
+      "host": "fal",
       "endpoint": "tripo3d/p2/image-to-3d",
       "score": 0.75,
       "pass_rate": 0.3,
@@ -2466,12 +2392,6 @@
           "points": 1.0
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T10:30:28Z",
-        "finished_at": "2026-12-07T10:37:10Z",
-        "twins": 10
-      },
       "attempts": 1
     }
   ]

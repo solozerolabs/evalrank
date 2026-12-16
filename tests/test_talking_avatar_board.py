@@ -169,26 +169,26 @@ class RowTests(unittest.TestCase):
         self.assertEqual(["b/x", "d/x"], [c["endpoint"] for c in harness.clip.pick(results, found, set(), rescore=False)])
         self.assertEqual(["a/x"], [c["endpoint"] for c in harness.clip.pick(results, found, {"a/x"}, rescore=False)])
 
-    def test_prices_are_due_when_missing_from_another_key_or_old(self):
-        bill = lambda key, at: {"key_id": key, "started_at": at, "finished_at": at, "video_seconds": 40}  # noqa: E731
+    def test_prices_are_due_when_missing_unbilled_or_old(self):
+        bill = lambda at, usd=0.5: {"tasks": [{"task_id": "r", "usd": usd, "seconds": 6.0, "wall_s": 90.0, "ok": True}], "billed_at": at}  # noqa: E731
         row = lambda e, b: {"endpoint": e, "score": 0.8, "pass_rate": 1.0, "excluded": False, **({"billing": b} if b else {})}  # noqa: E731
-        results = {"models": [row("a/x", None), row("b/x", bill("fal_sk_other", "2026-11-14T00:00:00Z")), row("c/x", bill("fal_sk_board", "2026-09-01T00:00:00Z")), row("d/x", bill("fal_sk_board", "2026-11-10T00:00:00Z"))]}
+        results = {"models": [row("a/x", None), row("b/x", bill("2026-11-14T00:00:00Z", None)), row("c/x", bill("2026-09-01T00:00:00Z")), row("d/x", bill("2026-11-10T00:00:00Z"))]}
         found = [{"endpoint": e} for e in ("a/x", "b/x", "c/x", "d/x")]
-        due = harness.due_for_price(results, found, "fal_sk_board", now=datetime(2026, 11, 14, tzinfo=UTC))
+        due = harness.due_for_price(results, found, now=datetime(2026, 11, 14, tzinfo=UTC))
         self.assertEqual(["a/x", "b/x", "c/x"], sorted(r["endpoint"] for r in due))
 
     def test_serving_endpoint_renews_early_even_when_another_model_leads(self):
         now = datetime(2026, 12, 12, tzinfo=UTC)
-        bill = {"key_id": "board", "finished_at": "2026-11-22T00:00:00Z"}
+        bill = {"tasks": [{"task_id": "r", "usd": 0.5, "seconds": 6.0, "wall_s": 90.0, "ok": True}], "billed_at": "2026-11-22T00:00:00Z"}
         rows = [
             {"endpoint": endpoint, "score": score, "pass_rate": pass_rate, "excluded": False, "billing": bill}
             for endpoint, score, pass_rate in (("a/leader", 0.9, 1), ("b/serving", 0.8, 1), ("c/failed", 0.7, 0))
         ]
         found = [{"endpoint": row["endpoint"]} for row in rows]
         results = {"models": rows}
-        self.assertEqual([rows[0]], harness.due_for_price(results, found, "board", now=now))
-        self.assertEqual([rows[1]], harness.due_for_price(results, found, "board", now=now, endpoint="b/serving"))
-        self.assertEqual([], harness.due_for_price(results, found, "board", now=now, endpoint="c/failed"))
+        self.assertEqual([rows[0]], harness.due_for_price(results, found, now=now))
+        self.assertEqual([rows[1]], harness.due_for_price(results, found, now=now, endpoint="b/serving"))
+        self.assertEqual([], harness.due_for_price(results, found, now=now, endpoint="c/failed"))
 
     def test_a_changed_prompt_or_item_set_starts_a_new_board(self):
         fresh = harness.empty_results()
@@ -197,6 +197,31 @@ class RowTests(unittest.TestCase):
 
 
 ITEM_SETS = ("items.json", "items-photoreal.json")
+
+
+class HostTests(unittest.TestCase):
+    def test_a_talking_avatar_never_runs_on_kie(self):
+        # Legal: a person's likeness never goes to a host with no DPA.
+        self.assertNotIn("KIE_API_KEY", (ROOT / ".github/workflows/talking-avatar-board.yml").read_text())
+        self.assertNotIn("kie", (BOARD / "harness.py").read_text().lower().replace("never kie", ""))
+        row = harness.summarize({"name": "M", "endpoint": "v/m"}, [], None)
+        self.assertEqual("fal", row["host"])
+
+    def test_the_resolution_rule_is_the_stylised_boards(self):
+        self.assertIs(harness.clip.pick_resolution, harness.resolution)
+
+    def test_each_clip_records_its_fal_task(self):
+        spec = harness.items()
+        still, line = spec["stills"][0], spec["lines"][0]
+        props = {"image_url": {}, "audio_url": {}}
+
+        def run(*_a, task=None, **_k):
+            task.update(task_id="req-2", ok=True, wall_s=95.0)
+            raise harness.Refused("http_422:content_policy_violation")
+
+        with patch.object(harness.clip, "fal_run", side_effect=run):
+            clip = harness.score_clip("v/m", props, still, line, {still["id"]: "u", line["id"]: "a"}, fal_key="k", api_key="k", keep=None)
+        self.assertEqual({"task_id": "req-2", "usd": None, "seconds": float(line["seconds"]), "wall_s": 95.0, "ok": True}, clip["task"])
 
 
 class ItemTests(unittest.TestCase):

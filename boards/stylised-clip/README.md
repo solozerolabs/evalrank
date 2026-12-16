@@ -24,8 +24,10 @@ So EvalRank runs this board itself and publishes every row.
 - **Input:** shaped from the endpoint's own fal input schema the way a product sends it:
   - the still under `image_url` or `start_image_url`;
   - aspect `9:16` (or `auto`/`adaptive`, since the still is vertical);
-  - the highest resolution offered up to 1080p;
-  - a duration rounded UP to an allowed length;
+  - the highest `<n>p` resolution offered up to 1080p, in any case (`768P`);
+  - a duration raised to the schema's minimum and rounded UP to an allowed length; a clip no
+    allowed length covers is refused, never cut short (the same rules as the product's shaping,
+    held to it by `tests/fixtures/media_shaping_parity.json`);
   - every audio flag on.
 
   The prompt is the motion direction, `They say: "<line>"`, and a fixed tail that keeps the
@@ -54,10 +56,14 @@ So EvalRank runs this board itself and publishes every row.
   takes another model's arena rank. The 17 pairs reviewed by hand on 2026-11-14 are its test
   oracle. The board's entity name is the arena name, so a row joins the arena families as one
   model. `python3 harness.py candidates` prints the join.
-- **Price:** each row's `billing` says where its price is: what fal billed `key_id` (the
-  board's own key, which runs nothing else) on the endpoint between `started_at` and
-  `finished_at`, over `video_seconds` of delivered clips. A reader with a usage key divides
-  the bill by the seconds; fal's listed unit prices are not per second of video.
+- **Price:** each row's `billing.tasks` lists one line per task the host accepted: `{task_id, usd, seconds, wall_s, ok}`. `usd` is that task's own bill, read by request id with the key that ran it (fal's `/v1/models/billing-events`, the sum of `cost_total`; Kie's `creditsConsumed` x $0.005), `null` while unbilled; `billed_at` dates the bills. The price per clip is the mean bill of the successful tasks; renewal re-bills one clip when that is missing or old.
+- **Hosts:** a row says its `host`, `fal` or `kie`. The same model on both is two rows with one
+  `model` name (`kie.py`). A model's Kie offer is measured only when Kie's public list price for
+  the board's clip is below the model's current fal price per clip; otherwise it could never
+  lead. Kie's input schema is the OpenAPI block on its docs page; the join to Kie's model id is
+  the strict arena join plus no word beyond the model's name, maker and fal endpoint. Kie runs
+  only with `KIE_API_KEY` (repo secret `KIE_API_KEY`); without it the board measures fal alone.
+  Kie hosts this board only: talking avatars (a person) never go to Kie.
 - **Identity:** `results.json` records:
   - the item-set digest (stills, lines and length);
   - the prompt sha256 (prompt tail, judge prompt and schema);

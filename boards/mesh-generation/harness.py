@@ -374,9 +374,10 @@ def judged(out: dict, checks: dict) -> dict:
 
 def score_twin(endpoint: str, props: dict, photo: dict, urls: dict, *, fal_key: str, api_key: str, keep: Path | None) -> dict:
     out = {"photo_id": photo["id"]}
+    task = out["task"] = clip.new_task(None)  # a model file has no length
     started = time.monotonic()
     try:
-        result = clip.fal_run(fal_key, endpoint, mesh_inputs(props, urls[photo["id"]]), timeout=TWIN_TIMEOUT_SECONDS)
+        result = clip.fal_run(fal_key, endpoint, mesh_inputs(props, urls[photo["id"]]), timeout=TWIN_TIMEOUT_SECONDS, task=task)
         body = clip._retry(lambda: clip._fetch(glb_url(result)))
     except Refused as exc:
         return {**out, "delivered": False, "glb": False, "points": 0.0, "passed": False, "code": str(exc), "error": False}
@@ -408,6 +409,7 @@ def summarize(candidate: dict, twins: list[dict], price: dict | None, faces: int
     means = {name: round(statistics.fmean(t[name] for t in ok if t.get(name) is not None), 4) if any(t.get(name) is not None for t in ok) else None for name in CRITERIA}
     return {
         "model": candidate["name"],
+        "host": "fal",
         "endpoint": candidate["endpoint"],
         "score": round(statistics.fmean(t["points"] for t in ok), 4) if ok else 0.0,
         "pass_rate": round(sum(t["passed"] for t in ok) / len(ok), 4) if ok else 0.0,
@@ -425,25 +427,16 @@ def summarize(candidate: dict, twins: list[dict], price: dict | None, faces: int
     }
 
 
-def billing(fal_key: str, started: str, twins: list[dict]) -> dict:
-    """Where to read this row's price: what fal billed ``key_id`` on the endpoint between
-    ``started_at`` and ``finished_at``, over ``twins`` delivered GLBs. The board's key runs
-    nothing else, so the bill is these twins alone (a reader with a usage key reads it)."""
-    finished = (datetime.now(UTC) + timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return {"key_id": fal_key.split(":", 1)[0], "started_at": started, "finished_at": finished, "twins": sum(1 for t in twins if t.get("delivered"))}
-
-
 def upload_items(fal_key: str) -> dict[str, str]:
     return {p["id"]: clip.upload(fal_key, (HERE / p["file"]).read_bytes(), p["content_type"], Path(p["file"]).name) for p in items()["photos"]}
 
 
 def score_model(candidate: dict, urls: dict, *, fal_key: str, api_key: str, concurrency: int, keep: Path | None) -> dict:
     props = model_inputs(candidate["endpoint"])
-    started = _now()
     with concurrent.futures.ThreadPoolExecutor(max(1, concurrency)) as pool:
         twins = list(pool.map(lambda photo: score_twin(candidate["endpoint"], props, photo, urls, fal_key=fal_key, api_key=api_key, keep=keep), items()["photos"]))
     row = summarize(candidate, twins, clip.list_price(fal_key, candidate["endpoint"]), polycount(props)[2])
-    return {**row, "billing": billing(fal_key, started, twins)}
+    return {**row, "billing": clip.billing([t["task"] for t in twins if "task" in t], fal_key)}
 
 
 def _now() -> str:
@@ -507,25 +500,28 @@ def pick(results: dict, found: list[dict], wanted: set[str], *, rescore: bool) -
     ]
 
 
-def due_for_price(results: dict, found: list[dict], key_id: str, *, now: datetime) -> list[dict]:
-    """Passers, best first, whose price is missing, from another key, or over ``REPRICE_DAYS`` old."""
+def due_for_price(results: dict, found: list[dict], *, now: datetime) -> list[dict]:
+    """Passers, best first, with no billed successful task or bills over ``REPRICE_DAYS`` old."""
     def stale(row: dict) -> bool:
-        bill = row.get("billing")
-        if not bill or bill["key_id"] != key_id:
-            return True
-        age = now - datetime.strptime(bill["finished_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
-        return age > timedelta(days=REPRICE_DAYS)
+        billed = clip._billed(row)
+        return billed is None or now - billed > timedelta(days=REPRICE_DAYS)
     return [row for row in passers(results, found) if stale(row)]
 
 
 def reprice_row(row: dict, urls: dict, *, fal_key: str) -> dict:
-    """One twin (the first photo) on the board key: a fresh ``billing`` window."""
+    """One twin (the first photo) on fal: a fresh bill."""
     photo = items()["photos"][0]
-    started = _now()
-    result = clip.fal_run(fal_key, row["endpoint"], mesh_inputs(model_inputs(row["endpoint"]), urls[photo["id"]]), timeout=TWIN_TIMEOUT_SECONDS)
-    if not is_glb(clip._retry(lambda: clip._fetch(glb_url(result)))):
-        raise RuntimeError("not a GLB")
-    return {**row, "billing": billing(fal_key, started, [{"delivered": True}])}
+    task = clip.new_task(None)
+    try:
+        result = clip.fal_run(fal_key, row["endpoint"], mesh_inputs(model_inputs(row["endpoint"]), urls[photo["id"]]), timeout=TWIN_TIMEOUT_SECONDS, task=task)
+        if not is_glb(clip._retry(lambda: clip._fetch(glb_url(result)))):
+            task["ok"] = False
+            raise RuntimeError("not a GLB")
+    finally:
+        bill = clip.billing([task], fal_key)
+    if clip.clip_usd({"billing": bill}) is None:
+        raise RuntimeError(f"{row['endpoint']}: the renewal twin was not billed")
+    return {**row, "billing": bill}
 
 
 def attempts(results: dict, row: dict) -> int:
@@ -613,7 +609,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
     results = load_results(args.results)
     found = candidates()
     if args.command == "reprice":
-        due = due_for_price(results, found, fal_key.split(":", 1)[0], now=datetime.now(UTC))
+        due = due_for_price(results, found, now=datetime.now(UTC))
         due = due[: args.max_models] if args.max_models else due
         if not due:
             print("no prices due", file=sys.stderr)

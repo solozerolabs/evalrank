@@ -7,6 +7,7 @@ import json
 import shutil
 import sys
 import unittest
+from unittest.mock import patch
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -134,17 +135,26 @@ class RowTests(unittest.TestCase):
         found = [{"endpoint": e} for e in ("a/x", "b/x", "c/x", "d/x")]
         self.assertEqual(["b/x", "d/x"], [c["endpoint"] for c in harness.pick(results, found, set(), rescore=False)])
 
-    def test_prices_are_due_when_missing_from_another_key_or_old(self):
-        bill = lambda key, at: {"key_id": key, "started_at": at, "finished_at": at, "twins": 10}  # noqa: E731
+    def test_prices_are_due_when_missing_unbilled_or_old(self):
+        bill = lambda at, ok=True: {"tasks": [{"task_id": "r", "usd": 0.4, "seconds": None, "wall_s": 80.0, "ok": ok}], "billed_at": at}  # noqa: E731
         row = lambda e, b: {"endpoint": e, "score": 0.8, "pass_rate": 1.0, "excluded": False, **({"billing": b} if b else {})}  # noqa: E731
-        results = {"models": [row("a/x", None), row("b/x", bill("fal_sk_other", "2026-12-06T00:00:00Z")), row("c/x", bill("fal_sk_board", "2026-10-01T00:00:00Z")), row("d/x", bill("fal_sk_board", "2026-12-01T00:00:00Z"))]}
+        results = {"models": [row("a/x", None), row("b/x", bill("2026-12-06T00:00:00Z", ok=False)), row("c/x", bill("2026-10-01T00:00:00Z")), row("d/x", bill("2026-12-01T00:00:00Z"))]}
         found = [{"endpoint": e} for e in ("a/x", "b/x", "c/x", "d/x")]
-        due = harness.due_for_price(results, found, "fal_sk_board", now=datetime(2026, 12, 6, tzinfo=UTC))
+        due = harness.due_for_price(results, found, now=datetime(2026, 12, 6, tzinfo=UTC))
         self.assertEqual(["a/x", "b/x", "c/x"], sorted(r["endpoint"] for r in due))
 
-    def test_the_billing_window_counts_delivered_twins(self):
-        bill = harness.billing("fal_sk_board:secret", "2026-12-06T00:00:00Z", [{"delivered": True}, {"delivered": False}, {"error": True}])
-        self.assertEqual(("fal_sk_board", 1), (bill["key_id"], bill["twins"]))
+    def test_each_twin_is_one_billed_fal_task(self):
+        photo = harness.items()["photos"][0]
+        with (
+            patch.object(harness.clip, "fal_run", side_effect=lambda *a, task=None, **k: task.update(task_id="req-1", ok=True, wall_s=70.0) or {"model_mesh": {"url": "https://m/a.glb"}}),
+            patch.object(harness.clip, "_fetch", return_value=b"not a glb"),
+            patch.object(harness, "mesh_inputs", return_value={}),
+        ):
+            twin = harness.score_twin("vendor/mesh", {}, photo, {photo["id"]: "https://u"}, fal_key="k", api_key="k", keep=None)
+        self.assertEqual({"task_id": "req-1", "usd": None, "seconds": None, "wall_s": 70.0, "ok": True}, twin["task"])
+        with patch.object(harness.clip, "fal_bills", return_value={"req-1": 0.4}):
+            bill = harness.clip.billing([twin["task"]], "k")
+        self.assertEqual([{"task_id": "req-1", "usd": 0.4, "seconds": None, "wall_s": 70.0, "ok": True}], bill["tasks"])
 
 
 class BoardTests(unittest.TestCase):

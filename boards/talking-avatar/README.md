@@ -46,9 +46,8 @@ H3 Max lip-sync refuses a line under 5 s.
   can require at most one failure in 8.
 - **Errors:** a clip that could not be judged is an error, not a fail. A row with more than one
   error is published with `excluded: true`, never ranked, and retried next run (3 runs in all).
-- **Price:** each row's `billing` says what fal billed `key_id` (the board's own key, which
-  runs nothing else) on the endpoint between `started_at` and `finished_at`, over
-  `video_seconds` of delivered clips. Listed unit prices are not per second of output.
+- **Price:** each row's `billing.tasks` lists one line per task the host accepted: `{task_id, usd, seconds, wall_s, ok}`. `usd` is that task's own bill, read by request id with the key that ran it (fal's `/v1/models/billing-events`, the sum of `cost_total`), `null` while unbilled; `billed_at` dates the bills. The price per clip is the mean bill of the successful tasks; renewal re-bills one clip when that is missing or old.
+  Every row is `host: "fal"`: a talking avatar is a person, so it never runs on Kie (no DPA).
 - **Identity:** `results.json` records the item-set digest, the prompt sha256 (direction, tail,
   judge prompt, schema, frame rate), the transcriber, word-error ceiling and panel. A change to
   any of them, or to `HARNESS_VERSION` (which includes the stylised-clip harness version whose

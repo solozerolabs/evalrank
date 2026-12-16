@@ -233,11 +233,9 @@ def avatar_inputs(props: dict, seconds: float, image_url: str, audio_url: str) -
     return out
 
 
-def resolution(enum: list) -> object:
-    """The highest ``<n>p`` up to 1080p, any case ("768P"); else the schema's first option."""
-    lines = {v: int(str(v)[:-1]) for v in enum if str(v)[:-1].isdigit() and str(v)[-1] in "pP"}
-    fits = [v for v, n in lines.items() if n <= 1080]
-    return max(fits, key=lines.__getitem__) if fits else enum[0]
+#: The highest ``<n>p`` up to 1080p, any case ("768P"); else the schema's first option. One
+#: rule with the stylised-clip board (``pick_resolution``) and the product's own shaping.
+resolution = clip.pick_resolution
 
 
 def frame_labels(seconds: float, speech: list[list[float]]) -> list[str]:
@@ -339,11 +337,12 @@ def verdict(checks: dict) -> tuple[bool, bool]:
 
 def score_clip(endpoint: str, props: dict, still: dict, line: dict, urls: dict, *, fal_key: str, api_key: str, keep: Path | None) -> dict:
     out = {"still_id": still["id"], "line_id": line["id"]}
+    task = out["task"] = clip.new_task(line["seconds"])
     started = time.monotonic()
     try:
         payload = avatar_inputs(props, line["seconds"], urls[still["id"]], urls[line["id"]])
-        out["video_seconds"] = float(payload.get("duration") or line["seconds"])
-        url = clip.video_url(clip.fal_run(fal_key, endpoint, payload))
+        out["video_seconds"] = task["seconds"] = float(payload.get("duration") or line["seconds"])
+        url = clip.video_url(clip.fal_run(fal_key, endpoint, payload, task=task))
     except Refused as exc:
         return {**out, "delivered": False, "passed": False, "code": str(exc), "error": False}
     except Exception as exc:  # noqa: BLE001 - transport trouble is an error, retried next run
@@ -360,6 +359,7 @@ def score_clip(endpoint: str, props: dict, still: dict, line: dict, urls: dict, 
         return {**out, "delivered": True, "passed": False, "error": True, "code": type(exc).__name__}
     passed, error = verdict(checks)
     out["video_seconds"] = (checks.get("probe") or {}).get("seconds") or out["video_seconds"]
+    task["seconds"] = round(out["video_seconds"], 3)
     return {**out, "delivered": True, **checks, "passed": passed, "error": error}
 
 
@@ -374,6 +374,7 @@ def summarize(candidate: dict, clips: list[dict], price: dict | None) -> dict:
     score = sum(c["quality"] / 5 for c in judged if c["passed"]) / len(judged) if judged else 0.0
     return {
         "model": candidate["name"],
+        "host": "fal",  # never Kie: a person's likeness stays off hosts with no DPA
         "endpoint": candidate["endpoint"],
         "score": round(score, 4),
         "pass_rate": round(passed / len(judged), 4) if judged else 0.0,
@@ -405,11 +406,10 @@ def score_model(candidate: dict, urls: dict, *, fal_key: str, api_key: str, conc
     spec = items()
     props = model_inputs(candidate["endpoint"])
     jobs = [(still, line) for still in spec["stills"] for line in spec["lines"]]
-    started = clip.begin_billing_window()
     with concurrent.futures.ThreadPoolExecutor(max(1, concurrency)) as pool:
         clips = list(pool.map(lambda job: score_clip(candidate["endpoint"], props, job[0], job[1], urls, fal_key=fal_key, api_key=api_key, keep=keep), jobs))
     row = summarize(candidate, clips, clip.list_price(fal_key, candidate["endpoint"]))
-    return {**row, "billing": clip.billing(fal_key, started, clips)}
+    return {**row, "billing": clip.billing([c["task"] for c in clips if "task" in c], fal_key)}
 
 
 def _now() -> str:
@@ -461,21 +461,26 @@ def passers(results: dict, found: list[dict]) -> list[dict]:
     return sorted(rows, key=lambda r: (-r["score"], r["endpoint"]))
 
 
-def due_for_price(results: dict, found: list[dict], key_id: str, *, now: datetime, endpoint: str = "") -> list[dict]:
-    return clip.renewal_rows(passers(results, found), key_id, now=now, endpoint=endpoint)
+def due_for_price(results: dict, found: list[dict], *, now: datetime, endpoint: str = "") -> list[dict]:
+    return clip.renewal_rows(passers(results, found), now=now, endpoint=endpoint)
 
 def reprice_row(row: dict, urls: dict, *, fal_key: str) -> dict:
-    """One clip (the first still and line) on the board key: a fresh ``billing`` window."""
+    """One clip (the first still and line) on fal: a fresh bill."""
     spec = items()
     still, line = spec["stills"][0], spec["lines"][0]
-    started = clip.begin_billing_window()
-    payload = avatar_inputs(model_inputs(row["endpoint"]), line["seconds"], urls[still["id"]], urls[line["id"]])
-    url = clip.video_url(clip.fal_run(fal_key, row["endpoint"], payload))
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "clip.mp4"
-        path.write_bytes(clip._retry(lambda: clip._fetch(url)))
-        seconds = clip.probe(path)["seconds"] or line["seconds"]
-    return {**row, "billing": clip.billing(fal_key, started, [{"delivered": True, "video_seconds": seconds}])}
+    task = clip.new_task(line["seconds"])
+    try:
+        payload = avatar_inputs(model_inputs(row["endpoint"]), line["seconds"], urls[still["id"]], urls[line["id"]])
+        url = clip.video_url(clip.fal_run(fal_key, row["endpoint"], payload, task=task))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "clip.mp4"
+            path.write_bytes(clip._retry(lambda: clip._fetch(url)))
+            task["seconds"] = round(clip.probe(path)["seconds"] or line["seconds"], 3)
+    finally:
+        bill = clip.billing([task], fal_key)
+    if clip.clip_usd({"billing": bill}) is None:
+        raise RuntimeError(f"{row['endpoint']}: the renewal clip was not billed")
+    return {**row, "billing": bill}
 
 
 def calibrate(sample: list[dict], *, fal_key: str, api_key: str) -> dict:
@@ -529,6 +534,7 @@ def gpu_row(candidate: dict, clips_dir: Path, gpu: dict, *, fal_key: str, api_ke
         clips.append({"still_id": still["id"], "line_id": line["id"], "delivered": True, **checks, "passed": passed, "error": error,
                       "seconds_to_video": t["wall_s"], "video_seconds": seconds})
     row = summarize(candidate, clips, None)
+    del row["host"]  # rented GPU, not a hosted API: no host and no bill
     per_second = sum(t["wall_s"] for t in timings["clips"]) / sum(c["video_seconds"] for c in clips)
     cold = max(t["cold_start_s"] for t in timings["clips"])
     rate = gpu["usd_per_gpu_second"]
@@ -613,7 +619,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
         return 0
     found = candidates()
     if args.command == "reprice":
-        due = due_for_price(results, found, fal_key.split(":", 1)[0], now=datetime.now(UTC), endpoint=args.endpoint)
+        due = due_for_price(results, found, now=datetime.now(UTC), endpoint=args.endpoint)
         due = due[: args.max_models] if args.max_models else due
         if not due:
             print("no prices due", file=sys.stderr)

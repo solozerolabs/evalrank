@@ -38,9 +38,10 @@ product can call today. So EvalRank runs this board itself and publishes every r
   fails; a transport or judge error is an error, and a row with more than 2 errors is
   **excluded** (retried next run, at most 3 times). A product treats 0.8 (32 of 40) as the bar
   for its fallback generator.
-- **Price:** fal's list price at scoring time (`list_price`), plus a `billing` window: the board's
-  own fal key runs nothing else, so what fal billed that key on the endpoint in the window is
-  the true cost of those sounds. A reader with a usage key reads the bill; the board never states a
+- **Price:** fal's list price at scoring time (`list_price`), plus `billing.tasks`: one line per
+  task fal accepted, `{task_id, usd, seconds, wall_s, ok}`, where `usd` is that task's own bill
+  (fal's `/v1/models/billing-events` by request id, the sum of `cost_total`, read with the key
+  that ran it; `null` while unbilled) and `seconds` the length asked for. The board never states a
   price of its own.
 
 ## Panel

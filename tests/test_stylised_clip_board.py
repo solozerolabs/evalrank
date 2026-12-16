@@ -38,7 +38,30 @@ class FalInputTests(unittest.TestCase):
         props = {"image_url": {}, "duration": {"enum": ["5", "10", "15"]}, "generate_audio": {"type": "boolean"}}
         self.assertEqual({"image_url": URL, "duration": "10", "generate_audio": True}, harness.fal_inputs(props, 6, URL))
         self.assertEqual("5", harness.fal_inputs(props, 5, URL)["duration"])
-        self.assertEqual("15", harness.fal_inputs(props, 20, URL)["duration"])
+
+    def test_a_clip_no_allowed_length_covers_is_refused_never_cut_short(self):
+        with self.assertRaisesRegex(harness.Refused, "unsupported_duration"):
+            harness.fal_inputs({"image_url": {}, "duration": {"enum": ["5", "10", "15"]}}, 20, URL)
+        with self.assertRaisesRegex(harness.Refused, "unsupported_duration"):
+            harness.fal_inputs({"image_url": {}, "duration": {"type": "integer", "maximum": 10}}, 10.5, URL)
+        with self.assertRaisesRegex(harness.Refused, "no_numeric_duration"):
+            harness.fal_inputs({"image_url": {}, "duration": {"enum": ["auto"]}}, 5, URL)
+
+    def test_a_free_length_is_raised_to_the_minimum_and_rounded_up_unless_a_number(self):
+        shape = lambda dur, seconds: harness.fal_inputs({"image_url": {}, "duration": dur}, seconds, URL)["duration"]  # noqa: E731
+        self.assertEqual(5, shape({"type": "integer", "minimum": 5}, 2))
+        self.assertEqual(5, shape({"type": "integer"}, 4.2))
+        self.assertEqual(4.2, shape({"type": "number", "minimum": 2}, 4.2))
+        self.assertEqual(2.5, shape({"type": "number", "minimum": 2.5}, 1))
+        self.assertEqual("6", shape({"type": "string", "minimum": 5.5}, 2))
+
+    def test_an_uppercase_resolution_enum_sends_the_highest_up_to_1080(self):
+        # B1: MiniMax H3 offers 480P/768P/2K/4K; a case-sensitive match fell back to 480P.
+        self.assertEqual("768P", harness.pick_resolution(["480P", "768P", "2K", "4K"]))
+        self.assertEqual("1080p", harness.pick_resolution(["360p", "720p", "1080p", "4k"]))
+        self.assertEqual("2K", harness.pick_resolution(["2K", "4K"]))
+        props = {"image_url": {}, "resolution": {"enum": ["480P", "768P", "2K", "4K"]}}
+        self.assertEqual("768P", harness.fal_inputs(props, 5, URL)["resolution"])
 
     def test_a_start_image_model_with_adaptive_aspect_and_an_audio_flag(self):
         props = {
@@ -168,6 +191,10 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(["Grok Imagine Video (720p)"], grok)
 
 
+def _bill(at, usd=0.25):
+    return {"tasks": [{"task_id": "req-1", "usd": usd, "seconds": 5.04, "wall_s": 61.0, "ok": True}], "billed_at": at}
+
+
 class PriceTests(unittest.TestCase):
     CANDIDATES = [{"endpoint": e, "arena_name": e, "arena_rank": r} for r, e in enumerate(("top", "pick", "low", "fail"), 1)]
 
@@ -186,35 +213,17 @@ class PriceTests(unittest.TestCase):
         results["models"].extend(dict(c, excluded=False, score=1.0) for c in batch)
         self.assertEqual(["fail"], [c["endpoint"] for c in next_batch()])
 
-    def test_billing_is_the_board_key_window_over_delivered_seconds(self):
-        bill = harness.billing("fal_sk_board:secret", "2026-11-14T19:00:00Z", [
-            {"delivered": True, "video_seconds": 5.04}, {"delivered": False, "video_seconds": 5}, {"delivered": True, "video_seconds": 4.96},
-        ])
-        self.assertEqual("fal_sk_board", bill["key_id"])
-        self.assertEqual(10.0, bill["video_seconds"])
-        self.assertLess(bill["started_at"], bill["finished_at"])
-
-    def test_back_to_back_paid_batches_have_disjoint_usage_minutes(self):
-        from datetime import UTC, datetime
-
-        now = datetime(2026, 12, 12, 7, 41, 24, tzinfo=UTC)
-        with patch.object(harness, "datetime", wraps=datetime) as clock, patch.object(harness.time, "sleep") as sleep:
-            clock.now.return_value = now
-            prior = harness.billing("board:secret", "2026-12-12T07:40:00Z", [])
-            following = harness.begin_billing_window()
-        self.assertEqual("2026-12-12T07:42:00Z", prior["finished_at"])
-        self.assertEqual(prior["finished_at"], following)
-        sleep.assert_called_once_with(36)
-
-    def test_prices_are_due_when_missing_from_another_key_or_old(self):
+    def test_prices_are_due_when_missing_unbilled_or_old(self):
         from datetime import UTC, datetime
         now = datetime(2026, 12, 30, tzinfo=UTC)
-        fresh = {"key_id": "board", "finished_at": "2026-12-20T00:00:00Z"}
-        self.assertEqual(["pick", "low"], [r["endpoint"] for r in harness.due_for_price(self._results(), self.CANDIDATES, "board", now=now)])
-        self.assertEqual([], harness.due_for_price(self._results(fresh), self.CANDIDATES, "board", now=now))
-        self.assertEqual(2, len(harness.due_for_price(self._results(fresh), self.CANDIDATES, "other", now=now)))
-        self.assertEqual(2, len(harness.due_for_price(self._results({**fresh, "finished_at": "2026-11-01T00:00:00Z"}), self.CANDIDATES, "board", now=now)))
-
+        fresh = _bill("2026-12-20T00:00:00Z")
+        self.assertEqual(["pick", "low"], [r["endpoint"] for r in harness.due_for_price(self._results(), self.CANDIDATES, now=now)])
+        self.assertEqual([], harness.due_for_price(self._results(fresh), self.CANDIDATES, now=now))
+        unbilled = {**fresh, "tasks": [{**fresh["tasks"][0], "usd": None}]}
+        self.assertEqual(2, len(harness.due_for_price(self._results(unbilled), self.CANDIDATES, now=now)))
+        failed = {**fresh, "tasks": [{**fresh["tasks"][0], "ok": False}]}
+        self.assertEqual(2, len(harness.due_for_price(self._results(failed), self.CANDIDATES, now=now)))
+        self.assertEqual(2, len(harness.due_for_price(self._results(_bill("2026-11-01T00:00:00Z")), self.CANDIDATES, now=now)))
 
     def test_dispatch_uses_latest_results_and_defaults_to_a_single_leader(self):
         workflow = (ROOT / ".github/workflows/stylised-clip-board.yml").read_text()
@@ -228,11 +237,11 @@ class PriceTests(unittest.TestCase):
     def test_only_the_leader_renews_before_the_next_weekly_run(self):
         from datetime import UTC, datetime, timedelta
         start = datetime(2026, 11, 14, 20, tzinfo=UTC)
-        results = self._results({"key_id": "board", "finished_at": "2026-11-14T20:00:00Z"})
+        results = self._results(_bill("2026-11-14T20:00:00Z"))
 
         def due(at, leader_only=False):
             return [row["endpoint"] for row in harness.due_for_price(
-                results, self.CANDIDATES, "board", now=at, leader_only=leader_only
+                results, self.CANDIDATES, now=at, leader_only=leader_only
             )]
 
         self.assertEqual([], due(start + timedelta(days=20, seconds=-1)))
@@ -241,7 +250,7 @@ class PriceTests(unittest.TestCase):
         expired = start + timedelta(days=28)
         self.assertEqual(["pick", "low"], due(expired))
         self.assertEqual(["pick"], due(expired, leader_only=True))
-        results["models"][0]["billing"] = {"key_id": "board", "finished_at": "2026-12-12T20:00:00Z"}
+        results["models"][0]["billing"] = _bill("2026-12-12T20:00:00Z")
         self.assertEqual([], due(expired, leader_only=True))
         self.assertEqual(["low"], due(expired))
 
@@ -326,6 +335,25 @@ class BoardFileTests(unittest.TestCase):
             self.assertEqual(row["excluded"], row["errors"] > harness.MAX_ERRORS)
             self.assertTrue(0.0 <= row["score"] <= 1.0)
 
+    def test_every_media_board_row_names_its_host_and_bills_per_task(self):
+        # The format consumers decode: host fal|kie, billing.tasks, no usage window.
+        for name in ("stylised-clip/results.json", "talking-avatar/results.json", "talking-avatar/results-photoreal.json",
+                     "mesh-generation/results.json", "sound-generation/results.json"):
+            for row in json.loads((ROOT / "boards" / name).read_text(encoding="utf-8"))["models"]:
+                with self.subTest(board=name, row=row["endpoint"]):
+                    if "gpu" in row:
+                        self.assertNotIn("host", row)
+                        self.assertNotIn("billing", row)
+                        continue
+                    self.assertIn(row["host"], {"fal", "kie"})
+                    if name.startswith("talking-avatar"):
+                        self.assertEqual("fal", row["host"])
+                    bill = row.get("billing")
+                    if bill is not None:
+                        self.assertEqual({"tasks", "billed_at"}, set(bill))
+                        for task in bill["tasks"]:
+                            self.assertEqual(set(harness.TASK_FIELDS), set(task))
+
 
 def _http_error(code, detail):
     import io
@@ -398,6 +426,298 @@ class ClipTests(unittest.TestCase):
             self.assertTrue(clip["error"])
         finally:
             harness.fal_run, harness._fetch, harness.check_clip = original_run, original_fetch, original_check
+
+
+PARITY = ROOT / "tests" / "fixtures" / "media_shaping_parity.json"
+
+
+class ShapingParityTests(unittest.TestCase):
+    """The board scores exactly the request the product sends: both codebases assert the same cases."""
+
+    @unittest.skipUnless(PARITY.exists(), "tests/fixtures/media_shaping_parity.json (the shared shaping cases) is not copied in yet")
+    def test_shaping_matches_the_shared_parity_cases(self):
+        cases = json.loads(PARITY.read_text(encoding="utf-8"))["cases"]
+        self.assertTrue(cases, "an empty parity file checks nothing")
+        for case in cases:
+            with self.subTest(case["name"]):
+                self.assertEqual("clip", case.get("kind", "clip"))
+                if case.get("refuse"):
+                    with self.assertRaises(harness.Refused) as caught:
+                        harness.fal_inputs(case["props"], case["seconds"], case["image_url"])
+                    if case.get("reason"):
+                        self.assertTrue(str(caught.exception).startswith(case["reason"]), str(caught.exception))
+                else:
+                    self.assertEqual(case["expect"], harness.fal_inputs(case["props"], case["seconds"], case["image_url"]))
+
+
+class BillTests(unittest.TestCase):
+    def test_fal_run_records_the_request_id_wall_time_and_success(self):
+        replies = iter([
+            json.dumps({"request_id": "req-9", "status_url": "https://q/s", "response_url": "https://q/r"}).encode(),
+            json.dumps({"status": "COMPLETED"}).encode(),
+            json.dumps({"video": {"url": "https://v/c.mp4"}}).encode(),
+        ])
+        task = harness.new_task(5)
+        with patch.object(harness, "_fetch", side_effect=lambda *a, **k: next(replies)):
+            harness.fal_run("key", "vendor/model", {"prompt": "x"}, task=task)
+        self.assertEqual(("req-9", True, 5), (task["task_id"], task["ok"], task["seconds"]))
+        self.assertIsInstance(task["wall_s"], float)
+
+    def test_a_failed_fal_task_keeps_its_id_and_is_not_ok(self):
+        replies = iter([
+            json.dumps({"request_id": "req-8", "status_url": "https://q/s", "response_url": "https://q/r"}).encode(),
+            json.dumps({"status": "FAILED"}).encode(),
+        ])
+        task = harness.new_task(5)
+        with patch.object(harness, "_fetch", side_effect=lambda *a, **k: next(replies)), self.assertRaises(RuntimeError):
+            harness.fal_run("key", "vendor/model", {"prompt": "x"}, task=task)
+        self.assertEqual(("req-8", False), (task["task_id"], task["ok"]))
+
+    def test_fal_bills_sum_each_requests_billing_events_with_the_running_key(self):
+        seen = []
+
+        def fetch(url, headers=None, **_):
+            seen.append((url, headers["Authorization"]))
+            return json.dumps({"billing_events": [
+                {"request_id": "a", "cost_total": 0.1}, {"request_id": "a", "cost_total": 0.15}, {"request_id": "b", "cost_total": 0.2},
+            ], "has_more": False, "next_cursor": None}).encode()
+
+        with patch.object(harness, "_fetch", side_effect=fetch):
+            self.assertEqual({"a": 0.25, "b": 0.2}, harness.fal_bills("board:key", ["a", "b"]))
+        self.assertIn("/v1/models/billing-events?request_id=a%2Cb", seen[0][0])
+        self.assertEqual("Key board:key", seen[0][1])
+        with patch.object(harness, "_fetch", side_effect=lambda *a, **k: b"{}") as fetch:
+            harness.fal_bills("k", [f"r{i}" for i in range(120)])
+        self.assertEqual(3, fetch.call_count, "fal reads at most 50 request ids at a time")
+
+    def test_a_bill_read_failure_leaves_the_task_unbilled(self):
+        with patch.object(harness, "_retry", side_effect=OSError):
+            self.assertEqual({}, harness.fal_bills("k", ["a"]))
+
+    def test_billing_lists_only_accepted_tasks_with_the_five_fields(self):
+        tasks = [
+            {**harness.new_task(5), "task_id": "a", "ok": True, "wall_s": 60.0, "host": "fal"},
+            {**harness.new_task(5), "task_id": "k1", "ok": False, "usd": 0.0, "wall_s": 9.0, "host": "kie"},
+            harness.new_task(5),  # refused before any host accepted it: no task
+        ]
+        with patch.object(harness, "fal_bills", return_value={"a": 0.25}) as bills:
+            bill = harness.billing(tasks, "k")
+        bills.assert_called_once_with("k", ["a"])  # a Kie task carries its own bill
+        self.assertEqual(["tasks", "billed_at"], list(bill))
+        self.assertEqual(
+            [{"task_id": "a", "usd": 0.25, "seconds": 5, "wall_s": 60.0, "ok": True},
+             {"task_id": "k1", "usd": 0.0, "seconds": 5, "wall_s": 9.0, "ok": False}],
+            bill["tasks"],
+        )
+        self.assertEqual(0.25, harness.clip_usd({"billing": bill}))
+
+    def test_a_late_fal_bill_is_read_again_until_the_wait_runs_out(self):
+        task = {**harness.new_task(5), "task_id": "a", "ok": True}
+        with patch.object(harness, "fal_bills", side_effect=[{}, {"a": 0.3}]) as bills, patch.object(harness.time, "sleep"):
+            harness.fill_bills([task], "k", wait=3600)
+        self.assertEqual((2, 0.3), (bills.call_count, task["usd"]))
+        never = {**harness.new_task(5), "task_id": "b", "ok": True}
+        with patch.object(harness, "fal_bills", return_value={}), patch.object(harness.time, "sleep"):
+            harness.fill_bills([never], "k", wait=0)
+        self.assertIsNone(never["usd"])
+
+
+KIE_PAGE = """# MiniMax H3 Image-to-Video
+
+```yaml
+openapi: 3.0.1
+paths:
+  /api/v1/jobs/createTask:
+    post:
+      summary: MiniMax H3 Image-to-Video
+      description: >-
+        Output videos include a stereo audio track.
+
+        key: not a key
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - model
+                - input
+              properties:
+                model:
+                  type: string
+                  enum:
+                    - minimax-h3/image-to-video
+                  x-apidog-enum:
+                    - value: minimax-h3/image-to-video
+                      name: ''
+                input:
+                  type: object
+                  required:
+                    - prompt
+                    - duration
+                    - mode
+                    - multi_shots
+                  properties:
+                    prompt:
+                      type: string
+                      description: Video generation prompt, length is between 1 and
+                        7000 characters.
+                    first_frame_url:
+                      type: string
+                      format: uri
+                    duration:
+                      type: integer
+                      enum:
+                        - 4
+                        - 5
+                        - 6
+                      default: 6
+                      minimum: 4
+                    resolution:
+                      type: string
+                      enum: [768P, 2K]
+                      default: 2K
+                    mode:
+                      type: string
+                      enum:
+                        - std
+                        - pro
+                    multi_shots:
+                      type: boolean
+                    sound:
+                      type: boolean
+```
+"""
+
+
+def _price(slug, description, usd, unit="per second"):
+    return {"modelDescription": description, "interfaceType": "video", "creditUnit": unit, "usdPrice": str(usd),
+            "anchor": f"https://kie.ai/x?model={slug.replace('/', '%2F')}"}
+
+
+KIE_PRICES = [
+    _price("minimax-h3/image-to-video", "MiniMax H3, image to video, 768p", 0.04),
+    _price("minimax-h3/image-to-video", "MiniMax H3, image to video, 2K", 0.065),
+    _price("wan/2-6-flash-image-to-video", "wan 2.6 flash, image-to-video, with audio-5.0s-1080p", 0.30, "per video"),
+    _price("wan/2-6-flash-image-to-video", "wan 2.6 flash, image-to-video, without audio-5.0s-1080p", 0.15, "per video"),
+    _price("wan/2-6-flash-image-to-video", "wan 2.6 flash, image-to-video, with audio-10.0s-1080p", 0.60, "per video"),
+    _price("bytedance/seedance-2", "bytedance/seedance-2, 720p no video input", 0.205),
+    _price("bytedance/seedance-2", "bytedance/seedance-2, 720p with video input", 0.125),
+    _price("kling-3.0-omni/image-to-video", "kling 3.0 omni, image-to-video, 1080p with native audio", 0.126),
+]
+
+
+class KieTests(unittest.TestCase):
+    kie = harness.kie
+
+    def test_the_docs_openapi_block_gives_the_model_and_its_input_schema(self):
+        models, schema = self.kie.openapi_schema(KIE_PAGE)
+        self.assertEqual(["minimax-h3/image-to-video"], models)
+        self.assertEqual(["prompt", "duration", "mode", "multi_shots"], schema["required"])
+        self.assertEqual([4, 5, 6], schema["properties"]["duration"]["enum"])
+        self.assertEqual(["768P", "2K"], schema["properties"]["resolution"]["enum"])
+        self.assertEqual("string", schema["properties"]["prompt"]["type"])
+        self.assertIsNone(self.kie.openapi_schema("no yaml here"))
+
+    def test_kie_shaping_is_the_fal_rules_under_kies_names(self):
+        _, schema = self.kie.openapi_schema(KIE_PAGE)
+        self.assertEqual(
+            {"first_frame_url": URL, "resolution": "768P", "duration": 5, "sound": True, "mode": "pro", "multi_shots": False},
+            self.kie.kie_inputs(schema, 4.2, URL, hints=self.kie.hints("Kling 3.0 Pro")),
+        )
+        with self.assertRaisesRegex(harness.Refused, "unfillable_input:mode"):
+            self.kie.kie_inputs(schema, 5, URL)
+        with self.assertRaisesRegex(harness.Refused, "unsupported_duration"):
+            self.kie.kie_inputs(schema, 7, URL, hints=("pro",))
+        listed = {"properties": {"image_urls": {"type": "array"}, "aspect_ratio": {"enum": ["16:9", "9:16"]}}, "required": []}
+        self.assertEqual({"image_urls": [URL], "aspect_ratio": "9:16"}, self.kie.kie_inputs(listed, 5, URL))
+
+    def test_the_list_price_is_the_dearest_row_that_fits_the_clip(self):
+        usd = self.kie.clip_usd
+        self.assertEqual(0.2, usd(KIE_PRICES, "minimax-h3/image-to-video", {"resolution": "768P", "duration": 5}, 5))
+        self.assertEqual(0.3, usd(KIE_PRICES, "wan/2-6-flash-image-to-video", {"resolution": "1080p", "duration": "5", "generate_audio": True}, 5))
+        self.assertEqual(0.15, usd(KIE_PRICES, "wan/2-6-flash-image-to-video", {"resolution": "1080p", "duration": "5"}, 5))
+        self.assertIsNone(usd(KIE_PRICES, "wan/2-6-flash-image-to-video", {"duration": "15"}, 5))
+        self.assertAlmostEqual(1.025, usd(KIE_PRICES, "bytedance/seedance-2", {"resolution": "720p", "duration": 5}, 5))
+        self.assertIsNone(usd(KIE_PRICES, "unknown/model", {}, 5))
+
+    def test_the_join_never_hands_a_sibling_model_the_rank(self):
+        slugs = sorted({self.kie.slug_of(r) for r in KIE_PRICES})
+        self.assertEqual("minimax-h3/image-to-video", self.kie.match("MiniMax H3", "minimax", slugs, "minimax/h3/image-to-video"))
+        self.assertIsNone(self.kie.match("Kling 3.0 Pro", "kling", slugs, "fal-ai/kling-video/v3/pro/image-to-video"))
+        self.assertEqual("wan/2-6-flash-image-to-video", self.kie.match("Wan 2.6 Flash", "alibaba", slugs, "wan/v2.6/flash/image-to-video"))
+        self.assertIsNone(self.kie.match("Wan 2.6", "alibaba", slugs, "wan/v2.6/image-to-video"))
+
+    def test_a_kie_offer_is_boarded_only_below_the_models_fal_price(self):
+        _, schema = self.kie.openapi_schema(KIE_PAGE)
+        schema = {**schema, "required": ["prompt", "duration"]}
+        found = [{"arena_name": "MiniMax H3", "endpoint": "minimax/h3/image-to-video", "arena_rank": 3, "organization": "minimax"}]
+
+        def offers(fal_row):
+            with patch.object(self.kie, "input_schema", return_value=schema):
+                return self.kie.candidates(found, {"models": [fal_row] if fal_row else []}, seconds=5, prices=KIE_PRICES)
+
+        fal = {"endpoint": "minimax/h3/image-to-video", "billing": _bill("2026-12-15T00:00:00Z", usd=0.25)}
+        (offer,) = offers(fal)
+        self.assertEqual(("kie", "minimax-h3/image-to-video", "MiniMax H3", 3), (offer["host"], offer["endpoint"], offer["arena_name"], offer["arena_rank"]))
+        self.assertEqual((0.2, 0.25), (offer["kie_clip_usd"], offer["fal_clip_usd"]))
+        self.assertEqual({"unit_price": 0.2, "unit": "clip", "currency": "USD"}, self.kie.list_price(offer))
+        self.assertEqual([], offers({**fal, "billing": _bill("2026-12-15T00:00:00Z", usd=0.2)}), "equal is not cheaper")
+        self.assertEqual([], offers(None), "no fal price yet: nothing to beat")
+        listed = {"endpoint": "minimax/h3/image-to-video", "list_price": {"unit_price": 0.05, "unit": "seconds", "currency": "USD"}}
+        self.assertEqual(1, len(offers(listed)), "fal's list price stands in until fal bills")
+
+    def _replies(self, *bodies):
+        it = iter(json.dumps(b).encode() for b in bodies)
+        return patch.object(harness, "_fetch", side_effect=lambda *a, **k: next(it))
+
+    def test_a_kie_task_is_billed_from_its_credits(self):
+        task = harness.new_task(5)
+        with self._replies(
+            {"code": 200, "data": {"taskId": "t1"}},
+            {"code": 200, "data": {"state": "generating"}},
+            {"code": 200, "data": {"state": "success", "creditsConsumed": 40, "resultJson": json.dumps({"resultUrls": ["https://k/c.mp4"]})}},
+        ), patch.object(harness.time, "sleep"):
+            result = self.kie.run("key", "minimax-h3/image-to-video", {"prompt": "x"}, timeout=900, task=task)
+        self.assertEqual("https://k/c.mp4", self.kie.video_url(result))
+        self.assertEqual(("t1", 0.2, True), (task["task_id"], task["usd"], task["ok"]))
+
+    def test_kie_errors_come_as_http_200_with_a_body_code(self):
+        with self._replies({"code": 402, "msg": "Insufficient credits"}), self.assertRaisesRegex(RuntimeError, "402"):
+            self.kie.run("key", "m", {}, timeout=900)
+        with self._replies({"code": 429, "msg": "slow down"}, {"code": 200, "data": {"taskId": "t2"}},
+                           {"code": 200, "data": {"state": "success", "creditsConsumed": 1, "resultJson": "{}"}}), patch.object(harness.time, "sleep"):
+            self.kie.run("key", "m", {}, timeout=900)
+        task = harness.new_task(5)
+        with self._replies({"code": 200, "data": {"taskId": "t3"}},
+                           {"code": 200, "data": {"state": "fail", "failCode": "500", "failMsg": "Content flagged as sensitive", "creditsConsumed": 0}}), \
+                self.assertRaisesRegex(harness.Refused, "kie_fail:500"):
+            self.kie.run("key", "m", {}, timeout=900, task=task)
+        self.assertEqual(("t3", 0.0, False), (task["task_id"], task["usd"], task["ok"]))
+        with self._replies({"code": 200, "data": {"taskId": "t4"}}, {"code": 200, "data": {"state": "fail", "failCode": "500", "failMsg": "internal"}}), \
+                self.assertRaises(RuntimeError):
+            self.kie.run("key", "m", {}, timeout=900)
+
+
+class HostRowTests(unittest.TestCase):
+    FAL = {"model": "MiniMax H3", "host": "fal", "endpoint": "minimax/h3/image-to-video", "excluded": False, "score": 1.0}
+    KIE = {"model": "MiniMax H3", "host": "kie", "endpoint": "minimax-h3/image-to-video", "excluded": False, "score": 1.0}
+
+    def test_one_model_on_two_hosts_is_two_rows(self):
+        results = harness.merge({"models": []}, [self.FAL, self.KIE])
+        self.assertEqual(2, len(results["models"]))
+        self.assertEqual({"MiniMax H3"}, {r["model"] for r in results["models"]})
+        self.assertEqual({"minimax/h3/image-to-video", "kie:minimax-h3/image-to-video"}, {harness.row_key(r) for r in results["models"]})
+        found = [{"endpoint": "minimax/h3/image-to-video", "arena_rank": 3}, {"endpoint": "minimax-h3/image-to-video", "host": "kie", "arena_rank": 3}]
+        self.assertEqual(["fal", "kie"], [r["host"] for r in harness.passers(results, found)])
+
+    def test_a_row_says_its_host(self):
+        self.assertEqual("fal", harness.summarize("e", "M", [_clip()], None)["host"])
+        self.assertEqual("kie", harness.summarize("e", "M", [_clip()], None, host="kie")["host"])
+
+    def test_the_workflow_hands_the_kie_key_to_scoring_and_renewal(self):
+        workflow = (ROOT / ".github/workflows/stylised-clip-board.yml").read_text()
+        self.assertEqual(2, workflow.count("KIE_API_KEY: ${{ secrets.KIE_API_KEY }}"))
 
 
 if __name__ == "__main__":

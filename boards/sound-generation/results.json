@@ -37,6 +37,7 @@
   "models": [
     {
       "model": "ElevenLabs Sound Effects V3",
+      "host": "fal",
       "endpoint": "elevenlabs/sound-effects/v3",
       "score": 0.825,
       "sounds": 40,
@@ -787,16 +788,11 @@
           ]
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T21:35:54Z",
-        "finished_at": "2026-12-07T21:40:03Z",
-        "sounds": 40
-      },
       "attempts": 1
     },
     {
       "model": "Elevenlabs Sound Effects V2",
+      "host": "fal",
       "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
       "score": 0.75,
       "sounds": 40,
@@ -1535,16 +1531,11 @@
           ]
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T21:35:54Z",
-        "finished_at": "2026-12-07T21:39:55Z",
-        "sounds": 40
-      },
       "attempts": 1
     },
     {
       "model": "Stable Audio 3",
+      "host": "fal",
       "endpoint": "fal-ai/stable-audio-3/medium/text-to-audio",
       "score": 0.8,
       "sounds": 40,
@@ -2295,16 +2286,11 @@
           ]
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-10T10:46:22Z",
-        "finished_at": "2026-12-10T10:50:18Z",
-        "sounds": 40
-      },
       "attempts": 1
     },
     {
       "model": "Stable Audio 3 Small SFX Base Text to Audio",
+      "host": "fal",
       "endpoint": "fal-ai/stable-audio-3/small/sfx/base/text-to-audio",
       "score": 0.025,
       "sounds": 40,
@@ -2955,16 +2941,11 @@
           "verdicts": []
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-10T10:46:23Z",
-        "finished_at": "2026-12-10T10:49:11Z",
-        "sounds": 40
-      },
       "attempts": 1
     },
     {
       "model": "Stable Audio 3 Small SFX Text to Audio",
+      "host": "fal",
       "endpoint": "fal-ai/stable-audio-3/small/sfx/text-to-audio",
       "score": 0.575,
       "sounds": 40,
@@ -3691,16 +3672,11 @@
           ]
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T21:38:55Z",
-        "finished_at": "2026-12-07T21:42:38Z",
-        "sounds": 40
-      },
       "attempts": 1
     },
     {
       "model": "Mirelo SFX2.0",
+      "host": "fal",
       "endpoint": "mirelo-ai/sfx2.0/text-to-audio",
       "score": 0.875,
       "sounds": 40,
@@ -4451,16 +4427,11 @@
           ]
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T21:39:03Z",
-        "finished_at": "2026-12-07T21:43:23Z",
-        "sounds": 40
-      },
       "attempts": 1
     },
     {
       "model": "V1.1 Text to Sound Effects",
+      "host": "fal",
       "endpoint": "sonilo/v1.1/text-to-sound-effects",
       "score": 0.925,
       "sounds": 40,
@@ -5211,12 +5182,6 @@
           ]
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-07T21:35:54Z",
-        "finished_at": "2026-12-07T21:45:47Z",
-        "sounds": 40
-      },
       "attempts": 1
     }
   ]

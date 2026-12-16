@@ -9,6 +9,7 @@ import json
 import math
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,6 +137,22 @@ class RowTests(unittest.TestCase):
         results = {"models": [{"endpoint": "a", "excluded": False}, {"endpoint": "b", "excluded": True, "attempts": 1}, {"endpoint": "c", "excluded": True, "attempts": 3}]}
         found = [{"endpoint": e} for e in "abcd"]
         self.assertEqual(["b", "d"], [c["endpoint"] for c in harness.pick(results, found, set(), rescore=False)])
+
+
+class BillTests(unittest.TestCase):
+    def test_each_sound_is_one_fal_task_at_the_length_it_asked_for(self):
+        item = harness.items()["prompts"][0]
+
+        def run(*_a, task=None, **_k):
+            task.update(task_id="req-3", wall_s=4.0)
+            raise TimeoutError
+
+        with patch.object(harness.clip, "fal_run", side_effect=run):
+            sound = harness.score_sound("v/s", STABLE, item, fal_key="k", api_key="k", keep=None)
+        self.assertTrue(sound["error"])
+        asked = harness.sound_inputs(STABLE, item["prompt"], item["seconds"])["seconds_total"]
+        self.assertEqual({"task_id": "req-3", "usd": None, "seconds": float(asked), "wall_s": 4.0, "ok": False}, sound["task"])
+        self.assertEqual("fal", harness.summarize({"name": "S", "endpoint": "v/s"}, [sound], None)["host"])
 
 
 class ItemsTests(unittest.TestCase):

@@ -63,7 +63,7 @@ import threading
 import time
 import urllib.error
 import urllib.parse
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -431,9 +431,12 @@ def judged(out: dict, checks: dict) -> dict:
 
 def score_sound(endpoint: str, props: dict, item: dict, *, fal_key: str, api_key: str, keep: Path | None) -> dict:
     out = {"item_id": item["id"], "category": item["category"]}
+    task = out["task"] = clip.new_task(None)
     started = time.monotonic()
     try:
-        result = clip.fal_run(fal_key, endpoint, sound_inputs(props, item["prompt"], item["seconds"]), timeout=SOUND_TIMEOUT_SECONDS)
+        payload = sound_inputs(props, item["prompt"], item["seconds"])
+        task["seconds"] = float(payload[length_input(props)[0]])
+        result = clip.fal_run(fal_key, endpoint, payload, timeout=SOUND_TIMEOUT_SECONDS, task=task)
         body = clip._retry(lambda: clip._fetch(audio_url(result)))
     except Refused as exc:
         return {**out, "delivered": False, "passed": False, "code": str(exc), "error": False}
@@ -467,6 +470,7 @@ def summarize(candidate: dict, sounds: list[dict], price: dict | None) -> dict:
         by_category.setdefault(s["category"], []).append(s)
     return {
         "model": candidate["name"],
+        "host": "fal",
         "endpoint": candidate["endpoint"],
         "score": round(sum(s["passed"] for s in ok) / len(ok), 4) if ok else 0.0,
         "sounds": len(sounds),
@@ -486,20 +490,11 @@ def summarize(candidate: dict, sounds: list[dict], price: dict | None) -> dict:
     }
 
 
-def billing(fal_key: str, started: str, sounds: list[dict]) -> dict:
-    """Where to read this row's price: what fal billed ``key_id`` on the endpoint between
-    ``started_at`` and ``finished_at``, over ``sounds`` delivered files. The board's key runs
-    nothing else, so the bill is these sounds alone (a reader with a usage key reads it)."""
-    finished = (datetime.now(UTC) + timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return {"key_id": fal_key.split(":", 1)[0], "started_at": started, "finished_at": finished, "sounds": sum(1 for s in sounds if s.get("delivered"))}
-
-
 def score_model(candidate: dict, *, fal_key: str, api_key: str, concurrency: int, keep: Path | None) -> dict:
     props = model_inputs(candidate["endpoint"])
-    started = _now()
     with concurrent.futures.ThreadPoolExecutor(max(1, concurrency)) as pool:
         sounds = list(pool.map(lambda item: score_sound(candidate["endpoint"], props, item, fal_key=fal_key, api_key=api_key, keep=keep), items()["prompts"]))
-    return {**summarize(candidate, sounds, clip.list_price(fal_key, candidate["endpoint"])), "billing": billing(fal_key, started, sounds)}
+    return {**summarize(candidate, sounds, clip.list_price(fal_key, candidate["endpoint"])), "billing": clip.billing([s["task"] for s in sounds if "task" in s], fal_key)}
 
 
 def estimate_usd(price: dict | None) -> float:

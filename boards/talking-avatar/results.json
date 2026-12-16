@@ -28,6 +28,7 @@
   "models": [
     {
       "model": "Bytedance Omnihuman V2",
+      "host": "fal",
       "endpoint": "bytedance/omnihuman/v2",
       "score": 0.7,
       "pass_rate": 0.875,
@@ -182,16 +183,11 @@
           "transcript": " Three customers signed up while I was asleep. Three."
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T23:11:18Z",
-        "finished_at": "2026-11-14T23:15:48Z",
-        "video_seconds": 48.128
-      },
       "attempts": 1
     },
     {
       "model": "OmniHuman",
+      "host": "fal",
       "endpoint": "fal-ai/bytedance/omnihuman",
       "score": 0.525,
       "pass_rate": 0.875,
@@ -346,16 +342,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T22:43:09Z",
-        "finished_at": "2026-11-14T23:00:56Z",
-        "video_seconds": 45.28
-      },
       "attempts": 1
     },
     {
       "model": "Bytedance Omnihuman V1.5",
+      "host": "fal",
       "endpoint": "fal-ai/bytedance/omnihuman/v1.5",
       "score": 0.475,
       "pass_rate": 0.625,
@@ -510,16 +501,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T22:43:09Z",
-        "finished_at": "2026-11-14T22:53:42Z",
-        "video_seconds": 45.12
-      },
       "attempts": 1
     },
     {
       "model": "Creatify Aurora",
+      "host": "fal",
       "endpoint": "fal-ai/creatify/aurora",
       "score": 0.65,
       "pass_rate": 1.0,
@@ -674,16 +660,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T22:43:09Z",
-        "finished_at": "2026-11-14T22:50:16Z",
-        "video_seconds": 45.28
-      },
       "attempts": 1
     },
     {
       "model": "Heygen",
+      "host": "fal",
       "endpoint": "fal-ai/heygen/avatar4/image-to-video",
       "score": 0.0,
       "pass_rate": 0.0,
@@ -840,16 +821,11 @@
           "transcript": null
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T23:11:18Z",
-        "finished_at": "2026-11-14T23:13:16Z",
-        "video_seconds": 0
-      },
       "attempts": 2
     },
     {
       "model": "Kling AI Avatar v2 Pro",
+      "host": "fal",
       "endpoint": "fal-ai/kling-video/ai-avatar/v2/pro",
       "score": 0.3,
       "pass_rate": 0.5,
@@ -1004,16 +980,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T22:43:10Z",
-        "finished_at": "2026-11-14T22:55:40Z",
-        "video_seconds": 46.933
-      },
       "attempts": 1
     },
     {
       "model": "Kling AI Avatar v2 Standard",
+      "host": "fal",
       "endpoint": "fal-ai/kling-video/ai-avatar/v2/standard",
       "score": 0.425,
       "pass_rate": 0.625,
@@ -1168,16 +1139,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T22:49:16Z",
-        "finished_at": "2026-11-14T23:00:59Z",
-        "video_seconds": 46.933
-      },
       "attempts": 1
     },
     {
       "model": "Kling AI Avatar Pro",
+      "host": "fal",
       "endpoint": "fal-ai/kling-video/v1/pro/ai-avatar",
       "score": 0.225,
       "pass_rate": 0.375,
@@ -1332,16 +1298,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T22:49:23Z",
-        "finished_at": "2026-11-14T23:01:13Z",
-        "video_seconds": 46.933
-      },
       "attempts": 1
     },
     {
       "model": "Kling AI Avatar",
+      "host": "fal",
       "endpoint": "fal-ai/kling-video/v1/standard/ai-avatar",
       "score": 0.4,
       "pass_rate": 0.625,
@@ -1496,16 +1457,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T22:50:45Z",
-        "finished_at": "2026-11-14T23:01:14Z",
-        "video_seconds": 46.933
-      },
       "attempts": 1
     },
     {
       "model": "sync-3 Avatar Image to Video",
+      "host": "fal",
       "endpoint": "fal-ai/sync-lipsync/v3/image-to-video",
       "score": 0.625,
       "pass_rate": 0.875,
@@ -1660,16 +1616,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T22:52:42Z",
-        "finished_at": "2026-11-14T23:02:12Z",
-        "video_seconds": 44.608
-      },
       "attempts": 1
     },
     {
       "model": "Wan 2.5 Image to Video",
+      "host": "fal",
       "endpoint": "fal-ai/wan-25-preview/image-to-video",
       "score": 0.4,
       "pass_rate": 0.625,
@@ -1824,16 +1775,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T22:54:41Z",
-        "finished_at": "2026-11-14T23:01:21Z",
-        "video_seconds": 60.383
-      },
       "attempts": 1
     },
     {
       "model": "Wan",
+      "host": "fal",
       "endpoint": "fal-ai/wan/v2.7/image-to-video",
       "score": 0.6,
       "pass_rate": 0.875,
@@ -1988,16 +1934,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T22:59:56Z",
-        "finished_at": "2026-11-14T23:02:39Z",
-        "video_seconds": 48.292
-      },
       "attempts": 1
     },
     {
       "model": "HeyGen Avatar 6 Image to Video",
+      "host": "fal",
       "endpoint": "heygen/avatar-6/image-to-video",
       "score": 0.725,
       "pass_rate": 1.0,
@@ -2152,16 +2093,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-23T01:47:38Z",
-        "finished_at": "2026-11-23T01:51:07Z",
-        "video_seconds": 43.68
-      },
       "attempts": 1
     },
     {
       "model": "HeyGen Avatar 6 Turbo Image to Video",
+      "host": "fal",
       "endpoint": "heygen/avatar-6/turbo/image-to-video",
       "score": 0.75,
       "pass_rate": 1.0,
@@ -2316,16 +2252,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-23T01:47:38Z",
-        "finished_at": "2026-11-23T01:51:01Z",
-        "video_seconds": 43.68
-      },
       "attempts": 1
     },
     {
       "model": "H3 Max Turbo Image to Video",
+      "host": "fal",
       "endpoint": "minimax/h3-max-turbo/image-to-video",
       "score": 0.8,
       "pass_rate": 1.0,
@@ -2480,16 +2411,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-12T23:58:24Z",
-        "finished_at": "2026-12-12T23:59:38Z",
-        "video_seconds": 7.292
-      },
       "attempts": 1
     },
     {
       "model": "H3 Max Image to Video",
+      "host": "fal",
       "endpoint": "minimax/h3-max/image-to-video",
       "score": 0.65,
       "pass_rate": 0.875,
@@ -2644,16 +2570,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T23:00:13Z",
-        "finished_at": "2026-11-14T23:02:08Z",
-        "video_seconds": 47.232
-      },
       "attempts": 1
     },
     {
       "model": "H3 Max Lip Sync Image to Video",
+      "host": "fal",
       "endpoint": "minimax/h3-max/lip-sync/image-to-video",
       "score": 0.35,
       "pass_rate": 0.5,
@@ -2810,16 +2731,11 @@
           "transcript": null
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T23:16:41Z",
-        "finished_at": "2026-11-14T23:18:36Z",
-        "video_seconds": 27.333
-      },
       "attempts": 3
     },
     {
       "model": "MiniMax H3 Image to Video",
+      "host": "fal",
       "endpoint": "minimax/h3/image-to-video",
       "score": 0.725,
       "pass_rate": 1.0,
@@ -2974,16 +2890,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-12-15T10:19:00Z",
-        "finished_at": "2026-12-15T10:24:00Z",
-        "video_seconds": 7.292
-      },
       "attempts": 1
     },
     {
       "model": "Fabric 1.0",
+      "host": "fal",
       "endpoint": "veed/fabric-1.0",
       "score": 0.575,
       "pass_rate": 0.875,
@@ -3138,16 +3049,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T23:00:57Z",
-        "finished_at": "2026-11-14T23:03:49Z",
-        "video_seconds": 44.48
-      },
       "attempts": 1
     },
     {
       "model": "Fabric 1.0 Fast",
+      "host": "fal",
       "endpoint": "veed/fabric-1.0/fast",
       "score": 0.575,
       "pass_rate": 0.875,
@@ -3302,16 +3208,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T23:01:08Z",
-        "finished_at": "2026-11-14T23:05:33Z",
-        "video_seconds": 44.48
-      },
       "attempts": 1
     },
     {
       "model": "Wan v2.6 Image to Video",
+      "host": "fal",
       "endpoint": "wan/v2.6/image-to-video",
       "score": 0.575,
       "pass_rate": 0.75,
@@ -3466,16 +3367,11 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T23:01:12Z",
-        "finished_at": "2026-11-14T23:06:16Z",
-        "video_seconds": 60.116
-      },
       "attempts": 1
     },
     {
       "model": "V2.6",
+      "host": "fal",
       "endpoint": "wan/v2.6/image-to-video/flash",
       "score": 0.7,
       "pass_rate": 0.875,
@@ -3630,12 +3526,6 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "billing": {
-        "key_id": "fal_sk_34678afd9e5e4dcba4054a1750b6c4a2",
-        "started_at": "2026-11-14T23:01:17Z",
-        "finished_at": "2026-11-14T23:11:54Z",
-        "video_seconds": 60.116
-      },
       "attempts": 1
     }
   ]

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       endpoint:
-        description: "Optional passing endpoint to renew"
+        description: "Optional passing endpoint to renew (kie:<model> for a Kie row)"
         type: string
         default: ""
       full_board:
@@ -53,6 +53,9 @@ jobs:
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          # Optional: without it the board measures fal only. Kie is this board's host only;
+          # the talking-avatar board never gets it (a person's likeness; no DPA).
+          KIE_API_KEY: ${{ secrets.KIE_API_KEY }}
         working-directory: boards/stylised-clip
         # Arena orders discovery. Cap weekly scoring even when many new models appear.
         run: python3 harness.py run --results results.json --workers 2 --concurrency 8 ${{ github.event_name == 'schedule' && '--max-models 2 --keep-board' || '' }}
@@ -62,6 +65,7 @@ jobs:
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          KIE_API_KEY: ${{ secrets.KIE_API_KEY }}
           RENEW_ENDPOINT: ${{ inputs.endpoint }}
         working-directory: boards/stylised-clip
         # A manual run defaults to one due leader. Weekly runs can use the same

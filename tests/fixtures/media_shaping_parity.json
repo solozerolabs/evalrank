@@ -1,0 +1,377 @@
+{
+  "cases": [
+    {
+      "name": "uppercase_resolution_takes_the_highest_up_to_1080",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "resolution": {
+          "enum": [
+            "480P",
+            "768P",
+            "2K",
+            "4K"
+          ]
+        }
+      },
+      "seconds": 6,
+      "image_url": "https://x/still.png",
+      "expect": {
+        "image_url": "https://x/still.png",
+        "aspect_ratio": "9:16",
+        "resolution": "768P"
+      }
+    },
+    {
+      "name": "lowercase_resolution_takes_1080p_over_4k",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ]
+        }
+      },
+      "seconds": 6,
+      "image_url": "https://x/still.png",
+      "expect": {
+        "image_url": "https://x/still.png",
+        "aspect_ratio": "9:16",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "name": "no_line_count_resolution_takes_the_first",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "resolution": {
+          "enum": [
+            "2K",
+            "4K"
+          ]
+        }
+      },
+      "seconds": 6,
+      "image_url": "https://x/still.png",
+      "expect": {
+        "image_url": "https://x/still.png",
+        "aspect_ratio": "9:16",
+        "resolution": "2K"
+      }
+    },
+    {
+      "name": "integer_duration_is_raised_to_the_minimum",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 10
+        }
+      },
+      "seconds": 2,
+      "image_url": "https://x/still.png",
+      "expect": {
+        "image_url": "https://x/still.png",
+        "aspect_ratio": "9:16",
+        "duration": 5
+      }
+    },
+    {
+      "name": "integer_duration_rounds_up",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "seconds": 3.2,
+      "image_url": "https://x/still.png",
+      "expect": {
+        "image_url": "https://x/still.png",
+        "aspect_ratio": "9:16",
+        "duration": 4
+      }
+    },
+    {
+      "name": "number_duration_keeps_fractions_above_the_minimum",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 2.5,
+          "maximum": 10
+        }
+      },
+      "seconds": 3.2,
+      "image_url": "https://x/still.png",
+      "expect": {
+        "image_url": "https://x/still.png",
+        "aspect_ratio": "9:16",
+        "duration": 3.2
+      }
+    },
+    {
+      "name": "number_duration_is_raised_to_the_minimum",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 2.5
+        }
+      },
+      "seconds": 1.2,
+      "image_url": "https://x/still.png",
+      "expect": {
+        "image_url": "https://x/still.png",
+        "aspect_ratio": "9:16",
+        "duration": 2.5
+      }
+    },
+    {
+      "name": "string_duration_is_sent_as_whole_seconds",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "duration": {
+          "type": "string",
+          "minimum": 3
+        }
+      },
+      "seconds": 2,
+      "image_url": "https://x/still.png",
+      "expect": {
+        "image_url": "https://x/still.png",
+        "aspect_ratio": "9:16",
+        "duration": "3"
+      }
+    },
+    {
+      "name": "enum_duration_rounds_up_to_an_allowed_length",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "duration": {
+          "enum": [
+            "5",
+            "10"
+          ]
+        }
+      },
+      "seconds": 6,
+      "image_url": "https://x/still.png",
+      "expect": {
+        "image_url": "https://x/still.png",
+        "aspect_ratio": "9:16",
+        "duration": "10"
+      }
+    },
+    {
+      "name": "anyof_enum_duration_rounds_up",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "enum": [
+                4,
+                8,
+                12
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "seconds": 8,
+      "image_url": "https://x/still.png",
+      "expect": {
+        "image_url": "https://x/still.png",
+        "aspect_ratio": "9:16",
+        "duration": 8
+      }
+    },
+    {
+      "name": "too_long_integer_duration_is_refused",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 10
+        }
+      },
+      "seconds": 12,
+      "image_url": "https://x/still.png",
+      "refuse": true,
+      "reason": "unsupported_duration"
+    },
+    {
+      "name": "too_long_enum_duration_is_refused",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "duration": {
+          "enum": [
+            "5",
+            "10"
+          ]
+        }
+      },
+      "seconds": 12,
+      "image_url": "https://x/still.png",
+      "refuse": true,
+      "reason": "unsupported_duration"
+    },
+    {
+      "name": "start_image_and_auto_frame_and_audio_on",
+      "kind": "clip",
+      "props": {
+        "start_image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "auto"
+          ]
+        },
+        "generate_audio": {
+          "type": "boolean"
+        }
+      },
+      "seconds": 5,
+      "image_url": "https://x/still.png",
+      "expect": {
+        "start_image_url": "https://x/still.png",
+        "aspect_ratio": "auto",
+        "generate_audio": true
+      }
+    },
+    {
+      "name": "no_vertical_frame_is_refused",
+      "kind": "clip",
+      "props": {
+        "image_url": {},
+        "aspect_ratio": {
+          "enum": [
+            "16:9",
+            "1:1"
+          ]
+        }
+      },
+      "seconds": 5,
+      "image_url": "https://x/still.png",
+      "refuse": true,
+      "reason": "no_vertical"
+    },
+    {
+      "name": "no_image_input_is_refused",
+      "kind": "clip",
+      "props": {
+        "prompt": {}
+      },
+      "seconds": 5,
+      "image_url": "https://x/still.png",
+      "refuse": true,
+      "reason": "no_image_input"
+    }
+  ]
+}

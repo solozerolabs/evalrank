@@ -24,7 +24,7 @@
       "items": 8
     }
   ],
-  "updated_at": "2026-12-15T08:42:09Z",
+  "updated_at": "2026-12-16T12:25:15Z",
   "models": [
     {
       "model": "HappyHorse 1.0",
@@ -2122,7 +2122,19 @@
           "transcript": " Three customers signed up while I was asleep!"
         }
       ],
-      "attempts": 1
+      "attempts": 1,
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a27ecf-4462-74a1-94d6-af2dc74bd42d",
+            "usd": null,
+            "seconds": 5.035,
+            "wall_s": 72.2,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-16T12:25:15Z"
+      }
     },
     {
       "model": "MiniMax H3",

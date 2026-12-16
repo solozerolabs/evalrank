@@ -24,7 +24,7 @@
       "items": 10
     }
   ],
-  "updated_at": "2026-12-09T10:54:42Z",
+  "updated_at": "2026-12-16T10:27:43Z",
   "models": [
     {
       "model": "Hyper3d",
@@ -1060,7 +1060,19 @@
           "points": 1.0
         }
       ],
-      "attempts": 1
+      "attempts": 1,
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a27e5f-91fc-70e0-8949-c353e31956b3",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 341.4,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-16T10:27:43Z"
+      }
     },
     {
       "model": "Meshy T2.5 Image to 3D",

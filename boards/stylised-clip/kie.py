@@ -1,7 +1,7 @@
 """Kie (api.kie.ai) as a second host for the stylised-clip board.
 
 A model Kie also serves is boarded on Kie only when Kie's public list price for the clip the
-board sends is below that model's current fal price per clip (an offer is measured only where it could lead): a dearer
+board sends is below that model's fal list price per clip (an offer is measured only where it could lead): a dearer
 offer could never lead, so its clips would be wasted spend. The Kie row is its own row: same
 ``model`` as the fal row, ``host: "kie"``, Kie's model id as ``endpoint``.
 
@@ -301,17 +301,24 @@ def clip_usd(rows: list[dict], slug: str, payload: dict, seconds: float) -> floa
     return round(max(prices), 6) if prices else None
 
 
+#: fal list-price units that price one clip whatever its length.
+PER_CLIP_UNITS = {"video", "videos", "generation", "generations", "clip", "clips", "request", "requests"}
+
+
 def fal_clip_usd(row: dict | None, seconds: float) -> float | None:
-    """The model's current fal price per clip: its measured bills, else its fal list price."""
-    if not row:
+    """The model's fal price per clip, from its fal list price (the board's key cannot read
+    fal bills). Conservative: a per-second price counts only the board's ``seconds`` (fal's own
+    request is never shorter), and a unit that does not say per second, minute or clip
+    ("credits", "units") gives None, so no Kie offer is boarded against a guess."""
+    price = (row or {}).get("list_price") or {}
+    unit, usd = str(price.get("unit") or "").strip().lower(), price.get("unit_price")
+    if not isinstance(usd, int | float) or isinstance(usd, bool):
         return None
-    if (measured := clip.clip_usd(row)) is not None:
-        return measured
-    price = row.get("list_price") or {}
-    unit, usd = str(price.get("unit") or "").lower(), price.get("unit_price")
-    if not isinstance(usd, int | float):
-        return None
-    return round(usd * seconds, 6) if "second" in unit else float(usd)
+    if unit in {"second", "seconds"}:
+        return round(usd * seconds, 6)
+    if unit in {"minute", "minutes"}:
+        return round(usd * seconds / 60, 6)
+    return float(usd) if unit in PER_CLIP_UNITS else None
 
 
 def list_price(candidate: dict) -> dict | None:
@@ -341,7 +348,7 @@ def match(arena_name: str, organization: str, slugs: list[str], fal_endpoint: st
 def candidates(found: list[dict], results: dict, *, seconds: float, prices: list[dict] | None = None) -> list[dict]:
     """Each fal candidate's Kie offer that is worth measuring (D8): Kie serves the same model
     (the strict arena-name join), its schema takes a still and the board's clip, and Kie's
-    list price for that clip is below the model's current fal price per clip."""
+    list price for that clip is below the model's fal list price per clip."""
     rows = price_table() if prices is None else prices
     slugs = sorted({slug_of(r) for r in rows if r.get("interfaceType") == "video"} - {""})
     fal_rows = {r["endpoint"]: r for r in results.get("models", []) if r.get("host", "fal") == "fal"}

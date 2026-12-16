@@ -213,14 +213,14 @@ class PriceTests(unittest.TestCase):
         results["models"].extend(dict(c, excluded=False, score=1.0) for c in batch)
         self.assertEqual(["fail"], [c["endpoint"] for c in next_batch()])
 
-    def test_prices_are_due_when_missing_unbilled_or_old(self):
+    def test_prices_are_due_when_missing_failed_or_old(self):
         from datetime import UTC, datetime
         now = datetime(2026, 12, 30, tzinfo=UTC)
         fresh = _bill("2026-12-20T00:00:00Z")
         self.assertEqual(["pick", "low"], [r["endpoint"] for r in harness.due_for_price(self._results(), self.CANDIDATES, now=now)])
         self.assertEqual([], harness.due_for_price(self._results(fresh), self.CANDIDATES, now=now))
-        unbilled = {**fresh, "tasks": [{**fresh["tasks"][0], "usd": None}]}
-        self.assertEqual(2, len(harness.due_for_price(self._results(unbilled), self.CANDIDATES, now=now)))
+        unpriced = {**fresh, "tasks": [{**fresh["tasks"][0], "usd": None}]}
+        self.assertEqual([], harness.due_for_price(self._results(unpriced), self.CANDIDATES, now=now), "a fal task is priced by its reader")
         failed = {**fresh, "tasks": [{**fresh["tasks"][0], "ok": False}]}
         self.assertEqual(2, len(harness.due_for_price(self._results(failed), self.CANDIDATES, now=now)))
         self.assertEqual(2, len(harness.due_for_price(self._results(_bill("2026-11-01T00:00:00Z")), self.CANDIDATES, now=now)))
@@ -473,63 +473,46 @@ class BillTests(unittest.TestCase):
             harness.fal_run("key", "vendor/model", {"prompt": "x"}, task=task)
         self.assertEqual(("req-8", False), (task["task_id"], task["ok"]))
 
-    def test_fal_bills_sum_each_requests_billing_events_with_the_running_key(self):
-        seen = []
-
-        def fetch(url, headers=None, **_):
-            seen.append((url, headers["Authorization"]))
-            return json.dumps({"billing_events": [
-                {"request_id": "a", "cost_total": 0.1}, {"request_id": "a", "cost_total": 0.15}, {"request_id": "b", "cost_total": 0.2},
-            ], "has_more": False, "next_cursor": None}).encode()
-
-        with patch.object(harness, "_fetch", side_effect=fetch):
-            self.assertEqual({"a": 0.25, "b": 0.2}, harness.fal_bills("board:key", ["a", "b"]))
-        self.assertIn("/v1/models/billing-events?request_id=a%2Cb", seen[0][0])
-        self.assertEqual("Key board:key", seen[0][1])
-        with patch.object(harness, "_fetch", side_effect=lambda *a, **k: b"{}") as fetch:
-            harness.fal_bills("k", [f"r{i}" for i in range(120)])
-        self.assertEqual(3, fetch.call_count, "fal reads at most 50 request ids at a time")
-
-    def test_a_bill_read_failure_leaves_the_task_unbilled(self):
-        with patch.object(harness, "_retry", side_effect=OSError):
-            self.assertEqual({}, harness.fal_bills("k", ["a"]))
-
     def test_billing_lists_only_accepted_tasks_with_the_five_fields(self):
         tasks = [
             {**harness.new_task(5), "task_id": "a", "ok": True, "wall_s": 60.0, "host": "fal"},
             {**harness.new_task(5), "task_id": "k1", "ok": False, "usd": 0.0, "wall_s": 9.0, "host": "kie"},
             harness.new_task(5),  # refused before any host accepted it: no task
         ]
-        with patch.object(harness, "fal_bills", return_value={"a": 0.25}) as bills:
-            bill = harness.billing(tasks, "k")
-        bills.assert_called_once_with("k", ["a"])  # a Kie task carries its own bill
+        with patch.object(harness, "_fetch") as fetch:
+            bill = harness.billing(tasks)
+        fetch.assert_not_called()  # the board's key cannot read fal bills; the reader prices fal ids
         self.assertEqual(["tasks", "billed_at"], list(bill))
         self.assertEqual(
-            [{"task_id": "a", "usd": 0.25, "seconds": 5, "wall_s": 60.0, "ok": True},
+            [{"task_id": "a", "usd": None, "seconds": 5, "wall_s": 60.0, "ok": True},
              {"task_id": "k1", "usd": 0.0, "seconds": 5, "wall_s": 9.0, "ok": False}],
             bill["tasks"],
         )
-        self.assertEqual(0.25, harness.clip_usd({"billing": bill}))
+        self.assertTrue(harness.ran_ok({"billing": bill}))
+        self.assertFalse(harness.ran_ok({"billing": harness.billing(tasks[1:])}))
 
-    def test_a_late_fal_bill_is_read_again_until_the_wait_runs_out(self):
-        task = {**harness.new_task(5), "task_id": "a", "ok": True}
-        with patch.object(harness, "fal_bills", side_effect=[{}, {"a": 0.3}]) as bills, patch.object(harness.time, "sleep"):
-            harness.fill_bills([task], "k", wait=3600)
-        self.assertEqual((2, 0.3), (bills.call_count, task["usd"]))
-        never = {**harness.new_task(5), "task_id": "b", "ok": True}
-        with patch.object(harness, "fal_bills", return_value={}), patch.object(harness.time, "sleep"):
-            harness.fill_bills([never], "k", wait=0)
-        self.assertIsNone(never["usd"])
+    def test_a_renewal_merges_when_its_clip_ran_without_a_bill(self):
+        row = {"model": "M", "host": "fal", "endpoint": "v/m", "score": 1.0, "excluded": False}
 
-    def test_a_repeated_cursor_ends_the_bill_read(self):
-        page = json.dumps({"billing_events": [{"request_id": "a", "cost_total": 0.1}], "has_more": True, "next_cursor": "c1"}).encode()
-        with patch.object(harness, "_fetch", return_value=page) as fetch:
-            self.assertEqual({"a": 0.2}, harness.fal_bills("k", ["a"]))
-        self.assertEqual(2, fetch.call_count, "the second page repeats cursor c1: stop")
-        empty = json.dumps({"billing_events": [], "has_more": True, "next_cursor": ""}).encode()
-        with patch.object(harness, "_fetch", return_value=empty) as fetch:
-            harness.fal_bills("k", ["a"])
-        self.assertEqual(1, fetch.call_count)
+        def gen(_host, _endpoint, _props, _prompt, _url, _seconds, task, **_k):
+            task.update(task_id="req-7", ok=True, wall_s=50.0)
+            return "https://v/c.mp4"
+
+        with (
+            patch.object(harness, "model_inputs", return_value={}),
+            patch.object(harness, "generate", side_effect=gen),
+            patch.object(harness, "_fetch", return_value=b"mp4"),
+            patch.object(harness, "probe", return_value={"seconds": 5.04}),
+        ):
+            renewed = harness.reprice_row(row, URL, fal_key="k")
+        self.assertEqual([{"task_id": "req-7", "usd": None, "seconds": 5.04, "wall_s": 50.0, "ok": True}], renewed["billing"]["tasks"])
+
+        def failed(_host, _endpoint, _props, _prompt, _url, _seconds, task, **_k):
+            task.update(task_id="req-8", wall_s=50.0)
+            raise RuntimeError("fal status FAILED")
+
+        with patch.object(harness, "model_inputs", return_value={}), patch.object(harness, "generate", side_effect=failed), self.assertRaises(RuntimeError):
+            harness.reprice_row(row, URL, fal_key="k")
 
     def test_a_row_no_host_accepted_has_no_billing(self):
         refused = {"still_id": "s", "line_id": "l", "passed": False, "error": False, "delivered": False, "code": "no_vertical", "task": {**harness.new_task(5), "host": "fal"}}
@@ -537,12 +520,10 @@ class BillTests(unittest.TestCase):
             patch.object(harness, "model_inputs", return_value={}),
             patch.object(harness, "score_clip", return_value=refused),
             patch.object(harness, "list_price", return_value=None),
-            patch.object(harness, "fal_bills") as bills,
         ):
             row = harness.score_model({"endpoint": "v/m", "arena_name": "M", "arena_rank": 1}, {s["id"]: URL for s in harness.items()["stills"]}, fal_key="k", api_key="k", concurrency=1)
         self.assertNotIn("billing", row)
-        bills.assert_not_called()
-        self.assertEqual({}, harness.row_billing([harness.new_task(5)], "k"))
+        self.assertEqual({}, harness.row_billing([harness.new_task(5)]))
 
 
 KIE_PAGE = """# MiniMax H3 Image-to-Video
@@ -680,15 +661,17 @@ class KieTests(unittest.TestCase):
             with patch.object(self.kie, "input_schema", return_value=schema):
                 return self.kie.candidates(found, {"models": [fal_row] if fal_row else []}, seconds=5, prices=KIE_PRICES)
 
-        fal = {"endpoint": "minimax/h3/image-to-video", "billing": _bill("2026-12-15T00:00:00Z", usd=0.25)}
-        (offer,) = offers(fal)
+        listed = lambda usd, unit: {"endpoint": "minimax/h3/image-to-video", "list_price": {"unit_price": usd, "unit": unit, "currency": "USD"}}  # noqa: E731
+        (offer,) = offers(listed(0.05, "seconds"))
         self.assertEqual(("kie", "minimax-h3/image-to-video", "MiniMax H3", 3), (offer["host"], offer["endpoint"], offer["arena_name"], offer["arena_rank"]))
         self.assertEqual((0.2, 0.25), (offer["kie_clip_usd"], offer["fal_clip_usd"]))
         self.assertEqual({"unit_price": 0.2, "unit": "clip", "currency": "USD"}, self.kie.list_price(offer))
-        self.assertEqual([], offers({**fal, "billing": _bill("2026-12-15T00:00:00Z", usd=0.2)}), "equal is not cheaper")
+        self.assertEqual([], offers(listed(0.04, "seconds")), "equal is not cheaper")
+        self.assertEqual(1, len(offers(listed(0.3, "videos"))), "a per-video price is the clip's price")
+        billed = listed(0.3, "videos") | {"billing": _bill("2026-12-15T00:00:00Z", usd=0.1)}
+        self.assertEqual(0.3, offers(billed)[0]["fal_clip_usd"], "the fal price is the list price, never a task line")
+        self.assertEqual([], offers(listed(1.0, "credits")), "an unclear unit is no price: nothing boarded on a guess")
         self.assertEqual([], offers(None), "no fal price yet: nothing to beat")
-        listed = {"endpoint": "minimax/h3/image-to-video", "list_price": {"unit_price": 0.05, "unit": "seconds", "currency": "USD"}}
-        self.assertEqual(1, len(offers(listed)), "fal's list price stands in until fal bills")
 
     def _replies(self, *bodies):
         it = iter(json.dumps(b).encode() for b in bodies)

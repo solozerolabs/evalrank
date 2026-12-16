@@ -436,7 +436,7 @@ def score_model(candidate: dict, urls: dict, *, fal_key: str, api_key: str, conc
     with concurrent.futures.ThreadPoolExecutor(max(1, concurrency)) as pool:
         twins = list(pool.map(lambda photo: score_twin(candidate["endpoint"], props, photo, urls, fal_key=fal_key, api_key=api_key, keep=keep), items()["photos"]))
     row = summarize(candidate, twins, clip.list_price(fal_key, candidate["endpoint"]), polycount(props)[2])
-    return {**row, **clip.row_billing([t["task"] for t in twins if "task" in t], fal_key)}
+    return {**row, **clip.row_billing([t["task"] for t in twins if "task" in t])}
 
 
 def _now() -> str:
@@ -509,7 +509,7 @@ def due_for_price(results: dict, found: list[dict], *, now: datetime) -> list[di
 
 
 def reprice_row(row: dict, urls: dict, *, fal_key: str) -> dict:
-    """One twin (the first photo) on fal: a fresh bill."""
+    """One twin (the first photo) on fal: a fresh task line, priced by its reader."""
     photo = items()["photos"][0]
     task = clip.new_task(None)
     try:
@@ -518,9 +518,9 @@ def reprice_row(row: dict, urls: dict, *, fal_key: str) -> dict:
             task["ok"] = False
             raise RuntimeError("not a GLB")
     finally:
-        bill = clip.billing([task], fal_key)
-    if clip.clip_usd({"billing": bill}) is None:
-        raise RuntimeError(f"{row['endpoint']}: the renewal twin was not billed")
+        bill = clip.billing([task])
+    if not clip.ran_ok({"billing": bill}):
+        raise RuntimeError(f"{row['endpoint']}: the renewal twin did not run")
     return {**row, "billing": bill}
 
 

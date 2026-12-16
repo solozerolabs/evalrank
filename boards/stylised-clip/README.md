@@ -56,10 +56,10 @@ So EvalRank runs this board itself and publishes every row.
   takes another model's arena rank. The 17 pairs reviewed by hand on 2026-11-14 are its test
   oracle. The board's entity name is the arena name, so a row joins the arena families as one
   model. `python3 harness.py candidates` prints the join.
-- **Price:** each row's `billing.tasks` lists one line per task the host accepted: `{task_id, usd, seconds, wall_s, ok}`. `usd` is that task's own bill, read by request id with the key that ran it (fal's `/v1/models/billing-events`, the sum of `cost_total`; Kie's `creditsConsumed` x $0.005), `null` while unbilled; `billed_at` dates the bills. The price per clip is the mean bill of the successful tasks; renewal re-bills one clip when that is missing or old.
+- **Price:** each row's `billing.tasks` lists one line per task the host accepted: `{task_id, usd, seconds, wall_s, ok}`. `task_id` is the host's task id (fal's request id). A fal task has `usd: null`: the board's key may run models but not read bills, so a reader with a billing key prices the task by its id (fal's `/v1/models/billing-events`, the sum of `cost_total`). A Kie task carries its own bill (`creditsConsumed` x $0.005). `billed_at` is when the tasks ran; renewal re-runs one clip when no task succeeded or that is old.
 - **Hosts:** a row says its `host`, `fal` or `kie`. The same model on both is two rows with one
   `model` name (`kie.py`). A model's Kie offer is measured only when Kie's public list price for
-  the board's clip is below the model's current fal price per clip; otherwise it could never
+  the board's clip is below the model's fal list price per clip (unclear fal units count as no price); otherwise it could never
   lead. Kie's input schema is the OpenAPI block on its docs page; the join to Kie's model id is
   the strict arena join plus no word beyond the model's name, maker and fal endpoint. Kie runs
   only with `KIE_API_KEY` (repo secret `KIE_API_KEY`); without it the board measures fal alone.

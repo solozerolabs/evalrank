@@ -136,14 +136,14 @@ class RowTests(unittest.TestCase):
         self.assertEqual(["b/x", "d/x"], [c["endpoint"] for c in harness.pick(results, found, set(), rescore=False)])
 
     def test_prices_are_due_when_missing_unbilled_or_old(self):
-        bill = lambda at, ok=True: {"tasks": [{"task_id": "r", "usd": 0.4, "seconds": None, "wall_s": 80.0, "ok": ok}], "billed_at": at}  # noqa: E731
+        bill = lambda at, ok=True: {"tasks": [{"task_id": "r", "usd": None, "seconds": None, "wall_s": 80.0, "ok": ok}], "billed_at": at}  # noqa: E731
         row = lambda e, b: {"endpoint": e, "score": 0.8, "pass_rate": 1.0, "excluded": False, **({"billing": b} if b else {})}  # noqa: E731
         results = {"models": [row("a/x", None), row("b/x", bill("2026-12-06T00:00:00Z", ok=False)), row("c/x", bill("2026-10-01T00:00:00Z")), row("d/x", bill("2026-12-01T00:00:00Z"))]}
         found = [{"endpoint": e} for e in ("a/x", "b/x", "c/x", "d/x")]
         due = harness.due_for_price(results, found, now=datetime(2026, 12, 6, tzinfo=UTC))
         self.assertEqual(["a/x", "b/x", "c/x"], sorted(r["endpoint"] for r in due))
 
-    def test_each_twin_is_one_billed_fal_task(self):
+    def test_each_twin_is_one_fal_task(self):
         photo = harness.items()["photos"][0]
         with (
             patch.object(harness.clip, "fal_run", side_effect=lambda *a, task=None, **k: task.update(task_id="req-1", ok=True, wall_s=70.0) or {"model_mesh": {"url": "https://m/a.glb"}}),
@@ -152,9 +152,8 @@ class RowTests(unittest.TestCase):
         ):
             twin = harness.score_twin("vendor/mesh", {}, photo, {photo["id"]: "https://u"}, fal_key="k", api_key="k", keep=None)
         self.assertEqual({"task_id": "req-1", "usd": None, "seconds": None, "wall_s": 70.0, "ok": True}, twin["task"])
-        with patch.object(harness.clip, "fal_bills", return_value={"req-1": 0.4}):
-            bill = harness.clip.billing([twin["task"]], "k")
-        self.assertEqual([{"task_id": "req-1", "usd": 0.4, "seconds": None, "wall_s": 70.0, "ok": True}], bill["tasks"])
+        bill = harness.clip.billing([twin["task"]])
+        self.assertEqual([{"task_id": "req-1", "usd": None, "seconds": None, "wall_s": 70.0, "ok": True}], bill["tasks"])
 
     def test_a_row_no_host_accepted_has_no_billing(self):
         refused = {"photo_id": "p", "delivered": False, "glb": False, "points": 0.0, "passed": False, "code": "x", "error": False, "task": harness.clip.new_task(None)}

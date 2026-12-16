@@ -494,7 +494,7 @@ def score_model(candidate: dict, *, fal_key: str, api_key: str, concurrency: int
     props = model_inputs(candidate["endpoint"])
     with concurrent.futures.ThreadPoolExecutor(max(1, concurrency)) as pool:
         sounds = list(pool.map(lambda item: score_sound(candidate["endpoint"], props, item, fal_key=fal_key, api_key=api_key, keep=keep), items()["prompts"]))
-    return {**summarize(candidate, sounds, clip.list_price(fal_key, candidate["endpoint"])), **clip.row_billing([s["task"] for s in sounds if "task" in s], fal_key)}
+    return {**summarize(candidate, sounds, clip.list_price(fal_key, candidate["endpoint"])), **clip.row_billing([s["task"] for s in sounds if "task" in s])}
 
 
 def estimate_usd(price: dict | None) -> float:

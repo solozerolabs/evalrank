@@ -39,9 +39,9 @@ product can call today. So EvalRank runs this board itself and publishes every r
   **excluded** (retried next run, at most 3 times). A product treats 0.8 (32 of 40) as the bar
   for its fallback generator.
 - **Price:** fal's list price at scoring time (`list_price`), plus `billing.tasks`: one line per
-  task fal accepted, `{task_id, usd, seconds, wall_s, ok}`, where `usd` is that task's own bill
-  (fal's `/v1/models/billing-events` by request id, the sum of `cost_total`, read with the key
-  that ran it; `null` while unbilled) and `seconds` the length asked for. The board never states a
+  task fal accepted, `{task_id, usd, seconds, wall_s, ok}`: `task_id` is fal's request id, `usd`
+  is `null` (the board's key may run models but not read bills; a reader with a billing key
+  prices the task by its id) and `seconds` the length asked for. The board never states a
   price of its own.
 
 ## Panel

@@ -43,7 +43,7 @@ every row.
 - **Errors:** a twin that could not be judged (transport, render or a panel with fewer than two
   answers) is an error, not a fail. A row with more than one error is published with
   `excluded: true`, never ranked, and retried next run (3 runs in all).
-- **Price:** each row's `billing.tasks` lists one line per task the host accepted: `{task_id, usd, seconds, wall_s, ok}`. `usd` is that task's own bill, read by request id with the key that ran it (fal's `/v1/models/billing-events`, the sum of `cost_total`), `null` while unbilled; `billed_at` dates the bills. The price per model file is the mean bill of the successful tasks; renewal re-bills one twin when that is missing or old. A model file has no length, so `seconds` is `null`.
+- **Price:** each row's `billing.tasks` lists one line per task the host accepted: `{task_id, usd, seconds, wall_s, ok}`. `task_id` is the host's task id (fal's request id). A fal task has `usd: null`: the board's key may run models but not read bills, so a reader with a billing key prices the task by its id (fal's `/v1/models/billing-events`, the sum of `cost_total`). `billed_at` is when the tasks ran; renewal re-runs one twin when no task succeeded or that is old. A model file has no length, so `seconds` is `null`.
 - **Identity:** `results.json` records the item-set digest, the prompt digest (judge prompt,
   schema, views, face target and the renderer's files) and the panel. A change to any of them,
   or to `HARNESS_VERSION`, starts a new board.

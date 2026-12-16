@@ -169,17 +169,17 @@ class RowTests(unittest.TestCase):
         self.assertEqual(["b/x", "d/x"], [c["endpoint"] for c in harness.clip.pick(results, found, set(), rescore=False)])
         self.assertEqual(["a/x"], [c["endpoint"] for c in harness.clip.pick(results, found, {"a/x"}, rescore=False)])
 
-    def test_prices_are_due_when_missing_unbilled_or_old(self):
-        bill = lambda at, usd=0.5: {"tasks": [{"task_id": "r", "usd": usd, "seconds": 6.0, "wall_s": 90.0, "ok": True}], "billed_at": at}  # noqa: E731
+    def test_prices_are_due_when_missing_failed_or_old(self):
+        bill = lambda at, ok=True: {"tasks": [{"task_id": "r", "usd": None, "seconds": 6.0, "wall_s": 90.0, "ok": ok}], "billed_at": at}  # noqa: E731
         row = lambda e, b: {"endpoint": e, "score": 0.8, "pass_rate": 1.0, "excluded": False, **({"billing": b} if b else {})}  # noqa: E731
-        results = {"models": [row("a/x", None), row("b/x", bill("2026-11-14T00:00:00Z", None)), row("c/x", bill("2026-09-01T00:00:00Z")), row("d/x", bill("2026-11-10T00:00:00Z"))]}
+        results = {"models": [row("a/x", None), row("b/x", bill("2026-11-14T00:00:00Z", ok=False)), row("c/x", bill("2026-09-01T00:00:00Z")), row("d/x", bill("2026-11-10T00:00:00Z"))]}
         found = [{"endpoint": e} for e in ("a/x", "b/x", "c/x", "d/x")]
         due = harness.due_for_price(results, found, now=datetime(2026, 11, 14, tzinfo=UTC))
         self.assertEqual(["a/x", "b/x", "c/x"], sorted(r["endpoint"] for r in due))
 
     def test_serving_endpoint_renews_early_even_when_another_model_leads(self):
         now = datetime(2026, 12, 12, tzinfo=UTC)
-        bill = {"tasks": [{"task_id": "r", "usd": 0.5, "seconds": 6.0, "wall_s": 90.0, "ok": True}], "billed_at": "2026-11-22T00:00:00Z"}
+        bill = {"tasks": [{"task_id": "r", "usd": None, "seconds": 6.0, "wall_s": 90.0, "ok": True}], "billed_at": "2026-11-22T00:00:00Z"}
         rows = [
             {"endpoint": endpoint, "score": score, "pass_rate": pass_rate, "excluded": False, "billing": bill}
             for endpoint, score, pass_rate in (("a/leader", 0.9, 1), ("b/serving", 0.8, 1), ("c/failed", 0.7, 0))

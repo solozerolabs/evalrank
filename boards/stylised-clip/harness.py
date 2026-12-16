@@ -7,7 +7,7 @@ is shaped from the endpoint's own input schema exactly as a product would send i
 key, 9:16, the highest ``<n>p`` up to 1080p, audio on, duration raised to the minimum and rounded
 UP to an allowed length; a clip no length covers is refused). A model Kie also serves, cheaper
 than on fal, is measured there too as its own ``host: "kie"`` row (``kie.py``). Every row bills
-per task: ``billing.tasks`` holds each task's own bill.
+per task: ``billing.tasks`` holds each task's id (a Kie task also its bill).
 
 A clip PASSES only when every check passes:
 
@@ -82,8 +82,6 @@ CLIP_TIMEOUT_SECONDS = 900
 REQUEST_TIMEOUT_SECONDS = 180
 RETRIES = 4
 POLL_SECONDS = 5
-BILL_WAIT_SECONDS = 600  # fal bills a task a little after its result
-BILL_POLL_SECONDS = 30
 
 # The product's motion prompt tail: style lock and no burned-in text.
 SAFE_TAIL = (
@@ -434,7 +432,8 @@ def fal_run(key: str, endpoint: str, payload: dict, *, timeout: float = CLIP_TIM
     """Submit to fal's queue, poll, and return the result JSON. ``Refused`` on a refusal.
 
     ``task`` (from ``new_task``) gets fal's request id once fal accepts the job, the wall time
-    from submit to result, and ``ok`` when fal completed it; ``fill_bills`` adds the bill.
+    from submit to result, and ``ok`` when fal completed it. ``usd`` stays null: the board's
+    key may run models but not read bills, so a reader with a billing key prices the request id.
     """
     headers = _fal_headers(key)
     started = time.monotonic()
@@ -467,48 +466,6 @@ def fal_run(key: str, endpoint: str, payload: dict, *, timeout: float = CLIP_TIM
     finally:
         if task is not None:
             task["wall_s"] = round(time.monotonic() - started, 1)
-
-
-def fal_bills(key: str, request_ids: list[str]) -> dict[str, float]:
-    """What fal billed each request (the sum of its billing events' ``cost_total``), read with
-    the key that ran it. A request fal has not billed yet, or any read failure, is absent."""
-    out: dict[str, float] = {}
-    for start in range(0, len(request_ids), 50):  # fal takes 1-50 ids per read
-        query = urllib.parse.urlencode({"request_id": ",".join(request_ids[start:start + 50]), "limit": 10000})
-        cursor = ""
-        while True:
-            url = f"{FAL_API}/models/billing-events?{query}" + (f"&cursor={urllib.parse.quote(cursor)}" if cursor else "")
-            try:
-                body = json.loads(_retry(lambda url=url: _fetch(url, headers=_fal_headers(key))))
-            except (urllib.error.HTTPError, OSError, http.client.HTTPException, json.JSONDecodeError):
-                break
-            for event in body.get("billing_events") or []:
-                rid, cost = event.get("request_id"), event.get("cost_total")
-                if isinstance(rid, str) and isinstance(cost, int | float):
-                    out[rid] = round(out.get(rid, 0.0) + float(cost), 6)
-            following = body.get("next_cursor") or ""
-            if not body.get("has_more") or not following or following == cursor:
-                break  # a repeated cursor would read the same page forever
-            cursor = following
-    return out
-
-
-def fill_bills(tasks: list[dict], fal_key: str, *, wait: float = BILL_WAIT_SECONDS) -> list[dict]:
-    """Add fal's bill to every fal task that has a request id. fal bills a moment after the
-    result, so a completed task's bill is read again for up to ``wait`` seconds; a task fal
-    never bills (a failure, a refund) keeps ``usd: null``."""
-    deadline = time.monotonic() + wait
-    while True:
-        missing = [t["task_id"] for t in tasks if t.get("task_id") and t.get("usd") is None and t.get("host", "fal") == "fal"]
-        if missing:
-            for task_id, usd in fal_bills(fal_key, missing).items():
-                for task in tasks:
-                    if task.get("task_id") == task_id:
-                        task["usd"] = usd
-        unbilled_ok = [t for t in tasks if t.get("ok") and t.get("usd") is None and t.get("host", "fal") == "fal"]
-        if not unbilled_ok or time.monotonic() >= deadline:
-            return tasks
-        time.sleep(BILL_POLL_SECONDS)
 
 
 def _submit(url: str, headers: dict[str, str], body: bytes) -> bytes:
@@ -751,7 +708,7 @@ def score_model(candidate: dict, still_urls: dict[str, str], *, fal_key: str, ap
         ))
     price = kie.list_price(candidate) if host == "kie" else list_price(fal_key, candidate["endpoint"])
     row = summarize(candidate["endpoint"], candidate["arena_name"], clips, price, host=host)
-    return {**row, "arena_rank": candidate.get("arena_rank"), **row_billing([c["task"] for c in clips if "task" in c], fal_key)}
+    return {**row, "arena_rank": candidate.get("arena_rank"), **row_billing([c["task"] for c in clips if "task" in c])}
 
 
 def _now() -> str:
@@ -761,27 +718,25 @@ def _now() -> str:
 TASK_FIELDS = ("task_id", "usd", "seconds", "wall_s", "ok")
 
 
-def billing(tasks: list[dict], fal_key: str) -> dict:
-    """The row's bills, one line per task a host accepted: ``{task_id, usd, seconds, wall_s,
-    ok}``. Each bill is the host's own charge for that task (fal's billing events read by
-    request id; Kie's ``creditsConsumed``), so a price is never inferred from a time window.
-    ``billed_at`` dates the bills for renewal."""
+def billing(tasks: list[dict]) -> dict:
+    """The row's tasks, one line per task a host accepted: ``{task_id, usd, seconds, wall_s,
+    ok}``. A Kie task carries its own bill (``creditsConsumed`` x $0.005); a fal task carries
+    ``usd: null`` and its fal request id, which a reader with a billing key prices (the board's
+    key may run models, not read bills). ``billed_at`` is when the tasks ran, for renewal."""
     accepted = [t for t in tasks if t.get("task_id")]
-    fill_bills(accepted, fal_key)
     return {"tasks": [{k: t.get(k) for k in TASK_FIELDS} for t in accepted], "billed_at": _now()}
 
 
-def row_billing(tasks: list[dict], fal_key: str) -> dict:
+def row_billing(tasks: list[dict]) -> dict:
     """``{"billing": ...}`` for a row, or ``{}`` when no host accepted any of its tasks (every
     clip refused or failed before submit): no bill is not an empty bill."""
     accepted = [t for t in tasks if t.get("task_id")]
-    return {"billing": billing(accepted, fal_key)} if accepted else {}
+    return {"billing": billing(accepted)} if accepted else {}
 
 
-def clip_usd(row: dict) -> float | None:
-    """A row's measured price per delivered clip: the mean of its billed successful tasks."""
-    bills = [t["usd"] for t in (row.get("billing") or {}).get("tasks", []) if t.get("ok") and t.get("usd") is not None]
-    return round(sum(bills) / len(bills), 6) if bills else None
+def ran_ok(row: dict) -> bool:
+    """Whether the row's billing holds a successful task a reader can price by its id."""
+    return any(t.get("ok") and t.get("task_id") for t in (row.get("billing") or {}).get("tasks", []))
 
 
 def empty_results() -> dict:
@@ -857,9 +812,9 @@ def pick(results: dict, candidates: list[dict], wanted: set[str], *, rescore: bo
 
 
 def _billed(row: dict) -> datetime | None:
-    """When the row's price was last measured: its bills' date, when one succeeded and billed."""
+    """When the row's price was last measured: when its tasks ran, if one succeeded."""
     bill = row.get("billing") or {}
-    if not bill.get("billed_at") or clip_usd(row) is None:
+    if not bill.get("billed_at") or not ran_ok(row):
         return None
     return datetime.strptime(bill["billed_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
 
@@ -886,7 +841,7 @@ def due_for_price(results: dict, candidates: list[dict], *, now: datetime, leade
 
 
 def reprice_row(row: dict, still_url: str, *, fal_key: str, kie_key: str = "") -> dict:
-    """One clip (the first still and line) on the row's host: a fresh bill."""
+    """One clip (the first still and line) on the row's host: a fresh task line."""
     spec = items()
     host = row.get("host", "fal")
     props = kie.input_schema(row["endpoint"]) if host == "kie" else model_inputs(row["endpoint"])
@@ -900,9 +855,9 @@ def reprice_row(row: dict, still_url: str, *, fal_key: str, kie_key: str = "") -
             path.write_bytes(_retry(lambda: _fetch(url)))
             task["seconds"] = round(probe(path)["seconds"] or task["seconds"], 3)
     finally:
-        bill = billing([task], fal_key)
-    if clip_usd({"billing": bill}) is None:
-        raise RuntimeError(f"{row['endpoint']}: the renewal clip was not billed")
+        bill = billing([task])
+    if not ran_ok({"billing": bill}):
+        raise RuntimeError(f"{row['endpoint']}: the renewal clip did not run")
     return {**row, "billing": bill}
 
 

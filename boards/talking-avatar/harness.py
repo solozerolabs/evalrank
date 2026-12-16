@@ -409,7 +409,7 @@ def score_model(candidate: dict, urls: dict, *, fal_key: str, api_key: str, conc
     with concurrent.futures.ThreadPoolExecutor(max(1, concurrency)) as pool:
         clips = list(pool.map(lambda job: score_clip(candidate["endpoint"], props, job[0], job[1], urls, fal_key=fal_key, api_key=api_key, keep=keep), jobs))
     row = summarize(candidate, clips, clip.list_price(fal_key, candidate["endpoint"]))
-    return {**row, **clip.row_billing([c["task"] for c in clips if "task" in c], fal_key)}
+    return {**row, **clip.row_billing([c["task"] for c in clips if "task" in c])}
 
 
 def _now() -> str:
@@ -465,7 +465,7 @@ def due_for_price(results: dict, found: list[dict], *, now: datetime, endpoint: 
     return clip.renewal_rows(passers(results, found), now=now, endpoint=endpoint)
 
 def reprice_row(row: dict, urls: dict, *, fal_key: str) -> dict:
-    """One clip (the first still and line) on fal: a fresh bill."""
+    """One clip (the first still and line) on fal: a fresh task line, priced by its reader."""
     spec = items()
     still, line = spec["stills"][0], spec["lines"][0]
     task = clip.new_task(line["seconds"])
@@ -477,9 +477,9 @@ def reprice_row(row: dict, urls: dict, *, fal_key: str) -> dict:
             path.write_bytes(clip._retry(lambda: clip._fetch(url)))
             task["seconds"] = round(clip.probe(path)["seconds"] or line["seconds"], 3)
     finally:
-        bill = clip.billing([task], fal_key)
-    if clip.clip_usd({"billing": bill}) is None:
-        raise RuntimeError(f"{row['endpoint']}: the renewal clip was not billed")
+        bill = clip.billing([task])
+    if not clip.ran_ok({"billing": bill}):
+        raise RuntimeError(f"{row['endpoint']}: the renewal clip did not run")
     return {**row, "billing": bill}
 
 

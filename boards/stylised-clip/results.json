@@ -24,7 +24,7 @@
       "items": 8
     }
   ],
-  "updated_at": "2026-12-16T12:25:15Z",
+  "updated_at": "2026-12-16T21:46:52Z",
   "models": [
     {
       "model": "HappyHorse 1.0",
@@ -2137,9 +2137,150 @@
       }
     },
     {
+      "model": "Grok Imagine Video (720p)",
+      "host": "kie",
+      "endpoint": "grok-imagine/image-to-video",
+      "score": 0.0,
+      "clips": 8,
+      "passed": 0,
+      "errors": 8,
+      "excluded": true,
+      "check_passes": {
+        "delivered": 0,
+        "format": 0,
+        "line": 0,
+        "no_text": 0,
+        "identity": 0
+      },
+      "refusals": [],
+      "seconds_to_video_p50": null,
+      "list_price": {
+        "unit_price": 0.2,
+        "unit": "clip",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-16T21:45:08Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": false,
+          "error": true,
+          "code": "RuntimeError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "wer": null,
+          "transcript": null
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": true,
+          "code": "RuntimeError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "wer": null,
+          "transcript": null
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": false,
+          "error": true,
+          "code": "RuntimeError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "wer": null,
+          "transcript": null
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": true,
+          "code": "RuntimeError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "wer": null,
+          "transcript": null
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": false,
+          "error": true,
+          "code": "RuntimeError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "wer": null,
+          "transcript": null
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": true,
+          "code": "RuntimeError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "wer": null,
+          "transcript": null
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": false,
+          "error": true,
+          "code": "RuntimeError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "wer": null,
+          "transcript": null
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": true,
+          "code": "RuntimeError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "wer": null,
+          "transcript": null
+        }
+      ],
+      "arena_rank": 15,
+      "attempts": 1
+    },
+    {
       "model": "MiniMax H3",
-      "host": "fal",
-      "endpoint": "minimax/h3/image-to-video",
+      "host": "kie",
+      "endpoint": "minimax-h3/image-to-video",
       "score": 1.0,
       "clips": 8,
       "passed": 8,
@@ -2153,13 +2294,13 @@
         "identity": 8
       },
       "refusals": [],
-      "seconds_to_video_p50": 70.7,
+      "seconds_to_video_p50": 336.8,
       "list_price": {
-        "unit_price": 0.05,
-        "unit": "seconds",
+        "unit_price": 0.2,
+        "unit": "clip",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T19:17:05Z",
+      "scored_at": "2026-12-16T21:46:52Z",
       "clip_results": [
         {
           "still_id": "felt",
@@ -2243,7 +2384,7 @@
           "no_text": true,
           "identity": true,
           "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep."
+          "transcript": " Three customers signed up while I was asleep!"
         },
         {
           "still_id": "paper",
@@ -2271,9 +2412,273 @@
           "no_text": true,
           "identity": true,
           "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep!"
+          "transcript": " Three customers signed up while I was asleep."
         }
       ],
+      "arena_rank": 3,
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "13a02f6ce65015ee5ab54b22ca865a31",
+            "usd": 0.2,
+            "seconds": 5.175,
+            "wall_s": 288.9,
+            "ok": true
+          },
+          {
+            "task_id": "7065f279cb0f2e7044660e24966751bb",
+            "usd": 0.2,
+            "seconds": 5.175,
+            "wall_s": 344.4,
+            "ok": true
+          },
+          {
+            "task_id": "544495ebc20a342801b5192a99729eae",
+            "usd": 0.2,
+            "seconds": 5.175,
+            "wall_s": 339.3,
+            "ok": true
+          },
+          {
+            "task_id": "f80eb70f56dc986413709b5b7de6467b",
+            "usd": 0.2,
+            "seconds": 5.175,
+            "wall_s": 334.2,
+            "ok": true
+          },
+          {
+            "task_id": "7d1c2ee2d7d0c34ed97f5ca31152ba26",
+            "usd": 0.2,
+            "seconds": 5.175,
+            "wall_s": 349.8,
+            "ok": true
+          },
+          {
+            "task_id": "2138e1f2a75c2348ce574791a334d046",
+            "usd": 0.2,
+            "seconds": 5.175,
+            "wall_s": 329.2,
+            "ok": true
+          },
+          {
+            "task_id": "ee3836f16a4f695608b28f10647884a6",
+            "usd": 0.2,
+            "seconds": 5.175,
+            "wall_s": 349.4,
+            "ok": true
+          },
+          {
+            "task_id": "94fc2b2bea2985170cacd89c435bed34",
+            "usd": 0.2,
+            "seconds": 5.175,
+            "wall_s": 324.1,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-16T21:46:52Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "MiniMax H3",
+      "host": "fal",
+      "endpoint": "minimax/h3/image-to-video",
+      "score": 0.5,
+      "clips": 8,
+      "passed": 4,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 5,
+        "no_text": 8,
+        "identity": 7
+      },
+      "refusals": [],
+      "seconds_to_video_p50": 231.0,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-16T21:45:08Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too?"
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": false,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too?"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": false,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.5,
+          "transcript": " Ha ha ha ha! Three customers signed up while I was asleep!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too?"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": false,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.5,
+          "transcript": " Ha ha ha ha! Three customers signed up while I was asleep!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too?"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": false,
+          "no_text": true,
+          "identity": true,
+          "wer": 0.375,
+          "transcript": " Ha ha ha! Three customers signed up while I was asleep!"
+        }
+      ],
+      "arena_rank": 3,
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a280cc-9384-7481-9e9e-506d0a8af193",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 236.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a280cc-9379-7621-9470-adbf03b3996d",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 220.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a280cc-9386-70e2-ab32-a219e02d127d",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 261.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a280cc-9385-7f12-88c3-a2cd069e8303",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 225.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a280cc-938a-7b41-9914-af3888e36767",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 256.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a280cc-9382-7400-b6ca-310e53ced7ce",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 225.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a280cc-9386-72c2-b318-234ddde399aa",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 251.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a280cc-9385-7302-9ba9-4b1dc45a0f00",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 215.6,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-16T21:45:08Z"
+      },
       "attempts": 1
     },
     {

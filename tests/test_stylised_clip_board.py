@@ -636,6 +636,19 @@ class KieTests(unittest.TestCase):
         listed = {"properties": {"image_urls": {"type": "array"}, "aspect_ratio": {"enum": ["16:9", "9:16"]}}, "required": []}
         self.assertEqual({"image_urls": [URL], "aspect_ratio": "9:16"}, self.kie.kie_inputs(listed, 5, URL))
 
+    def test_bounds_stated_only_in_prose_reach_the_shaping_rule(self):
+        # Kie Grok Imagine says "(Minimum: 6, Maximum: 30, Step: 1)" only in its description;
+        # without the floor every 5 s clip was refused (8/8 errors on the board).
+        page = KIE_PAGE.replace(
+            "duration:\n                      type: integer\n                      enum:\n                        - 4\n                        - 5\n                        - 6\n                      default: 6\n                      minimum: 4",
+            "duration:\n                      type: string\n                      description: 'Length (6-30). (Minimum: 6, Maximum: 30, Step: 1)'",
+        )
+        _, schema = self.kie.openapi_schema(page)
+        self.assertEqual((6, 30), (schema["properties"]["duration"]["minimum"], schema["properties"]["duration"]["maximum"]))
+        self.assertEqual("6", self.kie.kie_inputs({**schema, "required": []}, 5, URL)["duration"])
+        _, stated = self.kie.openapi_schema(KIE_PAGE)
+        self.assertEqual(4, stated["properties"]["duration"]["minimum"])
+
     def test_the_list_price_is_the_dearest_row_that_fits_the_clip(self):
         usd = self.kie.clip_usd
         self.assertEqual(0.2, usd(KIE_PRICES, "minimax-h3/image-to-video", {"resolution": "768P", "duration": 5}, 5))

@@ -160,8 +160,21 @@ def openapi_schema(page: str) -> tuple[list[str], dict] | None:
             except (KeyError, TypeError, AttributeError):
                 continue
             if isinstance(inp, dict) and isinstance(inp.get("properties"), dict):
-                return [m for m in models if m], {"properties": inp["properties"], "required": list(inp.get("required") or [])}
+                props = {name: _with_prose_bounds(prop) for name, prop in inp["properties"].items()}
+                return [m for m in models if m], {"properties": props, "required": list(inp.get("required") or [])}
     return None
+
+
+_PROSE_BOUND = re.compile(r"\b(Minimum|Maximum):\s*(-?\d+(?:\.\d+)?)")
+
+
+def _with_prose_bounds(prop: object) -> object:
+    """Kie states some limits only in prose ("(Minimum: 6, Maximum: 30, Step: 1)"); lift them
+    into ``minimum``/``maximum`` so the shaping rule sees them. Stated keys win."""
+    if not isinstance(prop, dict):
+        return prop
+    found = {k.lower(): float(v) for k, v in _PROSE_BOUND.findall(str(prop.get("description") or ""))}
+    return {**prop, **{k: int(v) if v.is_integer() else v for k, v in found.items() if k not in prop}}
 
 
 # --- discovery --------------------------------------------------------------------------------

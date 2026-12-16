@@ -13,6 +13,14 @@ on:
         description: "Score every unscored candidate and renew all due passers (uncapped spend)"
         type: boolean
         default: false
+      models:
+        description: "Comma-separated models to score now (fal endpoints, kie:<model> for Kie)"
+        type: string
+        default: ""
+      rescore:
+        description: "Re-score the named models even if they already have a row"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -49,16 +57,18 @@ jobs:
       - name: Score new candidates
         id: score
         continue-on-error: true
-        if: github.event_name == 'schedule' || inputs.full_board
+        if: github.event_name == 'schedule' || inputs.full_board || inputs.models != ''
         env:
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           # Optional: without it the board measures fal only. Kie is this board's host only;
           # the talking-avatar board never gets it (a person's likeness; no DPA).
           KIE_API_KEY: ${{ secrets.KIE_API_KEY }}
+          MODELS: ${{ inputs.models }}
         working-directory: boards/stylised-clip
         # Arena orders discovery. Cap weekly scoring even when many new models appear.
-        run: python3 harness.py run --results results.json --workers 2 --concurrency 8 ${{ github.event_name == 'schedule' && '--max-models 2 --keep-board' || '' }}
+        # Named models (a dispatch) are scored exactly; the weekly cap does not apply.
+        run: python3 harness.py run --results results.json --workers 2 --concurrency 8 --models "$MODELS" ${{ inputs.rescore && '--rescore' || '' }} ${{ github.event_name == 'schedule' && '--max-models 2 --keep-board' || '' }}
       - name: Re-measure prices
         id: prices
         continue-on-error: true

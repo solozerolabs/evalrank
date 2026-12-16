@@ -409,7 +409,7 @@ def score_model(candidate: dict, urls: dict, *, fal_key: str, api_key: str, conc
     with concurrent.futures.ThreadPoolExecutor(max(1, concurrency)) as pool:
         clips = list(pool.map(lambda job: score_clip(candidate["endpoint"], props, job[0], job[1], urls, fal_key=fal_key, api_key=api_key, keep=keep), jobs))
     row = summarize(candidate, clips, clip.list_price(fal_key, candidate["endpoint"]))
-    return {**row, "billing": clip.billing([c["task"] for c in clips if "task" in c], fal_key)}
+    return {**row, **clip.row_billing([c["task"] for c in clips if "task" in c], fal_key)}
 
 
 def _now() -> str:

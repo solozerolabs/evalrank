@@ -486,9 +486,10 @@ def fal_bills(key: str, request_ids: list[str]) -> dict[str, float]:
                 rid, cost = event.get("request_id"), event.get("cost_total")
                 if isinstance(rid, str) and isinstance(cost, int | float):
                     out[rid] = round(out.get(rid, 0.0) + float(cost), 6)
-            cursor = body.get("next_cursor") or ""
-            if not body.get("has_more") or not cursor:
-                break
+            following = body.get("next_cursor") or ""
+            if not body.get("has_more") or not following or following == cursor:
+                break  # a repeated cursor would read the same page forever
+            cursor = following
     return out
 
 
@@ -750,7 +751,7 @@ def score_model(candidate: dict, still_urls: dict[str, str], *, fal_key: str, ap
         ))
     price = kie.list_price(candidate) if host == "kie" else list_price(fal_key, candidate["endpoint"])
     row = summarize(candidate["endpoint"], candidate["arena_name"], clips, price, host=host)
-    return {**row, "arena_rank": candidate.get("arena_rank"), "billing": billing([c["task"] for c in clips if "task" in c], fal_key)}
+    return {**row, "arena_rank": candidate.get("arena_rank"), **row_billing([c["task"] for c in clips if "task" in c], fal_key)}
 
 
 def _now() -> str:
@@ -768,6 +769,13 @@ def billing(tasks: list[dict], fal_key: str) -> dict:
     accepted = [t for t in tasks if t.get("task_id")]
     fill_bills(accepted, fal_key)
     return {"tasks": [{k: t.get(k) for k in TASK_FIELDS} for t in accepted], "billed_at": _now()}
+
+
+def row_billing(tasks: list[dict], fal_key: str) -> dict:
+    """``{"billing": ...}`` for a row, or ``{}`` when no host accepted any of its tasks (every
+    clip refused or failed before submit): no bill is not an empty bill."""
+    accepted = [t for t in tasks if t.get("task_id")]
+    return {"billing": billing(accepted, fal_key)} if accepted else {}
 
 
 def clip_usd(row: dict) -> float | None:

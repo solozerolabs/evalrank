@@ -223,6 +223,12 @@ class HostTests(unittest.TestCase):
             clip = harness.score_clip("v/m", props, still, line, {still["id"]: "u", line["id"]: "a"}, fal_key="k", api_key="k", keep=None)
         self.assertEqual({"task_id": "req-2", "usd": None, "seconds": float(line["seconds"]), "wall_s": 95.0, "ok": True}, clip["task"])
 
+    def test_a_row_no_host_accepted_has_no_billing(self):
+        refused = {"still_id": "s", "line_id": "l", "passed": False, "error": False, "delivered": False, "code": "no_still_and_audio_input", "task": harness.clip.new_task(5)}
+        with patch.object(harness, "model_inputs", return_value={}), patch.object(harness, "score_clip", return_value=refused), patch.object(harness.clip, "list_price", return_value=None):
+            row = harness.score_model({"endpoint": "v/m", "name": "M"}, {}, fal_key="k", api_key="k", concurrency=1, keep=None)
+        self.assertNotIn("billing", row)
+
 
 class ItemTests(unittest.TestCase):
     def setUp(self):

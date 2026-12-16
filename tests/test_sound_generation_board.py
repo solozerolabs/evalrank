@@ -154,6 +154,12 @@ class BillTests(unittest.TestCase):
         self.assertEqual({"task_id": "req-3", "usd": None, "seconds": float(asked), "wall_s": 4.0, "ok": False}, sound["task"])
         self.assertEqual("fal", harness.summarize({"name": "S", "endpoint": "v/s"}, [sound], None)["host"])
 
+    def test_a_row_no_host_accepted_has_no_billing(self):
+        refused = {"item_id": "i", "category": "c", "delivered": False, "passed": False, "code": "no_text_input", "error": False, "task": harness.clip.new_task(None)}
+        with patch.object(harness, "model_inputs", return_value={}), patch.object(harness, "score_sound", return_value=refused), patch.object(harness.clip, "list_price", return_value=None):
+            row = harness.score_model({"endpoint": "v/s", "name": "S"}, fal_key="k", api_key="k", concurrency=1, keep=None)
+        self.assertNotIn("billing", row)
+
 
 class ItemsTests(unittest.TestCase):
     def test_forty_prompts_eight_per_category_own_licence(self):

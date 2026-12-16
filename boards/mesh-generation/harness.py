@@ -436,7 +436,7 @@ def score_model(candidate: dict, urls: dict, *, fal_key: str, api_key: str, conc
     with concurrent.futures.ThreadPoolExecutor(max(1, concurrency)) as pool:
         twins = list(pool.map(lambda photo: score_twin(candidate["endpoint"], props, photo, urls, fal_key=fal_key, api_key=api_key, keep=keep), items()["photos"]))
     row = summarize(candidate, twins, clip.list_price(fal_key, candidate["endpoint"]), polycount(props)[2])
-    return {**row, "billing": clip.billing([t["task"] for t in twins if "task" in t], fal_key)}
+    return {**row, **clip.row_billing([t["task"] for t in twins if "task" in t], fal_key)}
 
 
 def _now() -> str:

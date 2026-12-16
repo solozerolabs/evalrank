@@ -29,7 +29,10 @@ KIE_DOCS_INDEX = "https://docs.kie.ai/llms.txt"
 USD_PER_CREDIT = 0.005
 PRICE_PAGE_SIZE = 100  # Kie refuses larger pages
 IMAGE_KEYS = ("image_url", "start_image_url", "first_frame_url", "image_urls", "input_urls")
-BUSY_CODES = {429, 455, 500}  # rate limit, maintenance, server error: not accepted, try again
+#: createTask codes that mean Kie did NOT accept the task (rate limit, maintenance). A 500 or a
+#: network error may hide an accepted, billed task, so create is never resubmitted on those.
+CREATE_BUSY = {429, 455}
+POLL_BUSY = {429, 455, 500}  # a recordInfo read only: reading again never starts a task
 SUBMIT_WAITS_S = (2, 4, 8, 15, 30)
 REFUSAL_WORDS = ("sensitive", "policy", "moderation", "nsfw", "prohibited", "violat", "inappropriate")
 
@@ -385,7 +388,7 @@ def _create(key: str, model: str, payload: dict) -> str:
         code = reply.get("code")
         if code == 200 and (reply.get("data") or {}).get("taskId"):  # noqa: PLR2004
             return reply["data"]["taskId"]
-        if code in BUSY_CODES and wait is not None:
+        if code in CREATE_BUSY and wait is not None:
             time.sleep(wait)
             continue
         if _refusal(reply.get("msg")):
@@ -412,7 +415,7 @@ def run(key: str, model: str, payload: dict, *, timeout: float, task: dict | Non
             reply = json.loads(clip._retry(lambda: clip._fetch(url, headers=_headers(key))))
             data = reply.get("data") or {}
             if reply.get("code") != 200:  # noqa: PLR2004
-                if reply.get("code") not in BUSY_CODES:
+                if reply.get("code") not in POLL_BUSY:
                     raise RuntimeError(f"kie recordInfo code {reply.get('code')}: {reply.get('msg')}")
             elif data.get("state") in {"success", "fail"}:
                 if task is not None and isinstance(data.get("creditsConsumed"), int | float):

@@ -521,6 +521,29 @@ class BillTests(unittest.TestCase):
             harness.fill_bills([never], "k", wait=0)
         self.assertIsNone(never["usd"])
 
+    def test_a_repeated_cursor_ends_the_bill_read(self):
+        page = json.dumps({"billing_events": [{"request_id": "a", "cost_total": 0.1}], "has_more": True, "next_cursor": "c1"}).encode()
+        with patch.object(harness, "_fetch", return_value=page) as fetch:
+            self.assertEqual({"a": 0.2}, harness.fal_bills("k", ["a"]))
+        self.assertEqual(2, fetch.call_count, "the second page repeats cursor c1: stop")
+        empty = json.dumps({"billing_events": [], "has_more": True, "next_cursor": ""}).encode()
+        with patch.object(harness, "_fetch", return_value=empty) as fetch:
+            harness.fal_bills("k", ["a"])
+        self.assertEqual(1, fetch.call_count)
+
+    def test_a_row_no_host_accepted_has_no_billing(self):
+        refused = {"still_id": "s", "line_id": "l", "passed": False, "error": False, "delivered": False, "code": "no_vertical", "task": {**harness.new_task(5), "host": "fal"}}
+        with (
+            patch.object(harness, "model_inputs", return_value={}),
+            patch.object(harness, "score_clip", return_value=refused),
+            patch.object(harness, "list_price", return_value=None),
+            patch.object(harness, "fal_bills") as bills,
+        ):
+            row = harness.score_model({"endpoint": "v/m", "arena_name": "M", "arena_rank": 1}, {s["id"]: URL for s in harness.items()["stills"]}, fal_key="k", api_key="k", concurrency=1)
+        self.assertNotIn("billing", row)
+        bills.assert_not_called()
+        self.assertEqual({}, harness.row_billing([harness.new_task(5)], "k"))
+
 
 KIE_PAGE = """# MiniMax H3 Image-to-Video
 
@@ -697,6 +720,19 @@ class KieTests(unittest.TestCase):
         with self._replies({"code": 200, "data": {"taskId": "t4"}}, {"code": 200, "data": {"state": "fail", "failCode": "500", "failMsg": "internal"}}), \
                 self.assertRaises(RuntimeError):
             self.kie.run("key", "m", {}, timeout=900)
+
+    def test_create_is_never_resubmitted_when_kie_may_have_accepted_it(self):
+        for reply in ({"code": 500, "msg": "server error"}, {"code": 501, "msg": "failed"}):
+            with self._replies(reply) as fetch, self.assertRaises(RuntimeError):
+                self.kie.run("key", "m", {}, timeout=900)
+            self.assertEqual(1, fetch.call_count, reply)
+        with patch.object(harness, "_fetch", side_effect=OSError("reset")) as fetch, patch.object(harness.time, "sleep"), self.assertRaises(OSError):
+            self.kie.run("key", "m", {}, timeout=900)
+        self.assertEqual(1, fetch.call_count, "a network error around create is not retried")
+        with self._replies({"code": 455, "msg": "maintenance"}, {"code": 200, "data": {"taskId": "t5"}},
+                           {"code": 200, "data": {"state": "success", "creditsConsumed": 1, "resultJson": "{}"}}) as fetch, patch.object(harness.time, "sleep"):
+            self.kie.run("key", "m", {}, timeout=900)
+        self.assertEqual(3, fetch.call_count, "455 means Kie did not accept it: create again")
 
 
 class HostRowTests(unittest.TestCase):

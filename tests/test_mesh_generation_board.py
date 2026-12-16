@@ -156,6 +156,13 @@ class RowTests(unittest.TestCase):
             bill = harness.clip.billing([twin["task"]], "k")
         self.assertEqual([{"task_id": "req-1", "usd": 0.4, "seconds": None, "wall_s": 70.0, "ok": True}], bill["tasks"])
 
+    def test_a_row_no_host_accepted_has_no_billing(self):
+        refused = {"photo_id": "p", "delivered": False, "glb": False, "points": 0.0, "passed": False, "code": "x", "error": False, "task": harness.clip.new_task(None)}
+        with patch.object(harness, "model_inputs", return_value={}), patch.object(harness, "score_twin", return_value=refused), \
+                patch.object(harness.clip, "list_price", return_value=None), patch.object(harness, "polycount", return_value=("faces", 1, 50000)):
+            row = harness.score_model({"endpoint": "v/m", "name": "M"}, {}, fal_key="k", api_key="k", concurrency=1, keep=None)
+        self.assertNotIn("billing", row)
+
 
 class BoardTests(unittest.TestCase):
     def test_a_changed_prompt_renderer_or_item_set_starts_a_new_board(self):

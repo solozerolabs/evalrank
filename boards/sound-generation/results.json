@@ -25,16 +25,1028 @@
   ],
   "decoys": {
     "pairs": 17,
-    "judged": 17,
-    "false_yes": 5,
+    "judged": 16,
+    "false_yes": 1,
     "judge_false_yes": {
-      "qwen/qwen3.8-omni-flash": 4,
-      "google/gemini-4-carbon": 6,
-      "xiaomi/mimo-v2.6-pro": 4
+      "qwen/qwen3.8-omni-flash": 2,
+      "google/gemini-4-carbon": 5,
+      "xiaomi/mimo-v2.6-pro": 2
     }
   },
-  "updated_at": "2026-12-10T10:55:04Z",
+  "updated_at": "2026-12-17T10:52:31Z",
   "models": [
+    {
+      "model": "Sound Effects Generator",
+      "host": "fal",
+      "endpoint": "cassetteai/sound-effects-generator",
+      "score": 0.5,
+      "sounds": 40,
+      "passed": 20,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 40,
+        "audible": 33,
+        "length": 27,
+        "match": 24,
+        "quality": 33
+      },
+      "categories": {
+        "ambience": 0.75,
+        "foley": 0.625,
+        "impact": 0.5,
+        "transition": 0.25,
+        "ui": 0.375
+      },
+      "refusals": [],
+      "seconds_to_audio_p50": 11.1,
+      "list_price": {
+        "unit_price": 0.01,
+        "unit": "generations",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-17T10:47:39Z",
+      "sound_results": [
+        {
+          "item_id": "ui-click",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.47,
+          "pq": 7.941,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "ui-tap",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": false,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 0.99,
+          "pq": 6.416,
+          "verdicts": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "ui-ding",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.0,
+          "pq": 7.543,
+          "verdicts": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "ui-confirm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.0,
+          "pq": 6.295,
+          "verdicts": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "item_id": "ui-error",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": false,
+          "length": true,
+          "match": false,
+          "quality": false,
+          "audible_seconds": 1.0,
+          "pq": null,
+          "verdicts": []
+        },
+        {
+          "item_id": "ui-message-send",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": false,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 0.91,
+          "pq": 6.047,
+          "verdicts": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "ui-keystroke",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": false,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.94,
+          "pq": 8.101,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "ui-pop",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": false,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.91,
+          "pq": 8.35,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "tr-whoosh",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": false,
+          "length": false,
+          "match": false,
+          "quality": false,
+          "audible_seconds": 0.0,
+          "pq": null,
+          "verdicts": []
+        },
+        {
+          "item_id": "tr-whip",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.47,
+          "pq": 6.717,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "tr-sweep",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": false,
+          "length": false,
+          "match": false,
+          "quality": false,
+          "audible_seconds": 0.0,
+          "pq": null,
+          "verdicts": []
+        },
+        {
+          "item_id": "tr-riser",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 2.98,
+          "pq": 7.557,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "tr-rewind",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": false,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 2.0,
+          "pq": 5.412,
+          "verdicts": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "tr-shimmer",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": false,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 2.0,
+          "pq": 6.52,
+          "verdicts": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "tr-glitch",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": false,
+          "length": true,
+          "match": false,
+          "quality": false,
+          "audible_seconds": 0.97,
+          "pq": null,
+          "verdicts": []
+        },
+        {
+          "item_id": "tr-record-scratch",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 1.0,
+          "pq": 6.266,
+          "verdicts": [
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "item_id": "im-cinematic",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": false,
+          "length": true,
+          "match": false,
+          "quality": false,
+          "audible_seconds": 1.9,
+          "pq": null,
+          "verdicts": []
+        },
+        {
+          "item_id": "im-thud",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.7,
+          "pq": 6.865,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "im-punch",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": false,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 1.0,
+          "pq": 6.3,
+          "verdicts": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "im-glass",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.08,
+          "pq": 7.042,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "im-stamp",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": false,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 1.0,
+          "pq": 7.562,
+          "verdicts": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "im-door-slam",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.92,
+          "pq": 7.033,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "im-cash",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": false,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.99,
+          "pq": 6.926,
+          "verdicts": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "item_id": "im-buzzer",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.0,
+          "pq": 6.693,
+          "verdicts": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-footsteps",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 2.92,
+          "pq": 6.04,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-paper",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": false,
+          "length": false,
+          "match": false,
+          "quality": false,
+          "audible_seconds": 0.0,
+          "pq": null,
+          "verdicts": []
+        },
+        {
+          "item_id": "fo-zipper",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.66,
+          "pq": 5.329,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-pour",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 2.99,
+          "pq": 6.242,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-box-open",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.83,
+          "pq": 6.153,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-pen",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.97,
+          "pq": 6.392,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-cup-down",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": false,
+          "length": true,
+          "match": false,
+          "quality": false,
+          "audible_seconds": 0.02,
+          "pq": null,
+          "verdicts": []
+        },
+        {
+          "item_id": "fo-phone-vibrate",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": false,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 2.0,
+          "pq": 5.397,
+          "verdicts": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "am-cafe",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 8.0,
+          "pq": 5.891,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "am-office",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 8.0,
+          "pq": 5.175,
+          "verdicts": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "am-street",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 8.0,
+          "pq": 6.24,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "am-park",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 8.0,
+          "pq": 6.74,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "am-rain",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 6.0,
+          "pq": 5.35,
+          "verdicts": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "am-kitchen",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 6.0,
+          "pq": 5.795,
+          "verdicts": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "am-beach",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 9.98,
+          "pq": 6.148,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "am-crowd",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 5.0,
+          "pq": 4.954,
+          "verdicts": [
+            true,
+            true,
+            false
+          ]
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2839a-d673-7370-a00f-9e4f67b17a91",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 15.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d667-7ce1-9f87-4e2e02416da3",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d66a-7283-9b1b-b41df7c6b7bb",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d669-72d1-bcca-1fbe861b1979",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d66f-7290-bde5-bca35f6513b5",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d673-7370-a00f-9e5096adb02a",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 21.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d676-7b53-be54-e2887d0e1cd2",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 21.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d672-7730-b748-4415dc6dd771",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 15.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-0223-7961-a94a-96a698084d1a",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 15.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-3698-78a1-932b-8209d998220e",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-3909-7270-8bba-b35e9cfecc29",
+            "usd": null,
+            "seconds": 2.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-417b-7dc3-ab3f-70c4a9fae75e",
+            "usd": null,
+            "seconds": 3.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-457a-7a13-98c9-e28458c0ea7f",
+            "usd": null,
+            "seconds": 2.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-500e-76d2-8b97-cf9ac3ab1627",
+            "usd": null,
+            "seconds": 2.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-601c-7700-a289-aa950f65e038",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-6522-7291-bab4-862f19e59583",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-79d8-70a2-8f90-e737571a9c78",
+            "usd": null,
+            "seconds": 2.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-827e-70b0-a0dd-bca10f869093",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-8c2d-7462-b330-3bb3b481fa29",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-9a10-7002-b1b8-05496921f24d",
+            "usd": null,
+            "seconds": 2.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-a58b-71e3-a364-2841966d0f3a",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-aaa9-7622-9780-a551f3ecff5d",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-be41-72a2-a3d0-8b6a313b1f91",
+            "usd": null,
+            "seconds": 2.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-c74b-70e1-b77a-49d8244d34bc",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-cc33-7900-9efe-e50883b3d71d",
+            "usd": null,
+            "seconds": 3.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-ee30-76a1-b600-e09acd6dab2c",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-faa6-7fc0-8304-39798e1c08bd",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-fdfd-74a2-9d17-9dd24d7635f7",
+            "usd": null,
+            "seconds": 3.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-050f-77e1-a4e9-9d02b054a487",
+            "usd": null,
+            "seconds": 2.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-0b3b-7263-94ec-8d988e960100",
+            "usd": null,
+            "seconds": 2.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-2e59-7430-a087-603baccf232d",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-3380-7491-8e46-cf227f34fab4",
+            "usd": null,
+            "seconds": 2.0,
+            "wall_s": 10.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-3614-7f81-a0e9-5de7b07061b9",
+            "usd": null,
+            "seconds": 8.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-38d7-7fa3-9919-7c0f7ad2e95c",
+            "usd": null,
+            "seconds": 8.0,
+            "wall_s": 10.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-59b3-74d3-b8c8-2bf090ffda36",
+            "usd": null,
+            "seconds": 8.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-6873-7c50-8487-e21368d82b37",
+            "usd": null,
+            "seconds": 8.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-72a6-7a93-98b2-261dcbc47882",
+            "usd": null,
+            "seconds": 6.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-7508-78c3-b701-a8a4cc031952",
+            "usd": null,
+            "seconds": 6.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-88f5-7490-b292-b723a00b1295",
+            "usd": null,
+            "seconds": 10.0,
+            "wall_s": 10.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-a026-7992-a13d-0506bf7cf327",
+            "usd": null,
+            "seconds": 5.0,
+            "wall_s": 10.6,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-17T10:47:39Z"
+      },
+      "attempts": 1
+    },
     {
       "model": "ElevenLabs Sound Effects V3",
       "host": "fal",
@@ -1531,6 +2543,1042 @@
           ]
         }
       ],
+      "attempts": 1
+    },
+    {
+      "model": "Stable Audio 3 Medium Base Text to Audio",
+      "host": "fal",
+      "endpoint": "fal-ai/stable-audio-3/medium/base/text-to-audio",
+      "score": 0.775,
+      "sounds": 40,
+      "passed": 31,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 40,
+        "audible": 39,
+        "length": 40,
+        "match": 31,
+        "quality": 39
+      },
+      "categories": {
+        "ambience": 0.75,
+        "foley": 1.0,
+        "impact": 0.875,
+        "transition": 0.625,
+        "ui": 0.625
+      },
+      "refusals": [],
+      "seconds_to_audio_p50": 11.4,
+      "list_price": {
+        "unit_price": 0.0479,
+        "unit": "audios",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-17T10:47:39Z",
+      "sound_results": [
+        {
+          "item_id": "ui-click",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 0.04,
+          "pq": 8.22,
+          "verdicts": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "ui-tap",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.06,
+          "pq": 6.153,
+          "verdicts": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "ui-ding",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.0,
+          "pq": 7.238,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "ui-confirm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.83,
+          "pq": 7.522,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "ui-error",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.53,
+          "pq": 7.079,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "ui-message-send",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.57,
+          "pq": 6.834,
+          "verdicts": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "ui-keystroke",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 0.17,
+          "pq": 7.123,
+          "verdicts": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "ui-pop",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 0.14,
+          "pq": 7.696,
+          "verdicts": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "tr-whoosh",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 0.65,
+          "pq": 6.729,
+          "verdicts": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "tr-whip",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 0.16,
+          "pq": 7.124,
+          "verdicts": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "tr-sweep",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.12,
+          "pq": 6.092,
+          "verdicts": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "tr-riser",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 2.56,
+          "pq": 5.807,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "tr-rewind",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.12,
+          "pq": 6.589,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "tr-shimmer",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.5,
+          "pq": 6.95,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "tr-glitch",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.29,
+          "pq": 5.867,
+          "verdicts": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "item_id": "tr-record-scratch",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": false,
+          "length": true,
+          "match": false,
+          "quality": false,
+          "audible_seconds": 0.8,
+          "pq": null,
+          "verdicts": []
+        },
+        {
+          "item_id": "im-cinematic",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.86,
+          "pq": 6.898,
+          "verdicts": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "im-thud",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.38,
+          "pq": 6.997,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "im-punch",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.17,
+          "pq": 6.729,
+          "verdicts": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "im-glass",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.5,
+          "pq": 7.52,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "im-stamp",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 0.11,
+          "pq": 7.366,
+          "verdicts": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "im-door-slam",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.64,
+          "pq": 6.436,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "im-cash",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.09,
+          "pq": 7.331,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "im-buzzer",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.49,
+          "pq": 7.502,
+          "verdicts": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-footsteps",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 3.0,
+          "pq": 4.843,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-paper",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.58,
+          "pq": 6.972,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-zipper",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.72,
+          "pq": 7.476,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-pour",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 2.87,
+          "pq": 6.481,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-box-open",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.38,
+          "pq": 6.851,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-pen",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.79,
+          "pq": 6.846,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-cup-down",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 0.63,
+          "pq": 6.467,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "fo-phone-vibrate",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 1.5,
+          "pq": 6.299,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "am-cafe",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 8.0,
+          "pq": 4.89,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "am-office",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 8.0,
+          "pq": 5.43,
+          "verdicts": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "item_id": "am-street",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 7.98,
+          "pq": 5.481,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "am-park",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 7.32,
+          "pq": 6.509,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "am-rain",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 5.96,
+          "pq": 6.296,
+          "verdicts": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "item_id": "am-kitchen",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 5.91,
+          "pq": 6.337,
+          "verdicts": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "item_id": "am-beach",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": true,
+          "quality": true,
+          "audible_seconds": 9.86,
+          "pq": 6.213,
+          "verdicts": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "item_id": "am-crowd",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "audible": true,
+          "length": true,
+          "match": false,
+          "quality": true,
+          "audible_seconds": 4.63,
+          "pq": 6.352,
+          "verdicts": [
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2839a-d6c8-7e63-a40d-1fee72a944d3",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 15.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d6cb-7860-ab5b-925c0e25070f",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 15.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d6cd-7e53-a592-64e075c07893",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 26.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d6c9-7e12-8d73-ace73392bb9c",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 26.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d6cf-78b2-a769-e5fd6c68d566",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 15.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d6cf-75f2-8741-9fa37f76785a",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 26.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-dac5-7973-a6a5-cfaf814caa21",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 27.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839a-d6ca-7f23-9fa1-6468da9a7370",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 20.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-55e1-7370-a2dd-de26cde9fb57",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-6295-7e93-bd77-e94b3e77aa22",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-723d-7742-98f1-e54199e4b9dd",
+            "usd": null,
+            "seconds": 1.5,
+            "wall_s": 15.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-7cc4-7c12-8518-e9e3f4ad02da",
+            "usd": null,
+            "seconds": 3.0,
+            "wall_s": 15.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-7f53-7db2-b37a-09f1a9c484e0",
+            "usd": null,
+            "seconds": 1.2,
+            "wall_s": 15.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-8dfb-7523-8498-d0349e2ff6c1",
+            "usd": null,
+            "seconds": 1.5,
+            "wall_s": 15.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-a616-7d93-89f4-86e82b0993f1",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-c46b-7383-ab33-60ed6b7e4d06",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-c9cc-72d2-8c8b-253081829648",
+            "usd": null,
+            "seconds": 2.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-dce3-7c00-a52d-df554f546bcc",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-dfd2-7911-9035-19d0ebc02bff",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839b-eba9-75d1-a98b-d6676085bc0c",
+            "usd": null,
+            "seconds": 1.5,
+            "wall_s": 15.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-005a-7490-86be-5c8a76a243b1",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-02b7-7de3-b937-005badae1523",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-08d5-7182-a10d-31633d57445d",
+            "usd": null,
+            "seconds": 1.2,
+            "wall_s": 15.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-10f2-73f3-956e-17d2e8eaf55b",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 15.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-15ff-77a1-abdd-cc9aab3ff1bc",
+            "usd": null,
+            "seconds": 3.0,
+            "wall_s": 20.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-30df-7712-83ff-116ff60b579d",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-3b4a-7530-82ad-86d2a84d08d7",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-4e4d-7143-a99b-6d191e79f84b",
+            "usd": null,
+            "seconds": 3.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-623c-7d61-8967-1f7261c80c34",
+            "usd": null,
+            "seconds": 1.5,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-7205-7712-a54f-9aa589c6bbb0",
+            "usd": null,
+            "seconds": 2.0,
+            "wall_s": 6.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-835d-7ee2-8ce4-b060493eba98",
+            "usd": null,
+            "seconds": 1.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-869d-70e2-911d-c174dea1a38c",
+            "usd": null,
+            "seconds": 1.5,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-9801-77b2-94dd-c2fd135b9a53",
+            "usd": null,
+            "seconds": 8.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-9a6a-7c61-a7fe-80524ff2ef72",
+            "usd": null,
+            "seconds": 8.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-9cff-74e2-af81-5c0927409375",
+            "usd": null,
+            "seconds": 8.0,
+            "wall_s": 10.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-be25-70a0-a8b5-91333cb7f093",
+            "usd": null,
+            "seconds": 8.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-c072-74f1-91ba-38844f29e8cb",
+            "usd": null,
+            "seconds": 6.0,
+            "wall_s": 5.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-c518-73f1-8b29-008716166221",
+            "usd": null,
+            "seconds": 6.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-ce0e-70d0-9270-2104d52ad66d",
+            "usd": null,
+            "seconds": 10.0,
+            "wall_s": 10.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2839c-e67a-7fd0-ad02-77dd7f8d8533",
+            "usd": null,
+            "seconds": 5.0,
+            "wall_s": 5.5,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-17T10:47:39Z"
+      },
       "attempts": 1
     },
     {

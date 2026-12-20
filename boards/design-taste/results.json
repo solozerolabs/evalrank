@@ -15,11 +15,6 @@
       "scored_at": "2026-12-19"
     },
     {
-      "model": "anthropic/claude-fable-5.2",
-      "outcomes": "WWWWLWW?WWWWWLWLLWWWWWL?LLL",
-      "scored_at": "2026-12-19"
-    },
-    {
       "model": "google/gemini-4-carbon",
       "outcomes": "WWWWLLLLWWWWWLWLLWLWLWLLLLL",
       "scored_at": "2026-12-19"
@@ -28,6 +23,31 @@
       "model": "openai/gpt-5.4-mini",
       "outcomes": "WW?WW???W?WW?LW??WLWL???L?W",
       "scored_at": "2026-12-19"
+    },
+    {
+      "model": "openai/gpt-5.1-codex-max",
+      "outcomes": "WWWWWW?WWWWWWLW?WWLWLWL?LWW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "amazon/nova-2-lite-v1",
+      "outcomes": "WL?WW?W?WLWW?LW??WLW?W?L?WW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "mistralai/ministral-14b-2512",
+      "outcomes": "W?WW??W?WLWWL??W?WLW???WLWW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "mistralai/ministral-8b-2512",
+      "outcomes": "W??W??W??LWW?LW?WWLWW?????W",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "anthropic/claude-fable-5.2",
+      "outcomes": "WWWWLWWLWWWWWLWLLWWWWWLWLLL",
+      "scored_at": "2026-12-20"
     }
   ]
 }

@@ -43,8 +43,8 @@ def images(path):
     }
 
 
-def ask(model, first, second):
-    parts = [{"type": "text", "text": PROMPT}]
+def ask(model, first, second, prompt):
+    parts = [{"type": "text", "text": prompt}]
     for label, data in zip("AB", (first, second)):
         parts.extend(
             [
@@ -93,18 +93,20 @@ def ask(model, first, second):
     raise ValueError("incomplete comparison")
 
 
-def score(model, screens):
+def score(model, screens, pairs, prompt):
     def compare(pair):
-        a, b, x, y = pair
-        ab = ask(model, screens[a], screens[b])
-        ba = ask(model, screens[b], screens[a])
-        expected = ("A", "B") if x > y else ("B", "A")
+        a, b, winner = pair
+        ab = ask(model, screens[a], screens[b], prompt)
+        ba = ask(model, screens[b], screens[a], prompt)
+        expected = ("A", "B") if winner == a else ("B", "A")
         if (ab, ba) == expected:
             return "W"
-        return "L" if (ba, ab) == expected else "?"
+        if (ba, ab) == expected:
+            return "L"
+        return "S" if "SAME" in (ab, ba) else "R"
 
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
-        outcomes = "".join(pool.map(compare, PAIRS))
+        outcomes = "".join(pool.map(compare, pairs))
     return dict(
         model=model,
         outcomes=outcomes,
@@ -141,12 +143,23 @@ def main():
     parser.add_argument("--archive", type=Path)
     parser.add_argument("--model", action="append")
     parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--calista", action="store_true")
     args = parser.parse_args()
-    target = ROOT / "results.json"
+    if args.calista:
+        import calista
+
+        header, pairs, screens = calista.build()
+        prompt = calista.PROMPT
+        target = ROOT / "calista.json"
+    else:
+        header = HEADER
+        pairs = [(a, b, a if x > y else b) for a, b, x, y in PAIRS]
+        prompt = PROMPT
+        target = ROOT / "results.json"
     board = (
-        json.loads(target.read_bytes()) if target.exists() else dict(HEADER, models=[])
+        json.loads(target.read_bytes()) if target.exists() else dict(header, models=[])
     )
-    if board != dict(HEADER, models=board["models"]):
+    if board != dict(header, models=board["models"]):
         raise ValueError("board version changed")
     done = {r["model"] for r in board["models"]}
     if args.model:
@@ -155,23 +168,33 @@ def main():
         with urllib.request.urlopen(API + "models", timeout=60) as response:
             catalog = json.load(response)["data"]
             week = datetime.datetime.now(datetime.timezone.utc).date().toordinal() // 7
+            if args.calista:
+                prior = {
+                    r["model"]
+                    for r in json.loads((ROOT / "results.json").read_bytes())["models"]
+                }
+                catalog = [r for r in catalog if r["id"] in prior]
             models = weekly_models(catalog, done, args.limit, week)
     if not models:
         return
-    with tempfile.TemporaryDirectory() as tmp:
-        path = args.archive or Path(tmp) / "apps.parquet"
-        if not args.archive:
-            urllib.request.urlretrieve(SOURCE, path)
-        screens = images(path)
+    if not args.calista:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = args.archive or Path(tmp) / "apps.parquet"
+            if not args.archive:
+                urllib.request.urlretrieve(SOURCE, path)
+            screens = images(path)
     successes = 0
     for model in models:
         try:
-            row = score(model, screens)
+            row = score(model, screens, pairs, prompt)
         except ValueError:
             print("incomplete", model, flush=True)
             continue
         print(row, flush=True)
         successes += 1
+        if not args.calista:
+            # Preserve compatibility of the v1 file. The job log retains the split.
+            row["outcomes"] = row["outcomes"].translate(str.maketrans("RS", "??"))
         board["models"] = [r for r in board["models"] if r["model"] != model] + [row]
         target.write_text(json.dumps(board, indent=2) + "\n")
     if not successes:

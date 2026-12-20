@@ -118,3 +118,5 @@ make check
 ```
 
 The gate includes the public-boundary scanner, Python tests, TypeScript syntax checks, and TypeScript runtime tests.
+
+The [independent appeal comparison](../boards/design-taste/README.md) uses accepted Calista sessions. The weekly job publishes only complete model results.

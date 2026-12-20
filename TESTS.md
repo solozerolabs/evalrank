@@ -60,3 +60,5 @@ python3 -m unittest tests.test_catalog_manifest tests.test_catalog_research_prov
 - If UI routes, API routes, or deeplinks come online, add `NAVIGATION.md` with route entrypoints and regression commands.
 
 Run `python3 -m unittest tests.test_design_taste_board` for visual preference selection, order controls and published result integrity.
+
+The design taste tests also check split-session agreement and order sensitivity on the independent Calista board.

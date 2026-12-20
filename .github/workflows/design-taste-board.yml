@@ -14,6 +14,15 @@ concurrency:
 
 jobs:
   refresh:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - file: calista.json
+            flags: --calista
+          - file: results.json
+            flags: ""
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -34,17 +43,18 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         working-directory: boards/design-taste
-        run: python3 harness.py
+        run: python3 harness.py ${{ matrix.flags }}
       - name: Test the board
         run: python3 -m unittest tests.test_design_taste_board
       - name: Commit the board
         run: |
-          if git diff --quiet -- boards/design-taste/results.json; then
+          git add boards/design-taste/${{ matrix.file }}
+          if git diff --cached --quiet; then
             echo "no new candidates"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add boards/design-taste/results.json
           git commit -m "chore(boards): refresh the design-taste board"
+          git pull --rebase origin main
           git push

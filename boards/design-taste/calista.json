@@ -1,0 +1,33 @@
+{
+  "schema": "calista-v1",
+  "items_sha256": "11bfb2fc89095c82cdf5af9fe1d91a918646f9a3cbfb9a2e1c20791295446ddd",
+  "images_sha256": "34565df8a535ef94a4d8ea2f509f08bf4699cf9459db807025c603b4bcc71c82",
+  "prompt_sha256": "6e8390378f8e70d00fab4775c3df8ace477a4849d3e707bc95992379a7cb54d5",
+  "models": [
+    {
+      "model": "mistralai/ministral-14b-2512",
+      "outcomes": "WWWWWWWLWRLWWRWWWWWWRWRRRLWWRWWLLRRLR",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "mistralai/ministral-8b-2512",
+      "outcomes": "WRWRWWWLWWRWWWWWWWRRLRLLWLRWRRWRWRRWW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "outcomes": "WLWWWWWWWWWWWLWWWWLWWWWWWRWWWWRWRLWWW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "google/gemini-4-carbon",
+      "outcomes": "WLWWWWLWWWWWWLWWWWLWWWWWWWWWWWWWWLWWW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "anthropic/claude-fable-5.2",
+      "outcomes": "WLWWWWWWWWWWWWWWWWRWRWWWWWWWWWWWWLWWW",
+      "scored_at": "2026-12-20"
+    }
+  ]
+}

@@ -200,6 +200,7 @@ EXPECTED_FAMILY_IDS = (
     "design-arena-android",
     "design-arena-react-native",
     "evalrank-design-taste",
+    "evalrank-design-calista",
 )
 
 # MTEB families expose an embedder feed (a retrieval component) rather than a
@@ -511,7 +512,7 @@ class CatalogManifestTests(unittest.TestCase):
 
         self.assertEqual("evalrank_manifest", payload["object"])
         self.assertEqual("1", payload["schema_version"])
-        self.assertEqual("2026-12-20.1", payload["manifest_version"])
+        self.assertEqual("2026-12-20.2", payload["manifest_version"])
         for key, id_key in (
             ("cells", "cell_id"),
             ("ranking_groups", "ranking_group_id"),
@@ -1253,13 +1254,16 @@ class CatalogManifestTests(unittest.TestCase):
                 feed["ranking_group_ids"],
             )
 
-        (judge,) = bound("design-taste")
-        self.assertEqual("evalrank-design-taste-json-v1", judge["adapter_id"])
-        self.assertEqual("CC-BY-4.0", judge["rights"]["task_data_license"])
+        judges = bound("design-taste")
         self.assertEqual(
-            ["rg-design-taste-model-configuration-direct-prompt-model-configuration-v1"],
-            judge["ranking_group_ids"],
+            {"evalrank-design-taste-json-v1": "CC-BY-4.0", "evalrank-design-calista-json-v1": "MIT"},
+            {r["adapter_id"]: r["rights"]["task_data_license"] for r in judges},
         )
+        for judge in judges:
+            self.assertEqual(
+                ["rg-design-taste-model-configuration-direct-prompt-model-configuration-v1"],
+                judge["ranking_group_ids"],
+            )
 
     def test_multilingual_model_configurations_rank_on_evalranks_own_translation_board(self):
         payload = manifest()
@@ -2232,10 +2236,11 @@ class CatalogManifestTests(unittest.TestCase):
                 "design-arena-android",
                 "design-arena-react-native",
                 "evalrank-design-taste",
+                "evalrank-design-calista",
             },
             active,
         )
-        self.assertEqual(140, len(families))
+        self.assertEqual(141, len(families))
         self.assertEqual(EXPECTED_FAMILY_IDS, tuple(row["benchmark_family_id"] for row in families))
         self.assertTrue(all(row["rank_eligible_count"] is None for row in families))
         self.assertTrue(all(set(row["candidate_cells"]) <= cell_ids for row in families))
@@ -2331,7 +2336,7 @@ class CatalogManifestTests(unittest.TestCase):
             declared_correlations,
         )
         feeds = manifest()["feeds"]
-        self.assertEqual(147, len(feeds))
+        self.assertEqual(148, len(feeds))
         self.assertEqual(EXPECTED_FEED_IDS, tuple(row["feed_id"] for row in feeds))
 
     def test_itbench_is_not_executable_without_exact_configuration_identity(self):
@@ -2832,6 +2837,7 @@ class CatalogManifestTests(unittest.TestCase):
                 "design-arena-android-discovery": "higher",
                 "design-arena-react-native-discovery": "higher",
                 "evalrank-design-taste-discovery": "higher",
+                "evalrank-design-calista-discovery": "higher",
             },
             recovered_directions,
         )

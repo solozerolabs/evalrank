@@ -85,8 +85,6 @@ class TasteTest(unittest.TestCase):
 
     def test_calista_publication(self):
         path = BOARD / "calista.json"
-        if not path.exists():
-            self.skipTest("Pending initial Calista publication")
         data = json.loads(path.read_bytes())
         rows = data.pop("models")
         self.assertEqual(data, calista.HEADER)

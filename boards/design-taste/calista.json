@@ -28,6 +28,26 @@
       "model": "anthropic/claude-fable-5.2",
       "outcomes": "WLWWWWWWWWWWWWWWWWRWRWWWWWWWWWWWWLWWW",
       "scored_at": "2026-12-20"
+    },
+    {
+      "model": "openai/gpt-5.1-codex-max",
+      "outcomes": "WLWWWWWWWRWWWLWWWWWWWWWWWWWWWWRWRLWWW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "google/gemini-3.5-flash",
+      "outcomes": "WLWWWWWWWWWWWLWWWWRWWWWWWWWWWWWWRLWWW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "openai/gpt-5.4-mini",
+      "outcomes": "WRWRWWWRWRRRWWRWWWRWWWRRWWWWWRRLRRRRW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "amazon/nova-2-lite-v1",
+      "outcomes": "WRWRWWWWWWRWWRRWWWWLRWRWSRRWLRWRWRRRW",
+      "scored_at": "2026-12-20"
     }
   ]
 }

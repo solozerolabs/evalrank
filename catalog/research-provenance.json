@@ -2,7 +2,7 @@
   "$schema": "../schemas/benchmark-research-provenance.schema.json",
   "object": "benchmark_research_provenance",
   "schema_version": "1",
-  "manifest_version": "2026-12-20.1",
+  "manifest_version": "2026-12-20.2",
   "families": [
     {
       "benchmark_family_id": "livecodebench",
@@ -14336,6 +14336,128 @@
           "research_flag": null,
           "basis": "direct_source",
           "statement": "The published scores credit the CC BY 4.0 source data from Datapoint AI.",
+          "source_ids": [
+            "results",
+            "votes"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "evalrank-design-calista",
+      "checked_on": "2026-12-20",
+      "sources": [
+        {
+          "source_id": "board",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/tree/main/boards/design-taste"
+        },
+        {
+          "source_id": "results",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/design-taste/calista.json"
+        },
+        {
+          "source_id": "license",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/LICENSE"
+        },
+        {
+          "source_id": "votes",
+          "kind": "official_dataset",
+          "url": "https://github.com/calista-ai/website-aesthetics-datasets/tree/b45fb864e819425f5dbf43023c7c2000484b8822/comparison-based-dataset"
+        },
+        {
+          "source_id": "data-license",
+          "kind": "official_repository",
+          "url": "https://github.com/calista-ai/website-aesthetics-datasets/blob/b45fb864e819425f5dbf43023c7c2000484b8822/LICENSE"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The board compares web screenshots using aggregate preference across accepted Calista vote sessions. Each disjoint pair counts once. Both presentation orders must match the preferred design to earn a win.",
+          "source_ids": [
+            "board",
+            "results",
+            "votes"
+          ]
+        },
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The EvalRank harness is Apache-2.0.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The MIT license covers the Calista AI comparison dataset. The separate rating dataset is excluded.",
+          "source_ids": [
+            "votes",
+            "data-license"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "MIT permits commercial use with preservation of the required notices.",
+          "source_ids": [
+            "votes",
+            "data-license"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The board publishes scores with attribution to Calista AI.",
+          "source_ids": [
+            "results",
+            "votes"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "Only aggregate results are distributed. No model traces or screenshots are included.",
+          "source_ids": [
+            "results"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness scores static image comparisons and needs no interactive third-party environment.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The Apache-2.0 board results can be retained for replay.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores report judge agreement on the comparison dataset with attribution to Calista AI.",
           "source_ids": [
             "results",
             "votes"

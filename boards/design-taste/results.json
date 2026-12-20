@@ -1,0 +1,23 @@
+{
+  "schema": "design-taste-v1",
+  "items_sha256": "87ea6ab109ec03169b10ba823317188f5e1cc432aba100e41ecf8692cce48862",
+  "prompt_sha256": "e97427787c295a48943d77f4e7f4964b9c942f2b66bf36ccb68824274b7784ba",
+  "images_sha256": "86e5ad76b6a3f78b843be0cb2917e43fb24453837fe68c6a8500b01f0ec60cc1",
+  "models": [
+    {
+      "model": "google/gemini-3.5-flash",
+      "outcomes": "WWWW??W?WWWWWLW??WLWL?L?LWW",
+      "scored_at": "2026-12-19"
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "outcomes": "WWWW?L?WWWW?WLWLLWLWLW??L?W",
+      "scored_at": "2026-12-19"
+    },
+    {
+      "model": "anthropic/claude-fable-5.2",
+      "outcomes": "WWWWLWW?WWWWWLWLLWWWWWL?LLL",
+      "scored_at": "2026-12-19"
+    }
+  ]
+}

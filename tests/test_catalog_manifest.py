@@ -55,6 +55,8 @@ EXPECTED_CELL_IDS = (
     "sound-generation",
     "reranking",
     "company-fit-decision",
+    "coding-native",
+    "design-taste",
 )
 
 EXPECTED_FAMILY_IDS = (
@@ -195,6 +197,9 @@ EXPECTED_FAMILY_IDS = (
     "evalrank-sound-generation",
     "evalrank-reranking",
     "evalrank-company-fit",
+    "design-arena-android",
+    "design-arena-react-native",
+    "evalrank-design-taste",
 )
 
 # MTEB families expose an embedder feed (a retrieval component) rather than a
@@ -506,7 +511,7 @@ class CatalogManifestTests(unittest.TestCase):
 
         self.assertEqual("evalrank_manifest", payload["object"])
         self.assertEqual("1", payload["schema_version"])
-        self.assertEqual("2026-12-14.1", payload["manifest_version"])
+        self.assertEqual("2026-12-20.1", payload["manifest_version"])
         for key, id_key in (
             ("cells", "cell_id"),
             ("ranking_groups", "ranking_group_id"),
@@ -1229,6 +1234,33 @@ class CatalogManifestTests(unittest.TestCase):
         self.assertEqual("declared", feed["lineage"]["validation_status"])
         self.assertEqual("evalrank-content-safety-tasks", feed["lineage"]["task_lineage_id"])
 
+    def test_native_creation_and_design_preference_do_not_pool_evidence(self):
+        feeds = manifest()["feeds"]
+
+        def bound(cell):
+            return [f for f in feeds if cell in f["candidate_cells"] and f["state"] == "active"]
+
+        native = bound("coding-native")
+        self.assertEqual(
+            {"design-arena-android-discovery", "design-arena-react-native-discovery"},
+            {f["feed_id"] for f in native},
+        )
+        for feed in native:
+            self.assertEqual("intelligence-mobile-rsc-v1", feed["adapter_id"])
+            self.assertEqual("design-arena-native", feed["lineage"]["correlated_family_group"])
+            self.assertEqual(
+                ["rg-coding-native-arena-system-crowd-pairwise-arena-system-v1"],
+                feed["ranking_group_ids"],
+            )
+
+        (judge,) = bound("design-taste")
+        self.assertEqual("evalrank-design-taste-json-v1", judge["adapter_id"])
+        self.assertEqual("CC-BY-4.0", judge["rights"]["task_data_license"])
+        self.assertEqual(
+            ["rg-design-taste-model-configuration-direct-prompt-model-configuration-v1"],
+            judge["ranking_group_ids"],
+        )
+
     def test_multilingual_model_configurations_rank_on_evalranks_own_translation_board(self):
         payload = manifest()
         families = {row["benchmark_family_id"]: row for row in payload["benchmark_families"]}
@@ -1711,7 +1743,7 @@ class CatalogManifestTests(unittest.TestCase):
         self.assertTrue(all("rank_eligible_count" not in row for row in cells))
         self.assertTrue(all("eligibility" not in row for row in cells))
         self.assertNotIn("safety-robustness", EXPECTED_CELL_IDS)
-        new_cells = {row["cell_id"]: row for row in cells[-21:]}
+        new_cells = {row["cell_id"]: row for row in cells[21:]}
         self.assertEqual(
             {
                 "professional-deliverable-creation": {
@@ -1831,6 +1863,16 @@ class CatalogManifestTests(unittest.TestCase):
                     "definition": "Order a knowledge base's search candidates by relevance to a question with a reranker",
                     "entity_kinds": ["model"],
                 },
+                "coding-native": {
+                    "name": "Coding (native mobile)",
+                    "definition": "Build native mobile interfaces from a specification",
+                    "entity_kinds": ["model", "agent"],
+                },
+                "design-taste": {
+                    "name": "Design taste",
+                    "definition": "Predict human visual design preferences between two interfaces across both presentation orders",
+                    "entity_kinds": ["model"],
+                },
                 "company-fit-decision": {
                     "name": "Company-fit decision",
                     "definition": (
@@ -1858,7 +1900,7 @@ class CatalogManifestTests(unittest.TestCase):
     def test_every_cell_has_explicit_ordered_ranking_group_eligibility(self):
         payload = manifest()
         cell_ids = {cell["cell_id"] for cell in payload["cells"]}
-        self.assertEqual(60, len(payload["ranking_groups"]))
+        self.assertEqual(62, len(payload["ranking_groups"]))
         group_keys = set()
         covered_cells = set()
 
@@ -1925,12 +1967,12 @@ class CatalogManifestTests(unittest.TestCase):
         new_groups = {
             group["cell_id"]: group
             for group in payload["ranking_groups"]
-            if group["cell_id"] in set(EXPECTED_CELL_IDS[-21:-16])
+            if group["cell_id"] in set(EXPECTED_CELL_IDS[21:26])
         }
         # instruction-following, content-safety-classification (2026-10-21), image-generation
         # (2026-10-30), video-generation, talking-avatar, music-generation and speech-to-text
         # (2026-11-14) are checked below and by the general eligibility loop above.
-        self.assertEqual(set(EXPECTED_CELL_IDS[-21:-16]), set(new_groups))
+        self.assertEqual(set(EXPECTED_CELL_IDS[21:26]), set(new_groups))
         groups_by_id = {group["ranking_group_id"]: group for group in payload["ranking_groups"]}
         self.assertEqual(
             groups_by_id["rg-image-generation-arena-system-crowd-pairwise-arena-system-v1"]["eligibility"],
@@ -2187,10 +2229,13 @@ class CatalogManifestTests(unittest.TestCase):
                 "evalrank-reranking",
                 # 2026-12-14: the company-fit-decision cell's one family, EvalRank's own board.
                 "evalrank-company-fit",
+                "design-arena-android",
+                "design-arena-react-native",
+                "evalrank-design-taste",
             },
             active,
         )
-        self.assertEqual(137, len(families))
+        self.assertEqual(140, len(families))
         self.assertEqual(EXPECTED_FAMILY_IDS, tuple(row["benchmark_family_id"] for row in families))
         self.assertTrue(all(row["rank_eligible_count"] is None for row in families))
         self.assertTrue(all(set(row["candidate_cells"]) <= cell_ids for row in families))
@@ -2255,6 +2300,8 @@ class CatalogManifestTests(unittest.TestCase):
                 "theagentcompany": "theagentcompany",
                 "video-mme": "video-mme",
                 "webdev-arena": "webdev-arena",
+                "design-arena-android": "design-arena-native",
+                "design-arena-react-native": "design-arena-native",
                 "mteb-beir": "mteb-beir",
                 "mteb-eng-v2": "mteb-eng-v2",
                 "mteb-longembed": "mteb-longembed",
@@ -2284,7 +2331,7 @@ class CatalogManifestTests(unittest.TestCase):
             declared_correlations,
         )
         feeds = manifest()["feeds"]
-        self.assertEqual(144, len(feeds))
+        self.assertEqual(147, len(feeds))
         self.assertEqual(EXPECTED_FEED_IDS, tuple(row["feed_id"] for row in feeds))
 
     def test_itbench_is_not_executable_without_exact_configuration_identity(self):
@@ -2782,6 +2829,9 @@ class CatalogManifestTests(unittest.TestCase):
                 "evalrank-sound-generation-board-discovery": "higher",
                 "evalrank-reranking-board-discovery": "higher",
                 "evalrank-company-fit-board-discovery": "higher",
+                "design-arena-android-discovery": "higher",
+                "design-arena-react-native-discovery": "higher",
+                "evalrank-design-taste-discovery": "higher",
             },
             recovered_directions,
         )

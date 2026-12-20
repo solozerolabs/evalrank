@@ -1,6 +1,8 @@
 # EvalRank Public Status
 
-Last updated: 2026-12-14
+Last updated: 2026-12-20
+
+Native generation now covers Android and React Native. [Design taste](../boards/design-taste/README.md) measures visual preference prediction separately.
 
 Board update (2026-12-12). Clip and avatar boards renew their leading passers ahead of expiry. Bounded manual runs can prioritize a serving endpoint.
 
@@ -11,7 +13,7 @@ Portable contract status: the seven-path receipt-first launch contract, Python/T
 Three documents are normative:
 
 - `docs/PRODUCT.md` defines the user job, entity ontology, receipt experience, demand boundary, and exclusions.
-- `catalog/manifest.json` defines the canonical 42-cell/60-ranking-group inventory, 137-family/144-feed research queue, native-metric direction, governance, cadence, lineage, retention, and eligibility. SRE incident response, DevOps lifecycle, and terminal-generalist work are separate decision cells; retired aliases are absent.
+- `catalog/manifest.json` defines the canonical 44-cell/62-ranking-group inventory, 140-family/147-feed research queue, native-metric direction, governance, cadence, lineage, retention, and eligibility. SRE incident response, DevOps lifecycle, and terminal-generalist work are separate decision cells; retired aliases are absent.
 - Aider Polyglot, ITBench SRE, Agents' Last Exam, and DeepSWE have replayed official result adapters but remain `shadow`: none has enough exact overlapping configurations or independent calibrated companion families to support a top set. Detailed admission evidence for the original independent-family wave is in `docs/build-log/2026-07-10-independent-family-admission.md`.
 - `methods/evidence-synthesis.md` defines native-metric synthesis, top and tie sets, uncertainty, sensitivity, abstention, and challenger promotion.
 
@@ -41,7 +43,7 @@ The public repo owns portable contracts and method. Runtime integrations, creden
 
 ## Evidence State
 
-- All 42 cells are `preview`; catalog presence is not a ranking-readiness claim.
+- All 44 cells are `preview`; catalog presence is not a ranking-readiness claim.
 - Candidate families remain `discovered` until a dated successful exact-byte parse of official bytes. `shadow` records only that dated parser evidence; it is not durable replay and implies no retention, scheduling, or publication. Existing family states are catalog policy, not a fresh fleet-health assertion from this update; source-specific health is recorded only with dated evidence. On 2026-07-16, the Terminal-Bench 2.1 manual composite probe was healthy: 17 public display rows reconciled against 20 submissions at repository commit `36d417f56c293b8271b306a0e4c566f58e98c153`, with 3 repository-only historical rows excluded. The accepted Hub/archive SHA-256 digests were `d41b509716d6dd63c2fe1d3a234c676cfdaa31cad99b97fbc56f6d3304d16cff` and `c217bf6a30104d297f978c771f83cf50a715236dfb66e6340442d6e96effdfa2`; bytes were discarded under the no-retention policy. Discovery feeds keep direction null so parsers cannot guess it.
 - Scraper recovery is mandatory before retirement. Four shadow adapters resolve repaired official HTML-linked CSV/JSON, same-release artifact sets, or licensed repository archives; Aider and ITBench resolve immutable Apache-licensed Git blobs with source-native parsers. API/feed/raw-file failure alone is not benchmark-death evidence.
 - On 2026-07-23, direct source-owner permission resolved the rights gate for every catalog feed independently of separately published license metadata. This authorizes commercial use, result and trajectory redistribution, environment use, artifact retention, and derived-score publication; feeds still remain blocked whenever adapter, cadence, lineage, health, or ranking evidence is incomplete.

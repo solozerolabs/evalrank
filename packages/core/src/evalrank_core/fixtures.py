@@ -114,6 +114,8 @@ _USE_CASE_ROWS = (
     ("sound-generation", "Sound generation", "Generate a short sound effect (UI, transition, impact, foley, ambience) from a text prompt at a target length", ("model",)),
     ("reranking", "Reranking", "Order a knowledge base's search candidates by relevance to a question with a reranker", ("model",)),
     ("company-fit-decision", "Company-fit decision", "Judge from a company's home page whether it could buy what a seller sells, scoring real later customers above the companies that did not buy", ("model",)),
+    ("coding-native", "Coding (native mobile)", "Build native mobile interfaces from a specification", ("model", "agent")),
+    ("design-taste", "Design taste", "Predict human visual design preferences between two interfaces across both presentation orders", ("model",)),
 )
 
 

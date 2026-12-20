@@ -58,3 +58,5 @@ python3 -m unittest tests.test_catalog_manifest tests.test_catalog_research_prov
 - Add or update tests with every non-trivial contract, parser, CLI, MCP, SDK, schema, or boundary change.
 - Keep test fixtures public and minimal. Do not copy private fixtures, held-out eval data, customer data, or telemetry into this repo; runtime persistence and hosted operation are maintained in a separate private system.
 - If UI routes, API routes, or deeplinks come online, add `NAVIGATION.md` with route entrypoints and regression commands.
+
+Run `python3 -m unittest tests.test_design_taste_board` for visual preference selection, order controls and published result integrity.

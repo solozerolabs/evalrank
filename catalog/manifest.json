@@ -2,7 +2,7 @@
   "$schema": "../schemas/evalrank-manifest.schema.json",
   "object": "evalrank_manifest",
   "schema_version": "1",
-  "manifest_version": "2026-12-14.1",
+  "manifest_version": "2026-12-20.1",
   "ranking_group_dimensions": [
     "cell_id",
     "entity_kind",
@@ -413,6 +413,25 @@
       "cell_id": "company-fit-decision",
       "name": "Company-fit decision",
       "definition": "Judge from a company's home page whether it could buy what a seller sells, scoring real later customers above the companies that did not buy",
+      "entity_kinds": [
+        "model"
+      ],
+      "state": "active"
+    },
+    {
+      "cell_id": "coding-native",
+      "name": "Coding (native mobile)",
+      "definition": "Build native mobile interfaces from a specification",
+      "entity_kinds": [
+        "model",
+        "agent"
+      ],
+      "state": "active"
+    },
+    {
+      "cell_id": "design-taste",
+      "name": "Design taste",
+      "definition": "Predict human visual design preferences between two interfaces across both presentation orders",
       "entity_kinds": [
         "model"
       ],
@@ -2819,6 +2838,90 @@
         }
       },
       "quarantine_reason": null
+    },
+    {
+      "ranking_group_id": "rg-coding-native-arena-system-crowd-pairwise-arena-system-v1",
+      "cell_id": "coding-native",
+      "entity_kind": "arena_system",
+      "interaction_policy": "crowd_pairwise",
+      "configuration_passport_class": "arena-system-v1",
+      "state": "active",
+      "rank_eligible_count": null,
+      "claim_ceiling": "single_winner",
+      "eligibility": {
+        "calibration_status": "unvalidated",
+        "explorer": {
+          "minimum_families": 1,
+          "minimum_overlap": 1
+        },
+        "top_set": {
+          "minimum_families": 3,
+          "minimum_overlap": 2
+        },
+        "single_winner": {
+          "minimum_families": 4,
+          "minimum_overlap": 3
+        },
+        "native_effect_policy": "family-native-likelihoods-only",
+        "missing_configuration_policy": "exclude-from-ranking-group-and-disclose",
+        "block_bootstrap": {
+          "replicates": 10000,
+          "seed_derivation": "uint64be(sha256(restricted_jcs({aggregation_input_digest,methodology_version}))[0:8])&9007199254740991"
+        },
+        "bootstrap_coverage_target": 0.95,
+        "superiority_threshold": 0.95,
+        "practical_effect_floor": {
+          "mode": "native-metric-calibrated",
+          "status": "unvalidated"
+        },
+        "leave_one_family_out": {
+          "required_for_single_winner": true,
+          "stable_top_set_required": true
+        }
+      },
+      "quarantine_reason": null
+    },
+    {
+      "ranking_group_id": "rg-design-taste-model-configuration-direct-prompt-model-configuration-v1",
+      "cell_id": "design-taste",
+      "entity_kind": "model_configuration",
+      "interaction_policy": "direct_prompt",
+      "configuration_passport_class": "model-configuration-v1",
+      "state": "active",
+      "rank_eligible_count": null,
+      "claim_ceiling": "single_winner",
+      "eligibility": {
+        "calibration_status": "unvalidated",
+        "explorer": {
+          "minimum_families": 1,
+          "minimum_overlap": 1
+        },
+        "top_set": {
+          "minimum_families": 3,
+          "minimum_overlap": 2
+        },
+        "single_winner": {
+          "minimum_families": 4,
+          "minimum_overlap": 3
+        },
+        "native_effect_policy": "family-native-likelihoods-only",
+        "missing_configuration_policy": "exclude-from-ranking-group-and-disclose",
+        "block_bootstrap": {
+          "replicates": 10000,
+          "seed_derivation": "uint64be(sha256(restricted_jcs({aggregation_input_digest,methodology_version}))[0:8])&9007199254740991"
+        },
+        "bootstrap_coverage_target": 0.95,
+        "superiority_threshold": 0.95,
+        "practical_effect_floor": {
+          "mode": "native-metric-calibrated",
+          "status": "unvalidated"
+        },
+        "leave_one_family_out": {
+          "required_for_single_winner": true,
+          "stable_top_set_required": true
+        }
+      },
+      "quarantine_reason": null
     }
   ],
   "benchmark_families": [
@@ -5047,6 +5150,54 @@
       "display_name": "Company-fit decision board (EvalRank)",
       "candidate_cells": [
         "company-fit-decision"
+      ],
+      "entity_kinds": [
+        "model_configuration"
+      ],
+      "state": "active",
+      "rank_eligible_count": null,
+      "correlation_status": "unknown",
+      "correlated_family_group": null,
+      "research_flags": [],
+      "quarantine_reason": null
+    },
+    {
+      "benchmark_family_id": "design-arena-android",
+      "display_name": "Design Arena Android",
+      "candidate_cells": [
+        "coding-native"
+      ],
+      "entity_kinds": [
+        "arena_system"
+      ],
+      "state": "active",
+      "rank_eligible_count": null,
+      "correlation_status": "declared",
+      "correlated_family_group": "design-arena-native",
+      "research_flags": [],
+      "quarantine_reason": null
+    },
+    {
+      "benchmark_family_id": "design-arena-react-native",
+      "display_name": "Design Arena React Native",
+      "candidate_cells": [
+        "coding-native"
+      ],
+      "entity_kinds": [
+        "arena_system"
+      ],
+      "state": "active",
+      "rank_eligible_count": null,
+      "correlation_status": "declared",
+      "correlated_family_group": "design-arena-native",
+      "research_flags": [],
+      "quarantine_reason": null
+    },
+    {
+      "benchmark_family_id": "evalrank-design-taste",
+      "display_name": "Design taste board (EvalRank)",
+      "candidate_cells": [
+        "design-taste"
       ],
       "entity_kinds": [
         "model_configuration"
@@ -12127,6 +12278,153 @@
       },
       "ranking_group_ids": [
         "rg-company-fit-decision-model-configuration-direct-prompt-model-configuration-v1"
+      ],
+      "quarantine_reason": null
+    },
+    {
+      "feed_id": "design-arena-android-discovery",
+      "benchmark_family_id": "design-arena-android",
+      "adapter_id": "intelligence-mobile-rsc-v1",
+      "metric_direction": "higher",
+      "candidate_cells": [
+        "coding-native"
+      ],
+      "entity_kind": "arena_system",
+      "interaction_policy": "crowd_pairwise",
+      "configuration_passport_class": "arena-system-v1",
+      "state": "active",
+      "rank_eligible_count": null,
+      "rights": {
+        "status": "approved",
+        "harness_code_license": "not-applicable-hub-data-view",
+        "task_data_license": "design-arena-native-owner-attestation-2026-12-20",
+        "commercial_use": "allowed",
+        "result_redistribution": "allowed",
+        "trajectory_redistribution": "allowed",
+        "environment_terms": "allowed",
+        "artifact_retention": "allowed",
+        "derived_score_publication": "allowed"
+      },
+      "cadence": {
+        "status": "validated",
+        "mode": "periodic",
+        "stale_after_seconds": 604800,
+        "stop_recommending_after_seconds": 2592000,
+        "as_of": null,
+        "upstream_version": null
+      },
+      "retention": {
+        "store_artifact_bytes": true,
+        "maximum_days": null
+      },
+      "lineage": {
+        "validation_status": "declared",
+        "task_lineage_id": "design-arena-android-tasks",
+        "environment_lineage_id": "design-arena-native-environments",
+        "grader_lineage_id": "design-arena-native-crowd",
+        "correlation_status": "declared",
+        "correlated_family_group": "design-arena-native"
+      },
+      "ranking_group_ids": [
+        "rg-coding-native-arena-system-crowd-pairwise-arena-system-v1"
+      ],
+      "quarantine_reason": null
+    },
+    {
+      "feed_id": "design-arena-react-native-discovery",
+      "benchmark_family_id": "design-arena-react-native",
+      "adapter_id": "intelligence-mobile-rsc-v1",
+      "metric_direction": "higher",
+      "candidate_cells": [
+        "coding-native"
+      ],
+      "entity_kind": "arena_system",
+      "interaction_policy": "crowd_pairwise",
+      "configuration_passport_class": "arena-system-v1",
+      "state": "active",
+      "rank_eligible_count": null,
+      "rights": {
+        "status": "approved",
+        "harness_code_license": "not-applicable-hub-data-view",
+        "task_data_license": "design-arena-native-owner-attestation-2026-12-20",
+        "commercial_use": "allowed",
+        "result_redistribution": "allowed",
+        "trajectory_redistribution": "allowed",
+        "environment_terms": "allowed",
+        "artifact_retention": "allowed",
+        "derived_score_publication": "allowed"
+      },
+      "cadence": {
+        "status": "validated",
+        "mode": "periodic",
+        "stale_after_seconds": 604800,
+        "stop_recommending_after_seconds": 2592000,
+        "as_of": null,
+        "upstream_version": null
+      },
+      "retention": {
+        "store_artifact_bytes": true,
+        "maximum_days": null
+      },
+      "lineage": {
+        "validation_status": "declared",
+        "task_lineage_id": "design-arena-react-native-tasks",
+        "environment_lineage_id": "design-arena-native-environments",
+        "grader_lineage_id": "design-arena-native-crowd",
+        "correlation_status": "declared",
+        "correlated_family_group": "design-arena-native"
+      },
+      "ranking_group_ids": [
+        "rg-coding-native-arena-system-crowd-pairwise-arena-system-v1"
+      ],
+      "quarantine_reason": null
+    },
+    {
+      "feed_id": "evalrank-design-taste-discovery",
+      "benchmark_family_id": "evalrank-design-taste",
+      "adapter_id": "evalrank-design-taste-json-v1",
+      "metric_direction": "higher",
+      "candidate_cells": [
+        "design-taste"
+      ],
+      "entity_kind": "model_configuration",
+      "interaction_policy": "direct_prompt",
+      "configuration_passport_class": "model-configuration-v1",
+      "state": "active",
+      "rank_eligible_count": null,
+      "rights": {
+        "status": "approved",
+        "harness_code_license": "Apache-2.0",
+        "task_data_license": "CC-BY-4.0",
+        "commercial_use": "allowed",
+        "result_redistribution": "allowed",
+        "trajectory_redistribution": "allowed",
+        "environment_terms": "allowed",
+        "artifact_retention": "allowed",
+        "derived_score_publication": "allowed"
+      },
+      "cadence": {
+        "status": "validated",
+        "mode": "periodic",
+        "stale_after_seconds": 1209600,
+        "stop_recommending_after_seconds": 7776000,
+        "as_of": null,
+        "upstream_version": null
+      },
+      "retention": {
+        "store_artifact_bytes": true,
+        "maximum_days": null
+      },
+      "lineage": {
+        "validation_status": "declared",
+        "task_lineage_id": "evalrank-design-taste-tasks",
+        "environment_lineage_id": "evalrank-design-taste-environments",
+        "grader_lineage_id": "evalrank-design-taste-graders",
+        "correlation_status": "unknown",
+        "correlated_family_group": null
+      },
+      "ranking_group_ids": [
+        "rg-design-taste-model-configuration-direct-prompt-model-configuration-v1"
       ],
       "quarantine_reason": null
     }

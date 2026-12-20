@@ -2,7 +2,7 @@
   "$schema": "../schemas/benchmark-research-provenance.schema.json",
   "object": "benchmark_research_provenance",
   "schema_version": "1",
-  "manifest_version": "2026-12-14.1",
+  "manifest_version": "2026-12-20.1",
   "families": [
     {
       "benchmark_family_id": "livecodebench",
@@ -14018,6 +14018,327 @@
           "source_ids": [
             "license",
             "results"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "design-arena-android",
+      "checked_on": "2026-12-20",
+      "sources": [
+        {
+          "source_id": "board",
+          "kind": "official_site",
+          "url": "https://intelligence.ai/leaderboard/code/android"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "Design Arena Android ranks systems by crowd preference for generated mobile interfaces. Higher arena ratings are better.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "The two native boards share a voting platform and count as one correlated source.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The feed reads the published scoreboard only. No harness code is distributed.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers use of the published scoreboard.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers commercial use of the published ratings.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers redistribution of public rating results.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers use of the result rows without any underlying trajectories.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers access to the public board without running an external evaluation environment.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers retention of the public board artifact.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers publication of derived scores.",
+          "source_ids": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "design-arena-react-native",
+      "checked_on": "2026-12-20",
+      "sources": [
+        {
+          "source_id": "board",
+          "kind": "official_site",
+          "url": "https://intelligence.ai/leaderboard/code/mobileapps"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "Design Arena React Native ranks systems by crowd preference for generated mobile interfaces. Higher arena ratings are better.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "The two native boards share a voting platform and count as one correlated source.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The feed reads the published scoreboard only. No harness code is distributed.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers use of the published scoreboard.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers commercial use of the published ratings.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers redistribution of public rating results.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers use of the result rows without any underlying trajectories.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers access to the public board without running an external evaluation environment.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers retention of the public board artifact.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "owner_attestation",
+          "statement": "Owner attestation dated 2026-12-20 covers publication of derived scores.",
+          "source_ids": [
+            "board"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "evalrank-design-taste",
+      "checked_on": "2026-12-20",
+      "sources": [
+        {
+          "source_id": "board",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/tree/main/boards/design-taste"
+        },
+        {
+          "source_id": "results",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/design-taste/results.json"
+        },
+        {
+          "source_id": "license",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/LICENSE"
+        },
+        {
+          "source_id": "votes",
+          "kind": "official_dataset",
+          "url": "https://huggingface.co/datasets/datapointai/vibe-design-arena"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "Each disjoint screenshot pair contributes one binomial trial. A model configuration succeeds only when both presentation orders match the human majority. Higher accuracy is better. This measures visual preference prediction on web interfaces.",
+          "source_ids": [
+            "board",
+            "results",
+            "votes"
+          ]
+        },
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The EvalRank harness is Apache-2.0.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "Datapoint AI publishes Vibe Design Arena under CC BY 4.0.",
+          "source_ids": [
+            "votes"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "CC BY 4.0 allows commercial use with attribution.",
+          "source_ids": [
+            "votes"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The board publishes aggregate accuracy with attribution to Datapoint AI.",
+          "source_ids": [
+            "results",
+            "votes"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "Only aggregate results are distributed. No model traces or screenshots are included.",
+          "source_ids": [
+            "results"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness scores static image comparisons and needs no interactive third-party environment.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The Apache-2.0 board results can be retained for replay.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The published scores credit the CC BY 4.0 source data from Datapoint AI.",
+          "source_ids": [
+            "results",
+            "votes"
           ]
         }
       ]

@@ -192,9 +192,6 @@ def main():
             continue
         print(row, flush=True)
         successes += 1
-        if not args.calista:
-            # Preserve compatibility of the v1 file. The job log retains the split.
-            row["outcomes"] = row["outcomes"].translate(str.maketrans("RS", "??"))
         board["models"] = [r for r in board["models"] if r["model"] != model] + [row]
         target.write_text(json.dumps(board, indent=2) + "\n")
     if not successes:

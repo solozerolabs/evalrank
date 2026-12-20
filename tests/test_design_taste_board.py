@@ -68,7 +68,7 @@ class TasteTest(unittest.TestCase):
         self.assertEqual(len({r["model"] for r in rows}), len(rows))
         for row in rows:
             self.assertEqual(len(row["outcomes"]), len(harness.PAIRS))
-            self.assertFalse(set(row["outcomes"]) - set("WL?"))
+            self.assertFalse(set(row["outcomes"]) - set("WL?RS"))
 
     def test_rechecks_rotate_even_after_failure(self):
         arch = {"input_modalities": ["image"], "output_modalities": ["text"]}

@@ -40,13 +40,33 @@
       "scored_at": "2026-12-20"
     },
     {
-      "model": "mistralai/ministral-8b-2512",
-      "outcomes": "W??W??W??LWW?LW?WWLWW?????W",
+      "model": "anthropic/claude-fable-5.2",
+      "outcomes": "WWWWLWWLWWWWWLWLLWWWWWLWLLL",
       "scored_at": "2026-12-20"
     },
     {
-      "model": "anthropic/claude-fable-5.2",
-      "outcomes": "WWWWLWWLWWWWWLWLLWWWWWLWLLL",
+      "model": "qwen/qwen3.5-plus-20260420",
+      "outcomes": "WWWW?WLWWWWWWLW?LWLWL?L?LWW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "qwen/qwen3.6-flash",
+      "outcomes": "WWWW?WLWW?WLWLW?LW?WLLL?LWW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "qwen/qwen3.6-27b",
+      "outcomes": "WWWWLW?WWWWW?LW??WLW?LL?LWW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "openai/gpt-5.5-pro",
+      "outcomes": "WWWWWWWWWWWWWLWWLWLW?W??LWW",
+      "scored_at": "2026-12-20"
+    },
+    {
+      "model": "mistralai/ministral-8b-2512",
+      "outcomes": "???W??W????W?????WL??WL???W",
       "scored_at": "2026-12-20"
     }
   ]

@@ -18,6 +18,16 @@
       "model": "anthropic/claude-fable-5.2",
       "outcomes": "WWWWLWW?WWWWWLWLLWWWWWL?LLL",
       "scored_at": "2026-12-19"
+    },
+    {
+      "model": "google/gemini-4-carbon",
+      "outcomes": "WWWWLLLLWWWWWLWLLWLWLWLLLLL",
+      "scored_at": "2026-12-19"
+    },
+    {
+      "model": "openai/gpt-5.4-mini",
+      "outcomes": "WW?WW???W?WW?LW??WLWL???L?W",
+      "scored_at": "2026-12-19"
     }
   ]
 }

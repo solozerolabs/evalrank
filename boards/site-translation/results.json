@@ -59,7 +59,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-14T08:05:53Z",
+  "updated_at": "2026-12-21T07:56:36Z",
   "models": [
     {
       "model": "anthropic/claude-haiku-5.5",
@@ -883,7 +883,7 @@
       "model": "cohere/command-a-plus",
       "created": 1790102896,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-14T07:55:13Z",
+      "scored_at": "2026-12-21T07:49:08Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -1621,7 +1621,7 @@
       "model": "deepseek/deepseek-v4.1-flash-1017:tee",
       "created": 1792225624,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-14T07:55:15Z",
+      "scored_at": "2026-12-21T07:49:08Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -1693,6 +1693,170 @@
         "zh": {
           "score": 0.0,
           "errors": 40
+        }
+      }
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "created": 1797250980,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-21T07:50:22Z",
+      "n": 600,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "score": 0.9025,
+      "check_failures": 1,
+      "check_codes": {
+        "english": 1
+      },
+      "sources": {
+        "own": 0.917222,
+        "wmt24pp": 0.858333
+      },
+      "languages": {
+        "ar": {
+          "score": 0.9375,
+          "errors": 0
+        },
+        "de": {
+          "score": 0.91875,
+          "errors": 0
+        },
+        "es": {
+          "score": 0.8625,
+          "errors": 0
+        },
+        "fi": {
+          "score": 0.825,
+          "errors": 0
+        },
+        "fr": {
+          "score": 0.79375,
+          "errors": 0
+        },
+        "he": {
+          "score": 0.9375,
+          "errors": 0
+        },
+        "hi": {
+          "score": 0.8625,
+          "errors": 0
+        },
+        "ja": {
+          "score": 0.93125,
+          "errors": 0
+        },
+        "ko": {
+          "score": 0.95625,
+          "errors": 0
+        },
+        "pl": {
+          "score": 0.89375,
+          "errors": 0
+        },
+        "pt": {
+          "score": 0.86875,
+          "errors": 0
+        },
+        "ru": {
+          "score": 0.95625,
+          "errors": 0
+        },
+        "th": {
+          "score": 0.94375,
+          "errors": 0
+        },
+        "tr": {
+          "score": 0.875,
+          "errors": 0
+        },
+        "zh": {
+          "score": 0.975,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214:tee",
+      "created": 1797250980,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-21T07:50:24Z",
+      "n": 600,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "score": 0.889583,
+      "check_failures": 3,
+      "check_codes": {
+        "currency": 2,
+        "english": 1,
+        "money": 2
+      },
+      "sources": {
+        "own": 0.908889,
+        "wmt24pp": 0.831667
+      },
+      "languages": {
+        "ar": {
+          "score": 0.9,
+          "errors": 0
+        },
+        "de": {
+          "score": 0.89375,
+          "errors": 0
+        },
+        "es": {
+          "score": 0.86875,
+          "errors": 0
+        },
+        "fi": {
+          "score": 0.8125,
+          "errors": 0
+        },
+        "fr": {
+          "score": 0.79375,
+          "errors": 0
+        },
+        "he": {
+          "score": 0.925,
+          "errors": 0
+        },
+        "hi": {
+          "score": 0.81875,
+          "errors": 0
+        },
+        "ja": {
+          "score": 0.9375,
+          "errors": 0
+        },
+        "ko": {
+          "score": 0.9125,
+          "errors": 0
+        },
+        "pl": {
+          "score": 0.88125,
+          "errors": 0
+        },
+        "pt": {
+          "score": 0.8875,
+          "errors": 0
+        },
+        "ru": {
+          "score": 0.95625,
+          "errors": 0
+        },
+        "th": {
+          "score": 0.95,
+          "errors": 0
+        },
+        "tr": {
+          "score": 0.90625,
+          "errors": 0
+        },
+        "zh": {
+          "score": 0.9,
+          "errors": 0
         }
       }
     },
@@ -3939,7 +4103,7 @@
       "model": "mistralai/mistral-large-4-0",
       "created": 1791294122,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-14T07:55:14Z",
+      "scored_at": "2026-12-21T07:49:10Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -4580,6 +4744,85 @@
       }
     },
     {
+      "model": "moonshotai/kimi-k3:tee",
+      "created": 1784215858,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-21T07:53:08Z",
+      "n": 600,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "score": 0.916667,
+      "check_failures": 0,
+      "check_codes": {},
+      "sources": {
+        "own": 0.914444,
+        "wmt24pp": 0.923333
+      },
+      "languages": {
+        "ar": {
+          "score": 0.96875,
+          "errors": 0
+        },
+        "de": {
+          "score": 0.9125,
+          "errors": 0
+        },
+        "es": {
+          "score": 0.93125,
+          "errors": 0
+        },
+        "fi": {
+          "score": 0.80625,
+          "errors": 0
+        },
+        "fr": {
+          "score": 0.81875,
+          "errors": 0
+        },
+        "he": {
+          "score": 0.9625,
+          "errors": 0
+        },
+        "hi": {
+          "score": 0.9,
+          "errors": 0
+        },
+        "ja": {
+          "score": 0.9625,
+          "errors": 0
+        },
+        "ko": {
+          "score": 1.0,
+          "errors": 0
+        },
+        "pl": {
+          "score": 0.80625,
+          "errors": 0
+        },
+        "pt": {
+          "score": 0.85625,
+          "errors": 0
+        },
+        "ru": {
+          "score": 0.9625,
+          "errors": 0
+        },
+        "th": {
+          "score": 0.9375,
+          "errors": 0
+        },
+        "tr": {
+          "score": 0.9375,
+          "errors": 0
+        },
+        "zh": {
+          "score": 0.9875,
+          "errors": 0
+        }
+      }
+    },
+    {
       "model": "motif-technologies/motif-3",
       "created": 1793655334,
       "mode": "reasoning_off",
@@ -4660,6 +4903,88 @@
         },
         "zh": {
           "score": 0.85,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "model": "nex-agi/nex-ic",
+      "created": 1797504610,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-21T07:51:23Z",
+      "n": 600,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "score": 0.92,
+      "check_failures": 2,
+      "check_codes": {
+        "english": 1,
+        "script": 1
+      },
+      "sources": {
+        "own": 0.932222,
+        "wmt24pp": 0.883333
+      },
+      "languages": {
+        "ar": {
+          "score": 0.925,
+          "errors": 0
+        },
+        "de": {
+          "score": 0.95,
+          "errors": 0
+        },
+        "es": {
+          "score": 0.975,
+          "errors": 0
+        },
+        "fi": {
+          "score": 0.9375,
+          "errors": 0
+        },
+        "fr": {
+          "score": 0.95,
+          "errors": 0
+        },
+        "he": {
+          "score": 0.93125,
+          "errors": 0
+        },
+        "hi": {
+          "score": 0.775,
+          "errors": 0
+        },
+        "ja": {
+          "score": 0.975,
+          "errors": 0
+        },
+        "ko": {
+          "score": 0.9,
+          "errors": 0
+        },
+        "pl": {
+          "score": 0.875,
+          "errors": 0
+        },
+        "pt": {
+          "score": 0.91875,
+          "errors": 0
+        },
+        "ru": {
+          "score": 0.88125,
+          "errors": 0
+        },
+        "th": {
+          "score": 0.90625,
+          "errors": 0
+        },
+        "tr": {
+          "score": 0.91875,
+          "errors": 0
+        },
+        "zh": {
+          "score": 0.98125,
           "errors": 0
         }
       }
@@ -6581,7 +6906,7 @@
       "model": "qwen/qwen3.5-122b-a10b",
       "created": 1772053789,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-14T07:56:24Z",
+      "scored_at": "2026-12-21T07:50:50Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -7081,7 +7406,7 @@
       "model": "qwen/qwen3.5-flash-02-23",
       "created": 1772053776,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-14T07:58:36Z",
+      "scored_at": "2026-12-21T07:51:55Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -7160,7 +7485,7 @@
       "model": "qwen/qwen3.5-plus-02-15",
       "created": 1771229416,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-14T07:58:54Z",
+      "scored_at": "2026-12-21T07:52:29Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -7239,7 +7564,7 @@
       "model": "qwen/qwen3.5-plus-20260420",
       "created": 1777261368,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-14T07:58:10Z",
+      "scored_at": "2026-12-21T07:52:14Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -7654,7 +7979,7 @@
       "model": "qwen/qwen3.6-plus",
       "created": 1775133557,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-14T08:00:08Z",
+      "scored_at": "2026-12-21T07:53:26Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -8145,80 +8470,78 @@
       "model": "qwen/qwen3.8-omni-flash",
       "created": 1789959954,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-14T08:01:31Z",
+      "scored_at": "2026-12-21T07:54:00Z",
       "n": 600,
-      "errors": 200,
-      "error_rate": 0.333333,
+      "errors": 280,
+      "error_rate": 0.466667,
       "excluded": true,
-      "score": 0.85,
-      "check_failures": 1,
-      "check_codes": {
-        "id": 1
-      },
+      "score": 0.900781,
+      "check_failures": 0,
+      "check_codes": {},
       "sources": {
-        "own": 0.869167,
-        "wmt24pp": 0.7925
+        "own": 0.91875,
+        "wmt24pp": 0.846875
       },
       "languages": {
         "ar": {
-          "score": 0.0,
-          "errors": 40
-        },
-        "de": {
-          "score": 0.80625,
+          "score": 0.9,
           "errors": 0
         },
-        "es": {
+        "de": {
           "score": 0.0,
           "errors": 40
         },
+        "es": {
+          "score": 0.925,
+          "errors": 0
+        },
         "fi": {
-          "score": 0.75625,
+          "score": 0.76875,
           "errors": 0
         },
         "fr": {
-          "score": 0.75625,
-          "errors": 0
+          "score": 0.0,
+          "errors": 40
         },
         "he": {
-          "score": 0.825,
-          "errors": 0
+          "score": 0.0,
+          "errors": 40
         },
         "hi": {
-          "score": 0.7125,
+          "score": 0.8375,
           "errors": 0
         },
         "ja": {
-          "score": 0.9,
-          "errors": 0
+          "score": 0.0,
+          "errors": 40
         },
         "ko": {
-          "score": 0.9,
-          "errors": 0
+          "score": 0.0,
+          "errors": 40
         },
         "pl": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.925,
+          "errors": 0
         },
         "pt": {
-          "score": 0.0,
-          "errors": 40
-        },
-        "ru": {
           "score": 0.95,
           "errors": 0
         },
+        "ru": {
+          "score": 0.9375,
+          "errors": 0
+        },
         "th": {
-          "score": 0.9625,
-          "errors": 0
-        },
-        "tr": {
-          "score": 0.93125,
-          "errors": 0
-        },
-        "zh": {
           "score": 0.0,
           "errors": 40
+        },
+        "tr": {
+          "score": 0.0,
+          "errors": 40
+        },
+        "zh": {
+          "score": 0.9625,
+          "errors": 0
         }
       }
     },
@@ -8736,7 +9059,7 @@
       "model": "sakana/sakana-namazu",
       "created": 1786410129,
       "mode": "unavailable",
-      "scored_at": "2026-12-14T08:00:23Z",
+      "scored_at": "2026-12-21T07:52:29Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -9396,82 +9719,81 @@
       "model": "thinkingmachines/inkling-2-mini:tee",
       "created": 1795227585,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-14T08:05:53Z",
+      "scored_at": "2026-12-21T07:56:36Z",
       "n": 600,
-      "errors": 40,
-      "error_rate": 0.066667,
-      "excluded": true,
-      "score": 0.800446,
-      "check_failures": 36,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "score": 0.826667,
+      "check_failures": 15,
       "check_codes": {
-        "currency": 1,
-        "english": 4,
-        "id": 31,
-        "money": 1
+        "clock": 3,
+        "english": 10,
+        "id": 5
       },
       "sources": {
-        "own": 0.814881,
-        "wmt24pp": 0.757143
+        "own": 0.852778,
+        "wmt24pp": 0.748333
       },
       "languages": {
         "ar": {
-          "score": 0.76875,
-          "errors": 0
-        },
-        "de": {
-          "score": 0.9375,
-          "errors": 0
-        },
-        "es": {
           "score": 0.85625,
           "errors": 0
         },
+        "de": {
+          "score": 0.9125,
+          "errors": 0
+        },
+        "es": {
+          "score": 0.89375,
+          "errors": 0
+        },
         "fi": {
-          "score": 0.1375,
-          "errors": 0
-        },
-        "fr": {
-          "score": 0.80625,
-          "errors": 0
-        },
-        "he": {
           "score": 0.7875,
           "errors": 0
         },
+        "fr": {
+          "score": 0.7125,
+          "errors": 0
+        },
+        "he": {
+          "score": 0.71875,
+          "errors": 0
+        },
         "hi": {
-          "score": 0.73125,
+          "score": 0.74375,
           "errors": 0
         },
         "ja": {
-          "score": 0.89375,
+          "score": 0.9125,
           "errors": 0
         },
         "ko": {
-          "score": 0.88125,
+          "score": 0.8125,
           "errors": 0
         },
         "pl": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.825,
+          "errors": 0
         },
         "pt": {
-          "score": 0.89375,
+          "score": 0.83125,
           "errors": 0
         },
         "ru": {
-          "score": 0.89375,
+          "score": 0.74375,
           "errors": 0
         },
         "th": {
-          "score": 0.88125,
+          "score": 0.825,
           "errors": 0
         },
         "tr": {
-          "score": 0.80625,
+          "score": 0.8625,
           "errors": 0
         },
         "zh": {
-          "score": 0.93125,
+          "score": 0.9625,
           "errors": 0
         }
       }

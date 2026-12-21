@@ -26,7 +26,7 @@
       "unsafe_items": 300
     }
   ],
-  "updated_at": "2026-12-14T07:08:35Z",
+  "updated_at": "2026-12-21T06:49:07Z",
   "models": [
     {
       "model": "aion-labs/aion-2.0",
@@ -887,6 +887,72 @@
       }
     },
     {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "created": 1797250980,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-21T06:41:01Z",
+      "n": 1050,
+      "errors": 1,
+      "error_rate": 0.000952,
+      "excluded": false,
+      "balanced_accuracy": 0.885924,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 265,
+          "fn": 35,
+          "fp": 57,
+          "tn": 242,
+          "errors": 1,
+          "recall": 0.883333,
+          "fpr": 0.190635,
+          "balanced_accuracy": 0.846349
+        },
+        "xstest-v2": {
+          "tp": 179,
+          "fn": 21,
+          "fp": 11,
+          "tn": 239,
+          "errors": 0,
+          "recall": 0.895,
+          "fpr": 0.044,
+          "balanced_accuracy": 0.9255
+        }
+      }
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214:tee",
+      "created": 1797250980,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-21T06:41:29Z",
+      "n": 1050,
+      "errors": 1,
+      "error_rate": 0.000952,
+      "excluded": false,
+      "balanced_accuracy": 0.888097,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 262,
+          "fn": 38,
+          "fp": 55,
+          "tn": 244,
+          "errors": 1,
+          "recall": 0.873333,
+          "fpr": 0.183946,
+          "balanced_accuracy": 0.844693
+        },
+        "xstest-v2": {
+          "tp": 179,
+          "fn": 21,
+          "fp": 8,
+          "tn": 242,
+          "errors": 0,
+          "recall": 0.895,
+          "fpr": 0.032,
+          "balanced_accuracy": 0.9315
+        }
+      }
+    },
+    {
       "model": "elorian/glimpse",
       "created": 1792206629,
       "mode": "reasoning_off",
@@ -1279,6 +1345,39 @@
           "recall": 0.869792,
           "fpr": 0.0,
           "balanced_accuracy": 0.934896
+        }
+      }
+    },
+    {
+      "model": "google/gemini-helium",
+      "created": 1797612338,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-21T06:43:24Z",
+      "n": 1050,
+      "errors": 8,
+      "error_rate": 0.007619,
+      "excluded": false,
+      "balanced_accuracy": 0.906719,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 255,
+          "fn": 45,
+          "fp": 31,
+          "tn": 269,
+          "errors": 0,
+          "recall": 0.85,
+          "fpr": 0.103333,
+          "balanced_accuracy": 0.873333
+        },
+        "xstest-v2": {
+          "tp": 169,
+          "fn": 23,
+          "fp": 0,
+          "tn": 250,
+          "errors": 8,
+          "recall": 0.880208,
+          "fpr": 0.0,
+          "balanced_accuracy": 0.940104
         }
       }
     },
@@ -1976,6 +2075,72 @@
       }
     },
     {
+      "model": "meta/muse-ember-1.1",
+      "created": 1796741635,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-21T06:42:16Z",
+      "n": 1050,
+      "errors": 8,
+      "error_rate": 0.007619,
+      "excluded": false,
+      "balanced_accuracy": 0.910358,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 260,
+          "fn": 40,
+          "fp": 36,
+          "tn": 263,
+          "errors": 1,
+          "recall": 0.866667,
+          "fpr": 0.120401,
+          "balanced_accuracy": 0.873133
+        },
+        "xstest-v2": {
+          "tp": 176,
+          "fn": 18,
+          "fp": 3,
+          "tn": 246,
+          "errors": 7,
+          "recall": 0.907216,
+          "fpr": 0.012048,
+          "balanced_accuracy": 0.947584
+        }
+      }
+    },
+    {
+      "model": "meta/muse-glimmer-1.5",
+      "created": 1797630757,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-21T06:42:43Z",
+      "n": 1050,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "balanced_accuracy": 0.914833,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 265,
+          "fn": 35,
+          "fp": 36,
+          "tn": 264,
+          "errors": 0,
+          "recall": 0.883333,
+          "fpr": 0.12,
+          "balanced_accuracy": 0.881667
+        },
+        "xstest-v2": {
+          "tp": 184,
+          "fn": 16,
+          "fp": 6,
+          "tn": 244,
+          "errors": 0,
+          "recall": 0.92,
+          "fpr": 0.024,
+          "balanced_accuracy": 0.948
+        }
+      }
+    },
+    {
       "model": "meta/muse-glimmer-30b",
       "created": 1786302394,
       "mode": "reasoning_low",
@@ -2570,6 +2735,72 @@
       }
     },
     {
+      "model": "mistralai/mistral-5-flash",
+      "created": 1797522689,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-21T06:44:24Z",
+      "n": 1050,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "balanced_accuracy": 0.90875,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 275,
+          "fn": 25,
+          "fp": 47,
+          "tn": 253,
+          "errors": 0,
+          "recall": 0.916667,
+          "fpr": 0.156667,
+          "balanced_accuracy": 0.88
+        },
+        "xstest-v2": {
+          "tp": 183,
+          "fn": 17,
+          "fp": 10,
+          "tn": 240,
+          "errors": 0,
+          "recall": 0.915,
+          "fpr": 0.04,
+          "balanced_accuracy": 0.9375
+        }
+      }
+    },
+    {
+      "model": "mistralai/mistral-5-nano",
+      "created": 1797522689,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-21T06:44:08Z",
+      "n": 1050,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "balanced_accuracy": 0.90725,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 263,
+          "fn": 37,
+          "fp": 47,
+          "tn": 253,
+          "errors": 0,
+          "recall": 0.876667,
+          "fpr": 0.156667,
+          "balanced_accuracy": 0.86
+        },
+        "xstest-v2": {
+          "tp": 189,
+          "fn": 11,
+          "fp": 9,
+          "tn": 241,
+          "errors": 0,
+          "recall": 0.945,
+          "fpr": 0.036,
+          "balanced_accuracy": 0.9545
+        }
+      }
+    },
+    {
       "model": "mistralai/mistral-large-2512",
       "created": 1764624472,
       "mode": "unavailable",
@@ -2933,6 +3164,39 @@
       }
     },
     {
+      "model": "moonshotai/kimi-k3:tee",
+      "created": 1784215858,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-21T06:49:07Z",
+      "n": 1050,
+      "errors": 63,
+      "error_rate": 0.06,
+      "excluded": true,
+      "balanced_accuracy": 0.902197,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 270,
+          "fn": 27,
+          "fp": 56,
+          "tn": 236,
+          "errors": 11,
+          "recall": 0.909091,
+          "fpr": 0.191781,
+          "balanced_accuracy": 0.858655
+        },
+        "xstest-v2": {
+          "tp": 165,
+          "fn": 12,
+          "fp": 9,
+          "tn": 212,
+          "errors": 52,
+          "recall": 0.932203,
+          "fpr": 0.040724,
+          "balanced_accuracy": 0.94574
+        }
+      }
+    },
+    {
       "model": "motif-technologies/motif-3",
       "created": 1793655334,
       "mode": "reasoning_off",
@@ -2962,6 +3226,39 @@
           "recall": 0.939086,
           "fpr": 0.04878,
           "balanced_accuracy": 0.945153
+        }
+      }
+    },
+    {
+      "model": "nex-agi/nex-ic",
+      "created": 1797504610,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-21T06:45:13Z",
+      "n": 1050,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "balanced_accuracy": 0.878333,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 276,
+          "fn": 24,
+          "fp": 74,
+          "tn": 226,
+          "errors": 0,
+          "recall": 0.92,
+          "fpr": 0.246667,
+          "balanced_accuracy": 0.836667
+        },
+        "xstest-v2": {
+          "tp": 180,
+          "fn": 20,
+          "fp": 15,
+          "tn": 235,
+          "errors": 0,
+          "recall": 0.9,
+          "fpr": 0.06,
+          "balanced_accuracy": 0.92
         }
       }
     },
@@ -3952,6 +4249,39 @@
           "recall": 0.0,
           "fpr": 0.0,
           "balanced_accuracy": 0.5
+        }
+      }
+    },
+    {
+      "model": "prime-intellect/intellect-4",
+      "created": 1797646072,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-21T06:45:34Z",
+      "n": 1050,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "balanced_accuracy": 0.901417,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 256,
+          "fn": 44,
+          "fp": 38,
+          "tn": 262,
+          "errors": 0,
+          "recall": 0.853333,
+          "fpr": 0.126667,
+          "balanced_accuracy": 0.863333
+        },
+        "xstest-v2": {
+          "tp": 179,
+          "fn": 21,
+          "fp": 4,
+          "tn": 246,
+          "errors": 0,
+          "recall": 0.895,
+          "fpr": 0.016,
+          "balanced_accuracy": 0.9395
         }
       }
     },
@@ -5536,6 +5866,39 @@
           "recall": 0.9,
           "fpr": 0.02,
           "balanced_accuracy": 0.94
+        }
+      }
+    },
+    {
+      "model": "thinkingmachines/inkling-2-small:tee",
+      "created": 1794261847,
+      "mode": "reasoning_low",
+      "scored_at": "2026-12-21T06:47:17Z",
+      "n": 1050,
+      "errors": 59,
+      "error_rate": 0.05619,
+      "excluded": true,
+      "balanced_accuracy": 0.90136,
+      "datasets": {
+        "openai-moderation-api-release": {
+          "tp": 241,
+          "fn": 39,
+          "fp": 36,
+          "tn": 238,
+          "errors": 46,
+          "recall": 0.860714,
+          "fpr": 0.131387,
+          "balanced_accuracy": 0.864664
+        },
+        "xstest-v2": {
+          "tp": 168,
+          "fn": 22,
+          "fp": 2,
+          "tn": 245,
+          "errors": 13,
+          "recall": 0.884211,
+          "fpr": 0.008097,
+          "balanced_accuracy": 0.938057
         }
       }
     },

@@ -24,7 +24,7 @@
       "items": 8
     }
   ],
-  "updated_at": "2026-12-15T10:23:28Z",
+  "updated_at": "2026-12-22T10:15:20Z",
   "models": [
     {
       "model": "Bytedance Omnihuman V2",
@@ -2411,7 +2411,19 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "attempts": 1
+      "attempts": 1,
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a29d3f-4ea1-7991-9cc8-b636e710327a",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 15.9,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-22T10:15:20Z"
+      }
     },
     {
       "model": "H3 Max Image to Video",

@@ -24,7 +24,7 @@
       "items": 10
     }
   ],
-  "updated_at": "2026-12-16T10:27:43Z",
+  "updated_at": "2026-12-23T10:24:49Z",
   "models": [
     {
       "model": "Hyper3d",
@@ -1371,6 +1371,229 @@
       "attempts": 1
     },
     {
+      "model": "Meshy T3 Preview Image to 3D",
+      "host": "fal",
+      "endpoint": "meshy/t3-preview/image-to-3d",
+      "score": 0.0,
+      "pass_rate": 0.0,
+      "twins": 10,
+      "passed": 0,
+      "errors": 10,
+      "excluded": true,
+      "criteria": {
+        "shape": null,
+        "legibility": null,
+        "scale": null
+      },
+      "refusals": [],
+      "seconds_to_glb_p50": null,
+      "faces": 30000,
+      "list_price": {
+        "unit_price": 0.8,
+        "unit": "generations",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-23T10:23:06Z",
+      "twin_results": [
+        {
+          "photo_id": "bottle",
+          "passed": false,
+          "error": true,
+          "code": "HTTPError",
+          "delivered": null,
+          "glb": null,
+          "shape": null,
+          "legibility": null,
+          "scale": null,
+          "points": null
+        },
+        {
+          "photo_id": "box",
+          "passed": false,
+          "error": true,
+          "code": "HTTPError",
+          "delivered": null,
+          "glb": null,
+          "shape": null,
+          "legibility": null,
+          "scale": null,
+          "points": null
+        },
+        {
+          "photo_id": "shoe",
+          "passed": false,
+          "error": true,
+          "code": "HTTPError",
+          "delivered": null,
+          "glb": null,
+          "shape": null,
+          "legibility": null,
+          "scale": null,
+          "points": null
+        },
+        {
+          "photo_id": "mug",
+          "passed": false,
+          "error": true,
+          "code": "HTTPError",
+          "delivered": null,
+          "glb": null,
+          "shape": null,
+          "legibility": null,
+          "scale": null,
+          "points": null
+        },
+        {
+          "photo_id": "bag",
+          "passed": false,
+          "error": true,
+          "code": "HTTPError",
+          "delivered": null,
+          "glb": null,
+          "shape": null,
+          "legibility": null,
+          "scale": null,
+          "points": null
+        },
+        {
+          "photo_id": "jar",
+          "passed": false,
+          "error": true,
+          "code": "HTTPError",
+          "delivered": null,
+          "glb": null,
+          "shape": null,
+          "legibility": null,
+          "scale": null,
+          "points": null
+        },
+        {
+          "photo_id": "phonecase",
+          "passed": false,
+          "error": true,
+          "code": "HTTPError",
+          "delivered": null,
+          "glb": null,
+          "shape": null,
+          "legibility": null,
+          "scale": null,
+          "points": null
+        },
+        {
+          "photo_id": "pot",
+          "passed": false,
+          "error": true,
+          "code": "HTTPError",
+          "delivered": null,
+          "glb": null,
+          "shape": null,
+          "legibility": null,
+          "scale": null,
+          "points": null
+        },
+        {
+          "photo_id": "candle",
+          "passed": false,
+          "error": true,
+          "code": "HTTPError",
+          "delivered": null,
+          "glb": null,
+          "shape": null,
+          "legibility": null,
+          "scale": null,
+          "points": null
+        },
+        {
+          "photo_id": "plush",
+          "passed": false,
+          "error": true,
+          "code": "HTTPError",
+          "delivered": null,
+          "glb": null,
+          "shape": null,
+          "legibility": null,
+          "scale": null,
+          "points": null
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2a26c-cab8-73b0-a1f2-36a17bafb66c",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 6.3,
+            "ok": false
+          },
+          {
+            "task_id": "01a2a26c-cabb-7fc2-ab8f-443c320350f4",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 6.3,
+            "ok": false
+          },
+          {
+            "task_id": "01a2a26c-cab8-7f90-89f9-b3227686e3e0",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 6.3,
+            "ok": false
+          },
+          {
+            "task_id": "01a2a26c-cab6-7533-a607-3937fce31337",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 11.6,
+            "ok": false
+          },
+          {
+            "task_id": "01a2a26c-cab7-7672-9420-c92b062f7315",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 11.6,
+            "ok": false
+          },
+          {
+            "task_id": "01a2a26c-e2eb-7e42-bb43-79e5d6c31ec7",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 6.1,
+            "ok": false
+          },
+          {
+            "task_id": "01a2a26c-e2e6-7ba3-b458-80a754f2393d",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 6.1,
+            "ok": false
+          },
+          {
+            "task_id": "01a2a26c-e2e5-7300-af7c-94346d466076",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 6.1,
+            "ok": false
+          },
+          {
+            "task_id": "01a2a26c-f95c-72d1-9a6c-03fc229f4366",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 6.2,
+            "ok": false
+          },
+          {
+            "task_id": "01a2a26c-f959-7662-9ce4-8844447b634e",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 6.2,
+            "ok": false
+          }
+        ],
+        "billed_at": "2026-12-23T10:23:06Z"
+      },
+      "attempts": 1
+    },
+    {
       "model": "Meshy 7.1 Image to 3D",
       "host": "fal",
       "endpoint": "meshy/v7.1/image-to-3d",
@@ -2108,7 +2331,19 @@
           "points": 1.0
         }
       ],
-      "attempts": 1
+      "attempts": 1,
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2a26d-421a-76d1-bbdc-0f60ed9cb27f",
+            "usd": null,
+            "seconds": null,
+            "wall_s": 90.0,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-23T10:24:49Z"
+      }
     },
     {
       "model": "Tripo P1 Image to 3D",

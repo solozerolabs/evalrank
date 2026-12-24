@@ -1,0 +1,1142 @@
+{
+ "object": "evalrank_failure_lines_board",
+ "schema_version": "1",
+ "harness_version": "1",
+ "case_set_sha256": "97e1bb02072186e7c3125302fdc02b5c301e444276d913fc91837954cd132c68",
+ "protocol_sha256": "1a238b5713a5bd0c9d3f33b70bd466deeb26a178b128158d807af97b1c982773",
+ "labelling_rules_sha256": "bf9ea7aad08e04e068f571d41102f09aa56c389de7bcd0fd4fc3878533a8fdfb",
+ "system_prompt_sha256": "f8460e1b2d6bb8519fa1c036767a7d3bdb67878c176053b60ef5f8eba5be4023",
+ "cases": 145,
+ "cases_without_cause": 38,
+ "updated_at": "2026-12-24T22:28:52Z",
+ "rows": [
+  {
+   "model": "anthropic/claude-haiku-5.5",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    103,
+    108,
+    106
+   ],
+   "misleading": [
+    19,
+    17,
+    18
+   ],
+   "useful_with_cause": [
+    83,
+    88,
+    87
+   ],
+   "useful_rate": 0.728735632183908,
+   "misleading_rate": 0.12413793103448276,
+   "useful_with_cause_rate": 0.8037383177570093,
+   "invalid": [
+    15,
+    12,
+    13
+   ],
+   "engine": "openrouter",
+   "engine_version": "anthropic/claude-haiku-5.5-20261007",
+   "hosts": [
+    "Google"
+   ],
+   "settings": {
+    "temperature": null,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [
+    "temperature_not_sent"
+   ],
+   "prompt_tokens": 912411,
+   "output_tokens": 7053,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.094768,
+   "seconds_p50": 1.025,
+   "answers_sha256": [
+    "01639b6306a13684c45f4136be970b8fc3691573a3b87c89aa33810e5a868812",
+    "12b48bf949a199e2052c9cb57e59893f59f1dbef83b0b512a4b262b878920b1a",
+    "d1edd6ccf44dfd2fb7e589b33508ea1eabae2c7dd867dd269fb0e4cbdac5bf4d"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.6",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    133,
+    132,
+    132
+   ],
+   "misleading": [
+    1,
+    1,
+    1
+   ],
+   "useful_with_cause": [
+    102,
+    102,
+    102
+   ],
+   "useful_rate": 0.9126436781609195,
+   "misleading_rate": 0.006896551724137931,
+   "useful_with_cause_rate": 0.9532710280373832,
+   "invalid": [
+    0,
+    0,
+    0
+   ],
+   "engine": "openrouter",
+   "engine_version": "anthropic/claude-sonnet-5.6-20261221",
+   "hosts": [
+    "Google"
+   ],
+   "settings": {
+    "temperature": null,
+    "max_output_tokens": 8320,
+    "reasoning": "low",
+    "output": "schema"
+   },
+   "differs_from_protocol": [
+    "temperature_not_sent",
+    "reasoning_on"
+   ],
+   "prompt_tokens": 912411,
+   "output_tokens": 36602,
+   "reasoning_tokens": 30929,
+   "cost_usd": 2.190842,
+   "seconds_p50": 2.058,
+   "answers_sha256": [
+    "d34fec226b1a23078088ac0f7ad816170f9b0a56a99f35c09916bf8effbba4ef",
+    "9d9bea3d465673724e27ee29a2d69da59cfbba3411415dd1c878d55b39568274",
+    "097948e12fab3860b81f0fdbcf098bc83f9dbb8e1b7ed01f0c1e0b6674dca2f9"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    115,
+    119,
+    116
+   ],
+   "misleading": [
+    14,
+    15,
+    13
+   ],
+   "useful_with_cause": [
+    92,
+    98,
+    94
+   ],
+   "useful_rate": 0.8045977011494253,
+   "misleading_rate": 0.09655172413793103,
+   "useful_with_cause_rate": 0.8847352024922118,
+   "invalid": [
+    1,
+    0,
+    0
+   ],
+   "engine": "openrouter",
+   "engine_version": "google/gemma-4-26b-a4b-it-20260403",
+   "hosts": [
+    "AkashML",
+    "Amazon Bedrock",
+    "CoreWeave",
+    "Darkbloom",
+    "Google",
+    "Inworld",
+    "Makora",
+    "NextBit"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 603334,
+   "output_tokens": 4903,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.034694,
+   "seconds_p50": 0.436,
+   "answers_sha256": [
+    "fd74071f1341f470f5ee0f61e13e6bc83b637c9ebd91820700d6e8eb039bd97e",
+    "8f9965e7ffdbe0e75f515387c5c141b73621d3df903bd03dbd21193d0a306166",
+    "dfa823e6e70ef9ccd30222b15e3f62876c062d9dd2474e9baa53b156c61866ad"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "google/gemma-4-31b-it",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    114,
+    118,
+    116
+   ],
+   "misleading": [
+    12,
+    11,
+    10
+   ],
+   "useful_with_cause": [
+    91,
+    94,
+    92
+   ],
+   "useful_rate": 0.8,
+   "misleading_rate": 0.07586206896551724,
+   "useful_with_cause_rate": 0.8629283489096573,
+   "invalid": [
+    3,
+    2,
+    2
+   ],
+   "engine": "openrouter",
+   "engine_version": "google/gemma-4-31b-it-20260402",
+   "hosts": [
+    "AkashML",
+    "Amazon Bedrock",
+    "CoreWeave",
+    "DeepInfra",
+    "Friendli",
+    "Inferact vLLM",
+    "Inworld",
+    "KT",
+    "Modal",
+    "ModelRun",
+    "NextBit",
+    "PrimeIntellect"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 606608,
+   "output_tokens": 4175,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.07113,
+   "seconds_p50": 0.476,
+   "answers_sha256": [
+    "12e82916b3a2cfa0a383c031bbb5d2c3e1ab9fba580fc3fa371e20095e635465",
+    "0648fd5be97cde26266708a2de3247d9a9d62523d97c3c9daadebf531cb2c514",
+    "57bfa57e801e7b5f3157e8e0c0b1663849f1d68fefee9dc4df978d1bdec626ba"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "ibm-granite/granite-4.2-8b",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    80,
+    80,
+    78
+   ],
+   "misleading": [
+    13,
+    18,
+    19
+   ],
+   "useful_with_cause": [
+    56,
+    56,
+    54
+   ],
+   "useful_rate": 0.5471264367816092,
+   "misleading_rate": 0.11494252873563218,
+   "useful_with_cause_rate": 0.5171339563862928,
+   "invalid": [
+    30,
+    26,
+    22
+   ],
+   "engine": "openrouter",
+   "engine_version": "ibm-granite/granite-4.2-8b-20260831",
+   "hosts": [
+    "CoreWeave"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 560640,
+   "output_tokens": 6087,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.021252,
+   "seconds_p50": 0.414,
+   "answers_sha256": [
+    "2d18aa7bbde179ea090940c7a6ddbf4a30f8ef9b025470723a843857eb8bb264",
+    "f0fcc1b0166effa98a85e50e21dd04f6c9d8e1fa96ac450439c36a38946393af",
+    "af9c936b499acaf9fe7b725152d545fc6b9f3185599312e9995b0c49792227fc"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "meta/muse-glimmer-1.5",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    121,
+    124,
+    125
+   ],
+   "misleading": [
+    12,
+    10,
+    10
+   ],
+   "useful_with_cause": [
+    94,
+    95,
+    97
+   ],
+   "useful_rate": 0.8505747126436781,
+   "misleading_rate": 0.0735632183908046,
+   "useful_with_cause_rate": 0.8909657320872274,
+   "invalid": [
+    0,
+    0,
+    0
+   ],
+   "engine": "openrouter",
+   "engine_version": "meta/muse-glimmer-1.5-20261218",
+   "hosts": [
+    "DeepInfra",
+    "Inworld",
+    "Io Net",
+    "PrimeIntellect"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 8320,
+    "reasoning": "low",
+    "output": "schema"
+   },
+   "differs_from_protocol": [
+    "reasoning_on"
+   ],
+   "prompt_tokens": 597637,
+   "output_tokens": 74861,
+   "reasoning_tokens": 70909,
+   "cost_usd": 0.213455,
+   "seconds_p50": 0.75,
+   "answers_sha256": [
+    "10ad516c21d975f1c2ccd6232f31928fa616148db1a5520e3fd9b3ae62b43575",
+    "29b1022e7fe9967035996a88a45ff285ed018a217690df1ea37d9532c0d04e8d",
+    "ec5010a8831a4d3f37a2770ea0a6acc76417342f0a0b01e9a1519cb239c78415"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "microsoft/phi-4",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    94,
+    94,
+    94
+   ],
+   "misleading": [
+    28,
+    27,
+    28
+   ],
+   "useful_with_cause": [
+    79,
+    79,
+    79
+   ],
+   "useful_rate": 0.6482758620689655,
+   "misleading_rate": 0.19080459770114944,
+   "useful_with_cause_rate": 0.7383177570093458,
+   "invalid": [
+    16,
+    17,
+    16
+   ],
+   "engine": "openrouter",
+   "engine_version": "microsoft/phi-4",
+   "hosts": [
+    "DeepInfra"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": null,
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 525969,
+   "output_tokens": 7022,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.037801,
+   "seconds_p50": 0.419,
+   "answers_sha256": [
+    "13adab97e4a155dc35f09ec6ab5e08a3020398455062717ece0a6761e7fc843b",
+    "515c86d3e8b676d98505cf224e648a44faebd9360c3553e1ad69561782058a47",
+    "04c7dfa2281119cd846c7fc6f57c862d370d09c4d7f4d440adcfc9368ea2582b"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    73,
+    75,
+    75
+   ],
+   "misleading": [
+    37,
+    36,
+    37
+   ],
+   "useful_with_cause": [
+    73,
+    74,
+    75
+   ],
+   "useful_rate": 0.5126436781609195,
+   "misleading_rate": 0.25287356321839083,
+   "useful_with_cause_rate": 0.6915887850467289,
+   "invalid": [
+    21,
+    21,
+    23
+   ],
+   "engine": "openrouter",
+   "engine_version": "nvidia/nemotron-3.5-lightning-20260807",
+   "hosts": [
+    "DeepInfra",
+    "Fireworks"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 610005,
+   "output_tokens": 8766,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.013614,
+   "seconds_p50": 0.412,
+   "answers_sha256": [
+    "2bb52dd648be2441500fe5ef4b0f9acc11cb86413266ae950b32628133de1f95",
+    "ca50dd2060964bc8e83a3c5bb4208775b1dc0be69d3343864fc776e6d52bfe94",
+    "524fbc0861ec3b28684c7c57ee6d35b58fbb1d977080813620ae191d2fe7b930"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "openai/gpt-6-luna",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    127,
+    128,
+    125
+   ],
+   "misleading": [
+    7,
+    6,
+    6
+   ],
+   "useful_with_cause": [
+    96,
+    97,
+    95
+   ],
+   "useful_rate": 0.8735632183908046,
+   "misleading_rate": 0.04367816091954023,
+   "useful_with_cause_rate": 0.897196261682243,
+   "invalid": [
+    1,
+    2,
+    1
+   ],
+   "engine": "openrouter",
+   "engine_version": "openai/gpt-6-luna-20260922",
+   "hosts": [
+    "OpenAI"
+   ],
+   "settings": {
+    "temperature": null,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [
+    "temperature_not_sent"
+   ],
+   "prompt_tokens": 539373,
+   "output_tokens": 6573,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.015032,
+   "seconds_p50": 0.521,
+   "answers_sha256": [
+    "89b4e8cc83b046e8e342d3ea7fd20012bb55fae1db6d9e6d50f75c7ce53983cb",
+    "72db92375a639f0f389d552f9e2db50516d41c96686445a33f3fce03e68fb24f",
+    "d034f1db9f26d899562fa57d633ddb6add5b41e9b15887aed136e0999d8d545d"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    109,
+    111,
+    107
+   ],
+   "misleading": [
+    16,
+    14,
+    16
+   ],
+   "useful_with_cause": [
+    84,
+    86,
+    83
+   ],
+   "useful_rate": 0.7517241379310344,
+   "misleading_rate": 0.10574712643678161,
+   "useful_with_cause_rate": 0.7881619937694704,
+   "invalid": [
+    1,
+    2,
+    1
+   ],
+   "engine": "openrouter",
+   "engine_version": "openai/gpt-oss-20b",
+   "hosts": [
+    "AkashML",
+    "CoreWeave",
+    "Darkbloom",
+    "PrimeIntellect"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 8320,
+    "reasoning": "low",
+    "output": "schema"
+   },
+   "differs_from_protocol": [
+    "reasoning_on"
+   ],
+   "prompt_tokens": 559133,
+   "output_tokens": 27303,
+   "reasoning_tokens": 17763,
+   "cost_usd": 0.011854,
+   "seconds_p50": 1.842,
+   "answers_sha256": [
+    "966b97bec5e977d46ba5e6260b456d33ba60323b19a51aa2284de9f164d27b32",
+    "1bfe07a34ffe6af7a9961887f67b566b1015ba56328f8e790f49d4e04428e362",
+    "f03b643e888ec41d4ac1e42534bd4f4ef183f9af8e960875771529afcab2cc32"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": null,
+   "file": {
+    "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+    "file": "Ternary-Bonsai-2.5-27B-Q2_0.gguf"
+   },
+   "runs": 1,
+   "useful": [
+    114
+   ],
+   "misleading": [
+    12
+   ],
+   "useful_with_cause": [
+    91
+   ],
+   "useful_rate": 0.7862068965517242,
+   "misleading_rate": 0.08275862068965517,
+   "useful_with_cause_rate": 0.8504672897196262,
+   "invalid": [
+    0
+   ],
+   "engine": "llama.cpp",
+   "engine_version": "1d113fe07aaf9ab8cd2348b386df10c6df711374",
+   "hosts": [],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "grammar"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 191768,
+   "output_tokens": null,
+   "reasoning_tokens": null,
+   "cost_usd": null,
+   "seconds_p50": null,
+   "answers_sha256": [
+    "83857035f612cefc7fa509ca3b987809b4faef31c8b4b518037be67c34f9692d"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "prism-ml/ternary-bonsai-2-27b",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    114,
+    114,
+    114
+   ],
+   "misleading": [
+    12,
+    12,
+    12
+   ],
+   "useful_with_cause": [
+    91,
+    91,
+    91
+   ],
+   "useful_rate": 0.7862068965517242,
+   "misleading_rate": 0.08275862068965517,
+   "useful_with_cause_rate": 0.8504672897196262,
+   "invalid": [
+    1,
+    1,
+    1
+   ],
+   "engine": "openrouter",
+   "engine_version": "prism-ml/ternary-bonsai-2-27b-20260918",
+   "hosts": [
+    "Darkbloom"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 611409,
+   "output_tokens": 9906,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.050809,
+   "seconds_p50": 5.197,
+   "answers_sha256": [
+    "3961822610db0551a13c0b5c571467ed4528f54f0c43a5406e5ad4051bc5a029",
+    "3961822610db0551a13c0b5c571467ed4528f54f0c43a5406e5ad4051bc5a029",
+    "3961822610db0551a13c0b5c571467ed4528f54f0c43a5406e5ad4051bc5a029"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "prism-ml/ternary-bonsai-2-9b",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    86,
+    86,
+    86
+   ],
+   "misleading": [
+    19,
+    19,
+    19
+   ],
+   "useful_with_cause": [
+    65,
+    65,
+    65
+   ],
+   "useful_rate": 0.593103448275862,
+   "misleading_rate": 0.1310344827586207,
+   "useful_with_cause_rate": 0.6074766355140186,
+   "invalid": [
+    25,
+    25,
+    25
+   ],
+   "engine": "openrouter",
+   "engine_version": "prism-ml/ternary-bonsai-2-9b-20261015",
+   "hosts": [
+    "Darkbloom"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 611409,
+   "output_tokens": 14223,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.046379,
+   "seconds_p50": 1.44,
+   "answers_sha256": [
+    "eb5d8d2ca3b74f7692d2f52056e6c05e4de4398751cd3c2155a1ff6b154a7161",
+    "eb5d8d2ca3b74f7692d2f52056e6c05e4de4398751cd3c2155a1ff6b154a7161",
+    "eb5d8d2ca3b74f7692d2f52056e6c05e4de4398751cd3c2155a1ff6b154a7161"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "qwen/qwen3-14b",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    110,
+    111,
+    111
+   ],
+   "misleading": [
+    26,
+    26,
+    25
+   ],
+   "useful_with_cause": [
+    87,
+    88,
+    88
+   ],
+   "useful_rate": 0.7632183908045977,
+   "misleading_rate": 0.17701149425287357,
+   "useful_with_cause_rate": 0.8193146417445483,
+   "invalid": [
+    0,
+    0,
+    0
+   ],
+   "engine": "openrouter",
+   "engine_version": "qwen/qwen3-14b-04-28",
+   "hosts": [
+    "DeepInfra",
+    "NextBit"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 575421,
+   "output_tokens": 6549,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.100193,
+   "seconds_p50": 0.928,
+   "answers_sha256": [
+    "7398e0bab4c0c5512b9081d19f19b96166d1c0aaef288ac4461a5dda825e1755",
+    "07481a765d393ff5f7e3016f3888726169e5385cedf98c3768de197768ac5c0e",
+    "cece5ce8d6b5896607f7617fd4f1077074657918b2e44d0adc829e1ac1816b40"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "qwen/qwen3.5-27b",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    114,
+    113,
+    112
+   ],
+   "misleading": [
+    13,
+    15,
+    15
+   ],
+   "useful_with_cause": [
+    91,
+    91,
+    90
+   ],
+   "useful_rate": 0.7793103448275862,
+   "misleading_rate": 0.09885057471264368,
+   "useful_with_cause_rate": 0.8473520249221184,
+   "invalid": [
+    5,
+    5,
+    5
+   ],
+   "engine": "openrouter",
+   "engine_version": "qwen/qwen3.5-27b-20260224",
+   "hosts": [
+    "Alibaba",
+    "Chutes",
+    "DeepInfra",
+    "SiliconFlow"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 574716,
+   "output_tokens": 5447,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.136867,
+   "seconds_p50": 1.049,
+   "answers_sha256": [
+    "335e8ae1accc0fc8d496e6f3389eb34f25d37353140d1576e37adbd81ab802d2",
+    "248c1d3cd04b609273aeae24a1cfd0887e961c20415f846e58fa4155a4243a27",
+    "104d25410da813d05c24e93a6317fcd58a4b0bb9de5c8d58c126aa6ba64a8054"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "qwen/qwen3.5-35b-a3b",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    105,
+    103,
+    102
+   ],
+   "misleading": [
+    16,
+    18,
+    17
+   ],
+   "useful_with_cause": [
+    83,
+    81,
+    81
+   ],
+   "useful_rate": 0.7126436781609196,
+   "misleading_rate": 0.11724137931034483,
+   "useful_with_cause_rate": 0.7632398753894081,
+   "invalid": [
+    0,
+    0,
+    1
+   ],
+   "engine": "openrouter",
+   "engine_version": "qwen/qwen3.5-35b-a3b-20260224",
+   "hosts": [
+    "Alibaba",
+    "Darkbloom",
+    "DeepInfra",
+    "Parasail",
+    "SiliconFlow"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 577806,
+   "output_tokens": 5822,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.079781,
+   "seconds_p50": 0.66,
+   "answers_sha256": [
+    "90989285388fade972ebce889774e4534bbf1ebc67195e70d1b8327c122406cf",
+    "afb9770cb74e8da55bfed887fa4df81d52734180657fcab8a4e231374d45eb8e",
+    "c8d6fd032f70a8b595063eabc19f572e3ba54238544b0b07f88781c59f59862b"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "qwen/qwen3.5-9b",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    98,
+    98,
+    99
+   ],
+   "misleading": [
+    17,
+    17,
+    17
+   ],
+   "useful_with_cause": [
+    77,
+    77,
+    78
+   ],
+   "useful_rate": 0.6781609195402298,
+   "misleading_rate": 0.11724137931034483,
+   "useful_with_cause_rate": 0.7227414330218068,
+   "invalid": [
+    0,
+    0,
+    0
+   ],
+   "engine": "openrouter",
+   "engine_version": "qwen/qwen3.5-9b-20260310",
+   "hosts": [
+    "Darkbloom",
+    "Parasail",
+    "PrimeIntellect",
+    "SiliconFlow",
+    "Together"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 577711,
+   "output_tokens": 5460,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.038374,
+   "seconds_p50": 0.63,
+   "answers_sha256": [
+    "34a07b5d30831cf7809ccb306be8328ccb9665847b845a9efa677398c3c0c162",
+    "130033dde2c3bff91590c3556c01e461a21efbd570bd5def5b1869761c5b3e52",
+    "16690ee1abc9c9e35f9b798c2ccb607f9e9ce8536baf497b6727258bab8f668f"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "qwen/qwen3.6-35b-a3b",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    108,
+    112,
+    107
+   ],
+   "misleading": [
+    14,
+    14,
+    14
+   ],
+   "useful_with_cause": [
+    86,
+    90,
+    85
+   ],
+   "useful_rate": 0.7517241379310344,
+   "misleading_rate": 0.09655172413793103,
+   "useful_with_cause_rate": 0.8130841121495327,
+   "invalid": [
+    0,
+    0,
+    0
+   ],
+   "engine": "openrouter",
+   "engine_version": "qwen/qwen3.6-35b-a3b-20260415",
+   "hosts": [
+    "Ambient",
+    "CoreWeave",
+    "DeepInfra",
+    "Parasail",
+    "PrimeIntellect"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 575304,
+   "output_tokens": 4995,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.048755,
+   "seconds_p50": 0.418,
+   "answers_sha256": [
+    "0f316953767fb9af3bbd3b6adfd17594adf8615d6c1e0342eb912f43bfad9f02",
+    "73f1ce673802e0937f20182d116578aabb81af271ccf9fc0285bdad18fa6201c",
+    "4b8eb5fb5a2db4e73003e9beb25486d3f56e8d24693f21dabf4185da6cc98429"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "qwen/qwen3.8-27b",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    111,
+    107,
+    109
+   ],
+   "misleading": [
+    11,
+    11,
+    12
+   ],
+   "useful_with_cause": [
+    84,
+    82,
+    85
+   ],
+   "useful_rate": 0.7517241379310344,
+   "misleading_rate": 0.07816091954022988,
+   "useful_with_cause_rate": 0.7819314641744548,
+   "invalid": [
+    1,
+    0,
+    0
+   ],
+   "engine": "openrouter",
+   "engine_version": "qwen/qwen3.8-27b-20260814",
+   "hosts": [
+    "CoreWeave",
+    "Crusoe",
+    "Darkbloom",
+    "DeepInfra",
+    "Inferact vLLM",
+    "Modal",
+    "ModelRun",
+    "Near AI",
+    "PrimeIntellect",
+    "Reka",
+    "Tenstorrent",
+    "Wafer"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 577103,
+   "output_tokens": 6806,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.073245,
+   "seconds_p50": 0.496,
+   "answers_sha256": [
+    "50ccc7b32a244fe66be77078900300eaf69424418aeced348214b9e6ca7d282b",
+    "0f7cad6a76a016eec5a49c87f25f1ed60a531c627c4d9c2d3a8a1310b3c6827d",
+    "2c150c06ae951887bdd531ac091de00325d9e5d748f21c6db93dacaf2b077faa"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": "qwen/qwen4-35b-a3b",
+   "file": null,
+   "runs": 3,
+   "useful": [
+    115,
+    116,
+    117
+   ],
+   "misleading": [
+    16,
+    17,
+    14
+   ],
+   "useful_with_cause": [
+    92,
+    92,
+    94
+   ],
+   "useful_rate": 0.8,
+   "misleading_rate": 0.10804597701149425,
+   "useful_with_cause_rate": 0.8660436137071651,
+   "invalid": [
+    0,
+    0,
+    0
+   ],
+   "engine": "openrouter",
+   "engine_version": "qwen/qwen4-35b-a3b-20261203",
+   "hosts": [
+    "Alibaba",
+    "CoreWeave",
+    "Darkbloom",
+    "DeepInfra",
+    "Featherless",
+    "Inworld",
+    "Io Net",
+    "Modal",
+    "NextBit",
+    "Pearl Research",
+    "PrimeIntellect"
+   ],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "schema"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 580849,
+   "output_tokens": 4883,
+   "reasoning_tokens": 0,
+   "cost_usd": 0.021588,
+   "seconds_p50": 0.444,
+   "answers_sha256": [
+    "ea7e9833e4fe3e3d034345f271eff7567b542c0c4458e5ecc4458d7b85be4f64",
+    "d600609b8bfb270e5b68b41b2c9c3d9018e6ec19c66a42bb5ac3f7ecc233d36d",
+    "7fd5e42018fca366f05d3b0976c4ffdf80757e4261a02cd6ea1913f2e347d1f4"
+   ],
+   "measured_on": "2026-12-24"
+  },
+  {
+   "model": null,
+   "file": {
+    "repo": "unsloth/Qwen3.8-27B-GGUF",
+    "revision": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
+    "file": "Qwen3.8-27B-UD-Q4_K_M.gguf"
+   },
+   "runs": 1,
+   "useful": [
+    119
+   ],
+   "misleading": [
+    10
+   ],
+   "useful_with_cause": [
+    97
+   ],
+   "useful_rate": 0.8206896551724138,
+   "misleading_rate": 0.06896551724137931,
+   "useful_with_cause_rate": 0.9065420560747663,
+   "invalid": [
+    0
+   ],
+   "engine": "llama.cpp",
+   "engine_version": "1d113fe07aaf9ab8cd2348b386df10c6df711374",
+   "hosts": [],
+   "settings": {
+    "temperature": 0,
+    "max_output_tokens": 128,
+    "reasoning": "none",
+    "output": "grammar"
+   },
+   "differs_from_protocol": [],
+   "prompt_tokens": 191768,
+   "output_tokens": null,
+   "reasoning_tokens": null,
+   "cost_usd": null,
+   "seconds_p50": null,
+   "answers_sha256": [
+    "deccbfeb7e366d4de681bb93150dfdca080a6daaa963f12e2f6fcf3fb64046f9"
+   ],
+   "measured_on": "2026-12-24"
+  }
+ ]
+}

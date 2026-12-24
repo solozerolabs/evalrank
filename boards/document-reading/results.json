@@ -9,7 +9,7 @@
   "evalrank-document-reading": "8ee0d234c7853104bcf1fd3c8dcf53bceb29a900e4045702f864b010e497a435"
  },
  "pages": 64,
- "scored_at": "2026-12-17T09:32:52Z",
+ "scored_at": "2026-12-24T09:34:40Z",
  "rows": [
   {
    "id": "perceptron/perceptron-mk1",
@@ -29851,6 +29851,497 @@
    "attempts": 1
   },
   {
+   "id": "tencent/hy4.1-flash",
+   "read_score": 0.6718,
+   "read_score_ci": [
+    0.5758,
+    0.7641
+   ],
+   "by_type": {
+    "PPT2PDF": 0.5764,
+    "academic_literature": 0.4955,
+    "bank_statement": 1.0,
+    "book": 0.7712,
+    "colorful_textbook": 0.811,
+    "exam_paper": 0.6492,
+    "form": 1.0,
+    "handwritten_note": 0.6667,
+    "magazine": 0.4706,
+    "newspaper": 0.2364,
+    "receipt": 0.7991,
+    "receipt_photo": 0.7842
+   },
+   "by_type_n": {
+    "PPT2PDF": 6,
+    "academic_literature": 6,
+    "bank_statement": 3,
+    "book": 6,
+    "colorful_textbook": 6,
+    "exam_paper": 6,
+    "form": 1,
+    "handwritten_note": 3,
+    "magazine": 6,
+    "newspaper": 4,
+    "receipt": 5,
+    "receipt_photo": 12
+   },
+   "field_score": 0.8382,
+   "hallucination_rate": 0.0026,
+   "usd_per_page": 0.00029,
+   "billed_usd": 0.01336,
+   "p50_latency_s": 7.7,
+   "pages_attempted": 64,
+   "pages_scored": 46,
+   "errors": 18,
+   "truncated": 0,
+   "excluded": true,
+   "provider": "DeepInfra",
+   "scored_at": "2026-12-24T09:34:40Z",
+   "page_results": [
+    {
+     "id": "omnidocbench-03d45bce124a",
+     "error": false,
+     "score": 0.9914,
+     "field_hits": 0,
+     "invented": 1,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-07a7e6e9297c",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-07d9a6320b5f",
+     "error": false,
+     "score": 0.9955,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-0834d944e398",
+     "error": false,
+     "score": 0.9864,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-0a8e4438f99a",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-103f77156f41",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-01dc90c9465b",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-1666bf237091",
+     "error": false,
+     "score": 0.9932,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-1a3e3203db4d",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-1acdccc7217c",
+     "error": false,
+     "score": 0.7344,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-1cb0863c8907",
+     "error": false,
+     "score": 0.9408,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-20594a25f98a",
+     "error": false,
+     "score": 0.959,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-25dc92773e03",
+     "error": false,
+     "score": 0.9935,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-2b434eedf0be",
+     "error": false,
+     "score": 0.9631,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-2fa32ac39e7d",
+     "error": false,
+     "score": 0.9979,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-400230d72b58",
+     "error": false,
+     "score": 0.9121,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-4192e1119695",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-48f6bc6ff80d",
+     "error": false,
+     "score": 0.9994,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-0724570f53ab",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-0e70c65c8aee",
+     "error": false,
+     "score": 0.9804,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-166e2900b4ac",
+     "error": false,
+     "score": 0.9622,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-226efcd03487",
+     "error": false,
+     "score": 0.9764,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-247a19c29d21",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-247d9d1c4687",
+     "error": false,
+     "score": 0.9764,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-077a5674a570",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-199711daeb04",
+     "error": false,
+     "score": 0.884,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-39f6acb91fc6",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-68914645a5e0",
+     "error": false,
+     "score": 0.9945,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-71fae3703e35",
+     "error": false,
+     "score": 0.945,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-746e121efdba",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-01b3c741b065",
+     "error": false,
+     "score": 0.5782,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-042a3a1abeaf",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-0b79b57cef82",
+     "error": false,
+     "score": 0.97,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-0b8ee7d4d5e1",
+     "error": false,
+     "score": 0.7071,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-0d6872823f52",
+     "error": false,
+     "score": 0.5064,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-10e5a41c00b9",
+     "error": false,
+     "score": 0.6969,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "omnidocbench-027ac8cdd458",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-8901b0340217",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-addc60ace077",
+     "error": true
+    },
+    {
+     "id": "omnidocbench-cceffd556dec",
+     "error": false,
+     "score": 0.9457,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "receipt-grocery-scan",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 5,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "receipt-cafe-photo",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 5,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "receipt-hardware-faded",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 5,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "receipt-fuel-photo",
+     "error": false,
+     "score": 0.9956,
+     "field_hits": 5,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "receipt-smudged-photo",
+     "error": true
+    },
+    {
+     "id": "statement-checking-scan",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 6,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "statement-card-photo",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 6,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "statement-savings-scan",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 5,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "note-meeting-scan",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 4,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "note-todo-photo",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 5,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "note-phone-message-scan",
+     "error": true
+    },
+    {
+     "id": "form-blank-fields-scan",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 3,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "cord-test-002",
+     "error": true
+    },
+    {
+     "id": "cord-test-005",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 1,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "cord-test-011",
+     "error": true
+    },
+    {
+     "id": "cord-test-012",
+     "error": false,
+     "score": 0.9669,
+     "field_hits": 1,
+     "invented": 1,
+     "truncated": false
+    },
+    {
+     "id": "cord-test-020",
+     "error": false,
+     "score": 0.9803,
+     "field_hits": 1,
+     "invented": 1,
+     "truncated": false
+    },
+    {
+     "id": "cord-test-023",
+     "error": false,
+     "score": 1.0,
+     "field_hits": 1,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "cord-test-032",
+     "error": false,
+     "score": 0.9767,
+     "field_hits": 1,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "cord-test-036",
+     "error": false,
+     "score": 0.8372,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "cord-test-045",
+     "error": false,
+     "score": 0.8426,
+     "field_hits": 0,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "cord-test-056",
+     "error": false,
+     "score": 0.9062,
+     "field_hits": 1,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "cord-test-068",
+     "error": false,
+     "score": 0.9184,
+     "field_hits": 1,
+     "invented": 0,
+     "truncated": false
+    },
+    {
+     "id": "cord-test-085",
+     "error": false,
+     "score": 0.9815,
+     "field_hits": 1,
+     "invented": 0,
+     "truncated": false
+    }
+   ],
+   "attempts": 1
+  },
+  {
    "id": "cohere/command-a-plus",
    "read_score": 0.0,
    "read_score_ci": [
@@ -29896,7 +30387,7 @@
    "truncated": 0,
    "excluded": true,
    "provider": null,
-   "scored_at": "2026-12-17T09:32:23Z",
+   "scored_at": "2026-12-24T09:32:42Z",
    "page_results": [
     {
      "id": "omnidocbench-03d45bce124a",
@@ -30155,7 +30646,7 @@
      "error": true
     }
    ],
-   "attempts": 2
+   "attempts": 3
   }
  ]
 }

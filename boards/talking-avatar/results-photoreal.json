@@ -1,10 +1,10 @@
 {
   "object": "evalrank_talking_avatar_board",
   "schema_version": "1",
-  "harness_version": "1+clip1",
+  "harness_version": "2+clip1",
   "metric": "avatar_score",
   "metric_direction": "higher",
-  "prompt_sha256": "7714f45ae2c3677291d55f21aac2f57f323440dfa7639f250d27d507afb50c0e",
+  "prompt_sha256": "1184d786646cfc7b03659b01f8bd83ca0650195cb1527b7e7878c628fa3c2cda",
   "item_set_sha256": "1ffb27e760b7676ce68a4b978244f68159a577d3adf0b97dc9382305130a3d0f",
   "transcriber": "fal-ai/whisper",
   "max_wer": 0.2,
@@ -24,13 +24,13 @@
       "items": 8
     }
   ],
-  "updated_at": "2026-12-22T10:15:43Z",
+  "updated_at": "2026-12-25T17:33:21Z",
   "models": [
     {
       "model": "Bytedance Omnihuman V2",
       "host": "fal",
       "endpoint": "bytedance/omnihuman/v2",
-      "score": 0.8,
+      "score": 0.825,
       "pass_rate": 1.0,
       "clips": 8,
       "passed": 8,
@@ -46,13 +46,13 @@
       },
       "quality_median": 4.0,
       "refusals": [],
-      "seconds_to_video_p50": 121.5,
+      "seconds_to_video_p50": 141.1,
       "list_price": {
         "unit_price": 0.105,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-12-07T04:58:34Z",
+      "scored_at": "2026-12-25T16:17:07Z",
       "clip_results": [
         {
           "still_id": "baker",
@@ -146,7 +146,7 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 4,
+          "quality": 5,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three."
         },
@@ -183,13 +183,74 @@
           "transcript": " Three customers signed up while I was asleep. Three."
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adf4-53d9-7981-93fb-9ecc48197ed4",
+            "usd": null,
+            "seconds": 7.008,
+            "wall_s": 215.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf4-53d5-7273-a3d1-0b24d1d4d0e5",
+            "usd": null,
+            "seconds": 5.024,
+            "wall_s": 113.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf4-53d7-7582-aff2-023e1d319b39",
+            "usd": null,
+            "seconds": 7.008,
+            "wall_s": 133.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf4-53d3-7ee2-a9c5-6a492db34841",
+            "usd": null,
+            "seconds": 5.024,
+            "wall_s": 103.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf6-5ca9-7f10-8235-2565cbef1f66",
+            "usd": null,
+            "seconds": 7.008,
+            "wall_s": 271.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf6-690f-7bb3-a679-b1a3a6d82773",
+            "usd": null,
+            "seconds": 5.024,
+            "wall_s": 117.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf6-c2c5-7b71-898e-bd290fd6b82b",
+            "usd": null,
+            "seconds": 7.008,
+            "wall_s": 148.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf8-0fba-7fe3-ba17-ed24c18dbb3a",
+            "usd": null,
+            "seconds": 5.024,
+            "wall_s": 358.0,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:17:07Z"
+      },
       "attempts": 1
     },
     {
       "model": "OmniHuman",
       "host": "fal",
       "endpoint": "fal-ai/bytedance/omnihuman",
-      "score": 0.775,
+      "score": 0.8,
       "pass_rate": 1.0,
       "clips": 8,
       "passed": 8,
@@ -205,13 +266,13 @@
       },
       "quality_median": 4.0,
       "refusals": [],
-      "seconds_to_video_p50": 313.7,
+      "seconds_to_video_p50": 296.4,
       "list_price": {
         "unit_price": 0.14,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-12-08T09:57:32Z",
+      "scored_at": "2026-12-25T16:19:16Z",
       "clip_results": [
         {
           "still_id": "baker",
@@ -274,6 +335,2206 @@
           "identity": true,
           "lips": true,
           "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adf4-5350-7fc0-a44c-887d59da06a2",
+            "usd": null,
+            "seconds": 6.32,
+            "wall_s": 281.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf4-5351-7ac3-81c5-077dd159a426",
+            "usd": null,
+            "seconds": 4.4,
+            "wall_s": 199.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf4-5350-7a23-82f6-1a83f58365f7",
+            "usd": null,
+            "seconds": 6.32,
+            "wall_s": 112.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf4-5352-7d62-8e65-ea461c0bfab2",
+            "usd": null,
+            "seconds": 4.4,
+            "wall_s": 373.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf6-7d2e-76c3-89c4-b8aded772466",
+            "usd": null,
+            "seconds": 6.32,
+            "wall_s": 317.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf7-e164-7dd0-a336-71259bc672fc",
+            "usd": null,
+            "seconds": 4.4,
+            "wall_s": 311.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf9-0ea1-70e3-bb8e-61cea9ff4884",
+            "usd": null,
+            "seconds": 6.32,
+            "wall_s": 419.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adfa-73f3-7630-b6f6-4b9ae23e45ab",
+            "usd": null,
+            "seconds": 4.4,
+            "wall_s": 225.0,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:19:16Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Bytedance Omnihuman V1.5",
+      "host": "fal",
+      "endpoint": "fal-ai/bytedance/omnihuman/v1.5",
+      "score": 0.8,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 178.9,
+      "list_price": {
+        "unit_price": 0.16,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T16:24:24Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adfd-e62f-7442-bbe1-4a5ad93bacd1",
+            "usd": null,
+            "seconds": 6.28,
+            "wall_s": 189.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adfd-e62f-72c1-b9d6-347a6107b315",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 219.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adfd-e62e-72f0-96d3-ef88c30cd904",
+            "usd": null,
+            "seconds": 6.28,
+            "wall_s": 173.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adfd-e62f-7ab0-9d90-71e8fc641a7a",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 153.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae00-a8a9-7b81-b87e-ef657d4922af",
+            "usd": null,
+            "seconds": 6.28,
+            "wall_s": 204.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae00-f8d8-7030-8620-f76cad319f1b",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 158.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae01-4847-75d1-9cf4-373d0fbf8563",
+            "usd": null,
+            "seconds": 6.28,
+            "wall_s": 183.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae01-a841-77a0-9158-d368e0b0c599",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 163.8,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:24:24Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Creatify Aurora",
+      "host": "fal",
+      "endpoint": "fal-ai/creatify/aurora",
+      "score": 0.8,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 753.2,
+      "list_price": {
+        "unit_price": 1,
+        "unit": "units",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T16:47:18Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adff-e00b-79d1-b222-4687dd2ab6e4",
+            "usd": null,
+            "seconds": 6.32,
+            "wall_s": 827.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adff-e009-70c3-a165-a1a65c3923f9",
+            "usd": null,
+            "seconds": 4.44,
+            "wall_s": 623.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adff-e009-71d1-89b7-330d33891e9d",
+            "usd": null,
+            "seconds": 6.32,
+            "wall_s": 449.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adff-e010-7211-a607-7e57f8cd09a1",
+            "usd": null,
+            "seconds": 4.44,
+            "wall_s": 204.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae03-6ac4-7502-ae8b-4b4f2d42b297",
+            "usd": null,
+            "seconds": 6.32,
+            "wall_s": 791.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae07-2bee-75a2-8233-ef2137c6f9b1",
+            "usd": null,
+            "seconds": 4.44,
+            "wall_s": 714.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae09-b88f-7f42-b6de-f5f9009c0d50",
+            "usd": null,
+            "seconds": 6.32,
+            "wall_s": 807.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae0c-f997-7b12-a755-af1d3a90213a",
+            "usd": null,
+            "seconds": 4.44,
+            "wall_s": 796.8,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:47:18Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Heygen",
+      "host": "fal",
+      "endpoint": "fal-ai/heygen/avatar4/image-to-video",
+      "score": 0.775,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 71.8,
+      "list_price": {
+        "unit_price": 0.1,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T16:31:25Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae04-9152-78a2-934c-de771991557d",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 66.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae04-9152-7641-8a51-29e919d0e6ea",
+            "usd": null,
+            "seconds": 4.332,
+            "wall_s": 76.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae04-9156-7c11-be98-073ec5f9d8d8",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 66.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae04-9156-76d3-bfc2-3acb63879d50",
+            "usd": null,
+            "seconds": 4.332,
+            "wall_s": 66.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae05-fca4-7410-9e23-7fa3b4cae3dd",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 66.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae06-0a6d-7772-8cdd-bbaf0b5d0286",
+            "usd": null,
+            "seconds": 4.332,
+            "wall_s": 301.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae06-0a9f-7301-ae5e-a3c96776741c",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 76.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae06-4567-71e3-93eb-126a1cdc031f",
+            "usd": null,
+            "seconds": 4.332,
+            "wall_s": 224.9,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:31:25Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Kling AI Avatar v2 Pro",
+      "host": "fal",
+      "endpoint": "fal-ai/kling-video/ai-avatar/v2/pro",
+      "score": 0.575,
+      "pass_rate": 0.75,
+      "clips": 8,
+      "passed": 6,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 6,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 273.5,
+      "list_price": {
+        "unit_price": 0.115,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T16:43:15Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae0a-fdea-7eb1-be3a-78fb92ca2446",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 332.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae0a-fdec-7583-890f-67b817f89767",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 220.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae0a-fdea-79c3-8a10-74f960b599af",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 332.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae0a-fdeb-75d3-8d3b-4a3f41fcef61",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 214.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae0e-9cc8-78e2-af70-0b998ce2ad64",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 332.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae0e-c231-7182-874b-d362d409651d",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 230.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae10-8633-7520-9da0-f5f0ff4e6dac",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 317.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae10-8667-7741-b2f8-00ee46e60258",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 220.0,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:43:15Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Kling AI Avatar v2 Standard",
+      "host": "fal",
+      "endpoint": "fal-ai/kling-video/ai-avatar/v2/standard",
+      "score": 0.675,
+      "pass_rate": 0.875,
+      "clips": 8,
+      "passed": 7,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 7,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 207.4,
+      "list_price": {
+        "unit_price": 0.0562,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T16:52:14Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae15-d4bb-74f3-9253-314a72ecfec5",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 332.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae15-d4b8-7a20-b563-ad42bb683810",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 215.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae15-d4b8-78a3-be9e-202c46a30b79",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 266.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae15-d4bb-7b61-9e57-4a519ee97728",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 210.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae19-7386-79d3-afcf-7aa01114a57b",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 174.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae19-89ff-7920-bcc6-859a19016874",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 148.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae1a-57a5-7571-b1b3-7d4b00f76b36",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 204.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae1b-4483-7d63-b2dd-c17cf8f5b14d",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 148.2,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:52:14Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Kling AI Avatar Pro",
+      "host": "fal",
+      "endpoint": "fal-ai/kling-video/v1/pro/ai-avatar",
+      "score": 0.575,
+      "pass_rate": 0.75,
+      "clips": 8,
+      "passed": 6,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 6,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 227.6,
+      "list_price": {
+        "unit_price": 0.115,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T16:57:04Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae19-8be6-7073-a4a7-229017ca545f",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 235.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae19-8bef-7991-8a54-695ac501cd60",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 179.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae19-8be0-7fb3-904f-daee54abfa8b",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 260.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae19-8be1-7241-99d3-c51db5dbf122",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 189.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae1c-98b4-7373-9e5a-9333abc2da93",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 260.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae1c-c973-73d3-9a27-ee93546280d3",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 184.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae1d-a13f-73f0-a273-2aed2c9371b8",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 286.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae1d-f604-7542-a146-85c80103d560",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 220.1,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:57:04Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Kling AI Avatar",
+      "host": "fal",
+      "endpoint": "fal-ai/kling-video/v1/standard/ai-avatar",
+      "score": 0.675,
+      "pass_rate": 0.875,
+      "clips": 8,
+      "passed": 7,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 7,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 209.8,
+      "list_price": {
+        "unit_price": 0.0562,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:01:59Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae1e-0fa5-7272-a77c-3142578ba63b",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 260.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae1e-0fa6-7540-96e4-d11d312c85fb",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 184.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae1e-0fa6-73e1-8e05-6c63b1e2c044",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 245.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae1e-0fa8-7be0-a11e-544f49a20668",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 219.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae21-325c-7f02-9495-244e238c91d3",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 199.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae21-d9b9-7b10-9e51-bea80b08cc85",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 194.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae22-2e51-70c2-bfac-ac3e6c02119b",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 286.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae22-7b8a-7c50-8d31-25140b9167e9",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 189.1,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:01:59Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "sync-3 Avatar Image to Video",
+      "host": "fal",
+      "endpoint": "fal-ai/sync-lipsync/v3/image-to-video",
+      "score": 0.8,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 127.8,
+      "list_price": {
+        "unit_price": 8,
+        "unit": "minutes",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:03:16Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae22-7958-7630-b313-ce0b0e309746",
+            "usd": null,
+            "seconds": 6.211,
+            "wall_s": 168.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae22-7956-7d73-94b4-ba3fff193965",
+            "usd": null,
+            "seconds": 4.352,
+            "wall_s": 97.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae22-7955-77d1-a9be-55a412900d5a",
+            "usd": null,
+            "seconds": 6.211,
+            "wall_s": 127.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae22-7955-77d1-a9be-55b5a4e3fbf5",
+            "usd": null,
+            "seconds": 4.352,
+            "wall_s": 97.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae24-77a0-7123-b3d2-b94cd3ec128b",
+            "usd": null,
+            "seconds": 6.211,
+            "wall_s": 148.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae24-8413-7513-be0b-a977bfde0d5e",
+            "usd": null,
+            "seconds": 4.352,
+            "wall_s": 107.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae24-fb7e-7b00-be9c-df35cbb947f6",
+            "usd": null,
+            "seconds": 6.211,
+            "wall_s": 168.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae25-79ec-71f2-8224-45f34d7c7c8c",
+            "usd": null,
+            "seconds": 4.352,
+            "wall_s": 127.9,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:03:16Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Wan 2.5 Image to Video",
+      "host": "fal",
+      "endpoint": "fal-ai/wan-25-preview/image-to-video",
+      "score": 0.775,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 161.4,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:09:59Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae26-fcdc-79d3-866a-0fa692ea8779",
+            "usd": null,
+            "seconds": 10.054,
+            "wall_s": 220.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae26-fce1-7001-a600-e2fcfb67989e",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 154.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae26-fce1-77e2-952e-df7a36f2bf40",
+            "usd": null,
+            "seconds": 10.054,
+            "wall_s": 220.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae26-fcda-7ea3-8662-0144d781df0c",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 133.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae29-6ece-7563-82e2-ace357e7d87c",
+            "usd": null,
+            "seconds": 10.054,
+            "wall_s": 168.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae29-d0f6-7e01-9f09-f16d51222059",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 102.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2a-d863-7310-adeb-eb2550c51ed0",
+            "usd": null,
+            "seconds": 10.054,
+            "wall_s": 183.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2a-e792-7f41-b913-8df9dc0b1fa5",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 97.2,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:09:59Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Wan",
+      "host": "fal",
+      "endpoint": "fal-ai/wan/v2.7/image-to-video",
+      "score": 0.475,
+      "pass_rate": 0.75,
+      "clips": 8,
+      "passed": 6,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 6
+      },
+      "quality_median": 3.0,
+      "refusals": [],
+      "seconds_to_video_p50": 158.6,
+      "list_price": {
+        "unit_price": 0.1,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:09:56Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": false,
+          "quality": 2,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 2,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         },
@@ -321,720 +2582,23 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 4,
+          "quality": 3,
           "wer": 0.0,
           "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
         },
         {
           "still_id": "cyclist",
           "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1
-    },
-    {
-      "model": "Bytedance Omnihuman V1.5",
-      "host": "fal",
-      "endpoint": "fal-ai/bytedance/omnihuman/v1.5",
-      "score": 0.8,
-      "pass_rate": 1.0,
-      "clips": 8,
-      "passed": 8,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 8,
-        "identity": 8,
-        "lips": 8
-      },
-      "quality_median": 4.0,
-      "refusals": [],
-      "seconds_to_video_p50": 209.0,
-      "list_price": {
-        "unit_price": 0.16,
-        "unit": "seconds",
-        "currency": "USD"
-      },
-      "scored_at": "2026-12-08T09:52:25Z",
-      "clip_results": [
-        {
-          "still_id": "baker",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "baker",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "studio",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "studio",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1
-    },
-    {
-      "model": "Creatify Aurora",
-      "host": "fal",
-      "endpoint": "fal-ai/creatify/aurora",
-      "score": 0.8,
-      "pass_rate": 1.0,
-      "clips": 8,
-      "passed": 1,
-      "errors": 7,
-      "excluded": true,
-      "check_passes": {
-        "delivered": 1,
-        "format": 1,
-        "line": 1,
-        "no_text": 1,
-        "identity": 1,
-        "lips": 1
-      },
-      "quality_median": 4,
-      "refusals": [],
-      "seconds_to_video_p50": 572.6,
-      "list_price": {
-        "unit_price": 1,
-        "unit": "units",
-        "currency": "USD"
-      },
-      "scored_at": "2026-12-22T10:14:48Z",
-      "clip_results": [
-        {
-          "still_id": "baker",
-          "line_id": "own_voice",
-          "passed": false,
-          "error": true,
-          "code": "TimeoutError",
-          "delivered": null,
-          "format": null,
-          "line": null,
-          "no_text": null,
-          "identity": null,
-          "lips": null,
-          "quality": null,
-          "wer": null,
-          "transcript": null
-        },
-        {
-          "still_id": "baker",
-          "line_id": "exclaim",
-          "passed": false,
-          "error": true,
-          "code": "TimeoutError",
-          "delivered": null,
-          "format": null,
-          "line": null,
-          "no_text": null,
-          "identity": null,
-          "lips": null,
-          "quality": null,
-          "wer": null,
-          "transcript": null
-        },
-        {
-          "still_id": "studio",
-          "line_id": "own_voice",
-          "passed": false,
-          "error": true,
-          "code": "TimeoutError",
-          "delivered": null,
-          "format": null,
-          "line": null,
-          "no_text": null,
-          "identity": null,
-          "lips": null,
-          "quality": null,
-          "wer": null,
-          "transcript": null
-        },
-        {
-          "still_id": "studio",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "own_voice",
-          "passed": false,
-          "error": true,
-          "code": "TimeoutError",
-          "delivered": null,
-          "format": null,
-          "line": null,
-          "no_text": null,
-          "identity": null,
-          "lips": null,
-          "quality": null,
-          "wer": null,
-          "transcript": null
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "exclaim",
-          "passed": false,
-          "error": true,
-          "code": "TimeoutError",
-          "delivered": null,
-          "format": null,
-          "line": null,
-          "no_text": null,
-          "identity": null,
-          "lips": null,
-          "quality": null,
-          "wer": null,
-          "transcript": null
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "own_voice",
-          "passed": false,
-          "error": true,
-          "code": "TimeoutError",
-          "delivered": null,
-          "format": null,
-          "line": null,
-          "no_text": null,
-          "identity": null,
-          "lips": null,
-          "quality": null,
-          "wer": null,
-          "transcript": null
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "exclaim",
-          "passed": false,
-          "error": true,
-          "code": "TimeoutError",
-          "delivered": null,
-          "format": null,
-          "line": null,
-          "no_text": null,
-          "identity": null,
-          "lips": null,
-          "quality": null,
-          "wer": null,
-          "transcript": null
-        }
-      ],
-      "billing": {
-        "tasks": [
-          {
-            "task_id": "01a29d23-7741-71b2-8b8f-c83c151c4e1c",
-            "usd": null,
-            "seconds": 6.21,
-            "wall_s": 902.2,
-            "ok": false
-          },
-          {
-            "task_id": "01a29d23-773b-7611-8c5f-1238408bd1ab",
-            "usd": null,
-            "seconds": 4.35,
-            "wall_s": 902.6,
-            "ok": false
-          },
-          {
-            "task_id": "01a29d23-773d-78d3-b275-06aa372c59b5",
-            "usd": null,
-            "seconds": 6.21,
-            "wall_s": 907.7,
-            "ok": false
-          },
-          {
-            "task_id": "01a29d23-773e-71d3-a063-76700883405e",
-            "usd": null,
-            "seconds": 4.44,
-            "wall_s": 572.6,
-            "ok": true
-          },
-          {
-            "task_id": "01a29d2c-95a7-7971-b46f-f548b104e95e",
-            "usd": null,
-            "seconds": 6.21,
-            "wall_s": 903.2,
-            "ok": false
-          },
-          {
-            "task_id": "01a29d31-3b7c-7181-b217-714d84fec896",
-            "usd": null,
-            "seconds": 4.35,
-            "wall_s": 902.9,
-            "ok": false
-          },
-          {
-            "task_id": "01a29d31-3cda-7c31-9951-c100ef90ae21",
-            "usd": null,
-            "seconds": 6.21,
-            "wall_s": 902.6,
-            "ok": false
-          },
-          {
-            "task_id": "01a29d31-50fe-7fb0-b736-a5234d5bb709",
-            "usd": null,
-            "seconds": 4.35,
-            "wall_s": 902.9,
-            "ok": false
-          }
-        ],
-        "billed_at": "2026-12-22T10:14:48Z"
-      },
-      "attempts": 2
-    },
-    {
-      "model": "Heygen",
-      "host": "fal",
-      "endpoint": "fal-ai/heygen/avatar4/image-to-video",
-      "score": 0.8,
-      "pass_rate": 1.0,
-      "clips": 8,
-      "passed": 8,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 8,
-        "identity": 8,
-        "lips": 8
-      },
-      "quality_median": 4.0,
-      "refusals": [],
-      "seconds_to_video_p50": 87.7,
-      "list_price": {
-        "unit_price": 0.1,
-        "unit": "seconds",
-        "currency": "USD"
-      },
-      "scored_at": "2026-12-15T09:52:18Z",
-      "clip_results": [
-        {
-          "still_id": "baker",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "baker",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "studio",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "studio",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1
-    },
-    {
-      "model": "Kling AI Avatar v2 Pro",
-      "host": "fal",
-      "endpoint": "fal-ai/kling-video/ai-avatar/v2/pro",
-      "score": 0.7,
-      "pass_rate": 0.875,
-      "clips": 8,
-      "passed": 7,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 7,
-        "identity": 8,
-        "lips": 8
-      },
-      "quality_median": 4.0,
-      "refusals": [],
-      "seconds_to_video_p50": 253.3,
-      "list_price": {
-        "unit_price": 0.115,
-        "unit": "seconds",
-        "currency": "USD"
-      },
-      "scored_at": "2026-12-22T09:56:16Z",
-      "clip_results": [
-        {
-          "still_id": "baker",
-          "line_id": "own_voice",
           "passed": false,
           "error": false,
           "code": null,
           "delivered": true,
           "format": true,
           "line": true,
-          "no_text": false,
-          "identity": true,
-          "lips": true,
-          "quality": 4.0,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "baker",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
           "no_text": true,
           "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "studio",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4.0,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "studio",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4.0,
+          "lips": false,
+          "quality": 2,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
@@ -1042,63 +2606,63 @@
       "billing": {
         "tasks": [
           {
-            "task_id": "01a29d23-77e2-77c0-b571-bade8f8887f2",
+            "task_id": "01a2ae28-2653-7b52-9dbe-514d0b9925b3",
             "usd": null,
-            "seconds": 7.2,
-            "wall_s": 490.6,
+            "seconds": 7.035,
+            "wall_s": 153.6,
             "ok": true
           },
           {
-            "task_id": "01a29d23-77e1-7ff0-9fd0-7d44e252605c",
+            "task_id": "01a2ae28-2653-7b31-a100-4ab3d11f6567",
             "usd": null,
-            "seconds": 4.533,
-            "wall_s": 227.4,
+            "seconds": 5.038,
+            "wall_s": 148.6,
             "ok": true
           },
           {
-            "task_id": "01a29d23-77e1-7a42-a936-5c05e04492b8",
+            "task_id": "01a2ae28-2655-7f31-8730-d918fcbb6bb4",
             "usd": null,
-            "seconds": 7.2,
-            "wall_s": 279.2,
+            "seconds": 7.035,
+            "wall_s": 153.6,
             "ok": true
           },
           {
-            "task_id": "01a29d23-77e2-7c02-83c7-8f70ca22ffb1",
+            "task_id": "01a2ae28-2652-7701-8230-f597559bfb5a",
             "usd": null,
-            "seconds": 4.533,
-            "wall_s": 196.4,
+            "seconds": 5.038,
+            "wall_s": 138.3,
             "ok": true
           },
           {
-            "task_id": "01a29d26-f3c9-7810-bd27-1bcf85568f14",
+            "task_id": "01a2ae2a-b16a-71e3-b5e3-ba77abbdc826",
             "usd": null,
-            "seconds": 7.2,
-            "wall_s": 304.3,
+            "seconds": 7.035,
+            "wall_s": 163.6,
             "ok": true
           },
           {
-            "task_id": "01a29d27-6711-78e2-8290-ae07fbaeffca",
+            "task_id": "01a2ae2a-dae4-7be0-a93c-0e7a3faa0f1e",
             "usd": null,
-            "seconds": 4.533,
-            "wall_s": 185.9,
+            "seconds": 5.038,
+            "wall_s": 163.9,
             "ok": true
           },
           {
-            "task_id": "01a29d28-2b1c-7e63-a9be-558abf179426",
+            "task_id": "01a2ae2a-f142-7792-b721-76260bb49118",
             "usd": null,
-            "seconds": 7.2,
-            "wall_s": 304.5,
+            "seconds": 7.035,
+            "wall_s": 184.0,
             "ok": true
           },
           {
-            "task_id": "01a29d2a-cefd-7202-84da-46fcdfc28627",
+            "task_id": "01a2ae2a-f491-7c70-93a1-3a8f082311a1",
             "usd": null,
-            "seconds": 4.533,
-            "wall_s": 196.1,
+            "seconds": 5.038,
+            "wall_s": 178.9,
             "ok": true
           }
         ],
-        "billed_at": "2026-12-22T09:56:16Z"
+        "billed_at": "2026-12-25T17:09:56Z"
       },
       "attempts": 1
     },
@@ -1122,13 +2686,13 @@
       },
       "quality_median": 4.0,
       "refusals": [],
-      "seconds_to_video_p50": 51.1,
+      "seconds_to_video_p50": 66.7,
       "list_price": {
         "unit_price": 0.05,
         "unit": "units",
         "currency": "USD"
       },
-      "scored_at": "2026-12-07T04:56:35Z",
+      "scored_at": "2026-12-25T17:13:18Z",
       "clip_results": [
         {
           "still_id": "baker",
@@ -1144,7 +2708,7 @@
           "lips": true,
           "quality": 4,
           "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
         },
         {
           "still_id": "baker",
@@ -1176,7 +2740,7 @@
           "lips": true,
           "quality": 4,
           "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
         },
         {
           "still_id": "studio",
@@ -1208,7 +2772,7 @@
           "lips": true,
           "quality": 4,
           "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
         },
         {
           "still_id": "studio_webcam",
@@ -1240,7 +2804,7 @@
           "lips": true,
           "quality": 4,
           "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
         },
         {
           "still_id": "cyclist",
@@ -1259,6 +2823,67 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae2e-4136-7631-aed4-34d258846c71",
+            "usd": null,
+            "seconds": 6.24,
+            "wall_s": 41.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2e-4134-75e0-acb8-a377cc398cd7",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 41.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2e-4134-7a63-b5d6-a51cd3fd595d",
+            "usd": null,
+            "seconds": 6.24,
+            "wall_s": 41.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2e-4134-73e2-b9ce-1de23fb06d85",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 30.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2f-2f6d-7e73-92a9-fdad8fc0df06",
+            "usd": null,
+            "seconds": 6.24,
+            "wall_s": 97.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2f-64e3-7972-b4e4-3827c006d1f7",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 92.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2f-748e-7413-a8f4-87bdf587a0f4",
+            "usd": null,
+            "seconds": 6.24,
+            "wall_s": 92.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2f-74a3-7081-9ce4-51a219bcf9af",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 92.3,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:13:18Z"
+      },
       "attempts": 1
     },
     {
@@ -1281,13 +2906,13 @@
       },
       "quality_median": 4.0,
       "refusals": [],
-      "seconds_to_video_p50": 47.6,
+      "seconds_to_video_p50": 69.2,
       "list_price": {
         "unit_price": 0.05,
         "unit": "units",
         "currency": "USD"
       },
-      "scored_at": "2026-12-07T04:56:37Z",
+      "scored_at": "2026-12-25T17:13:25Z",
       "clip_results": [
         {
           "still_id": "baker",
@@ -1303,7 +2928,7 @@
           "lips": true,
           "quality": 4,
           "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
         },
         {
           "still_id": "baker",
@@ -1335,7 +2960,7 @@
           "lips": true,
           "quality": 4,
           "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
         },
         {
           "still_id": "studio",
@@ -1367,7 +2992,7 @@
           "lips": true,
           "quality": 4,
           "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
         },
         {
           "still_id": "studio_webcam",
@@ -1399,7 +3024,7 @@
           "lips": true,
           "quality": 4,
           "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
         },
         {
           "still_id": "cyclist",
@@ -1418,182 +3043,73 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae2e-4ec6-72f0-9f81-90a0bf4b402e",
+            "usd": null,
+            "seconds": 6.24,
+            "wall_s": 41.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2e-4ec5-7762-a143-d65e8b659e09",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 41.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2e-4ec5-70f3-a281-4c56eb59df4c",
+            "usd": null,
+            "seconds": 6.24,
+            "wall_s": 46.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2e-4eca-7da0-900d-d27af6d5ab43",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 41.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2f-6129-70c1-935e-2ae8426062b6",
+            "usd": null,
+            "seconds": 6.24,
+            "wall_s": 92.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2f-65ea-7ac1-9cae-b2971f925179",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 92.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2f-663f-70c2-8c19-1fcef72132ca",
+            "usd": null,
+            "seconds": 6.24,
+            "wall_s": 102.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae2f-7102-7fe0-a4a8-58ff73f3cd01",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 92.2,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:13:25Z"
+      },
       "attempts": 1
     },
     {
       "model": "H3 Max Turbo Image to Video",
       "host": "fal",
       "endpoint": "minimax/h3-max-turbo/image-to-video",
-      "score": 0.825,
-      "pass_rate": 1.0,
-      "clips": 8,
-      "passed": 8,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 8,
-        "identity": 8,
-        "lips": 8
-      },
-      "quality_median": 4.0,
-      "refusals": [],
-      "seconds_to_video_p50": 14.1,
-      "list_price": {
-        "unit_price": 0.025,
-        "unit": "seconds",
-        "currency": "USD"
-      },
-      "scored_at": "2026-12-07T04:54:48Z",
-      "clip_results": [
-        {
-          "still_id": "baker",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "baker",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "studio",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "studio",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 5,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1,
-      "billing": {
-        "tasks": [
-          {
-            "task_id": "01a29d3f-c1cb-78e3-99b8-bfcdd09ddd86",
-            "usd": null,
-            "seconds": 6.583,
-            "wall_s": 10.7,
-            "ok": true
-          }
-        ],
-        "billed_at": "2026-12-22T10:15:43Z"
-      }
-    },
-    {
-      "model": "InfiniteTalk 480p, lightx2v 4-step (Modal H100)",
-      "endpoint": "modal/infinitetalk-480p-lightx2v",
       "score": 0.775,
       "pass_rate": 1.0,
       "clips": 8,
@@ -1610,178 +3126,13 @@
       },
       "quality_median": 4.0,
       "refusals": [],
-      "seconds_to_video_p50": 132.1,
-      "list_price": null,
-      "scored_at": "2026-12-07T05:10:25Z",
-      "clip_results": [
-        {
-          "still_id": "baker",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
-        },
-        {
-          "still_id": "baker",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three."
-        },
-        {
-          "still_id": "studio",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
-        },
-        {
-          "still_id": "studio",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three."
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
-        },
-        {
-          "still_id": "studio_webcam",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three."
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "own_voice",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
-        },
-        {
-          "still_id": "cyclist",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three."
-        }
-      ],
-      "gpu": {
-        "provider": "modal",
-        "gpu": "H100",
-        "usd_per_gpu_second": 0.001192,
-        "idle_s": 60,
-        "price_source": "modal.com/pricing H100 SXM5 GPU rate, 2026-12-06 (CPU and memory billed on top, a few % more)",
-        "resolution": "448x832",
-        "repo_sha": "50aa0a94184315407a991ae804d9b58d6d311ba8",
-        "prompt": "",
-        "cold_start_s": 237.3,
-        "gpu_seconds_per_video_second": 26.42,
-        "usd_per_video_second": 0.0315,
-        "usd_per_reel_30s_warm": 0.945,
-        "usd_per_reel_30s_cold": 1.299,
-        "measured_at": "2026-12-07T05:10:25Z"
-      }
-    },
-    {
-      "model": "InfiniteTalk 720p, lightx2v 4-step (Modal H100)",
-      "endpoint": "modal/infinitetalk-720p-lightx2v",
-      "score": 0.7,
-      "pass_rate": 1.0,
-      "clips": 4,
-      "passed": 4,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 4,
-        "format": 4,
-        "line": 4,
-        "no_text": 4,
-        "identity": 4,
-        "lips": 4
+      "seconds_to_video_p50": 10.5,
+      "list_price": {
+        "unit_price": 0.025,
+        "unit": "seconds",
+        "currency": "USD"
       },
-      "quality_median": 3.5,
-      "refusals": [],
-      "seconds_to_video_p50": 476.6,
-      "list_price": null,
-      "scored_at": "2026-12-07T05:30:01Z",
+      "scored_at": "2026-12-25T17:14:48Z",
       "clip_results": [
         {
           "still_id": "baker",
@@ -1813,7 +3164,669 @@
           "lips": true,
           "quality": 4,
           "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three."
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae31-5770-7a71-b133-68a83923e505",
+            "usd": null,
+            "seconds": 6.583,
+            "wall_s": 10.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae31-5770-7a51-a17f-9bada71580c3",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 10.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae31-5770-7701-90b1-749e76d16f02",
+            "usd": null,
+            "seconds": 6.583,
+            "wall_s": 10.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae31-576f-7d30-af74-328f0d238ab3",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 10.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae31-d4ea-78f3-b82b-7284199cf1a0",
+            "usd": null,
+            "seconds": 6.583,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae31-e10d-7822-a91b-ee9c85741b03",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 10.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae31-e92e-7f51-aedf-aa6e21dc7385",
+            "usd": null,
+            "seconds": 6.583,
+            "wall_s": 10.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae31-ef0d-7a51-be12-66c99c8fe075",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 10.5,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:14:48Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "H3 Max Image to Video",
+      "host": "fal",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "score": 0.7,
+      "pass_rate": 0.875,
+      "clips": 8,
+      "passed": 7,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 7
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 15.6,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:14:56Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": false,
+          "quality": 2,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae31-7175-74f2-b830-7c81246e389c",
+            "usd": null,
+            "seconds": 6.583,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae31-717a-7fa2-ab07-b49b9321ef47",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae31-7175-7912-a157-dc4f97c79ee6",
+            "usd": null,
+            "seconds": 6.583,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae31-7174-7d22-b28e-d784c49ac28c",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae32-02ea-7fb1-ae94-cc9453e00fd0",
+            "usd": null,
+            "seconds": 6.583,
+            "wall_s": 10.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae32-1e12-7691-9cdd-22c9067dd00f",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae32-1f02-70d1-afd4-53a29e8de175",
+            "usd": null,
+            "seconds": 6.583,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae32-224d-76a2-a26d-112387a8ce81",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:14:56Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "H3 Max Lip Sync Image to Video",
+      "host": "fal",
+      "endpoint": "minimax/h3-max/lip-sync/image-to-video",
+      "score": 0.375,
+      "pass_rate": 0.5,
+      "clips": 8,
+      "passed": 4,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 4,
+        "format": 4,
+        "line": 4,
+        "no_text": 4,
+        "identity": 4,
+        "lips": 4
+      },
+      "quality_median": 4.0,
+      "refusals": [
+        "http_422:value_error"
+      ],
+      "seconds_to_video_p50": 36.0,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:16:06Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": "http_422:value_error",
+          "delivered": false,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "lips": null,
+          "quality": null,
+          "wer": null,
+          "transcript": null
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": "http_422:value_error",
+          "delivered": false,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "lips": null,
+          "quality": null,
+          "wer": null,
+          "transcript": null
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": "http_422:value_error",
+          "delivered": false,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "lips": null,
+          "quality": null,
+          "wer": null,
+          "transcript": null
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": "http_422:value_error",
+          "delivered": false,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "lips": null,
+          "quality": null,
+          "wer": null,
+          "transcript": null
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae32-b634-7523-9ef4-2b398f433d07",
+            "usd": null,
+            "seconds": 6.25,
+            "wall_s": 36.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae32-b633-7240-b6e5-c1d76ccd2b97",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 5.4,
+            "ok": false
+          },
+          {
+            "task_id": "01a2ae32-b631-7681-a22d-16008f9f6fcc",
+            "usd": null,
+            "seconds": 6.25,
+            "wall_s": 36.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae32-b633-7c83-83dc-7b711d238eb9",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 5.4,
+            "ok": false
+          },
+          {
+            "task_id": "01a2ae32-cb52-7452-a3ab-75f681ecfae2",
+            "usd": null,
+            "seconds": 6.25,
+            "wall_s": 30.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae32-cb52-7b40-86da-dbbeef6fada3",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 5.4,
+            "ok": false
+          },
+          {
+            "task_id": "01a2ae32-e062-77c2-853b-8f643ad32a34",
+            "usd": null,
+            "seconds": 6.25,
+            "wall_s": 36.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae33-b362-77a1-9234-f88d12a86b84",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 5.4,
+            "ok": false
+          }
+        ],
+        "billed_at": "2026-12-25T17:16:06Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "MiniMax H3 Image to Video",
+      "host": "fal",
+      "endpoint": "minimax/h3/image-to-video",
+      "score": 0.625,
+      "pass_rate": 0.875,
+      "clips": 8,
+      "passed": 7,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 7
+      },
+      "quality_median": 3.5,
+      "refusals": [],
+      "seconds_to_video_p50": 357.6,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:28:41Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
         },
         {
           "still_id": "studio",
@@ -1829,7 +3842,7 @@
           "lips": true,
           "quality": 3,
           "wer": 0.0,
-          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh, every single morning."
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
         },
         {
           "still_id": "studio",
@@ -1843,27 +3856,1237 @@
           "no_text": true,
           "identity": true,
           "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": false,
+          "quality": 1,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
           "quality": 3,
           "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three."
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "gpu": {
-        "provider": "modal",
-        "gpu": "H100",
-        "usd_per_gpu_second": 0.001192,
-        "idle_s": 60,
-        "price_source": "modal.com/pricing H100 SXM5 GPU rate, 2026-12-06 (CPU and memory billed on top, a few % more)",
-        "repo_sha": "50aa0a94184315407a991ae804d9b58d6d311ba8",
-        "prompt": "",
-        "partial": "the 4 clips of the baker and studio stills only: 720p costs 3.5x the 480p row, so the new stills were not rendered",
-        "cold_start_s": 192.5,
-        "gpu_seconds_per_video_second": 91.47,
-        "usd_per_video_second": 0.109,
-        "usd_per_reel_30s_warm": 3.271,
-        "usd_per_reel_30s_cold": 3.572,
-        "measured_at": "2026-12-07T05:30:01Z"
-      }
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae32-d69c-7370-b1ab-d457f409c720",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 531.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae32-d69c-7ad0-88c3-5a295d5addcc",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 475.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae32-d69b-7201-aa91-ae0ac7ce3c17",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 536.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae32-d69c-7d90-98b3-96122a3a1eee",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 475.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3a-6d2f-7a92-99e8-b924d022c88b",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 163.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3a-7e75-7cc1-bc8f-d1616b17abe5",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 107.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3b-63db-7e32-8104-79476024167c",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 240.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3b-7571-7c21-8139-ef0665088d3b",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 189.2,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:28:41Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Fabric 1.0",
+      "host": "fal",
+      "endpoint": "veed/fabric-1.0",
+      "score": 0.8,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 54.0,
+      "list_price": {
+        "unit_price": 0.08,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:19:11Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae33-e796-7ad1-bdb7-7effdf243491",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 82.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae33-e795-7c00-9e47-ad90c5016372",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 71.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae33-e798-7002-88dd-345e49166e50",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 61.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae33-e797-7681-8310-76140b9ab3fc",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 87.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae35-45ca-77e3-b6cf-e048a389b537",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 46.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae35-6a76-7cd0-9c8b-fb240a545db7",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 36.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae35-9285-7252-8b9e-c8b4997a6ff0",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 46.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae35-a6ab-7862-9085-35f55fed12f7",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 46.2,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:19:11Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Fabric 1.0 Fast",
+      "host": "fal",
+      "endpoint": "veed/fabric-1.0/fast",
+      "score": 0.8,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 46.2,
+      "list_price": {
+        "unit_price": 0.1,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:21:50Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae36-b86b-7d82-a68e-a2a872f4a69e",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 46.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae36-b86b-7ec1-971d-e1ec311132b4",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 30.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae36-b86f-7a52-b761-4b28dbd1f159",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 46.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae36-b86b-7bf3-aa34-b3f52cbfa72c",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 36.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae37-96fe-73e3-821b-39d9b575e69d",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 46.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae37-9901-7093-9674-34f3c0273b9f",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 31.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae37-d834-72a3-8942-b28f69e75b3a",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 46.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae37-db07-78f3-b154-022458eca9e5",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 46.3,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:21:50Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "VEED Fabric 2.0",
+      "host": "fal",
+      "endpoint": "veed/fabric-2.0",
+      "score": 0.8,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 4.0,
+      "refusals": [],
+      "seconds_to_video_p50": 61.5,
+      "list_price": {
+        "unit_price": 0.1,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:25:29Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae39-2600-76a2-a443-a3648fee8e6a",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 51.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae39-2603-7ea0-87c3-aa8ee13f25e4",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 76.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae39-2605-79b3-ac06-172460dd92b9",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 107.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae39-2600-70e0-be00-f1178ce60dc7",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 66.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3a-7ea2-7060-8a03-b101d7062608",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 51.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3a-9d1b-7252-84a4-606c6d479128",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 76.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3a-a8af-7ac3-baf0-6c533ece2695",
+            "usd": null,
+            "seconds": 6.2,
+            "wall_s": 56.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3b-362e-7081-af09-3111f6ef0822",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 51.5,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:25:29Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Wan v2.6 Image to Video",
+      "host": "fal",
+      "endpoint": "wan/v2.6/image-to-video",
+      "score": 0.55,
+      "pass_rate": 0.75,
+      "clips": 8,
+      "passed": 6,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 6
+      },
+      "quality_median": 3.5,
+      "refusals": [],
+      "seconds_to_video_p50": 61.7,
+      "list_price": {
+        "unit_price": 0.1,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:31:41Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": false,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": false,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae3c-7ecf-7081-a0c2-4a187610a443",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 76.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3c-7ecd-7071-9c24-63112c6d31d5",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 51.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3c-7ed1-7f40-a2ba-8ec7dfd29725",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 112.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3c-7ecd-7910-af11-91a10aa65cfb",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 51.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3d-bf95-78f0-a7de-be4dd8ece4bd",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 71.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3d-d41e-72b0-bc49-fef9b1b75e25",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 51.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3e-584c-7c52-be9c-cecad0153aa3",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 210.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3e-badb-70d2-b16b-b84fa061e93f",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 51.6,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:31:41Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "V2.6",
+      "host": "fal",
+      "endpoint": "wan/v2.6/image-to-video/flash",
+      "score": 0.5,
+      "pass_rate": 0.625,
+      "clips": 8,
+      "passed": 5,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 5
+      },
+      "quality_median": 3.5,
+      "refusals": [],
+      "seconds_to_video_p50": 77.0,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T17:33:21Z",
+      "clip_results": [
+        {
+          "still_id": "baker",
+          "line_id": "own_voice",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": false,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "baker",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 5,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio",
+          "line_id": "own_voice",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": false,
+          "quality": 2,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "own_voice",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": false,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "studio_webcam",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "own_voice",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Hi, I'm Sam. I own this shop. Everything here is baked fresh every single morning."
+        },
+        {
+          "still_id": "cyclist",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ae3f-6e13-7a93-b6ab-3ff1fcc0c94b",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 93.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3f-6e14-7720-b959-d930328e704b",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 67.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3f-6e15-7c31-9164-6c302921c7fc",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 93.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae3f-6e14-77d3-a25c-cdea2765a71d",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 62.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae40-edc8-79e2-9df4-d325d036f36c",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 87.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae40-f245-7700-8054-5feda3671155",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 51.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae41-6f93-7f90-81ab-386fd06a4f06",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 107.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ae41-7991-7161-b7f3-ddd0ea41f7ad",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 61.6,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T17:33:21Z"
+      },
+      "attempts": 1
     }
   ]
 }

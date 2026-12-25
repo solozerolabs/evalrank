@@ -1,10 +1,10 @@
 {
   "object": "evalrank_talking_avatar_board",
   "schema_version": "1",
-  "harness_version": "1+clip1",
+  "harness_version": "2+clip1",
   "metric": "avatar_score",
   "metric_direction": "higher",
-  "prompt_sha256": "7714f45ae2c3677291d55f21aac2f57f323440dfa7639f250d27d507afb50c0e",
+  "prompt_sha256": "1184d786646cfc7b03659b01f8bd83ca0650195cb1527b7e7878c628fa3c2cda",
   "item_set_sha256": "72ebe4f0a791becccfed862730ead4c7061e9a1d843dfb30950ac5b98c80f1b5",
   "transcriber": "fal-ai/whisper",
   "max_wer": 0.2,
@@ -24,7 +24,7 @@
       "items": 8
     }
   ],
-  "updated_at": "2026-12-22T10:15:20Z",
+  "updated_at": "2026-12-25T16:06:30Z",
   "models": [
     {
       "model": "Bytedance Omnihuman V2",
@@ -46,13 +46,13 @@
       },
       "quality_median": 4.0,
       "refusals": [],
-      "seconds_to_video_p50": 165.9,
+      "seconds_to_video_p50": 202.6,
       "list_price": {
         "unit_price": 0.105,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T23:14:48Z",
+      "scored_at": "2026-12-25T15:19:57Z",
       "clip_results": [
         {
           "still_id": "felt",
@@ -153,22 +153,6 @@
         {
           "still_id": "paper",
           "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "paper",
-          "line_id": "exclaim",
           "passed": false,
           "error": false,
           "code": null,
@@ -179,17 +163,94 @@
           "identity": false,
           "lips": true,
           "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three."
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adc0-3ebb-74d3-900f-856a9b4fdd2f",
+            "usd": null,
+            "seconds": 7.008,
+            "wall_s": 230.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3eb9-7b23-9bc2-315cf6e4be46",
+            "usd": null,
+            "seconds": 5.024,
+            "wall_s": 205.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3eb8-72a1-a763-26fa24960fa4",
+            "usd": null,
+            "seconds": 7.008,
+            "wall_s": 138.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3eb8-7c40-9219-1d1427d52dc4",
+            "usd": null,
+            "seconds": 5.024,
+            "wall_s": 200.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3ebc-7822-a8ce-ee6e8cbb2f53",
+            "usd": null,
+            "seconds": 7.008,
+            "wall_s": 215.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3eb9-7321-bd04-2e53cdae6644",
+            "usd": null,
+            "seconds": 5.024,
+            "wall_s": 582.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3eba-7162-be55-647d8c15a259",
+            "usd": null,
+            "seconds": 7.008,
+            "wall_s": 138.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3ebc-7640-9e9d-4536cef49143",
+            "usd": null,
+            "seconds": 5.024,
+            "wall_s": 123.5,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:19:57Z"
+      },
       "attempts": 1
     },
     {
       "model": "OmniHuman",
       "host": "fal",
       "endpoint": "fal-ai/bytedance/omnihuman",
-      "score": 0.525,
+      "score": 0.55,
       "pass_rate": 0.875,
       "clips": 8,
       "passed": 7,
@@ -205,13 +266,13 @@
       },
       "quality_median": 3.0,
       "refusals": [],
-      "seconds_to_video_p50": 413.2,
+      "seconds_to_video_p50": 427.4,
       "list_price": {
         "unit_price": 0.14,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T22:59:56Z",
+      "scored_at": "2026-12-25T15:22:36Z",
       "clip_results": [
         {
           "still_id": "felt",
@@ -305,7 +366,7 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 3,
+          "quality": 4,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         },
@@ -342,40 +403,101 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adc0-3d9a-7c61-a5ea-424181852d27",
+            "usd": null,
+            "seconds": 6.92,
+            "wall_s": 649.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3d94-7373-b5c8-1af0856bbfb1",
+            "usd": null,
+            "seconds": 4.4,
+            "wall_s": 470.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3d98-7761-b8ef-bc612bf8278e",
+            "usd": null,
+            "seconds": 6.92,
+            "wall_s": 113.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3d94-7022-b313-a9577e7d8739",
+            "usd": null,
+            "seconds": 4.4,
+            "wall_s": 205.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3d94-7a43-9827-28c8258fa7f7",
+            "usd": null,
+            "seconds": 6.92,
+            "wall_s": 384.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3d95-7c33-8880-ed7547636675",
+            "usd": null,
+            "seconds": 4.4,
+            "wall_s": 557.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3d95-7142-8462-1b2d5cb5f542",
+            "usd": null,
+            "seconds": 6.92,
+            "wall_s": 296.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc0-3d95-7ac1-bea9-5067c4936348",
+            "usd": null,
+            "seconds": 4.4,
+            "wall_s": 741.4,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:22:36Z"
+      },
       "attempts": 1
     },
     {
       "model": "Bytedance Omnihuman V1.5",
       "host": "fal",
       "endpoint": "fal-ai/bytedance/omnihuman/v1.5",
-      "score": 0.475,
-      "pass_rate": 0.625,
+      "score": 0.45,
+      "pass_rate": 0.75,
       "clips": 8,
-      "passed": 5,
+      "passed": 6,
       "errors": 0,
       "excluded": false,
       "check_passes": {
         "delivered": 8,
         "format": 8,
         "line": 8,
-        "no_text": 7,
-        "identity": 7,
-        "lips": 7
+        "no_text": 8,
+        "identity": 6,
+        "lips": 8
       },
-      "quality_median": 3.5,
+      "quality_median": 3.0,
       "refusals": [],
-      "seconds_to_video_p50": 399.2,
+      "seconds_to_video_p50": 171.4,
       "list_price": {
         "unit_price": 0.16,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T22:52:42Z",
+      "scored_at": "2026-12-25T15:23:52Z",
       "clip_results": [
         {
           "still_id": "felt",
           "line_id": "calm",
-          "passed": false,
+          "passed": true,
           "error": false,
           "code": null,
           "delivered": true,
@@ -383,7 +505,7 @@
           "line": true,
           "no_text": true,
           "identity": true,
-          "lips": false,
+          "lips": true,
           "quality": 2,
           "wer": 0.0,
           "transcript": " Wait, it wrote the tests too? I only asked for the button."
@@ -400,21 +522,21 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 4,
+          "quality": 3,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         },
         {
           "still_id": "gouache",
           "line_id": "calm",
-          "passed": true,
+          "passed": false,
           "error": false,
           "code": null,
           "delivered": true,
           "format": true,
           "line": true,
           "no_text": true,
-          "identity": true,
+          "identity": false,
           "lips": true,
           "quality": 3,
           "wer": 0.0,
@@ -423,13 +545,13 @@
         {
           "still_id": "gouache",
           "line_id": "exclaim",
-          "passed": false,
+          "passed": true,
           "error": false,
           "code": null,
           "delivered": true,
           "format": true,
           "line": true,
-          "no_text": false,
+          "no_text": true,
           "identity": true,
           "lips": true,
           "quality": 3,
@@ -448,7 +570,7 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 4,
+          "quality": 3,
           "wer": 0.0,
           "transcript": " Wait, it wrote the tests too? I only asked for the button."
         },
@@ -496,72 +618,133 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 4,
+          "quality": 3,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adc9-9032-7243-8270-484a4e3cf118",
+            "usd": null,
+            "seconds": 6.92,
+            "wall_s": 184.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc9-902e-70d3-af20-3b956c751ee3",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 163.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc9-9031-78d0-a437-c642272e38bc",
+            "usd": null,
+            "seconds": 6.92,
+            "wall_s": 179.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc9-902f-7d50-8ead-e3604c205ea5",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 143.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc9-902e-7060-936a-89ef0dfbc775",
+            "usd": null,
+            "seconds": 6.92,
+            "wall_s": 194.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc9-902f-72a0-9346-c93ffd0ee6a4",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 163.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc9-9032-7ce1-8ec6-39893456ef8f",
+            "usd": null,
+            "seconds": 6.92,
+            "wall_s": 204.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adc9-9031-75c0-a0cc-8d65c3677d74",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 143.4,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:23:52Z"
+      },
       "attempts": 1
     },
     {
       "model": "Creatify Aurora",
       "host": "fal",
       "endpoint": "fal-ai/creatify/aurora",
-      "score": 0.65,
+      "score": 0.6,
       "pass_rate": 1.0,
       "clips": 8,
-      "passed": 8,
-      "errors": 0,
-      "excluded": false,
+      "passed": 4,
+      "errors": 4,
+      "excluded": true,
       "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 8,
-        "identity": 8,
-        "lips": 8
+        "delivered": 4,
+        "format": 4,
+        "line": 4,
+        "no_text": 4,
+        "identity": 4,
+        "lips": 4
       },
       "quality_median": 3.0,
       "refusals": [],
-      "seconds_to_video_p50": 278.6,
+      "seconds_to_video_p50": 533.8,
       "list_price": {
         "unit_price": 1,
         "unit": "units",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T22:49:16Z",
+      "scored_at": "2026-12-25T15:38:03Z",
       "clip_results": [
         {
           "still_id": "felt",
           "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+          "passed": false,
+          "error": true,
+          "code": "TimeoutError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "lips": null,
+          "quality": null,
+          "wer": null,
+          "transcript": null
         },
         {
           "still_id": "felt",
           "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
+          "passed": false,
+          "error": true,
+          "code": "TimeoutError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "lips": null,
+          "quality": null,
+          "wer": null,
+          "transcript": null
         },
         {
           "still_id": "gouache",
@@ -598,34 +781,34 @@
         {
           "still_id": "clay",
           "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+          "passed": false,
+          "error": true,
+          "code": "TimeoutError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "lips": null,
+          "quality": null,
+          "wer": null,
+          "transcript": null
         },
         {
           "still_id": "clay",
           "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
+          "passed": false,
+          "error": true,
+          "code": "TimeoutError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "lips": null,
+          "quality": null,
+          "wer": null,
+          "transcript": null
         },
         {
           "still_id": "paper",
@@ -660,6 +843,67 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adcb-fce3-7892-be8e-f47ec297e629",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 908.7,
+            "ok": false
+          },
+          {
+            "task_id": "01a2adcb-fce6-7001-ac69-31f556b3a618",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 909.0,
+            "ok": false
+          },
+          {
+            "task_id": "01a2adcb-fce3-7c03-a524-4664b6755343",
+            "usd": null,
+            "seconds": 6.88,
+            "wall_s": 429.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adcb-fce5-7d02-b565-4cf6a567f3a2",
+            "usd": null,
+            "seconds": 4.44,
+            "wall_s": 189.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adcb-fce9-7871-a351-4028b4aaadd5",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 909.0,
+            "ok": false
+          },
+          {
+            "task_id": "01a2adcb-fce4-70b1-baae-5f20ae40e80b",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 908.9,
+            "ok": false
+          },
+          {
+            "task_id": "01a2adcb-fce6-7821-8328-16eabcb501d4",
+            "usd": null,
+            "seconds": 6.88,
+            "wall_s": 893.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adcb-fce5-77f2-af4a-69b9ecbf7f16",
+            "usd": null,
+            "seconds": 4.44,
+            "wall_s": 638.5,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:38:03Z"
+      },
       "attempts": 1
     },
     {
@@ -690,7 +934,7 @@
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T23:12:16Z",
+      "scored_at": "2026-12-25T15:24:50Z",
       "clip_results": [
         {
           "still_id": "felt",
@@ -821,7 +1065,68 @@
           "transcript": null
         }
       ],
-      "attempts": 2
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adcd-2941-7500-964b-10f62f397c25",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 46.4,
+            "ok": false
+          },
+          {
+            "task_id": "01a2adcd-2940-7c91-b248-c877c546d324",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 56.6,
+            "ok": false
+          },
+          {
+            "task_id": "01a2adcd-2944-7541-bddf-d1594b999bfe",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 56.6,
+            "ok": false
+          },
+          {
+            "task_id": "01a2adcd-293d-75c1-b43d-ed1637d0d900",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 25.8,
+            "ok": false
+          },
+          {
+            "task_id": "01a2adcd-2942-7f40-a9f5-48babee7074d",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 46.4,
+            "ok": false
+          },
+          {
+            "task_id": "01a2adcd-293e-7db1-923b-b02b1d213663",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 46.2,
+            "ok": false
+          },
+          {
+            "task_id": "01a2adcd-293e-77a0-b855-50bd6e118c5f",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 46.3,
+            "ok": false
+          },
+          {
+            "task_id": "01a2adcd-293e-7db1-923b-b018ef4ad56e",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 26.0,
+            "ok": false
+          }
+        ],
+        "billed_at": "2026-12-25T15:24:50Z"
+      },
+      "attempts": 1
     },
     {
       "model": "Kling AI Avatar v2 Pro",
@@ -837,22 +1142,54 @@
         "delivered": 8,
         "format": 8,
         "line": 8,
-        "no_text": 5,
+        "no_text": 4,
         "identity": 8,
-        "lips": 7
+        "lips": 8
       },
       "quality_median": 3.0,
       "refusals": [],
-      "seconds_to_video_p50": 562.3,
+      "seconds_to_video_p50": 421.5,
       "list_price": {
         "unit_price": 0.115,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T22:54:40Z",
+      "scored_at": "2026-12-25T15:32:59Z",
       "clip_results": [
         {
           "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
           "line_id": "calm",
           "passed": false,
           "error": false,
@@ -861,6 +1198,194 @@
           "format": true,
           "line": true,
           "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 2,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adce-0ac0-73f3-baef-b0dbd49b72fc",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 459.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adce-0abc-75d2-affa-059eee9faa8e",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 357.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adce-0abf-7020-9a93-1ac0cfd866be",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 454.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adce-0abd-70c2-bac0-4be42827861e",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 387.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adce-0ac0-7bd2-9398-fb5268da56ac",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 439.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adce-0abf-7a23-9968-770ad3f51912",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 403.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adce-0ac0-7f11-b1e1-08b433a00866",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 444.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adce-0ac1-78a3-9916-7480c9d66ec7",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 377.7,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:32:59Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Kling AI Avatar v2 Standard",
+      "host": "fal",
+      "endpoint": "fal-ai/kling-video/ai-avatar/v2/standard",
+      "score": 0.3,
+      "pass_rate": 0.5,
+      "clips": 8,
+      "passed": 4,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 4,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 3.0,
+      "refusals": [],
+      "seconds_to_video_p50": 314.1,
+      "list_price": {
+        "unit_price": 0.0562,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T15:39:45Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
           "identity": true,
           "lips": true,
           "quality": 2,
@@ -879,7 +1404,7 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 3,
+          "quality": 4,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         },
@@ -908,7 +1433,227 @@
           "delivered": true,
           "format": true,
           "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 2,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
           "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2add5-818c-7730-a957-f225d270a988",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 372.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2add5-8189-7920-b62a-e4ca2aaf40eb",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 270.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2add5-8188-7832-8cc9-816ac6d99d88",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 347.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2add5-8188-71a3-907a-00cf5216addb",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 230.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2add5-8189-71c3-9108-6999781b2919",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 342.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2add5-8187-7510-befb-a76649acc21e",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 291.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2add5-8189-7920-80ac-180a9ec81388",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 337.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2add5-8187-7c50-acc0-faeb42717227",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 260.6,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:39:45Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Kling AI Avatar Pro",
+      "host": "fal",
+      "endpoint": "fal-ai/kling-video/v1/pro/ai-avatar",
+      "score": 0.325,
+      "pass_rate": 0.5,
+      "clips": 8,
+      "passed": 4,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 4,
+        "identity": 8,
+        "lips": 7
+      },
+      "quality_median": 3.0,
+      "refusals": [],
+      "seconds_to_video_p50": 391.4,
+      "list_price": {
+        "unit_price": 0.115,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T15:47:11Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
           "identity": true,
           "lips": false,
           "quality": 2,
@@ -918,13 +1663,13 @@
         {
           "still_id": "clay",
           "line_id": "calm",
-          "passed": true,
+          "passed": false,
           "error": false,
           "code": null,
           "delivered": true,
           "format": true,
           "line": true,
-          "no_text": true,
+          "no_text": false,
           "identity": true,
           "lips": true,
           "quality": 3,
@@ -980,175 +1725,77 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adda-2392-7702-9dde-75bf5d5b4dfe",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 495.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adda-2392-7702-9dde-75909ea3d8cc",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 337.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adda-2394-7272-8dfc-e454aeefa023",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 394.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adda-2395-7a50-9fc7-49e7b1b6280e",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 358.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adda-2394-7133-915a-83dd34efb465",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 501.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adda-2395-74d3-9ff4-76929bd6afcc",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 388.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adda-2392-74f1-a534-6ff2a1bba0b6",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 464.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adda-2392-7361-8938-4a8d1f23fdad",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 337.8,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:47:11Z"
+      },
       "attempts": 1
     },
     {
-      "model": "Kling AI Avatar v2 Standard",
+      "model": "Kling AI Avatar",
       "host": "fal",
-      "endpoint": "fal-ai/kling-video/ai-avatar/v2/standard",
-      "score": 0.425,
-      "pass_rate": 0.625,
+      "endpoint": "fal-ai/kling-video/v1/standard/ai-avatar",
+      "score": 0.175,
+      "pass_rate": 0.25,
       "clips": 8,
-      "passed": 5,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 5,
-        "identity": 8,
-        "lips": 8
-      },
-      "quality_median": 3.0,
-      "refusals": [],
-      "seconds_to_video_p50": 266.0,
-      "list_price": {
-        "unit_price": 0.0562,
-        "unit": "seconds",
-        "currency": "USD"
-      },
-      "scored_at": "2026-11-14T22:59:59Z",
-      "clip_results": [
-        {
-          "still_id": "felt",
-          "line_id": "calm",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": false,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "felt",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "calm",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": false,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "exclaim",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": false,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "clay",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "clay",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "paper",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "paper",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1
-    },
-    {
-      "model": "Kling AI Avatar Pro",
-      "host": "fal",
-      "endpoint": "fal-ai/kling-video/v1/pro/ai-avatar",
-      "score": 0.225,
-      "pass_rate": 0.375,
-      "clips": 8,
-      "passed": 3,
+      "passed": 2,
       "errors": 0,
       "excluded": false,
       "check_passes": {
@@ -1157,176 +1804,17 @@
         "line": 8,
         "no_text": 3,
         "identity": 8,
-        "lips": 8
+        "lips": 7
       },
       "quality_median": 3.0,
       "refusals": [],
-      "seconds_to_video_p50": 522.5,
-      "list_price": {
-        "unit_price": 0.115,
-        "unit": "seconds",
-        "currency": "USD"
-      },
-      "scored_at": "2026-11-14T23:00:13Z",
-      "clip_results": [
-        {
-          "still_id": "felt",
-          "line_id": "calm",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": false,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "felt",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "calm",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": false,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "exclaim",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": false,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "clay",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "clay",
-          "line_id": "exclaim",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": false,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "paper",
-          "line_id": "calm",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": false,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "paper",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1
-    },
-    {
-      "model": "Kling AI Avatar",
-      "host": "fal",
-      "endpoint": "fal-ai/kling-video/v1/standard/ai-avatar",
-      "score": 0.4,
-      "pass_rate": 0.625,
-      "clips": 8,
-      "passed": 5,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 5,
-        "identity": 8,
-        "lips": 8
-      },
-      "quality_median": 3.0,
-      "refusals": [],
-      "seconds_to_video_p50": 474.1,
+      "seconds_to_video_p50": 260.5,
       "list_price": {
         "unit_price": 0.0562,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T23:00:14Z",
+      "scored_at": "2026-12-25T15:45:55Z",
       "clip_results": [
         {
           "still_id": "felt",
@@ -1337,16 +1825,80 @@
           "delivered": true,
           "format": true,
           "line": true,
-          "no_text": false,
+          "no_text": true,
           "identity": true,
-          "lips": true,
-          "quality": 3,
+          "lips": false,
+          "quality": 2,
           "wer": 0.083,
           "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
         },
         {
           "still_id": "felt",
           "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 2,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": false,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
           "passed": true,
           "error": false,
           "code": null,
@@ -1361,56 +1913,8 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         },
         {
-          "still_id": "gouache",
+          "still_id": "paper",
           "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "clay",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "clay",
-          "line_id": "exclaim",
           "passed": false,
           "error": false,
           "code": null,
@@ -1420,22 +1924,6 @@
           "no_text": false,
           "identity": true,
           "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "paper",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
           "quality": 3,
           "wer": 0.083,
           "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
@@ -1443,13 +1931,13 @@
         {
           "still_id": "paper",
           "line_id": "exclaim",
-          "passed": false,
+          "passed": true,
           "error": false,
           "code": null,
           "delivered": true,
           "format": true,
           "line": true,
-          "no_text": false,
+          "no_text": true,
           "identity": true,
           "lips": true,
           "quality": 3,
@@ -1457,13 +1945,74 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2addb-b1c2-7ce0-a96c-a8e5f3961d19",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 326.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2addb-b1c5-7f02-bbfa-b156452e9a49",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 224.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2addb-b1c2-7602-8088-32ca30201c28",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 286.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2addb-b1c6-7630-b691-4c225927bc01",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 189.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2addb-b1cc-74a3-80b8-3a445bd40a74",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 342.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2addb-b1c6-7a51-a47d-2371150b7ad4",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 234.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2addb-b1c4-7421-b085-dee11ac45acc",
+            "usd": null,
+            "seconds": 7.2,
+            "wall_s": 326.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2addb-b1c5-7021-8d6b-528f6abd3ee1",
+            "usd": null,
+            "seconds": 4.533,
+            "wall_s": 224.6,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:45:55Z"
+      },
       "attempts": 1
     },
     {
       "model": "sync-3 Avatar Image to Video",
       "host": "fal",
       "endpoint": "fal-ai/sync-lipsync/v3/image-to-video",
-      "score": 0.625,
+      "score": 0.675,
       "pass_rate": 0.875,
       "clips": 8,
       "passed": 7,
@@ -1477,15 +2026,15 @@
         "identity": 7,
         "lips": 8
       },
-      "quality_median": 3.5,
+      "quality_median": 4.0,
       "refusals": [],
-      "seconds_to_video_p50": 400.1,
+      "seconds_to_video_p50": 161.2,
       "list_price": {
         "unit_price": 8,
         "unit": "minutes",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T23:01:12Z",
+      "scored_at": "2026-12-25T15:49:55Z",
       "clip_results": [
         {
           "still_id": "felt",
@@ -1547,7 +2096,7 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 3,
+          "quality": 4,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         },
@@ -1563,7 +2112,7 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 3,
+          "quality": 4,
           "wer": 0.0,
           "transcript": " Wait, it wrote the tests too? I only asked for the button."
         },
@@ -1616,40 +2165,101 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ade1-57f8-7351-953d-4819b2c30e34",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 194.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade1-57f4-74c2-82ad-33e20ac24bc9",
+            "usd": null,
+            "seconds": 4.352,
+            "wall_s": 128.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade1-57f6-7621-a7a1-97e7375af491",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 148.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade1-57f7-7370-a2e6-1680b2d13e2a",
+            "usd": null,
+            "seconds": 4.352,
+            "wall_s": 138.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade1-57f6-7700-aa5b-f2ca83892fd0",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 204.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade1-57f6-76e1-b016-eb0e3f66eabe",
+            "usd": null,
+            "seconds": 4.352,
+            "wall_s": 128.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade1-57f6-7e42-81dd-c6791b4291ce",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 189.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade1-57f9-7552-b985-0b76d133ba2e",
+            "usd": null,
+            "seconds": 4.352,
+            "wall_s": 174.0,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:49:55Z"
+      },
       "attempts": 1
     },
     {
       "model": "Wan 2.5 Image to Video",
       "host": "fal",
       "endpoint": "fal-ai/wan-25-preview/image-to-video",
-      "score": 0.4,
-      "pass_rate": 0.625,
+      "score": 0.575,
+      "pass_rate": 1.0,
       "clips": 8,
-      "passed": 5,
+      "passed": 8,
       "errors": 0,
       "excluded": false,
       "check_passes": {
         "delivered": 8,
         "format": 8,
         "line": 8,
-        "no_text": 7,
-        "identity": 7,
-        "lips": 7
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
       },
       "quality_median": 3.0,
       "refusals": [],
-      "seconds_to_video_p50": 244.3,
+      "seconds_to_video_p50": 153.6,
       "list_price": {
         "unit_price": 0.05,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T23:00:21Z",
+      "scored_at": "2026-12-25T15:51:13Z",
       "clip_results": [
         {
           "still_id": "felt",
           "line_id": "calm",
-          "passed": false,
+          "passed": true,
           "error": false,
           "code": null,
           "delivered": true,
@@ -1657,76 +2267,76 @@
           "line": true,
           "no_text": true,
           "identity": true,
-          "lips": false,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
           "quality": 2,
           "wer": 0.0,
           "transcript": " Wait, it wrote the tests too? I only asked for the button."
         },
         {
-          "still_id": "felt",
-          "line_id": "exclaim",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": false,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "clay",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
           "still_id": "clay",
           "line_id": "exclaim",
           "passed": true,
@@ -1738,20 +2348,20 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 4,
+          "quality": 3,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         },
         {
           "still_id": "paper",
           "line_id": "calm",
-          "passed": false,
+          "passed": true,
           "error": false,
           "code": null,
           "delivered": true,
           "format": true,
           "line": true,
-          "no_text": false,
+          "no_text": true,
           "identity": true,
           "lips": true,
           "quality": 3,
@@ -1775,13 +2385,734 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ade2-807d-7c43-ab28-f1df026756bd",
+            "usd": null,
+            "seconds": 10.054,
+            "wall_s": 209.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade2-8077-7942-9e72-8b050ef10bf8",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 107.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade2-8079-70e0-b056-fa24ec5a4bb7",
+            "usd": null,
+            "seconds": 10.054,
+            "wall_s": 199.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade2-8077-7640-b860-a2b4eb8f27da",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 117.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade2-8079-77b1-86c3-6859249d602f",
+            "usd": null,
+            "seconds": 10.054,
+            "wall_s": 199.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade2-8076-7cb3-88bf-013558ba1738",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 112.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade2-8075-7a21-bce0-156e19967fda",
+            "usd": null,
+            "seconds": 10.054,
+            "wall_s": 189.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade2-8079-71c2-9875-105f7d69dfbc",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 112.8,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:51:13Z"
+      },
       "attempts": 1
     },
     {
       "model": "Wan",
       "host": "fal",
       "endpoint": "fal-ai/wan/v2.7/image-to-video",
-      "score": 0.6,
+      "score": 0.45,
+      "pass_rate": 0.75,
+      "clips": 8,
+      "passed": 6,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 6
+      },
+      "quality_median": 3.0,
+      "refusals": [],
+      "seconds_to_video_p50": 110.0,
+      "list_price": {
+        "unit_price": 0.1,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T15:52:30Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": false,
+          "quality": 1,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": false,
+          "quality": 2,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ade5-000a-7fe1-8b0d-59ddb1de04a5",
+            "usd": null,
+            "seconds": 7.035,
+            "wall_s": 122.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade5-000b-7392-abcc-520241664879",
+            "usd": null,
+            "seconds": 5.038,
+            "wall_s": 112.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade5-000b-7b22-9a46-3f1cb02aa5c0",
+            "usd": null,
+            "seconds": 7.035,
+            "wall_s": 112.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade5-0009-71c0-8cf0-ecd5ab1ad442",
+            "usd": null,
+            "seconds": 5.038,
+            "wall_s": 102.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade5-000b-78a1-869f-e80d770d4fd4",
+            "usd": null,
+            "seconds": 7.035,
+            "wall_s": 107.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade5-0009-7572-879d-1b2642d15bcc",
+            "usd": null,
+            "seconds": 5.038,
+            "wall_s": 102.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade5-000c-7442-ae16-31948b70e8b6",
+            "usd": null,
+            "seconds": 7.035,
+            "wall_s": 112.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade5-000c-7523-8037-828b24dd0562",
+            "usd": null,
+            "seconds": 5.038,
+            "wall_s": 102.4,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:52:30Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "HeyGen Avatar 6 Image to Video",
+      "host": "fal",
+      "endpoint": "heygen/avatar-6/image-to-video",
+      "score": 0.625,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 3.0,
+      "refusals": [],
+      "seconds_to_video_p50": 51.8,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "units",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T15:52:48Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ade6-3093-7e53-a71a-e9b8a584f639",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 46.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade6-3093-74e1-88c9-b932f61641ec",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 61.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade6-3090-7600-8ce8-0463de5de782",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 51.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade6-3091-76c3-9cd9-8d6d459dc549",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 51.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade6-3091-7e91-9775-a0a98370e3a5",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 46.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade6-3094-7e61-ade7-a2835de763e2",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 51.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade6-308f-76f3-bfc8-cac49a5870b0",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 41.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade6-308f-7383-882e-906eae220bd1",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 51.8,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:52:48Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "HeyGen Avatar 6 Turbo Image to Video",
+      "host": "fal",
+      "endpoint": "heygen/avatar-6/turbo/image-to-video",
+      "score": 0.625,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 3.0,
+      "refusals": [],
+      "seconds_to_video_p50": 53.8,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "units",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T15:54:21Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ade7-5d2a-73c1-9896-78e492ddf285",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 61.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-5d27-7dd0-ae4d-dd70736733da",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 51.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-5d28-7ae2-becc-696f36205866",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 61.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-5d27-7091-adfe-1cfb10fe09c5",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 56.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-5d27-7dd0-ae4d-dd83182318d6",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 41.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-5d26-7783-80c8-561856c9d682",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 46.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-5d29-7171-90be-3f9a99ea998d",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 71.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-5d26-77b3-874e-9d1a3b46f8b0",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 51.3,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:54:21Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "H3 Max Turbo Image to Video",
+      "host": "fal",
+      "endpoint": "minimax/h3-max-turbo/image-to-video",
+      "score": 0.65,
       "pass_rate": 0.875,
       "clips": 8,
       "passed": 7,
@@ -1792,18 +3123,18 @@
         "format": 8,
         "line": 8,
         "no_text": 8,
-        "identity": 8,
-        "lips": 7
+        "identity": 7,
+        "lips": 8
       },
-      "quality_median": 3.0,
+      "quality_median": 4.0,
       "refusals": [],
-      "seconds_to_video_p50": 68.7,
+      "seconds_to_video_p50": 15.6,
       "list_price": {
-        "unit_price": 0.1,
+        "unit_price": 0.025,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T23:01:39Z",
+      "scored_at": "2026-12-25T15:53:50Z",
       "clip_results": [
         {
           "still_id": "felt",
@@ -1865,7 +3196,7 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 3,
+          "quality": 4,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         },
@@ -1881,13 +3212,29 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 3,
+          "quality": 4,
           "wer": 0.083,
           "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
         },
         {
           "still_id": "clay",
           "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
           "passed": false,
           "error": false,
           "code": null,
@@ -1895,25 +3242,9 @@
           "format": true,
           "line": true,
           "no_text": true,
-          "identity": true,
-          "lips": false,
-          "quality": 2,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "paper",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
+          "identity": false,
           "lips": true,
-          "quality": 4,
+          "quality": 3,
           "wer": 0.083,
           "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
         },
@@ -1934,496 +3265,68 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "attempts": 1
-    },
-    {
-      "model": "HeyGen Avatar 6 Image to Video",
-      "host": "fal",
-      "endpoint": "heygen/avatar-6/image-to-video",
-      "score": 0.725,
-      "pass_rate": 1.0,
-      "clips": 8,
-      "passed": 8,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 8,
-        "identity": 8,
-        "lips": 8
-      },
-      "quality_median": 4.0,
-      "refusals": [],
-      "seconds_to_video_p50": 66.5,
-      "list_price": {
-        "unit_price": 0.05,
-        "unit": "units",
-        "currency": "USD"
-      },
-      "scored_at": "2026-11-23T01:50:07Z",
-      "clip_results": [
-        {
-          "still_id": "felt",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "felt",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "clay",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "clay",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "paper",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "paper",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1
-    },
-    {
-      "model": "HeyGen Avatar 6 Turbo Image to Video",
-      "host": "fal",
-      "endpoint": "heygen/avatar-6/turbo/image-to-video",
-      "score": 0.75,
-      "pass_rate": 1.0,
-      "clips": 8,
-      "passed": 8,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 8,
-        "identity": 8,
-        "lips": 8
-      },
-      "quality_median": 4.0,
-      "refusals": [],
-      "seconds_to_video_p50": 63.8,
-      "list_price": {
-        "unit_price": 0.05,
-        "unit": "units",
-        "currency": "USD"
-      },
-      "scored_at": "2026-11-23T01:50:01Z",
-      "clip_results": [
-        {
-          "still_id": "felt",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "felt",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "clay",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "clay",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "paper",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "paper",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1
-    },
-    {
-      "model": "H3 Max Turbo Image to Video",
-      "host": "fal",
-      "endpoint": "minimax/h3-max-turbo/image-to-video",
-      "score": 0.8,
-      "pass_rate": 1.0,
-      "clips": 8,
-      "passed": 8,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 8,
-        "identity": 8,
-        "lips": 8
-      },
-      "quality_median": 4.0,
-      "refusals": [],
-      "seconds_to_video_p50": 16.2,
-      "list_price": {
-        "unit_price": 0.0175,
-        "unit": "seconds",
-        "currency": "USD"
-      },
-      "scored_at": "2026-11-14T23:00:50Z",
-      "clip_results": [
-        {
-          "still_id": "felt",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "felt",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "clay",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "clay",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "paper",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "paper",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1,
       "billing": {
         "tasks": [
           {
-            "task_id": "01a29d3f-4ea1-7991-9cc8-b636e710327a",
+            "task_id": "01a2ade7-a468-7812-85f2-23270a8deb98",
             "usd": null,
             "seconds": 7.292,
-            "wall_s": 15.9,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-a46a-7e13-9573-1600b1a45681",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-a465-7503-8481-9e206b95d6b3",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-a468-7c33-baf6-aee51f282fe1",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-a468-7a03-9cac-b72633e25116",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-a468-7080-86f8-e8412c9b7d73",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-a465-70a2-b85e-38e4ba07ec01",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade7-a468-7241-8c1b-4a8c00afa5c4",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
             "ok": true
           }
         ],
-        "billed_at": "2026-12-22T10:15:20Z"
-      }
+        "billed_at": "2026-12-25T15:53:50Z"
+      },
+      "attempts": 1
     },
     {
       "model": "H3 Max Image to Video",
@@ -2445,13 +3348,13 @@
       },
       "quality_median": 4.0,
       "refusals": [],
-      "seconds_to_video_p50": 16.3,
+      "seconds_to_video_p50": 15.6,
       "list_price": {
-        "unit_price": 0.035,
+        "unit_price": 0.05,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T23:01:08Z",
+      "scored_at": "2026-12-25T15:54:40Z",
       "clip_results": [
         {
           "still_id": "felt",
@@ -2513,7 +3416,7 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 4,
+          "quality": 3,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         },
@@ -2561,7 +3464,7 @@
           "no_text": true,
           "identity": false,
           "lips": true,
-          "quality": 4,
+          "quality": 3,
           "wer": 0.083,
           "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
         },
@@ -2577,18 +3480,79 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 3,
+          "quality": 4,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ade8-9707-72c2-8ada-38fe80941946",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade8-9705-79d0-9ff1-8af7425f203e",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade8-9708-7d83-97f6-cef1012d031a",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 20.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade8-9707-7970-acfa-50b124fe8072",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade8-9707-74e1-a6be-3b5c7c948ffd",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade8-9703-7dc0-a5be-bfb49d1c1d05",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade8-9705-7c92-a0c6-e63ca52a6669",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 15.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade8-9708-7653-9537-e7c7f5e548aa",
+            "usd": null,
+            "seconds": 4.458,
+            "wall_s": 15.6,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:54:40Z"
+      },
       "attempts": 1
     },
     {
       "model": "H3 Max Lip Sync Image to Video",
       "host": "fal",
       "endpoint": "minimax/h3-max/lip-sync/image-to-video",
-      "score": 0.35,
+      "score": 0.375,
       "pass_rate": 0.5,
       "clips": 8,
       "passed": 4,
@@ -2602,17 +3566,17 @@
         "identity": 4,
         "lips": 4
       },
-      "quality_median": 3.5,
+      "quality_median": 4.0,
       "refusals": [
         "http_422:value_error"
       ],
-      "seconds_to_video_p50": 26.9,
+      "seconds_to_video_p50": 28.4,
       "list_price": {
         "unit_price": 0.05,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T23:17:36Z",
+      "scored_at": "2026-12-25T15:55:19Z",
       "clip_results": [
         {
           "still_id": "felt",
@@ -2658,7 +3622,7 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 3,
+          "quality": 4,
           "wer": 0.0,
           "transcript": " Wait, it wrote the tests too? I only asked for the button."
         },
@@ -2743,13 +3707,1174 @@
           "transcript": null
         }
       ],
-      "attempts": 3
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ade9-1065-7bb1-9466-f1c77e8fa399",
+            "usd": null,
+            "seconds": 6.833,
+            "wall_s": 25.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-1068-7051-b35e-8bc6bbb97090",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 5.4,
+            "ok": false
+          },
+          {
+            "task_id": "01a2ade9-1066-7aa2-a237-8658ec734e4d",
+            "usd": null,
+            "seconds": 6.833,
+            "wall_s": 30.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-1067-7521-a41d-7e1fd53399b6",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 5.4,
+            "ok": false
+          },
+          {
+            "task_id": "01a2ade9-1068-7c43-9ab6-ec92fe3f0eb6",
+            "usd": null,
+            "seconds": 6.833,
+            "wall_s": 30.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-1065-7922-92dd-6e1d0022845a",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 5.4,
+            "ok": false
+          },
+          {
+            "task_id": "01a2ade9-1065-7f62-9665-bc1d1c69cdf9",
+            "usd": null,
+            "seconds": 6.833,
+            "wall_s": 25.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-1068-7c43-9ab6-ec833827504c",
+            "usd": null,
+            "seconds": 4.35,
+            "wall_s": 5.4,
+            "ok": false
+          }
+        ],
+        "billed_at": "2026-12-25T15:55:19Z"
+      },
+      "attempts": 1
     },
     {
       "model": "MiniMax H3 Image to Video",
       "host": "fal",
       "endpoint": "minimax/h3/image-to-video",
-      "score": 0.725,
+      "score": 0.65,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 3.0,
+      "refusals": [],
+      "seconds_to_video_p50": 298.7,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T16:00:56Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ade9-5957-74d2-a8ca-0970b8e9fc07",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 326.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-5958-7cf1-a9ab-c936767f3f3c",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 245.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-595a-7830-92ca-e5c86ce9710d",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 332.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-5959-7df2-b7f4-1e08e0bf91c9",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 270.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-595a-79d2-828b-6850a7e4dafe",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 326.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-595a-7430-90a0-2b4bd63f92ab",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 265.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-5959-78c2-8596-ea384bb22700",
+            "usd": null,
+            "seconds": 7.292,
+            "wall_s": 331.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-5958-7223-b492-35d942df7e1d",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 265.4,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:00:56Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Fabric 1.0",
+      "host": "fal",
+      "endpoint": "veed/fabric-1.0",
+      "score": 0.675,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 3.0,
+      "refusals": [],
+      "seconds_to_video_p50": 71.9,
+      "list_price": {
+        "unit_price": 0.08,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T15:57:42Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2ade9-f17f-75c2-afe6-6789a0e1f689",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 77.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-f17f-7433-a463-957b08019853",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 77.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-f17f-75c2-afe6-67926572d26c",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 51.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-f17d-7b91-a651-986e69282fdb",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 36.1,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-f182-7821-8f24-0515d2211440",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 107.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-f180-7f73-959a-2fe38d1b2e4f",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 66.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-f17e-7560-a240-33eb344420c4",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 51.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2ade9-f181-7af0-af73-1cf95fa60a25",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 102.5,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T15:57:42Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Fabric 1.0 Fast",
+      "host": "fal",
+      "endpoint": "veed/fabric-1.0/fast",
+      "score": 0.65,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 3.0,
+      "refusals": [],
+      "seconds_to_video_p50": 71.7,
+      "list_price": {
+        "unit_price": 0.1,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T16:00:27Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adec-2022-7b33-b1e5-8646c02ddaef",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 76.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adec-2024-7342-8c0c-6f1de5ce1f6b",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 92.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adec-2021-72a0-bd8c-d90acd3bd743",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 112.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adec-2023-7710-a97d-115fb5b7968c",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 36.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adec-2021-7240-9eb9-7de50a116275",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 81.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adec-2023-7631-8dd4-7f767a1865f3",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 36.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adec-2024-7a60-8345-6df6dd312cd4",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 66.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adec-2021-7240-9eb9-7dd697803a70",
+            "usd": null,
+            "seconds": 4.32,
+            "wall_s": 61.5,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:00:27Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "VEED Fabric 2.0",
+      "host": "fal",
+      "endpoint": "veed/fabric-2.0",
+      "score": 0.625,
+      "pass_rate": 1.0,
+      "clips": 8,
+      "passed": 8,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 8,
+        "lips": 8
+      },
+      "quality_median": 3.0,
+      "refusals": [],
+      "seconds_to_video_p50": 87.1,
+      "list_price": {
+        "unit_price": 0.1,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T16:03:21Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adee-a617-7010-b324-179eb2c62e53",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 133.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adee-a619-7353-aa3a-8f535253a15b",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 143.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adee-a619-7353-aa3a-8f4c28809908",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 66.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adee-a617-7ab3-ae96-a990ce139601",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 26.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adee-a618-7762-8469-52018cb55da2",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 46.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adee-a617-7ab3-ae96-a985fcdbc0c5",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 107.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adee-a61a-7182-aad1-7c64d598ee76",
+            "usd": null,
+            "seconds": 6.8,
+            "wall_s": 97.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adee-a619-7270-82fd-dfc51d36d305",
+            "usd": null,
+            "seconds": 4.36,
+            "wall_s": 76.9,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:03:21Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Wan v2.6 Image to Video",
+      "host": "fal",
+      "endpoint": "wan/v2.6/image-to-video",
+      "score": 0.575,
+      "pass_rate": 0.875,
+      "clips": 8,
+      "passed": 7,
+      "errors": 0,
+      "excluded": false,
+      "check_passes": {
+        "delivered": 8,
+        "format": 8,
+        "line": 8,
+        "no_text": 8,
+        "identity": 7,
+        "lips": 8
+      },
+      "quality_median": 3.0,
+      "refusals": [],
+      "seconds_to_video_p50": 79.6,
+      "list_price": {
+        "unit_price": 0.1,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "scored_at": "2026-12-25T16:03:22Z",
+      "clip_results": [
+        {
+          "still_id": "felt",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "felt",
+          "line_id": "exclaim",
+          "passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": false,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "gouache",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 4,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "clay",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "clay",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        },
+        {
+          "still_id": "paper",
+          "line_id": "calm",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.083,
+          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
+        },
+        {
+          "still_id": "paper",
+          "line_id": "exclaim",
+          "passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "line": true,
+          "no_text": true,
+          "identity": true,
+          "lips": true,
+          "quality": 3,
+          "wer": 0.0,
+          "transcript": " Three customers signed up while I was asleep. Three!"
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adef-1658-7b00-a81e-a73370cbb523",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 107.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adef-1659-7dc0-a150-eefbde6df9e1",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 61.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adef-165a-76c3-889b-3e398af9f7dc",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 87.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adef-1659-7000-934b-1f6070a2a537",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 51.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adef-165a-74c0-a8e4-60dc0d37b7c4",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 112.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adef-1659-7dc0-a150-eeeed46ec801",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 92.3,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adef-1659-78e1-9a87-69eab9d5026d",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 71.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adef-165a-7211-a66c-52458d910bc6",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 71.9,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:03:22Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "V2.6",
+      "host": "fal",
+      "endpoint": "wan/v2.6/image-to-video/flash",
+      "score": 0.775,
       "pass_rate": 1.0,
       "clips": 8,
       "passed": 8,
@@ -2765,13 +4890,13 @@
       },
       "quality_median": 4.0,
       "refusals": [],
-      "seconds_to_video_p50": 313.0,
+      "seconds_to_video_p50": 100.0,
       "list_price": {
         "unit_price": 0.05,
         "unit": "seconds",
         "currency": "USD"
       },
-      "scored_at": "2026-11-14T23:07:12Z",
+      "scored_at": "2026-12-25T16:06:30Z",
       "clip_results": [
         {
           "still_id": "felt",
@@ -2801,484 +4926,7 @@
           "no_text": true,
           "identity": true,
           "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
           "quality": 4,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "clay",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "clay",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "paper",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "paper",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1
-    },
-    {
-      "model": "Fabric 1.0",
-      "host": "fal",
-      "endpoint": "veed/fabric-1.0",
-      "score": 0.575,
-      "pass_rate": 0.875,
-      "clips": 8,
-      "passed": 7,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 8,
-        "identity": 8,
-        "lips": 7
-      },
-      "quality_median": 3.0,
-      "refusals": [],
-      "seconds_to_video_p50": 53.1,
-      "list_price": {
-        "unit_price": 0.08,
-        "unit": "seconds",
-        "currency": "USD"
-      },
-      "scored_at": "2026-11-14T23:02:49Z",
-      "clip_results": [
-        {
-          "still_id": "felt",
-          "line_id": "calm",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": false,
-          "quality": 2,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "felt",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "clay",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "clay",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "paper",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "paper",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1
-    },
-    {
-      "model": "Fabric 1.0 Fast",
-      "host": "fal",
-      "endpoint": "veed/fabric-1.0/fast",
-      "score": 0.575,
-      "pass_rate": 0.875,
-      "clips": 8,
-      "passed": 7,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 8,
-        "identity": 8,
-        "lips": 7
-      },
-      "quality_median": 3.0,
-      "refusals": [],
-      "seconds_to_video_p50": 87.1,
-      "list_price": {
-        "unit_price": 0.1,
-        "unit": "seconds",
-        "currency": "USD"
-      },
-      "scored_at": "2026-11-14T23:04:33Z",
-      "clip_results": [
-        {
-          "still_id": "felt",
-          "line_id": "calm",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": false,
-          "quality": 2,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "felt",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "clay",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "clay",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "paper",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
-        },
-        {
-          "still_id": "paper",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
-      "attempts": 1
-    },
-    {
-      "model": "Wan v2.6 Image to Video",
-      "host": "fal",
-      "endpoint": "wan/v2.6/image-to-video",
-      "score": 0.575,
-      "pass_rate": 0.75,
-      "clips": 8,
-      "passed": 6,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 8,
-        "identity": 6,
-        "lips": 8
-      },
-      "quality_median": 4.0,
-      "refusals": [],
-      "seconds_to_video_p50": 155.2,
-      "list_price": {
-        "unit_price": 0.1,
-        "unit": "seconds",
-        "currency": "USD"
-      },
-      "scored_at": "2026-11-14T23:05:16Z",
-      "clip_results": [
-        {
-          "still_id": "felt",
-          "line_id": "calm",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": false,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "felt",
-          "line_id": "exclaim",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": false,
-          "lips": true,
-          "quality": 3,
           "wer": 0.0,
           "transcript": " Three customers signed up while I was asleep. Three!"
         },
@@ -3379,165 +5027,67 @@
           "transcript": " Three customers signed up while I was asleep. Three!"
         }
       ],
-      "attempts": 1
-    },
-    {
-      "model": "V2.6",
-      "host": "fal",
-      "endpoint": "wan/v2.6/image-to-video/flash",
-      "score": 0.7,
-      "pass_rate": 0.875,
-      "clips": 8,
-      "passed": 7,
-      "errors": 0,
-      "excluded": false,
-      "check_passes": {
-        "delivered": 8,
-        "format": 8,
-        "line": 8,
-        "no_text": 8,
-        "identity": 7,
-        "lips": 8
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2adf1-4e41-7911-8d7f-2e2312c0c735",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 143.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf1-4e41-7df3-b045-906f88ec037d",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 82.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf1-4e42-7b23-b683-6fdc3e7fd030",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 87.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf1-4e41-7ac0-b2ae-2da0d8c42b9d",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 153.7,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf1-4e40-7860-bf81-3499e9735723",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 97.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf1-4e40-7860-bf81-348f56eae3a8",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 66.9,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf1-4e3e-7dc2-bf0b-414ffc92a891",
+            "usd": null,
+            "seconds": 10.022,
+            "wall_s": 102.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2adf1-4e3e-7fe0-977f-f82f376f4664",
+            "usd": null,
+            "seconds": 5.007,
+            "wall_s": 148.4,
+            "ok": true
+          }
+        ],
+        "billed_at": "2026-12-25T16:06:30Z"
       },
-      "quality_median": 4.0,
-      "refusals": [],
-      "seconds_to_video_p50": 376.0,
-      "list_price": {
-        "unit_price": 0.05,
-        "unit": "seconds",
-        "currency": "USD"
-      },
-      "scored_at": "2026-11-14T23:10:54Z",
-      "clip_results": [
-        {
-          "still_id": "felt",
-          "line_id": "calm",
-          "passed": false,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": false,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "felt",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "gouache",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "clay",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "clay",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        },
-        {
-          "still_id": "paper",
-          "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.083,
-          "transcript": " Wait, it wrote the tests too? I only asked for the buttons."
-        },
-        {
-          "still_id": "paper",
-          "line_id": "exclaim",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 4,
-          "wer": 0.0,
-          "transcript": " Three customers signed up while I was asleep. Three!"
-        }
-      ],
       "attempts": 1
     }
   ]

@@ -26,7 +26,8 @@ H3 Max lip-sync refuses a line under 5 s.
   `python3 harness.py candidates` prints them.
 - **Input:** shaped from the endpoint's own fal input schema the way a product sends it
   (`avatar_inputs`): the still and the line under the keys the schema names; the motion
-  direction plus a fixed style-lock tail when it takes a prompt; `9:16` (or `auto`/`adaptive`)
+  direction plus a fixed style-lock tail under `prompt` or `motion_prompt`, whichever it takes,
+  and `motion_expressiveness: less` where offered; `9:16` (or `auto`/`adaptive`)
   when it asks for a frame; the highest `<n>p` resolution up to 1080p; a duration rounded UP to
   cover the line; captions off.
 - **Checks:** a clip passes only if all pass.

@@ -79,7 +79,7 @@ def model_refusal(exc: urllib.error.HTTPError) -> str | None:
 
 clip.model_refusal = model_refusal  # this board's own copy of the plumbing (loaded by path above)
 
-HARNESS_VERSION = f"1+clip{clip.HARNESS_VERSION}"
+HARNESS_VERSION = f"2+clip{clip.HARNESS_VERSION}"
 ITEMS = HERE / "items.json"  # ``--items`` picks another item set (``items-photoreal.json``)
 JUDGES = clip.JUDGES
 JUDGE_EFFORT = clip.JUDGE_EFFORT
@@ -91,10 +91,12 @@ FPS = 4  # frames per second the panel sees: enough to see a mouth open and clos
 SHORTER_OK = 0.25  # seconds a clip may run shorter than the line (encoder padding)
 IMAGE_KEYS = ("image_url", "start_image_url")
 AUDIO_KEYS = ("audio_url", "target_audio_url")
+PROMPT_KEYS = ("prompt", "motion_prompt")
 CAPTION_KEYS = ("caption", "captions", "enable_captions", "add_captions")
 #: Inputs ``avatar_inputs`` can fill; an endpoint that REQUIRES anything else is not a candidate.
-FILLED = {*IMAGE_KEYS, *AUDIO_KEYS, "prompt", "aspect_ratio", "resolution", "duration", *CAPTION_KEYS}
-DIRECTION = "The character speaks to camera, small natural gestures."
+FILLED = {*IMAGE_KEYS, *AUDIO_KEYS, *PROMPT_KEYS, "motion_expressiveness", "aspect_ratio", "resolution", "duration", *CAPTION_KEYS}
+#: Raised hands warp near the lens, so they stay down.
+DIRECTION = "Speaks calmly to camera, hands low, relaxed and away from the lens."
 
 LIPS_PROMPT = (
     "\n3. lips: the frames are labelled with their time and whether the recorded line is being"
@@ -211,18 +213,21 @@ def _props_or_none(endpoint: str) -> dict | None:
 def avatar_inputs(props: dict, seconds: float, image_url: str, audio_url: str) -> dict:
     """The request body a product sends this endpoint, shaped from its own input schema.
 
-    The still and the audio under the keys the schema names; the motion direction when it takes
-    a prompt; 9:16 (or auto/adaptive) when it asks for a frame; the highest resolution up to
-    1080p; a duration rounded UP to cover the line; captions off. Raises ``Refused`` when the
-    endpoint cannot take both inputs or cannot make a vertical clip.
+    The still and the audio under the keys the schema names; the motion direction under
+    whichever key it takes one, and less movement where that is offered; 9:16 (or
+    auto/adaptive) when it asks for a frame; the highest resolution up to 1080p; a duration
+    rounded UP to cover the line; captions off. Raises ``Refused`` when the endpoint cannot
+    take both inputs or cannot make a vertical clip.
     """
     image_key = next((k for k in IMAGE_KEYS if k in props), None)
     audio_key = next((k for k in AUDIO_KEYS if k in props), None)
     if image_key is None or audio_key is None:
         raise Refused("no_still_and_audio_input")
     out: dict = {image_key: image_url, audio_key: audio_url}
-    if "prompt" in props:
-        out["prompt"] = DIRECTION + clip.SAFE_TAIL
+    out.update({k: DIRECTION + clip.SAFE_TAIL for k in PROMPT_KEYS if k in props})
+    motion = props.get("motion_expressiveness") or {}
+    if any("less" in (branch.get("enum") or ()) for branch in (motion, *motion.get("anyOf", ()))):
+        out["motion_expressiveness"] = "less"
     shaped = clip.fal_inputs({"image_url": {}, **{k: props[k] for k in ("aspect_ratio", "duration") if k in props}}, seconds, image_url)
     out.update({k: v for k, v in shaped.items() if k != "image_url"})
     if isinstance(res := props.get("resolution"), dict) and (enum := res.get("enum")):

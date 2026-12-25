@@ -98,6 +98,16 @@ class InputTests(unittest.TestCase):
         self.assertIs(False, out["caption"])
         self.assertTrue(out["prompt"].startswith(harness.DIRECTION))
 
+    def test_a_motion_prompt_gets_the_direction_and_less_movement(self):
+        """HeyGen Avatar 6's own fields: it takes no ``prompt``, so the direction never reached it."""
+        props = {
+            "image_url": {}, "audio_url": {},
+            "motion_prompt": {"anyOf": [{"type": "string", "maxLength": 1200}, {"type": "null"}]},
+            "motion_expressiveness": {"anyOf": [{"type": "string", "enum": ["default", "less"]}, {"type": "null"}]},
+        }
+        out = harness.avatar_inputs(props, 5, IMG, AUD)
+        self.assertEqual({"image_url": IMG, "audio_url": AUD, "motion_prompt": harness.DIRECTION + harness.clip.SAFE_TAIL, "motion_expressiveness": "less"}, out)
+
     def test_a_duration_covers_the_whole_line(self):
         out = harness.avatar_inputs({"image_url": {}, "audio_url": {}, "duration": {"enum": ["5", "10"]}}, 6.8, IMG, AUD)
         self.assertEqual("10", out["duration"])

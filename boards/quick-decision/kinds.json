@@ -1,0 +1,240 @@
+[
+  {
+    "kind": "mail_kind",
+    "instruction": "Decide what kind of mail this is for the business that received it.",
+    "options": [
+      {
+        "value": "customer",
+        "meaning": "from a person who buys, bought or may buy what the business sells, about that."
+      },
+      {
+        "value": "pitch",
+        "meaning": "somebody wants to sell something to the business, or wants its money, link or time for their own offer."
+      },
+      {
+        "value": "automatic",
+        "meaning": "sent by a system about one event or account: receipt, alert, away message, failed delivery."
+      },
+      {
+        "value": "newsletter",
+        "meaning": "the same news or offer sent to a list of readers."
+      },
+      {
+        "value": "trick",
+        "meaning": "pretends to be somebody or something it is not, to get money, a login, a file or a payment change."
+      },
+      {
+        "value": "unclear",
+        "meaning": "the text does not show which, or it is none of these."
+      }
+    ],
+    "unsure": "unclear"
+  },
+  {
+    "kind": "mail_ask",
+    "instruction": "Decide what the sender wants from the reader now.",
+    "options": [
+      {
+        "value": "information",
+        "meaning": "wants to be told something."
+      },
+      {
+        "value": "action",
+        "meaning": "wants the reader to do, send, change or cancel something."
+      },
+      {
+        "value": "decision",
+        "meaning": "wants a yes, a no or a choice between things the sender put forward."
+      },
+      {
+        "value": "nothing",
+        "meaning": "needs no answer and no act."
+      },
+      {
+        "value": "several",
+        "meaning": "two or more of the three above, each still open."
+      },
+      {
+        "value": "unclear",
+        "meaning": "wants something, but the text does not show what."
+      }
+    ],
+    "unsure": "unclear"
+  },
+  {
+    "kind": "draft_reply",
+    "instruction": "An assistant showed a draft message and asked whether to send it. Decide what the person's reply means.",
+    "options": [
+      {
+        "value": "send",
+        "meaning": "send it as it stands, now."
+      },
+      {
+        "value": "use_my_words",
+        "meaning": "send something different: the person gives the text or says what to change."
+      },
+      {
+        "value": "do_not_send",
+        "meaning": "do not send it, or not until something else has happened."
+      },
+      {
+        "value": "unclear",
+        "meaning": "the reply does not settle it: a question back, a remark, or an answer to something else."
+      }
+    ],
+    "unsure": "unclear"
+  },
+  {
+    "kind": "lasting_rule",
+    "instruction": "A person wrote this to their assistant. Decide whether it sets a rule to keep for later.",
+    "options": [
+      {
+        "value": "lasting_rule",
+        "meaning": "holds for future cases too, until the person changes it."
+      },
+      {
+        "value": "one_time",
+        "meaning": "an instruction for this case only."
+      },
+      {
+        "value": "no_instruction",
+        "meaning": "tells the assistant nothing to do: a fact, a feeling, a question, a story, a rule that belongs to somebody else."
+      },
+      {
+        "value": "unclear",
+        "meaning": "an instruction, but it could fairly be for this case or for all."
+      }
+    ],
+    "unsure": "unclear"
+  },
+  {
+    "kind": "same_question",
+    "instruction": "Decide whether one answer would fully answer both questions.",
+    "options": [
+      {
+        "value": "same",
+        "meaning": "a full and correct answer to one fully answers the other."
+      },
+      {
+        "value": "different",
+        "meaning": "it does not, also when one is only narrower or wider than the other."
+      },
+      {
+        "value": "unclear",
+        "meaning": "it depends on something a question leaves out, such as what \"it\" or \"there\" points to."
+      }
+    ],
+    "unsure": "unclear"
+  },
+  {
+    "kind": "wants_person",
+    "instruction": "This was written to an automatic assistant. Decide whether the writer wants a human to take over.",
+    "options": [
+      {
+        "value": "wants_person",
+        "meaning": "wants a human to answer, call or step in, said outright or plainly meant."
+      },
+      {
+        "value": "assistant_is_fine",
+        "meaning": "is content to go on with the assistant, or only talks about people."
+      },
+      {
+        "value": "unclear",
+        "meaning": "the message fits both, and nothing in it decides."
+      }
+    ],
+    "unsure": "unclear"
+  },
+  {
+    "kind": "fact_in_text",
+    "instruction": "Decide whether the text supports the statement. Use only the text, not what you know.",
+    "options": [
+      {
+        "value": "stated",
+        "meaning": "the text says it, or it follows from the text with certainty."
+      },
+      {
+        "value": "contradicted",
+        "meaning": "the text says otherwise, so it cannot be true if the text is right."
+      },
+      {
+        "value": "not_in_text",
+        "meaning": "the text does neither, also when the statement is likely or well known."
+      }
+    ],
+    "unsure": "not_in_text"
+  },
+  {
+    "kind": "only_thanks",
+    "instruction": "This message came at the end of a conversation. Decide what it still holds.",
+    "options": [
+      {
+        "value": "only_thanks",
+        "meaning": "thanks, praise, a greeting or a goodbye. Nothing to do and nothing to record."
+      },
+      {
+        "value": "needs_something",
+        "meaning": "a question, a request, or a problem that is still open, with or without thanks."
+      },
+      {
+        "value": "tells_something",
+        "meaning": "no request, but news or a decision worth keeping: a time, a choice, a yes to an offer."
+      },
+      {
+        "value": "unclear",
+        "meaning": "cut off, or it can fairly be read two ways."
+      }
+    ],
+    "unsure": "unclear"
+  },
+  {
+    "kind": "pick_one",
+    "instruction": "Decide which one of the listed things the request means.",
+    "options": [
+      {
+        "value": "a",
+        "meaning": "that one, and only that one."
+      },
+      {
+        "value": "b",
+        "meaning": "that one, and only that one."
+      },
+      {
+        "value": "c",
+        "meaning": "that one, and only that one."
+      },
+      {
+        "value": "d",
+        "meaning": "that one, and only that one."
+      },
+      {
+        "value": "none",
+        "meaning": "it plainly means something that is not on the list."
+      },
+      {
+        "value": "unclear",
+        "meaning": "two or more fit equally well."
+      }
+    ],
+    "unsure": "unclear"
+  },
+  {
+    "kind": "may_act",
+    "instruction": "Decide whether the owner's instruction lets the assistant do this act now, without asking.",
+    "options": [
+      {
+        "value": "yes",
+        "meaning": "the instruction covers this act, and every condition in it is met."
+      },
+      {
+        "value": "no",
+        "meaning": "the instruction rules it out, or a condition or limit in it is not met."
+      },
+      {
+        "value": "not_covered",
+        "meaning": "it neither allows nor forbids this act, or a fact it depends on is missing."
+      }
+    ],
+    "unsure": "not_covered"
+  }
+]

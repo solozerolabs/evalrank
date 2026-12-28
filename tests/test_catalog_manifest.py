@@ -57,6 +57,7 @@ EXPECTED_CELL_IDS = (
     "company-fit-decision",
     "coding-native",
     "design-taste",
+    "quick-decision",
 )
 
 EXPECTED_FAMILY_IDS = (
@@ -201,6 +202,7 @@ EXPECTED_FAMILY_IDS = (
     "design-arena-react-native",
     "evalrank-design-taste",
     "evalrank-design-calista",
+    "evalrank-quick-decision",
 )
 
 # MTEB families expose an embedder feed (a retrieval component) rather than a
@@ -267,6 +269,7 @@ EXPECTED_FEED_IDS = tuple(
         "evalrank-sound-generation": ("evalrank-sound-generation-board-discovery",),
         "evalrank-reranking": ("evalrank-reranking-board-discovery",),
         "evalrank-company-fit": ("evalrank-company-fit-board-discovery",),
+        "evalrank-quick-decision": ("evalrank-quick-decision-board-discovery",),
         "music-arena-instrumental": ("music-arena-instrumental-discovery",),
         "artificialanalysis-big-bench-audio": ("artificialanalysis-big-bench-audio-discovery",),
         "artificialanalysis-full-duplex-bench": ("artificialanalysis-full-duplex-bench-discovery",),
@@ -512,7 +515,7 @@ class CatalogManifestTests(unittest.TestCase):
 
         self.assertEqual("evalrank_manifest", payload["object"])
         self.assertEqual("1", payload["schema_version"])
-        self.assertEqual("2026-12-20.2", payload["manifest_version"])
+        self.assertEqual("2026-12-27.1", payload["manifest_version"])
         for key, id_key in (
             ("cells", "cell_id"),
             ("ranking_groups", "ranking_group_id"),
@@ -1656,6 +1659,34 @@ class CatalogManifestTests(unittest.TestCase):
         self.assertEqual(feeds["evalrank-reranking-board-discovery"]["retention"], feed["retention"])
         self.assertEqual("evalrank-company-fit-tasks", feed["lineage"]["task_lineage_id"])
 
+    def test_quick_decision_ranks_only_on_evalranks_own_board(self):
+        payload = manifest()
+        families = {row["benchmark_family_id"]: row for row in payload["benchmark_families"]}
+        feeds = {row["feed_id"]: row for row in payload["feeds"]}
+        groups = {row["ranking_group_id"]: row for row in payload["ranking_groups"]}
+        group_id = "rg-quick-decision-model-configuration-direct-prompt-model-configuration-v1"
+        feed = feeds["evalrank-quick-decision-board-discovery"]
+        self.assertEqual("active", families["evalrank-quick-decision"]["state"])
+        self.assertEqual(
+            [group_id],
+            [row["ranking_group_id"] for row in payload["ranking_groups"] if row["cell_id"] == "quick-decision"],
+        )
+        # One family, like content-safety-classification: explorer only.
+        self.assertEqual(groups[
+            "rg-content-safety-classification-model-configuration-direct-prompt-model-configuration-v1"
+        ]["eligibility"], groups[group_id]["eligibility"])
+        bound = {row["benchmark_family_id"] for row in payload["feeds"] if "quick-decision" in row["candidate_cells"]}
+        self.assertEqual({"evalrank-quick-decision"}, bound)
+        self.assertEqual("evalrank-quick-decision-board-json-v1", feed["adapter_id"])
+        self.assertEqual("higher", feed["metric_direction"])
+        self.assertEqual([group_id], feed["ranking_group_ids"])
+        # Rights, cadence and retention copy the content-safety feed; the items are EvalRank's own.
+        safety = feeds["evalrank-content-safety-board-discovery"]
+        self.assertEqual({**safety["rights"], "task_data_license": "Apache-2.0"}, feed["rights"])
+        for key in ("cadence", "retention"):
+            self.assertEqual(safety[key], feed[key])
+        self.assertEqual("evalrank-quick-decision-tasks", feed["lineage"]["task_lineage_id"])
+
     def test_sound_generation_ranks_only_on_evalranks_own_board(self):
         payload = manifest()
         families = {row["benchmark_family_id"]: row for row in payload["benchmark_families"]}
@@ -1877,6 +1908,14 @@ class CatalogManifestTests(unittest.TestCase):
                     "definition": "Predict human visual design preferences between two interfaces across both presentation orders",
                     "entity_kinds": ["model"],
                 },
+                "quick-decision": {
+                    "name": "Quick decision",
+                    "definition": (
+                        "Make one short, typed choice about a text (what a mail is, what a reply means, "
+                        "which record is meant, whether an act is allowed), and say so when the text leaves it open"
+                    ),
+                    "entity_kinds": ["model"],
+                },
                 "company-fit-decision": {
                     "name": "Company-fit decision",
                     "definition": (
@@ -1904,7 +1943,7 @@ class CatalogManifestTests(unittest.TestCase):
     def test_every_cell_has_explicit_ordered_ranking_group_eligibility(self):
         payload = manifest()
         cell_ids = {cell["cell_id"] for cell in payload["cells"]}
-        self.assertEqual(62, len(payload["ranking_groups"]))
+        self.assertEqual(63, len(payload["ranking_groups"]))
         group_keys = set()
         covered_cells = set()
 
@@ -2237,10 +2276,12 @@ class CatalogManifestTests(unittest.TestCase):
                 "design-arena-react-native",
                 "evalrank-design-taste",
                 "evalrank-design-calista",
+                # 2026-12-27: the quick-decision cell's one family, EvalRank's own board.
+                "evalrank-quick-decision",
             },
             active,
         )
-        self.assertEqual(141, len(families))
+        self.assertEqual(142, len(families))
         self.assertEqual(EXPECTED_FAMILY_IDS, tuple(row["benchmark_family_id"] for row in families))
         self.assertTrue(all(row["rank_eligible_count"] is None for row in families))
         self.assertTrue(all(set(row["candidate_cells"]) <= cell_ids for row in families))
@@ -2336,7 +2377,7 @@ class CatalogManifestTests(unittest.TestCase):
             declared_correlations,
         )
         feeds = manifest()["feeds"]
-        self.assertEqual(148, len(feeds))
+        self.assertEqual(149, len(feeds))
         self.assertEqual(EXPECTED_FEED_IDS, tuple(row["feed_id"] for row in feeds))
 
     def test_itbench_is_not_executable_without_exact_configuration_identity(self):
@@ -2838,6 +2879,7 @@ class CatalogManifestTests(unittest.TestCase):
                 "design-arena-react-native-discovery": "higher",
                 "evalrank-design-taste-discovery": "higher",
                 "evalrank-design-calista-discovery": "higher",
+                "evalrank-quick-decision-board-discovery": "higher",
             },
             recovered_directions,
         )

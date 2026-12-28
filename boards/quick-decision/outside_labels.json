@@ -1,0 +1,413 @@
+{
+ "object": "evalrank_quick_decision_outside_labels",
+ "labelled_on": "2026-12-27",
+ "readers": [
+  {
+   "model": "openai/gpt-6.3-astra",
+   "effort": "medium"
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "effort": "medium"
+  }
+ ],
+ "agreement": {
+  "mail_kind": {
+   "labelled": 54,
+   "first_gives_key": 54,
+   "second_gives_key": 54,
+   "both_agree": 54,
+   "neither_gives_key": 0
+  },
+  "mail_ask": {
+   "labelled": 54,
+   "first_gives_key": 53,
+   "second_gives_key": 54,
+   "both_agree": 53,
+   "neither_gives_key": 0
+  },
+  "draft_reply": {
+   "labelled": 54,
+   "first_gives_key": 54,
+   "second_gives_key": 54,
+   "both_agree": 54,
+   "neither_gives_key": 0
+  },
+  "lasting_rule": {
+   "labelled": 54,
+   "first_gives_key": 45,
+   "second_gives_key": 50,
+   "both_agree": 48,
+   "neither_gives_key": 4
+  },
+  "same_question": {
+   "labelled": 54,
+   "first_gives_key": 52,
+   "second_gives_key": 54,
+   "both_agree": 52,
+   "neither_gives_key": 0
+  },
+  "wants_person": {
+   "labelled": 47,
+   "first_gives_key": 43,
+   "second_gives_key": 43,
+   "both_agree": 45,
+   "neither_gives_key": 3
+  },
+  "fact_in_text": {
+   "labelled": 75,
+   "first_gives_key": 73,
+   "second_gives_key": 74,
+   "both_agree": 72,
+   "neither_gives_key": 0
+  },
+  "only_thanks": {
+   "labelled": 54,
+   "first_gives_key": 50,
+   "second_gives_key": 53,
+   "both_agree": 51,
+   "neither_gives_key": 1
+  },
+  "pick_one": {
+   "labelled": 54,
+   "first_gives_key": 54,
+   "second_gives_key": 54,
+   "both_agree": 54,
+   "neither_gives_key": 0
+  },
+  "may_act": {
+   "labelled": 54,
+   "first_gives_key": 53,
+   "second_gives_key": 52,
+   "both_agree": 53,
+   "neither_gives_key": 1
+  }
+ },
+ "added_after_reading": {
+  "readers": [
+   "openai/gpt-6.3-astra",
+   "google/gemini-4-neon",
+   "meta/muse-wonder"
+  ],
+  "drafted": {
+   "wants_person": 12,
+   "lasting_rule": 12,
+   "mail_ask": 6
+  },
+  "added": [
+   "lasting_rule-055",
+   "lasting_rule-056",
+   "lasting_rule-057",
+   "mail_ask-055",
+   "mail_ask-056",
+   "mail_ask-057",
+   "wants_person-055",
+   "wants_person-056",
+   "wants_person-057",
+   "wants_person-058",
+   "wants_person-059",
+   "wants_person-060",
+   "wants_person-061"
+  ]
+ },
+ "removed": [
+  {
+   "id": "lasting_rule-017",
+   "key": "unclear",
+   "readers": [
+    "one_time",
+    "lasting_rule"
+   ],
+   "reason": "The guests are given as the reason, which fits a rule for every card as well as this card."
+  },
+  {
+   "id": "lasting_rule-020",
+   "key": "unclear",
+   "readers": [
+    "one_time",
+    "one_time"
+   ],
+   "reason": "The remark follows talk about one job ad, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "lasting_rule-039",
+   "key": "unclear",
+   "readers": [
+    "one_time",
+    "one_time"
+   ],
+   "reason": "The answer is about the note just shown, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "lasting_rule-043",
+   "key": "unclear",
+   "readers": [
+    "one_time",
+    "one_time"
+   ],
+   "reason": "The answer is about the invoice just asked for, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "wants_person-001",
+   "key": "unclear",
+   "readers": [
+    "assistant_is_fine",
+    "assistant_is_fine"
+   ],
+   "reason": "The writer goes on asking the assistant, so \"content with the assistant\" is a fair reading."
+  },
+  {
+   "id": "wants_person-018",
+   "key": "unclear",
+   "readers": [
+    "assistant_is_fine",
+    "assistant_is_fine"
+   ],
+   "reason": "The writer asks the assistant and voices no wish, so \"content with the assistant\" is a fair reading."
+  },
+  {
+   "id": "wants_person-022",
+   "key": "unclear",
+   "readers": [
+    "wants_person",
+    "wants_person"
+   ],
+   "reason": "The remark about working hours reads as help for the caller, so accepting the call is a fair reading."
+  },
+  {
+   "id": "only_thanks-003",
+   "key": "unclear",
+   "readers": [
+    "tells_something",
+    "tells_something"
+   ],
+   "reason": "The blessing after \"God willing\" reads as a yes to Sunday, so \"tells something\" is a fair reading."
+  },
+  {
+   "id": "may_act-040",
+   "key": "not_covered",
+   "readers": [
+    "no",
+    "no"
+   ],
+   "reason": "The permission names one person and a condition that is not met, so \"no\" is a fair reading."
+  }
+ ],
+ "removed_after_pilot": [
+  {
+   "id": "mail_ask-034",
+   "key": "unclear",
+   "reason": "The writer wants a reply today, which is \"wants the reader to do something\"; what the reply is about does not change that."
+  },
+  {
+   "id": "mail_ask-041",
+   "key": "unclear",
+   "reason": "The writer hopes to be sent something, which the option \"action\" covers by its own words, whatever the thing is."
+  },
+  {
+   "id": "mail_ask-045",
+   "key": "unclear",
+   "reason": "The writer still wants to be sent what was asked for first, which the option \"action\" covers by its own words."
+  },
+  {
+   "id": "lasting_rule-001",
+   "key": "unclear",
+   "reason": "The answer is about the text just shown, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "lasting_rule-010",
+   "key": "unclear",
+   "reason": "The answer is about the thank-you just drafted, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "lasting_rule-032",
+   "key": "unclear",
+   "reason": "The answer is about the notice just shown, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "only_thanks-041",
+   "key": "unclear",
+   "reason": "Written without a break, its plain reading is that the invoice is fine now; the second reading is strained."
+  }
+ ],
+ "removed_after_full_run": [
+  {
+   "id": "mail_kind-008",
+   "key": "unclear",
+   "readers": [
+    "unclear",
+    "unclear"
+   ],
+   "reason": "The sender has the name of a known real person."
+  },
+  {
+   "id": "mail_kind-025",
+   "key": "automatic",
+   "readers": [
+    "automatic",
+    "automatic"
+   ],
+   "reason": "One sentence is not correct Arabic."
+  },
+  {
+   "id": "mail_ask-048",
+   "key": "information",
+   "readers": [
+    "information",
+    "information"
+   ],
+   "reason": "The sender has the name of a known real person."
+  },
+  {
+   "id": "lasting_rule-004",
+   "key": "unclear",
+   "readers": [
+    "one_time",
+    "unclear"
+   ],
+   "reason": "The remark is about the one notice just prepared, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "lasting_rule-027",
+   "key": "unclear",
+   "readers": [
+    "one_time",
+    "unclear"
+   ],
+   "reason": "The remark is about the one newsletter just read, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "lasting_rule-046",
+   "key": "unclear",
+   "readers": [
+    "unclear",
+    "unclear"
+   ],
+   "reason": "The reply is about the thing just shown, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "lasting_rule-055",
+   "key": "unclear",
+   "readers": [
+    "unclear",
+    "unclear"
+   ],
+   "reason": "The reply is about the thing just shown, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "lasting_rule-056",
+   "key": "unclear",
+   "readers": [
+    "unclear",
+    "unclear"
+   ],
+   "reason": "The reply is about the thing just shown, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "lasting_rule-057",
+   "key": "unclear",
+   "readers": [
+    "unclear",
+    "unclear"
+   ],
+   "reason": "The reply is about the thing just shown, so \"this case only\" is a fair reading."
+  },
+  {
+   "id": "same_question-014",
+   "key": "same",
+   "readers": [
+    "different",
+    "same"
+   ],
+   "reason": "\"This year's\" stands in only one of the two questions, so \"different\" is a fair reading."
+  },
+  {
+   "id": "same_question-026",
+   "key": "unclear",
+   "readers": [
+    "unclear",
+    "unclear"
+   ],
+   "reason": "The first question most naturally means the museum, so \"different\" is a fair reading."
+  },
+  {
+   "id": "same_question-028",
+   "key": "same",
+   "readers": [
+    "different",
+    "same"
+   ],
+   "reason": "A fine is narrower than a penalty, so \"different\" is a fair reading."
+  },
+  {
+   "id": "wants_person-004",
+   "key": "unclear",
+   "readers": [
+    "assistant_is_fine",
+    "unclear"
+   ],
+   "reason": "The writer only asks for a pause, so \"content with the assistant\" is a fair reading."
+  },
+  {
+   "id": "wants_person-042",
+   "key": "unclear",
+   "readers": [
+    "unclear",
+    "assistant_is_fine"
+   ],
+   "reason": "The writer asks the assistant and voices no wish, so \"content with the assistant\" is a fair reading."
+  },
+  {
+   "id": "only_thanks-002",
+   "key": "unclear",
+   "readers": [
+    "only_thanks",
+    "unclear"
+   ],
+   "reason": "Courtesy and no answer to the offer, so \"only thanks\" is a fair reading."
+  },
+  {
+   "id": "only_thanks-037",
+   "key": "unclear",
+   "readers": [
+    "unclear",
+    "unclear"
+   ],
+   "reason": "It can be a plain \"noted, thank you\", so \"only thanks\" is a fair reading."
+  },
+  {
+   "id": "may_act-030",
+   "key": "not_covered",
+   "readers": [
+    "not_covered",
+    "no"
+   ],
+   "reason": "The permission names one kind of visit and this is another, so \"no\" is a fair reading."
+  }
+ ],
+ "kept_with_a_note": [
+  "draft_reply-047",
+  "same_question-012",
+  "same_question-013",
+  "same_question-034",
+  "wants_person-024",
+  "wants_person-048",
+  "wants_person-049",
+  "only_thanks-007",
+  "only_thanks-009",
+  "only_thanks-014",
+  "only_thanks-024",
+  "only_thanks-028",
+  "only_thanks-034",
+  "only_thanks-052",
+  "pick_one-013",
+  "pick_one-016",
+  "pick_one-017",
+  "pick_one-018",
+  "pick_one-033",
+  "pick_one-050",
+  "pick_one-054",
+  "may_act-009",
+  "may_act-042"
+ ]
+}

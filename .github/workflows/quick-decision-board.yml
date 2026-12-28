@@ -1,0 +1,75 @@
+name: Quick-decision board
+
+on:
+  schedule:
+    - cron: "47 7 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quick-decision-board
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Require the OpenRouter key
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::OPENROUTER_API_KEY is not set; the board cannot refresh and will go stale"
+            exit 1
+          fi
+      - name: Score new candidates
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        working-directory: boards/quick-decision
+        run: |
+          # Exit 3 is the spend limit: finished rows are kept, and the next run goes on.
+          # Exit 4 is a refused key or no credit: finished rows are kept too, the other calls are
+          # skipped, and the last step fails the run.
+          refused=0
+          board() {
+            if [ "$refused" -eq 1 ]; then return 0; fi
+            code=0
+            python3 harness.py "$@" || code=$?
+            if [ "$code" -eq 3 ]; then
+              echo "::warning::harness.py $1 stopped early; see the log"
+            elif [ "$code" -eq 4 ]; then
+              refused=1
+              echo "KEY_REFUSED=1" >> "$GITHUB_ENV"
+            elif [ "$code" -ne 0 ]; then
+              exit "$code"
+            fi
+          }
+          board run --results results.json --max-usd 15
+          board decisions --results results.json --max-usd 1
+          board medium --results results.json --max-usd 5
+      - name: Test the board
+        run: python3 -m unittest tests.test_quick_decision_board
+      - name: Commit the board
+        run: |
+          if git diff --quiet -- boards/quick-decision/results.json; then
+            echo "no new candidates"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add boards/quick-decision/results.json
+          git commit -m "chore(boards): refresh the quick-decision board"
+          git pull --rebase origin main
+          git push
+      - name: Report a refused key after saving the finished rows
+        if: env.KEY_REFUSED == '1'
+        run: |
+          echo "::error::OpenRouter refused the key or it has no credit; the board did not refresh fully"
+          exit 1

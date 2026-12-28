@@ -116,6 +116,7 @@ _USE_CASE_ROWS = (
     ("company-fit-decision", "Company-fit decision", "Judge from a company's home page whether it could buy what a seller sells, scoring real later customers above the companies that did not buy", ("model",)),
     ("coding-native", "Coding (native mobile)", "Build native mobile interfaces from a specification", ("model", "agent")),
     ("design-taste", "Design taste", "Predict human visual design preferences between two interfaces across both presentation orders", ("model",)),
+    ("quick-decision", "Quick decision", "Make one short, typed choice about a text (what a mail is, what a reply means, which record is meant, whether an act is allowed), and say so when the text leaves it open", ("model",)),
 )
 
 

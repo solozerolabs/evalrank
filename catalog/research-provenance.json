@@ -2,7 +2,7 @@
   "$schema": "../schemas/benchmark-research-provenance.schema.json",
   "object": "benchmark_research_provenance",
   "schema_version": "1",
-  "manifest_version": "2026-12-20.2",
+  "manifest_version": "2026-12-27.1",
   "families": [
     {
       "benchmark_family_id": "livecodebench",
@@ -14461,6 +14461,146 @@
           "source_ids": [
             "results",
             "votes"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "evalrank-quick-decision",
+      "checked_on": "2026-12-27",
+      "sources": [
+        {
+          "source_id": "board",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/tree/main/boards/quick-decision"
+        },
+        {
+          "source_id": "results",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/quick-decision/results.json"
+        },
+        {
+          "source_id": "license",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/LICENSE"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The board asks every OpenRouter text model with structured output or a response format, priced at or under $2/M input and $10/M output tokens and released in the last 365 days, to make several hundred short typed choices: ten kinds, 30 to 40 items each, two in five not in English, one call per item (results.json gives the exact number), temperature 0 where the model takes it, at the least reasoning the model allows. The metric is balanced accuracy inside each kind, averaged over the kinds; a unit interval, higher is better, about 0.26 for guessing. An answer that cannot be read is a wrong answer and is counted by type; no row is left out for its errors.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The items are invented for the board and published with their keys. They were written by a Claude model. Two outside models, one from OpenAI and one from Google, labelled them blind; items with a key a careful reader could dispute were removed, never changed, and the agreement figures and every removal are published. No person has read the labels. Models from these three makers may be favoured, and the first places change with the items removed, as the board's README shows.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "Each row is one OpenRouter model id under a fixed request, so it resolves to a model configuration and ranks the quick-decision cell's model-configuration group. It is the cell's only family, so the group publishes at most an explorer view. Decision-only models, which answer on another endpoint, are published apart from the rows and never ranked.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "No public leaderboard covers this cell for general language models (checked 2026-12-27): the public decision boards score mostly decision-only models and share few general models with this one.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness is boards/quick-decision/harness.py in this repository, Apache-2.0.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The items, the option meanings and the keys are EvalRank's own invented data, published in this repository under Apache-2.0.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by its harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by its harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by its harness and published in this repository under its Apache-2.0 license. Rows publish aggregates only, never per-item answers.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness calls each model through OpenRouter's public API with the operator's own key; no third-party environment terms restrict the published scores.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by its harness and published in this repository under its Apache-2.0 license. Retaining the fetched results.json bytes is permitted by the license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by its harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
           ]
         }
       ]

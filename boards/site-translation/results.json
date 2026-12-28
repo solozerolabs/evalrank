@@ -59,7 +59,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-21T07:56:36Z",
+  "updated_at": "2026-12-28T08:01:50Z",
   "models": [
     {
       "model": "anthropic/claude-haiku-5.5",
@@ -883,7 +883,7 @@
       "model": "cohere/command-a-plus",
       "created": 1790102896,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-21T07:49:08Z",
+      "scored_at": "2026-12-28T07:49:15Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -1621,7 +1621,7 @@
       "model": "deepseek/deepseek-v4.1-flash-1017:tee",
       "created": 1792225624,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-21T07:49:08Z",
+      "scored_at": "2026-12-28T07:49:15Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -4103,7 +4103,7 @@
       "model": "mistralai/mistral-large-4-0",
       "created": 1791294122,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-21T07:49:10Z",
+      "scored_at": "2026-12-28T07:49:17Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -6903,10 +6903,96 @@
       }
     },
     {
+      "model": "qwen/qwen3-coder-next:tee",
+      "created": 1770164101,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-28T07:50:52Z",
+      "n": 600,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "score": 0.695417,
+      "check_failures": 66,
+      "check_codes": {
+        "currency": 37,
+        "english": 6,
+        "id": 22,
+        "money": 36,
+        "number": 2,
+        "script": 3
+      },
+      "sources": {
+        "own": 0.715,
+        "wmt24pp": 0.636667
+      },
+      "languages": {
+        "ar": {
+          "score": 0.725,
+          "errors": 0
+        },
+        "de": {
+          "score": 0.79375,
+          "errors": 0
+        },
+        "es": {
+          "score": 0.8875,
+          "errors": 0
+        },
+        "fi": {
+          "score": 0.64375,
+          "errors": 0
+        },
+        "fr": {
+          "score": 0.85,
+          "errors": 0
+        },
+        "he": {
+          "score": 0.15625,
+          "errors": 0
+        },
+        "hi": {
+          "score": 0.61875,
+          "errors": 0
+        },
+        "ja": {
+          "score": 0.65,
+          "errors": 0
+        },
+        "ko": {
+          "score": 0.65,
+          "errors": 0
+        },
+        "pl": {
+          "score": 0.75,
+          "errors": 0
+        },
+        "pt": {
+          "score": 0.89375,
+          "errors": 0
+        },
+        "ru": {
+          "score": 0.79375,
+          "errors": 0
+        },
+        "th": {
+          "score": 0.63125,
+          "errors": 0
+        },
+        "tr": {
+          "score": 0.66875,
+          "errors": 0
+        },
+        "zh": {
+          "score": 0.71875,
+          "errors": 0
+        }
+      }
+    },
+    {
       "model": "qwen/qwen3.5-122b-a10b",
       "created": 1772053789,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-21T07:50:50Z",
+      "scored_at": "2026-12-28T07:49:44Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -7406,7 +7492,7 @@
       "model": "qwen/qwen3.5-flash-02-23",
       "created": 1772053776,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-21T07:51:55Z",
+      "scored_at": "2026-12-28T07:50:44Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -7485,7 +7571,7 @@
       "model": "qwen/qwen3.5-plus-02-15",
       "created": 1771229416,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-21T07:52:29Z",
+      "scored_at": "2026-12-28T07:50:52Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -7564,7 +7650,7 @@
       "model": "qwen/qwen3.5-plus-20260420",
       "created": 1777261368,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-21T07:52:14Z",
+      "scored_at": "2026-12-28T07:50:37Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -7979,78 +8065,82 @@
       "model": "qwen/qwen3.6-plus",
       "created": 1775133557,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-21T07:53:26Z",
+      "scored_at": "2026-12-28T07:52:54Z",
       "n": 600,
-      "errors": 600,
-      "error_rate": 1.0,
-      "excluded": true,
-      "score": 0.0,
-      "check_failures": 0,
-      "check_codes": {},
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "score": 0.885417,
+      "check_failures": 15,
+      "check_codes": {
+        "currency": 7,
+        "english": 8,
+        "money": 7
+      },
       "sources": {
-        "own": 0.0,
-        "wmt24pp": 0.0
+        "own": 0.88,
+        "wmt24pp": 0.901667
       },
       "languages": {
         "ar": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.7125,
+          "errors": 0
         },
         "de": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.8375,
+          "errors": 0
         },
         "es": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.925,
+          "errors": 0
         },
         "fi": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.73125,
+          "errors": 0
         },
         "fr": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.93125,
+          "errors": 0
         },
         "he": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.9125,
+          "errors": 0
         },
         "hi": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.76875,
+          "errors": 0
         },
         "ja": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.90625,
+          "errors": 0
         },
         "ko": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.88125,
+          "errors": 0
         },
         "pl": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.95625,
+          "errors": 0
         },
         "pt": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.95625,
+          "errors": 0
         },
         "ru": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.96875,
+          "errors": 0
         },
         "th": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.9375,
+          "errors": 0
         },
         "tr": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.9125,
+          "errors": 0
         },
         "zh": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.94375,
+          "errors": 0
         }
       }
     },
@@ -8470,33 +8560,36 @@
       "model": "qwen/qwen3.8-omni-flash",
       "created": 1789959954,
       "mode": "reasoning_off",
-      "scored_at": "2026-12-21T07:54:00Z",
+      "scored_at": "2026-12-28T07:52:30Z",
       "n": 600,
       "errors": 280,
       "error_rate": 0.466667,
       "excluded": true,
-      "score": 0.900781,
-      "check_failures": 0,
-      "check_codes": {},
+      "score": 0.848437,
+      "check_failures": 3,
+      "check_codes": {
+        "english": 2,
+        "script": 1
+      },
       "sources": {
-        "own": 0.91875,
-        "wmt24pp": 0.846875
+        "own": 0.877083,
+        "wmt24pp": 0.7625
       },
       "languages": {
         "ar": {
-          "score": 0.9,
+          "score": 0.7875,
           "errors": 0
         },
         "de": {
+          "score": 0.93125,
+          "errors": 0
+        },
+        "es": {
           "score": 0.0,
           "errors": 40
         },
-        "es": {
-          "score": 0.925,
-          "errors": 0
-        },
         "fi": {
-          "score": 0.76875,
+          "score": 0.68125,
           "errors": 0
         },
         "fr": {
@@ -8508,40 +8601,40 @@
           "errors": 40
         },
         "hi": {
-          "score": 0.8375,
-          "errors": 0
+          "score": 0.0,
+          "errors": 40
         },
         "ja": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.88125,
+          "errors": 0
         },
         "ko": {
+          "score": 0.825,
+          "errors": 0
+        },
+        "pl": {
           "score": 0.0,
           "errors": 40
         },
-        "pl": {
-          "score": 0.925,
-          "errors": 0
-        },
         "pt": {
-          "score": 0.95,
-          "errors": 0
+          "score": 0.0,
+          "errors": 40
         },
         "ru": {
-          "score": 0.9375,
+          "score": 0.9625,
           "errors": 0
         },
         "th": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.875,
+          "errors": 0
         },
         "tr": {
-          "score": 0.0,
-          "errors": 40
+          "score": 0.84375,
+          "errors": 0
         },
         "zh": {
-          "score": 0.9625,
-          "errors": 0
+          "score": 0.0,
+          "errors": 40
         }
       }
     },
@@ -9059,7 +9152,7 @@
       "model": "sakana/sakana-namazu",
       "created": 1786410129,
       "mode": "unavailable",
-      "scored_at": "2026-12-21T07:52:29Z",
+      "scored_at": "2026-12-28T07:50:52Z",
       "n": 600,
       "errors": 600,
       "error_rate": 1.0,
@@ -9627,6 +9720,171 @@
         },
         "zh": {
           "score": 0.95625,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "model": "tencent/hy4.1-flash",
+      "created": 1798084902,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-28T07:53:29Z",
+      "n": 600,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "score": 0.768333,
+      "check_failures": 86,
+      "check_codes": {
+        "currency": 1,
+        "english": 5,
+        "id": 80
+      },
+      "sources": {
+        "own": 0.786667,
+        "wmt24pp": 0.713333
+      },
+      "languages": {
+        "ar": {
+          "score": 0.86875,
+          "errors": 0
+        },
+        "de": {
+          "score": 0.0,
+          "errors": 0
+        },
+        "es": {
+          "score": 0.9625,
+          "errors": 0
+        },
+        "fi": {
+          "score": 0.76875,
+          "errors": 0
+        },
+        "fr": {
+          "score": 0.8125,
+          "errors": 0
+        },
+        "he": {
+          "score": 0.94375,
+          "errors": 0
+        },
+        "hi": {
+          "score": 0.80625,
+          "errors": 0
+        },
+        "ja": {
+          "score": 0.9625,
+          "errors": 0
+        },
+        "ko": {
+          "score": 0.9125,
+          "errors": 0
+        },
+        "pl": {
+          "score": 0.88125,
+          "errors": 0
+        },
+        "pt": {
+          "score": 0.93125,
+          "errors": 0
+        },
+        "ru": {
+          "score": 0.9,
+          "errors": 0
+        },
+        "th": {
+          "score": 0.85625,
+          "errors": 0
+        },
+        "tr": {
+          "score": 0.0,
+          "errors": 0
+        },
+        "zh": {
+          "score": 0.91875,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "model": "tencent/hy4.1-flash:tee",
+      "created": 1798084902,
+      "mode": "reasoning_off",
+      "scored_at": "2026-12-28T08:01:50Z",
+      "n": 600,
+      "errors": 0,
+      "error_rate": 0.0,
+      "excluded": false,
+      "score": 0.772917,
+      "check_failures": 84,
+      "check_codes": {
+        "english": 4,
+        "id": 80
+      },
+      "sources": {
+        "own": 0.793333,
+        "wmt24pp": 0.711667
+      },
+      "languages": {
+        "ar": {
+          "score": 0.93125,
+          "errors": 0
+        },
+        "de": {
+          "score": 0.875,
+          "errors": 0
+        },
+        "es": {
+          "score": 0.94375,
+          "errors": 0
+        },
+        "fi": {
+          "score": 0.75625,
+          "errors": 0
+        },
+        "fr": {
+          "score": 0.78125,
+          "errors": 0
+        },
+        "he": {
+          "score": 0.9125,
+          "errors": 0
+        },
+        "hi": {
+          "score": 0.9125,
+          "errors": 0
+        },
+        "ja": {
+          "score": 0.0,
+          "errors": 0
+        },
+        "ko": {
+          "score": 0.0,
+          "errors": 0
+        },
+        "pl": {
+          "score": 0.9125,
+          "errors": 0
+        },
+        "pt": {
+          "score": 0.94375,
+          "errors": 0
+        },
+        "ru": {
+          "score": 0.94375,
+          "errors": 0
+        },
+        "th": {
+          "score": 0.84375,
+          "errors": 0
+        },
+        "tr": {
+          "score": 0.8875,
+          "errors": 0
+        },
+        "zh": {
+          "score": 0.95,
           "errors": 0
         }
       }

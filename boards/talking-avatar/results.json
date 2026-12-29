@@ -24,7 +24,7 @@
       "items": 8
     }
   ],
-  "updated_at": "2026-12-25T16:06:30Z",
+  "updated_at": "2026-12-29T09:59:56Z",
   "models": [
     {
       "model": "Bytedance Omnihuman V2",
@@ -693,26 +693,26 @@
       "score": 0.6,
       "pass_rate": 1.0,
       "clips": 8,
-      "passed": 4,
-      "errors": 4,
+      "passed": 3,
+      "errors": 5,
       "excluded": true,
       "check_passes": {
-        "delivered": 4,
-        "format": 4,
-        "line": 4,
-        "no_text": 4,
-        "identity": 4,
-        "lips": 4
+        "delivered": 3,
+        "format": 3,
+        "line": 3,
+        "no_text": 3,
+        "identity": 3,
+        "lips": 3
       },
-      "quality_median": 3.0,
+      "quality_median": 3,
       "refusals": [],
-      "seconds_to_video_p50": 533.8,
+      "seconds_to_video_p50": 612.7,
       "list_price": {
         "unit_price": 1,
         "unit": "units",
         "currency": "USD"
       },
-      "scored_at": "2026-12-25T15:38:03Z",
+      "scored_at": "2026-12-29T09:59:56Z",
       "clip_results": [
         {
           "still_id": "felt",
@@ -813,18 +813,18 @@
         {
           "still_id": "paper",
           "line_id": "calm",
-          "passed": true,
-          "error": false,
-          "code": null,
-          "delivered": true,
-          "format": true,
-          "line": true,
-          "no_text": true,
-          "identity": true,
-          "lips": true,
-          "quality": 3,
-          "wer": 0.0,
-          "transcript": " Wait, it wrote the tests too? I only asked for the button."
+          "passed": false,
+          "error": true,
+          "code": "TimeoutError",
+          "delivered": null,
+          "format": null,
+          "line": null,
+          "no_text": null,
+          "identity": null,
+          "lips": null,
+          "quality": null,
+          "wer": null,
+          "transcript": null
         },
         {
           "still_id": "paper",
@@ -846,65 +846,65 @@
       "billing": {
         "tasks": [
           {
-            "task_id": "01a2adcb-fce3-7892-be8e-f47ec297e629",
+            "task_id": "01a2c12f-eb58-74a0-a175-b775fc2d54e2",
             "usd": null,
             "seconds": 6.8,
-            "wall_s": 908.7,
+            "wall_s": 923.3,
             "ok": false
           },
           {
-            "task_id": "01a2adcb-fce6-7001-ac69-31f556b3a618",
+            "task_id": "01a2c12f-eb5d-7520-8d2a-46a948443622",
             "usd": null,
             "seconds": 4.35,
-            "wall_s": 909.0,
+            "wall_s": 923.5,
             "ok": false
           },
           {
-            "task_id": "01a2adcb-fce3-7c03-a524-4664b6755343",
+            "task_id": "01a2c12f-eb58-74a0-a175-b78d5c6922a6",
             "usd": null,
             "seconds": 6.88,
-            "wall_s": 429.1,
+            "wall_s": 296.4,
             "ok": true
           },
           {
-            "task_id": "01a2adcb-fce5-7d02-b565-4cf6a567f3a2",
+            "task_id": "01a2c12f-eb62-7603-ba4f-74e88f66e987",
             "usd": null,
             "seconds": 4.44,
-            "wall_s": 189.1,
+            "wall_s": 612.7,
             "ok": true
           },
           {
-            "task_id": "01a2adcb-fce9-7871-a351-4028b4aaadd5",
+            "task_id": "01a2c12f-eb58-7a52-8441-6ee1ecd4b59d",
             "usd": null,
             "seconds": 6.8,
-            "wall_s": 909.0,
+            "wall_s": 923.3,
             "ok": false
           },
           {
-            "task_id": "01a2adcb-fce4-70b1-baae-5f20ae40e80b",
+            "task_id": "01a2c12f-eb61-7f30-a1f4-32ae9e79548c",
             "usd": null,
             "seconds": 4.35,
-            "wall_s": 908.9,
+            "wall_s": 923.3,
             "ok": false
           },
           {
-            "task_id": "01a2adcb-fce6-7821-8328-16eabcb501d4",
+            "task_id": "01a2c12f-eb5d-7761-9d71-347b4aee4c3a",
             "usd": null,
-            "seconds": 6.88,
-            "wall_s": 893.8,
-            "ok": true
+            "seconds": 6.8,
+            "wall_s": 923.5,
+            "ok": false
           },
           {
-            "task_id": "01a2adcb-fce5-77f2-af4a-69b9ecbf7f16",
+            "task_id": "01a2c12f-eb61-7b62-b359-40c11e08cb72",
             "usd": null,
             "seconds": 4.44,
-            "wall_s": 638.5,
+            "wall_s": 821.5,
             "ok": true
           }
         ],
-        "billed_at": "2026-12-25T15:38:03Z"
+        "billed_at": "2026-12-29T09:59:56Z"
       },
-      "attempts": 1
+      "attempts": 2
     },
     {
       "model": "Heygen",

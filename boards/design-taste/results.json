@@ -83,6 +83,21 @@
       "model": "openai/gpt-5.4-mini",
       "outcomes": "WWRWWRLRWRWWRLWRRWLRRRLWLRR",
       "scored_at": "2026-12-23"
+    },
+    {
+      "model": "meta/muse-glimmer-1.5",
+      "outcomes": "WWRWLWWLWWWWWLWLLWLWLWRRLWR",
+      "scored_at": "2026-12-30"
+    },
+    {
+      "model": "mistralai/mistral-5-flash",
+      "outcomes": "WWWWRWWRWWWWRLWLLWLWLWLWLWW",
+      "scored_at": "2026-12-30"
+    },
+    {
+      "model": "mistralai/mistral-5-nano",
+      "outcomes": "WWWWLRWWWWWWRLWLLWLWLWLWLWW",
+      "scored_at": "2026-12-30"
     }
   ]
 }

@@ -20,11 +20,6 @@
       "scored_at": "2026-12-20"
     },
     {
-      "model": "anthropic/claude-fable-5.2",
-      "outcomes": "WLWWWWWWWWWWWWWWWWRWRWWWWWWWWWWWWLWWW",
-      "scored_at": "2026-12-20"
-    },
-    {
       "model": "openai/gpt-5.1-codex-max",
       "outcomes": "WLWWWWWWWRWWWLWWWWWWWWWWWWWWWWRWRLWWW",
       "scored_at": "2026-12-20"
@@ -58,6 +53,36 @@
       "model": "mistralai/ministral-8b-2512",
       "outcomes": "WRWLWWWWWWRWWWWWWWRWLRLRWRRWRRWRWRWWW",
       "scored_at": "2026-12-23"
+    },
+    {
+      "model": "qwen/qwen3.5-plus-20260420",
+      "outcomes": "WLWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWLWWRW",
+      "scored_at": "2026-12-30"
+    },
+    {
+      "model": "qwen/qwen3.6-27b",
+      "outcomes": "WLWWWWWWWWRWWWWWWWWWWWWWWWRWWWWRRWWWW",
+      "scored_at": "2026-12-30"
+    },
+    {
+      "model": "openai/gpt-5.5",
+      "outcomes": "WLWRWWWWWWWWWWWWWWWWWWWWWWWWWWWWLRWWW",
+      "scored_at": "2026-12-30"
+    },
+    {
+      "model": "anthropic/claude-opus-4.7",
+      "outcomes": "WLWWWWWWWWWWWWWWWWWWRWWWWWWWWWWWLRWWW",
+      "scored_at": "2026-12-30"
+    },
+    {
+      "model": "google/gemma-4-26b-a4b-it",
+      "outcomes": "WLWWWWWWWWSWWWWWWWWWWWWWWWRWWWWWLWWSW",
+      "scored_at": "2026-12-30"
+    },
+    {
+      "model": "anthropic/claude-fable-5.2",
+      "outcomes": "WLWWWWWWWWWWWWWWWWLWRWWWWWWWWWLWWLWWW",
+      "scored_at": "2026-12-30"
     }
   ]
 }

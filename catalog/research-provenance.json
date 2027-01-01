@@ -14635,7 +14635,7 @@
           "topic": "scope",
           "research_flag": null,
           "basis": "direct_source",
-          "statement": "The board gives a fal video endpoint one photo of a subject and one silent guide clip, and asks for a video in which the subject performs the guide's action with its timing and camera path: 8 briefs, 4 tall and 4 wide, 5 seconds, at 720p or the next size up to 1080p. Candidates are found in fal's catalogue at every run, with no hand list: every active endpoint that makes a video and whose input schema takes a list of photos and a list of guide videos. LMArena's video edit and image to video boards only set the order, and a model neither lists follows, newest first. Only the newest version of a line is tried; each older one is set aside by a person's recorded decision in set_aside.json. A model stops at its second failed clip, and a round stops once two makers pass and one of them is on the board's US and EU list.",
+          "statement": "The board gives a fal video endpoint one photo of a subject and one silent guide clip, and asks for a video in which the subject performs the guide's action with its timing and camera path: 8 briefs, 4 tall and 4 wide, 5 seconds, at 720p or the next size up to 1080p. Candidates are found in fal's catalogue at every run, with no hand list: every active endpoint that makes a video and whose input schema takes a list of photos and a list of guide videos. LMArena's video edit and image to video boards only set the order, and a model neither lists follows, newest first. Only the newest version of a line is tried; each older one is set aside by a person's recorded decision in set_aside.json. Only a model fal marks ready for its enterprise data terms is bought; rows published before that rule stay. A model stops at its second failed clip, and a round stops once two makers pass and one of them is on the board's US and EU list.",
           "source_ids": [
             "board",
             "items"
@@ -14655,7 +14655,7 @@
           "topic": "scope",
           "research_flag": null,
           "basis": "evalrank_inference",
-          "statement": "Each row is one fal endpoint under a fixed request shape, so it resolves to a model configuration and ranks the reference-motion cell's model-configuration group. The board stops early by design and ranks few models: its first round tried eleven and passed one. One clip per brief is a small sample, and a model it has not tried or not finished is not a model that failed.",
+          "statement": "Each row is one fal endpoint under a fixed request shape, so it resolves to a model configuration and ranks the reference-motion cell's model-configuration group. The board stops early by design and ranks few models: its first round tried sixteen and passed one. One clip per brief is a small sample, and a model it has not tried or not finished is not a model that failed.",
           "source_ids": [
             "board",
             "results"

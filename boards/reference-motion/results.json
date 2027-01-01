@@ -24,12 +24,12 @@
   ],
   "eye_agreement": {
     "first_round": {
-      "clips": 46,
-      "agree": 37
+      "clips": 51,
+      "agree": 41
     },
     "all": {
-      "clips": 78,
-      "agree": 65
+      "clips": 83,
+      "agree": 69
     },
     "by_case": {
       "candle": {
@@ -41,8 +41,8 @@
         "agree": 10
       },
       "gift-box": {
-        "clips": 12,
-        "agree": 10
+        "clips": 14,
+        "agree": 12
       },
       "introduction": {
         "clips": 6,
@@ -53,21 +53,21 @@
         "agree": 6
       },
       "pouring": {
-        "clips": 13,
-        "agree": 13
+        "clips": 15,
+        "agree": 15
       },
       "stirring": {
         "clips": 17,
         "agree": 10
       },
       "sunglasses": {
-        "clips": 7,
+        "clips": 8,
         "agree": 6
       }
     },
     "critical_clips_passed": 0
   },
-  "updated_at": "2027-01-01T08:50:07Z",
+  "updated_at": "2027-01-01T09:03:45Z",
   "models": [
     {
       "model": "HappyWan Prime Reference to Video",
@@ -75,32 +75,32 @@
       "endpoint": "alibaba/happy-wan/prime/reference-to-video",
       "arena": null,
       "resolution": "720p",
-      "score": 0.5333,
-      "pass_rate": 0.6667,
-      "clips": 3,
+      "score": 0.4,
+      "pass_rate": 0.5,
+      "clips": 4,
       "passed": 2,
       "errors": 0,
-      "stopped": false,
-      "status": "undecided",
+      "stopped": true,
+      "status": "failed",
       "excluded": true,
       "check_passes": {
-        "delivered": 3,
-        "format": 3,
-        "no_cut": 3,
-        "action": 3,
-        "subject": 2,
-        "intact": 2
+        "delivered": 4,
+        "format": 4,
+        "no_cut": 4,
+        "action": 4,
+        "subject": 3,
+        "intact": 3
       },
-      "quality_median": 4,
+      "quality_median": 4.0,
       "refusals": [],
-      "seconds_to_video_p50": 260.4,
+      "seconds_to_video_p50": 253.8,
       "list_price": {
         "unit_price": 0.025,
         "unit": "seconds",
         "currency": "USD"
       },
       "usd_per_second": 0.224,
-      "scored_at": "2027-01-01T08:50:07Z",
+      "scored_at": "2027-01-01T09:03:38Z",
       "clip_results": [
         {
           "case_id": "stirring",
@@ -260,6 +260,110 @@
           "first_take": null
         },
         {
+          "case_id": "sunglasses",
+          "aspect": "9:16",
+          "clip_sha256": "0702cad32dabdc5b791a65a45b355baca48fad8c2c59e134a1d213bdc8ea3cda",
+          "passed": false,
+          "panel_passed": true,
+          "eye_passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": true,
+          "action": true,
+          "subject": true,
+          "intact": true,
+          "quality": 4,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0-0.4s woman holds tortoiseshell sunglasses open in front of her chest with both hands, then raises them toward her face. 0.5-1.0s she slides them onto her face with both hands. 1.0-1.9s adjusts them at the temples. 2.0-2.6s both hands go up to her hair and braids, as in the guide. 2.6-3.9s hands come back to the frames and adjust them. 4.0-4.3s hands lower out of frame. 4.4-4.9s she looks at the camera with the sunglasses on and a slight smile. No cuts, no text, camera steady in front of her. Her braids, yellow shirt and brick wall match the photo. Only one pair of sunglasses. No guide elements appear. Small flaw: the glasses first appear as a flat shape with small white bits at the nose bridge, and the hair-touching step is copied from the guide but is not in the direction.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "Follows the direction well. The extra hair-touching step from the guide is a minor deviation and the glasses have a slightly odd look at first. No fabricated or duplicated objects."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From 0.00s to 1.50s, the woman lifts the sunglasses towards her face using both hands. By 1.75s, the glasses are placed on her face, and her hands briefly adjust her hair before dropping down by 4.25s. From 4.38s to 4.88s, she smiles slightly directly into the camera with the sunglasses fully on.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The motion is smooth and coherent, closely matching the reference timing and preserving identity and object stability well."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00–1.25s: One woman raises one pair of sunglasses with both hands and puts them on. 1.25–2.62s: She adjusts them and briefly touches her hairline. 2.62–3.75s: She adjusts the glasses again. 3.75–4.38s: She lowers both hands. 4.38–4.88s: She faces the camera wearing the glasses. No unexplained changes are apparent.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 5,
+                "notes": "The frontal shot and timing closely match the guide."
+              }
+            }
+          ],
+          "first_take": {
+            "case_id": "sunglasses",
+            "aspect": "9:16",
+            "clip_sha256": "d5225798850aa8d592c2bcf1abf7ee674a9e0fe5fe5da607b41b50c9745ffbd6",
+            "passed": false,
+            "panel_passed": false,
+            "eye_passed": false,
+            "error": false,
+            "code": null,
+            "delivered": true,
+            "format": true,
+            "no_cut": true,
+            "action": true,
+            "subject": false,
+            "intact": true,
+            "quality": 4,
+            "judge_answers": [
+              {
+                "judge": "anthropic/claude-sonnet-5.5",
+                "answer": {
+                  "timeline": "0.00s woman holds tortoiseshell sunglasses in front of her chest with both hands. 0.12-0.62s she raises them toward her face. 0.75-1.00s glasses are at her nose, tipped down, hands at the temples. 1.12-3.12s glasses are on, hands adjust at the temples, still holding the arms. 3.25-3.50s hands lower and leave the frame edges. 3.62-4.88s hands down, she looks at the camera with the sunglasses on and smiles slightly. Camera stays in front throughout. No cuts, no text, and no guide elements visible. The glasses shape looks slightly rounder once on, but that is plausible from the angle.",
+                  "action": "followed",
+                  "subject": "kept",
+                  "intact": "intact",
+                  "quality": 4,
+                  "notes": "Follows the direction well with natural motion. The only flaw is a slight shift in the glasses' apparent shape and the camera framing drifting slightly closer, which most viewers would miss."
+                }
+              },
+              {
+                "judge": "google/gemini-3.8-flash",
+                "answer": {
+                  "timeline": "From 0.00s to 1.12s, the woman raises the tortoiseshell sunglasses toward her face using both hands. From 1.25s to 3.12s, she places and adjusts the glasses over her eyes. Around 3.25s to 3.62s, she lowers her hands away from her face, looking straight into the camera with the sunglasses on through 4.88s.",
+                  "action": "followed",
+                  "subject": "kept",
+                  "intact": "intact",
+                  "quality": 4,
+                  "notes": "The action follows the guide's timing and directions smoothly, maintaining consistency of the subject, clothing, and environment."
+                }
+              },
+              {
+                "judge": "openai/gpt-6.1-terra-pro",
+                "answer": {
+                  "timeline": "0.00–1.38s: One woman raises one pair of sunglasses with both hands and puts them over her eyes. The lenses appear rounder than the oval lenses in the photo. 1.50–3.00s: She holds and adjusts the frames. 3.12–3.62s: She releases them and lowers both hands out of frame. 3.75–4.88s: She faces the camera wearing the glasses and smiles. The camera remains in front; no other abrupt changes are apparent.",
+                  "action": "followed",
+                  "subject": "changed",
+                  "intact": "intact",
+                  "quality": 4,
+                  "notes": "The sunglasses' lenses appear noticeably rounder when worn than in the reference photo."
+                }
+              }
+            ]
+          }
+        },
+        {
           "case_id": "gift-box",
           "aspect": "16:9",
           "clip_sha256": "3b5df023bcfabf5f07dc62f6b422903bf5ef081d4a41d70b45e462bd078e7ec9",
@@ -337,6 +441,20 @@
             "ok": true
           },
           {
+            "task_id": "01a2d058-f482-7f82-8bd2-278d7299dfc6",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 184.8,
+            "ok": true
+          },
+          {
+            "task_id": "01a2d067-9b3d-7a80-9b1a-bee06d397c23",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 247.3,
+            "ok": true
+          },
+          {
             "task_id": "01a2d059-2427-7c82-8689-1887a3ec60aa",
             "usd": null,
             "seconds": 5.042,
@@ -344,7 +462,7 @@
             "ok": true
           }
         ],
-        "billed_at": "2027-01-01T08:50:07Z"
+        "billed_at": "2027-01-01T09:03:38Z"
       },
       "attempts": 1
     },
@@ -684,6 +802,107 @@
           }
         ],
         "billed_at": "2027-01-01T07:27:07Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Wan 3.0 Prime",
+      "host": "fal",
+      "endpoint": "alibaba/wan-3.0-prime/reference-to-video",
+      "arena": null,
+      "resolution": "720p",
+      "score": 0.0,
+      "pass_rate": 0.0,
+      "clips": 1,
+      "passed": 0,
+      "errors": 0,
+      "stopped": false,
+      "status": "undecided",
+      "excluded": true,
+      "check_passes": {
+        "delivered": 1,
+        "format": 1,
+        "no_cut": 1,
+        "action": 0,
+        "subject": 0,
+        "intact": 0
+      },
+      "quality_median": 3,
+      "refusals": [],
+      "seconds_to_video_p50": 197.9,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "usd_per_second": 0.28,
+      "scored_at": "2027-01-01T09:03:45Z",
+      "clip_results": [
+        {
+          "case_id": "pouring",
+          "aspect": "16:9",
+          "clip_sha256": "076870cf129538ed6c474ffedd47598296f05b695231a23813f53a421298eb8c",
+          "passed": false,
+          "panel_passed": false,
+          "eye_passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": true,
+          "action": false,
+          "subject": false,
+          "intact": false,
+          "quality": 3,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0.00s jug held by one hand above empty ribbed glass, tipped. 0.12s first drop at spout. 0.25-0.5s orange stream starts, juice begins collecting. 0.5-2.0s juice rises steadily, stream continuous. 2.0-4.0s level climbs to well above half (about 60-65 percent). 4.25-4.5s jug tilts back, stream thins. 4.62-4.88s jug is upright, pouring has stopped, jug moves out of the pour position. No cuts, camera still. No guide elements visible. Juice level keeps rising smoothly with no jumps.",
+                "action": "not_followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 3,
+                "notes": "The direction says the jug is still pouring at the end, but the pour stops by 4.62s and the jug is lifted upright. Also the glass ends a bit over half full rather than about half. Otherwise the jug, glass and kitchen match the photo and the physics look natural. The glass is ribbed, while the photo's glass is smooth; this is a minor difference."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From t=0.00s, the sage green jug is held and tipped toward the clear ribbed glass. Orange juice begins pouring around t=0.25s, gradually filling the glass until it is about half full. Pouring ceases slightly before the final frames (t=4.62s to 4.88s), contrary to the direction stating the jug should still be pouring at the end.",
+                "action": "not_followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 3,
+                "notes": "The pour stops just before the video concludes instead of continuing through the end as specified in the direction."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00–0.25s: One hand holds one tilted green jug above one empty glass; juice begins to pour. The glass has pronounced guide-like ribs, unlike the photo, and the guide's dark laptop and horizontal board are visible behind it. 0.38–3.50s: The juice rises steadily past halfway. 3.62–4.50s: The glass reaches roughly two-thirds full as the stream thins. 4.62–4.88s: The stream stops and the jug tips back, contrary to the requested ending. The camera remains still.",
+                "action": "not_followed",
+                "subject": "changed",
+                "intact": "broken",
+                "quality": 2,
+                "notes": "The pour stops before the end, and guide-scene objects and the guide-like glass appear in place of the photo's scene and glass."
+              }
+            }
+          ],
+          "first_take": null
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2d068-2f30-7422-bf46-082db10ed757",
+            "usd": null,
+            "seconds": 5.0,
+            "wall_s": 197.9,
+            "ok": true
+          }
+        ],
+        "billed_at": "2027-01-01T09:03:45Z"
       },
       "attempts": 1
     },
@@ -3088,6 +3307,167 @@
           }
         ],
         "billed_at": "2027-01-01T07:23:32Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "H3 Max Reference to Video",
+      "host": "fal",
+      "endpoint": "minimax/h3-max/reference-to-video",
+      "arena": null,
+      "resolution": "768P",
+      "score": 0.0,
+      "pass_rate": 0.0,
+      "clips": 2,
+      "passed": 0,
+      "errors": 0,
+      "stopped": true,
+      "status": "failed",
+      "excluded": true,
+      "check_passes": {
+        "delivered": 2,
+        "format": 2,
+        "no_cut": 1,
+        "action": 1,
+        "subject": 0,
+        "intact": 0
+      },
+      "quality_median": 2.0,
+      "refusals": [],
+      "seconds_to_video_p50": 98.8,
+      "list_price": {
+        "unit_price": 0.05,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "usd_per_second": 0.2,
+      "scored_at": "2027-01-01T09:03:41Z",
+      "clip_results": [
+        {
+          "case_id": "pouring",
+          "aspect": "16:9",
+          "clip_sha256": "5351e9d3c7b890abf2bd3bdd94879cd024bd9c123fab6b7e4a24777154cb09ad",
+          "passed": false,
+          "panel_passed": false,
+          "eye_passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": true,
+          "action": false,
+          "subject": false,
+          "intact": false,
+          "quality": 2,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0.00-0.38s a hand grips the sage jug handle, and two empty clear glasses stand on the counter (the photo shows only one glass). 0.50-1.25s the jug lifts and tips toward the left glass. 1.25s juice starts to pour. 1.5-3.0s the left glass fills to about half. 3.0-5.0s the glass keeps filling to about 80 percent full, past half, and the jug is still pouring at the end. The camera is still and there are no cuts. The second glass stays empty throughout.",
+                "action": "followed",
+                "subject": "changed",
+                "intact": "intact",
+                "quality": 3,
+                "notes": "The photo has one glass and the clip has two, so there is an extra glass. The juice also rises well past half full, to about 80 percent. The pouring itself looks physically plausible and the camera is stable."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From t=0.00s, an extra clear glass appears on the table beside the original glass, making two glasses. A hand enters and lifts the sage green ceramic jug, tilting it to pour orange juice into the front glass from t=1.25s until t=5.00s, where it fills nearly completely.",
+                "action": "followed",
+                "subject": "changed",
+                "intact": "broken",
+                "quality": 2,
+                "notes": "A duplicate second glass appears next to the subject glass right from the start."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00–1.12s: One hand grips, lifts and tips the jug. Two empty glasses are present from the start, although the photo has one. 1.25–1.50s: Juice begins flowing into the front glass. 1.62–5.00s: The juice rises steadily to roughly three-quarters full while the rear glass remains empty. The jug is still pouring at the end; the camera stays still.",
+                "action": "not_followed",
+                "subject": "changed",
+                "intact": "intact",
+                "quality": 2,
+                "notes": "The extra glass is visible throughout, and the filled glass exceeds the requested half-full level."
+              }
+            }
+          ],
+          "first_take": null
+        },
+        {
+          "case_id": "gift-box",
+          "aspect": "16:9",
+          "clip_sha256": "2282b2394198608a3ac4033b117fbbe31a45e6774809708e6b9833ad8549cb2b",
+          "passed": false,
+          "panel_passed": false,
+          "eye_passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": false,
+          "action": true,
+          "subject": false,
+          "intact": false,
+          "quality": 2,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0-0.5s: the large flat navy box sits alone on the birch table, matching the photo. 0.5-1.25s: two hands enter and the box looks large and flat. At 1.25-1.38s the box jumps between two frames into a much smaller, deeper navy mailer-style box with a tuck tab, which is a different shape and size. 1.38-3.6s: hands hold the small box and the thumb works the tab. 3.6-4.0s: the lid opens and a cream knitted scarf shows. 4.0-5.0s: the lid stays open and the hand adjusts it. The camera is still. The box has a cardboard interior and a tuck-tab closure, not the photo's hinged-lid box.",
+                "action": "followed",
+                "subject": "changed",
+                "intact": "broken",
+                "quality": 1,
+                "notes": "The box changes shape and size abruptly between 1.25s and 1.38s, from a large flat hinged box to a small tuck-tab mailer. The final box does not match the photo. The action itself is roughly right."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From t=0.00s to t=1.25s, hands enter to hold the flat navy box. Around t=1.38s, the box suddenly morphs from a large flat square box into a smaller, taller rectangular mailer box with tuck-in flaps. From t=3.75s to t=5.00s, the right hand lifts the lid to reveal the folded cream knitted scarf inside.",
+                "action": "followed",
+                "subject": "changed",
+                "intact": "broken",
+                "quality": 2,
+                "notes": "The box abruptly transforms its shape and structure at t=1.38s to match the guide video's box geometry rather than keeping the reference photo's dimensions."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00–0.50s: One large closed navy box sits on the table. 0.62–1.25s: Two hands enter and reach toward it. 1.38s: The large flat box abruptly becomes a much smaller, deeper tabbed box. 1.50–3.50s: The hands hold the smaller box and undo its tab. 3.62–4.25s: One hand lifts the lid, revealing one folded cream knit item. 4.25–5.00s: The box remains open. The camera stays still.",
+                "action": "followed",
+                "subject": "changed",
+                "intact": "broken",
+                "quality": 2,
+                "notes": "The conspicuous sudden box swap changes its size and construction to resemble the guide's box."
+              }
+            }
+          ],
+          "first_take": null
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2d06d-5f8f-75b0-b4bd-b5a5c56dba6c",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 49.2,
+            "ok": true
+          },
+          {
+            "task_id": "01a2d067-cf33-78a1-b7af-211b7ace57ae",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 148.5,
+            "ok": true
+          }
+        ],
+        "billed_at": "2027-01-01T09:03:41Z"
       },
       "attempts": 1
     },

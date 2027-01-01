@@ -60,6 +60,18 @@
       "offer": null,
       "read": "2027-01-01",
       "source": "https://fal.ai/models/minimax/h3-max/reference-to-video"
+    },
+    "bytedance/seedance-2.6/flash/reference-to-video": {
+      "usd_per_second": 0.2429,
+      "offer": null,
+      "read": "2027-01-01",
+      "source": "https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video"
+    },
+    "kling/v4/flash/reference-to-video": {
+      "usd_per_second": 0.126,
+      "offer": null,
+      "read": "2027-01-01",
+      "source": "https://fal.ai/models/kling/v4/flash/reference-to-video"
     }
   }
 }

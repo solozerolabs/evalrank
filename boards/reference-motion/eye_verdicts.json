@@ -729,6 +729,51 @@
    "eye": false,
    "critical": false,
    "panel": false
+  },
+  "0702cad32dabdc5b791a65a45b355baca48fad8c2c59e134a1d213bdc8ea3cda": {
+   "endpoint": "alibaba/happy-wan/prime/reference-to-video",
+   "case": "sunglasses",
+   "take": 2,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": true
+  },
+  "8519a46912b1e9be49059a3e4e0e24fa2fce219bdaf44a0cd5217e9ff1bbafbf": {
+   "endpoint": "alibaba/wan-3.0-prime/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "076870cf129538ed6c474ffedd47598296f05b695231a23813f53a421298eb8c": {
+   "endpoint": "alibaba/wan-3.0-prime/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "2282b2394198608a3ac4033b117fbbe31a45e6774809708e6b9833ad8549cb2b": {
+   "endpoint": "minimax/h3-max/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "5351e9d3c7b890abf2bd3bdd94879cd024bd9c123fab6b7e4a24777154cb09ad": {
+   "endpoint": "minimax/h3-max/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
   }
  }
 }

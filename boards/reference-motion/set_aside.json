@@ -11,9 +11,7 @@
     "google/gemini-omni-flash/v1.1/reference-to-video": {"why": "replaced", "by": "google/gemini-omni-flash/v1.2/reference-to-video", "listed": "2026-11-05", "source": "https://fal.ai/models/google/gemini-omni-flash/v1.2/reference-to-video"},
     "fal-ai/wan/v2.7/reference-to-video": {"why": "replaced", "by": "alibaba/wan-3.0/reference-to-video", "listed": "2026-08-03", "source": "https://fal.ai/models/alibaba/wan-3.0/reference-to-video"},
     "wan/v2.6/reference-to-video/flash": {"why": "replaced", "by": "alibaba/wan-3.0/reference-to-video", "listed": "2026-08-03", "source": "https://fal.ai/models/alibaba/wan-3.0/reference-to-video"},
-    "bytedance/seedance-2.6/flash/reference-to-video": {"why": "not_tested", "by": "a faster tier of bytedance/seedance-2.6/reference-to-video", "listed": "2026-12-18", "source": "https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video"},
-    "kling/v4/flash/reference-to-video": {"why": "not_tested", "by": "a faster tier of kling/v4/reference-to-video", "listed": "2026-09-28", "source": "https://fal.ai/models/kling/v4/flash/reference-to-video"},
-    "blackforestlabs/flux-3.1/fast/reference-to-video": {"why": "not_tested", "by": "a faster tier of blackforestlabs/flux-3.1/reference-to-video", "listed": "2026-12-09", "source": "https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video"},
+    "blackforestlabs/flux-3.1/fast/reference-to-video": {"why": "not_tested", "by": "blackforestlabs/flux-3.1/reference-to-video in its fast mode: the maker documents one model with a quality and a fast setting", "maker_source": "https://docs.bfl.ai/flux_3_1/flux31_video_overview", "listed": "2026-12-09", "source": "https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video"},
     "alibaba/happy-wan/us/prime/reference-to-video": {"why": "not_tested", "by": "the US region of alibaba/happy-wan/prime/reference-to-video", "listed": "2026-12-08", "source": "https://fal.ai/models/alibaba/happy-wan/us/prime/reference-to-video"},
     "minimax/h3-max-turbo/reference-to-video": {"why": "not_tested", "by": "the host's own tuned variant of minimax/h3/reference-to-video", "listed": "2026-10-09", "source": "https://fal.ai/models/minimax/h3-max-turbo/reference-to-video"}
   },
@@ -49,6 +47,22 @@
       "why": "first set aside as the host's own tuned variant of minimax/h3/reference-to-video. The page says it was trained further than MiniMax H3, so it is another model, with nothing newer in its line, and it is a candidate.",
       "listed": "2026-08-29",
       "source": "https://fal.ai/models/minimax/h3-max/reference-to-video"
+    },
+    {
+      "endpoint": "bytedance/seedance-2.6/flash/reference-to-video",
+      "on": "2027-01-01",
+      "why": "first set aside as a faster tier of bytedance/seedance-2.6/reference-to-video. The maker calls it a lightweight model, under a model id of its own, with fewer references and no 4K, so it is a candidate.",
+      "listed": "2026-12-18",
+      "source": "https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video",
+      "maker_source": "https://docs.byteplus.com/en/docs/ModelArk/model-release-announcement"
+    },
+    {
+      "endpoint": "kling/v4/flash/reference-to-video",
+      "on": "2027-01-01",
+      "why": "first set aside as a faster tier of kling/v4/reference-to-video. The maker lists it with abilities of its own (720p and 20 s at most, no last frame or keyframes) and does not say it is the same model, so it is a candidate.",
+      "listed": "2026-09-28",
+      "source": "https://fal.ai/models/kling/v4/flash/reference-to-video",
+      "maker_source": "https://kling.ai/release-note/release-notes/Kling_4"
     }
   ]
 }

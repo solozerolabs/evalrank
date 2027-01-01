@@ -4,6 +4,8 @@ Last updated: 2026-12-27
 
 Native generation now covers Android and React Native. [Design taste](../boards/design-taste/README.md) measures visual preference prediction separately.
 
+Board added (2026-12-31). `boards/reference-motion` ranks models that make a clip from one photo and one guide clip. Its board is empty: the panel is calibrated first, and its weekly schedule is off until the first priced round. It has no catalog cell yet.
+
 Board update (2026-12-12). Clip and avatar boards renew their leading passers ahead of expiry. Bounded manual runs can prioritize a serving endpoint.
 
 Portable contract status: the seven-path receipt-first launch contract, Python/TypeScript clients, CLI, MCP adapter, schemas, and stdlib reference server are implemented locally. A release candidate now pins and conforms to the contract; deployment remains separate private work and this repo does not claim a live service.

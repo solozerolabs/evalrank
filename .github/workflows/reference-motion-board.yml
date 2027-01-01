@@ -1,0 +1,99 @@
+name: Reference-motion board
+
+on:
+  # Switched on after the first priced round: uncomment the two lines below.
+  # schedule:
+  #   - cron: "17 10 * * 2"
+  workflow_dispatch:
+    inputs:
+      full_board:
+        description: "Score the queue until two makers pass, as well as renewing prices"
+        type: boolean
+        default: false
+      models:
+        description: "Comma-separated fal endpoints to score now instead of the queue"
+        type: string
+        default: ""
+      endpoint:
+        description: "Optional passing endpoint to renew"
+        type: string
+        default: ""
+      max_usd:
+        description: "Stop scoring before a step that could pass this many dollars"
+        type: string
+        default: "45"
+
+permissions:
+  contents: write
+
+concurrency:
+  # The video boards can probe the same endpoint on the same billing key.
+  group: video-board-billing
+  queue: max
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/heads/main
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Require the fal and OpenRouter keys
+        env:
+          FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$FAL_API_KEY" ] || [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::FAL_API_KEY or OPENROUTER_API_KEY is not set; the board cannot refresh and will go stale"
+            exit 1
+          fi
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Score candidates
+        id: score
+        continue-on-error: true
+        timeout-minutes: 240
+        if: github.event_name == 'schedule' || inputs.full_board || inputs.models != ''
+        env:
+          FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MODELS: ${{ inputs.models }}
+          MAX_USD: ${{ inputs.max_usd || '45' }}
+        working-directory: boards/reference-motion
+        # A scheduled run scores at most one model and never restarts the board. Once two makers
+        # ahead in the queue pass, a quiet week is $0.
+        run: python3 harness.py run --results results.json --models "$MODELS" --max-usd "$MAX_USD" ${{ github.event_name == 'schedule' && '--max-models 1 --keep-board' || '' }}
+      - name: Re-measure prices that are 20 days old
+        id: prices
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          RENEW_ENDPOINT: ${{ inputs.endpoint }}
+        working-directory: boards/reference-motion
+        run: python3 harness.py reprice --results results.json --endpoint "$RENEW_ENDPOINT" --max-models 2 --max-usd 11
+      - name: Commit the board and the journal
+        # Always, and before the test: the journal is what keeps the next run from paying twice.
+        if: always()
+        run: |
+          git add boards/reference-motion
+          if git diff --cached --quiet; then
+            echo "nothing new"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(boards): refresh the reference-motion board"
+          git pull --rebase origin main
+          git push
+      - name: Test the board
+        run: python3 -m unittest tests.test_reference_motion_board
+      - name: Report failed refresh after saving attempts and measurements
+        if: steps.score.outcome == 'failure' || steps.prices.outcome == 'failure'
+        run: exit 1

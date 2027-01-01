@@ -1,0 +1,464 @@
+"""The reference-motion board harness: matching, request, jumps, panel, stop rules, journal, items."""
+
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import io
+import json
+import shutil
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.error
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+BOARD = ROOT / "boards" / "reference-motion"
+_SPEC = importlib.util.spec_from_file_location("reference_motion_harness", BOARD / "harness.py")
+harness = importlib.util.module_from_spec(_SPEC)
+sys.modules["reference_motion_harness"] = harness
+_SPEC.loader.exec_module(harness)
+clip = harness.clip
+
+PROPS = {
+    "prompt": {"type": "string"}, "image_urls": {"type": "array"}, "video_urls": {"type": "array"},
+    "aspect_ratio": {"enum": ["auto", "16:9", "9:16"]}, "resolution": {"enum": ["720p", "1080p"]},
+    "duration": {"type": "string", "enum": ["auto", "4", "5", "6"]}, "generate_audio": {"type": "boolean"},
+}
+RECEIPT = {"request_id": "r1", "status_url": "https://q/status", "response_url": "https://q/response"}
+
+
+def http_error(code: int, body: dict | None = None, url: str = "https://q") -> urllib.error.HTTPError:
+    return urllib.error.HTTPError(url, code, "x", {}, io.BytesIO(json.dumps(body or {}).encode()))
+
+
+def ep(endpoint: str, name: str = "") -> dict:
+    return {"endpoint": endpoint, "name": name}
+
+
+class MatchTests(unittest.TestCase):
+    def same(self, name, organization, endpoint, shown=""):
+        return harness.same_model(name, organization, ep(endpoint, shown))
+
+    def test_the_exact_model_joins(self):
+        for args in (
+            ("Dreamina Seedance 2.6 (720p)", "bytedance", "bytedance/seedance-2.6/reference-to-video"),
+            ("Wan 3.0", "alibaba", "alibaba/wan-3.0/reference-to-video"),
+            ("Wan 2.7", "alibaba", "fal-ai/wan/v2.7/reference-to-video"),
+            ("Gemini Omni 1.2 Flash", "google", "google/gemini-omni-flash/v1.2/reference-to-video"),
+            ("kling-4.0-20261103", "kling", "kling/v4/reference-to-video"),
+            ("MiniMax H3", "minimax", "minimax/h3/reference-to-video"),
+            ("Veo 3.1 (Audio)", "google", "fal-ai/veo3.1/reference-to-video"),
+            ("Kling 3.0 Pro", "kling", "fal-ai/kling-video/v3/pro/motion-control"),
+            ("Kling O1 Pro", "kling", "fal-ai/kling-video/o1/reference-to-video", "Kling O1 Reference Image to Video [Pro]"),
+            ("HappyHorse 1.0", "aorizon", "alibaba/happy-horse/reference-to-video"),
+        ):
+            self.assertTrue(self.same(*args), args)
+
+    def test_another_tier_version_or_brand_never_joins(self):
+        for args in (
+            ("Dreamina Seedance 2.6 (720p)", "bytedance", "bytedance/seedance-2.6/flash/reference-to-video"),
+            ("Dreamina Seedance 2.6 (Fast)", "bytedance", "bytedance/seedance-2.6/reference-to-video"),
+            ("Dreamina Seedance 2.5", "bytedance", "bytedance/seedance-2.6/reference-to-video"),
+            ("Wan 3.0", "alibaba", "alibaba/wan-3.0-prime/reference-to-video"),
+            ("Wan 3.0", "alibaba", "alibaba/happy-wan/v3/reference-to-video"),
+            ("Gemini Omni Flash", "google", "google/gemini-omni-flash/v1.2/reference-to-video"),
+            ("Gemini Omni 1.2", "google", "google/gemini-omni-flash/v1.2/reference-to-video"),
+            ("kling-4.0-20261103", "kling", "kling/v4/flash/reference-to-video"),
+            ("kling-4.0-20261103", "kling", "kling/v4.5-preview/reference-to-video"),
+            ("Kling 3.0 Pro", "kling", "fal-ai/kling-video/v3/standard/motion-control"),
+            ("MiniMax H3", "minimax", "minimax/h3-max/reference-to-video"),
+            ("FLUX 3 Video (20260811)", "bfl", "blackforestlabs/flux-3.1/reference-to-video"),
+            ("HappyHorse 1.0", "aorizon", "alibaba/happy-horse/v1.1/reference-to-video"),
+            ("P-Video", "pruna", "p/reference-to-video"),
+        ):
+            self.assertFalse(self.same(*args), args)
+
+    def match(self, edit, i2v, endpoints, props=PROPS):
+        rows = lambda names: [{"model_name": n, "organization": "bytedance", "rank": r} for r, n in names]  # noqa: E731
+        return harness.match({"video_edit": rows(edit), "image_to_video": rows(i2v)}, [ep(e) for e in endpoints], lambda e: (props, ["prompt"]))
+
+    def test_the_queue_is_video_edit_then_image_to_video_for_absent_models(self):
+        found, out = self.match(
+            [(2, "Seedance 2.5 (720p)"), (1, "Seedance 2.6 (720p)")], [(1, "Seedance 2.6"), (3, "Seedance 2.0"), (4, "Muse 2")],
+            ["bytedance/seedance-2.0/reference-to-video", "bytedance/seedance-2.5/reference-to-video", "bytedance/seedance-2.6/reference-to-video"],
+        )
+        self.assertEqual([("video_edit", 1), ("video_edit", 2), ("image_to_video", 3)], [(c["arena"]["board"], c["arena"]["rank"]) for c in found])
+        self.assertEqual([("Muse 2", "no matching fal endpoint")], [(c["model"], c["why"]) for c in out])
+
+    def test_a_regional_twin_stands_in_only_without_a_base(self):
+        base, twin = "bytedance/seedance-2.0/reference-to-video", "bytedance/seedance-2.0/us/reference-to-video"
+        self.assertEqual(twin, self.match([(1, "Seedance 2.0")], [], [twin])[0][0]["endpoint"])
+        self.assertEqual(base, self.match([(1, "Seedance 2.0")], [], [twin, base])[0][0]["endpoint"])
+
+    def test_two_equal_fits_are_no_match(self):
+        found, out = self.match([(1, "Seedance 2.0")], [], ["bytedance/seedance-2.0/reference-to-video", "fal-ai/seedance-2.0/reference-to-video"])
+        self.assertEqual([], found)
+        self.assertIn("ambiguous", out[0]["why"])
+
+    def test_a_schema_that_cannot_take_the_job_is_left_out_with_its_reason(self):
+        for change, why in (
+            ({"video_urls": None}, "no_photo_and_guide_lists"), ({"resolution": {"enum": ["768P"]}}, "no_resolution_720p"),
+            ({"aspect_ratio": {"enum": ["16:9"]}}, "no_aspect_ratio_9:16"), ({"duration": {"type": "integer", "minimum": 8}}, "no_duration_5"),
+            ({"duration": None}, "no_duration"),
+        ):
+            props = {k: v for k, v in {**PROPS, **change}.items() if v is not None}
+            self.assertEqual(why, harness.left_out(props, ["prompt"]))
+        self.assertEqual("needs_loras", harness.left_out(PROPS, ["prompt", "loras"]))
+        self.assertIsNone(harness.left_out(PROPS, ["prompt"]))
+
+
+class RequestTests(unittest.TestCase):
+    def body(self, props):
+        return harness.reference_inputs(props, image="I", guide="G", seconds=5, aspect="9:16", resolution="720p", direction="She waves.")
+
+    def test_the_request_names_what_each_reference_is_for_and_is_silent(self):
+        body = self.body(PROPS)
+        self.assertEqual((["I"], ["G"], "9:16", "720p", "5", False), tuple(body[k] for k in ("image_urls", "video_urls", "aspect_ratio", "resolution", "duration", "generate_audio")))
+        self.assertTrue(body["prompt"].startswith("Take the subject, clothes, product and setting from every reference image."))
+        self.assertTrue(body["prompt"].endswith("\n\nShe waves."))
+
+    def test_a_short_prompt_cap_gets_the_direction_alone_and_mixed_keys_work(self):
+        props = {**PROPS, "prompt": {"maxLength": 50}, "reference_video_urls": {}, "duration": {"anyOf": [{"type": "integer", "minimum": 2}, {"type": "null"}]}}
+        del props["video_urls"]
+        body = self.body(props)
+        self.assertEqual(("She waves.", ["G"], 5), (body["prompt"], body["reference_video_urls"], body["duration"]))
+
+
+class CheckTests(unittest.TestCase):
+    def test_a_one_frame_jump_in_part_of_the_picture_is_found_and_motion_is_not(self):
+        size = 100
+        jump = [bytes([200] * 15 + [90] * 85)] * 8 + [bytes([40] * 15 + [90] * 85)] * 8
+        self.assertEqual([0.15], [a for a in harness.jump_areas(jump) if a])
+        slide = [bytes([(i * 30 + p) % 256 for p in range(size)]) for i in range(8)]  # every frame changes as much
+        self.assertEqual(0, max(harness.jump_areas(slide)[2:5]))
+
+    def test_a_jump_the_guide_has_too_is_excused(self):
+        steps = {"clip": ((1.0, 0.2), (3.0, 0.2)), "guide": ((1.2, 0.05),), "still": ((1.2, 0.01),)}
+        with patch.object(harness, "measure_jumps", side_effect=lambda p: steps[p]):
+            self.assertEqual([3.0], harness.jumps("clip", "guide"))
+            self.assertEqual([1.0, 3.0], harness.jumps("clip", "still"))
+
+    def test_format_is_shape_length_and_no_audio(self):
+        good = {"width": 720, "height": 1280, "audio": False, "seconds": 5.04}
+        self.assertTrue(harness.format_ok(good, "9:16", 5))
+        self.assertTrue(harness.format_ok({**good, "width": 704}, "9:16", 5))
+        for change in ({"audio": True}, {"seconds": 4.5}, {"seconds": 6}, {"width": 1280, "height": 720}, {"width": 0}):
+            self.assertFalse(harness.format_ok({**good, **change}, "9:16", 5), change)
+
+    def test_the_panel_is_a_majority_and_an_even_split_is_undecided(self):
+        good = {"action": "followed", "subject": "kept", "intact": "intact", "quality": 5}
+        bad = {**good, "intact": "broken", "quality": 2}
+        self.assertEqual({"action": True, "subject": True, "intact": False, "quality": 2}, harness.panel([good, bad, bad]))
+        self.assertTrue(harness.panel([good, good, bad])["intact"])
+        self.assertIsNone(harness.panel([good, None, bad])["intact"])
+        self.assertIsNone(harness.panel([good, None, None])["action"])
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
+    def test_real_files_reach_every_judge_as_labelled_frames(self):
+        item = next(i for i in harness.items()["items"] if i["id"] == "checklist")
+        guide, asked = BOARD / item["guide"]["file"], []
+        answer = {"timeline": "", "action": "followed", "subject": "kept", "intact": "intact", "quality": 4, "notes": ""}
+
+        def fetch(_, *, headers, data):
+            asked.append(json.loads(data)["messages"][0]["content"])
+            return json.dumps({"choices": [{"message": {"content": json.dumps(answer)}}], "usage": {"cost": 0.05}}).encode()
+
+        journal = harness.Journal(None, max_usd=1)
+        with patch.object(clip, "_fetch", side_effect=fetch):  # the guide itself stands in for the made clip
+            got = harness.check_clip(guide, item, BOARD / item["still"]["file"], guide, 5, journal=journal, api_key="k")
+        self.assertEqual((True, False), harness.verdict(got))
+        self.assertEqual([1 + harness.GUIDE_SHOTS + 5 * harness.FPS] * 3, [sum(p["type"] == "image_url" for p in content) for content in asked])
+        self.assertEqual("CLIP t=4.88s", asked[0][-2]["text"])
+        self.assertAlmostEqual(0.15, journal.committed())  # the bill replaces the reserve
+
+    def test_one_failed_check_decides_even_when_the_panel_could_not(self):
+        checks = {"format": True, "no_cut": True, "action": True, "subject": True, "intact": True}
+        self.assertEqual((True, False), harness.verdict(checks))
+        self.assertEqual((False, False), harness.verdict({**checks, "no_cut": False, "intact": None}))
+        self.assertEqual((False, True), harness.verdict({**checks, "intact": None}))
+
+
+class StopTests(unittest.TestCase):
+    ITEMS = [{"id": str(i)} for i in range(8)]
+
+    def play(self, results):
+        return harness.play_model(self.ITEMS, lambda item: {"passed": results[int(item["id"])] == "p", "error": results[int(item["id"])] == "e"})
+
+    def test_a_model_stops_at_its_second_fail(self):
+        clips, stopped = self.play("ffpppppp")
+        self.assertEqual((2, True), (len(clips), stopped))
+        clips, stopped = self.play("pepfpppp")
+        self.assertEqual((8, False), (len(clips), stopped))
+
+    def test_after_one_fail_clips_run_one_at_a_time(self):
+        running, most, lock, failed = 0, [], threading.Lock(), threading.Event()
+
+        def one(item):
+            nonlocal running
+            with lock:
+                running += 1
+                if failed.is_set():
+                    most.append(running)
+            if item["id"] != "0":
+                failed.wait(0.02)
+            with lock:
+                running -= 1
+            return {"passed": item["id"] != "0", "error": False}
+
+        def wrapped(item):
+            out = one(item)
+            if item["id"] == "0":
+                failed.set()
+            return out
+
+        harness.play_model(self.ITEMS, wrapped)
+        self.assertLessEqual(max(most[2:]), 1)
+
+    def rows(self, *names):
+        return [{"endpoint": n, "excluded": False, "pass_rate": 1.0, "score": 0.8} for n in names]
+
+    FOUND = [
+        {"endpoint": "a", "organization": "bytedance"}, {"endpoint": "b", "organization": "bytedance"}, {"endpoint": "c", "organization": "alibaba"},
+        {"endpoint": "d", "organization": "google"}, {"endpoint": "e", "organization": "kling"},
+    ]
+
+    def test_a_round_needs_two_makers_one_from_the_us_or_eu(self):
+        self.assertFalse(harness.enough({"models": self.rows("a", "b")}, self.FOUND))
+        self.assertFalse(harness.enough({"models": self.rows("a", "c")}, self.FOUND))
+        self.assertTrue(harness.enough({"models": self.rows("a", "d")}, self.FOUND))
+        self.assertFalse(harness.enough({"models": self.rows("a", "d")}, self.FOUND[:3]))  # a better-ranked newcomer is still tried
+
+    def round(self, models, outcome, **options):
+        journal, played = harness.Journal(None, max_usd=1), []
+        journal.begin()
+        results = {"models": models}
+
+        def score(candidate):
+            played.append(candidate["endpoint"])
+            return {**self.rows(candidate["endpoint"])[0], "passed": 8, "clips": 8, "stopped": outcome[candidate["endpoint"]] == "f", "excluded": outcome[candidate["endpoint"]] == "f"}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            harness.score_round(results, self.FOUND, Path(tmp) / "r.json", journal, score, **{"wanted": set(), "rescore": False, "max_models": 0, **options})
+        return played
+
+    def test_the_round_stops_and_a_stopped_model_is_never_tried_again(self):
+        outcome = dict.fromkeys("abcde", "p") | {"b": "f"}
+        self.assertEqual(["a", "b", "c", "d"], self.round([], outcome))
+        stopped = {"endpoint": "a", "excluded": True, "stopped": True, "pass_rate": 0.0, "score": 0}
+        errored = {"endpoint": "b", "excluded": True, "stopped": False, "pass_rate": 0.0, "score": 0, "attempts": 1}
+        self.assertEqual(["b"], self.round([stopped, errored], outcome, max_models=1))
+        self.assertEqual(["c"], self.round([stopped, {**errored, "attempts": 3}], outcome, max_models=1))
+        self.assertEqual(["e"], self.round(self.rows("a", "d"), outcome, wanted={"e"}))
+
+    def test_a_price_renews_at_twenty_days(self):
+        now = datetime(2027, 1, 30, tzinfo=UTC)
+        row = lambda days: {**self.rows("a")[0], "billing": {"billed_at": (now - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ"), "tasks": [{"task_id": "t", "ok": True}]}}  # noqa: E731
+        self.assertEqual([0, 1], [len(harness.due_for_price({"models": [row(d)]}, self.FOUND, now=now)) for d in (19, 20)])
+
+
+class JournalTests(unittest.TestCase):
+    """``make`` against a fake fal: what is sent, counted and never sent twice."""
+
+    def setUp(self):
+        self.sent = 0
+        for target, name, value in ((clip, "POLL_SECONDS", 0), (clip.time, "sleep", lambda _: None)):
+            patcher = patch.object(target, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def fal(self, *, submit=None, status=None, response=None):
+        def fetch(url, **_):
+            answer = {RECEIPT["status_url"]: status or {"status": "COMPLETED"}, RECEIPT["response_url"]: response or {"video": {"url": "https://v/1.mp4"}}}.get(url)
+            if answer is None:
+                self.sent += 1
+                answer = submit or RECEIPT
+            if isinstance(answer, Exception):
+                raise answer
+            return json.dumps(answer).encode()
+        return patch.object(clip, "_fetch", side_effect=fetch)
+
+    def make(self, journal):
+        return harness.make(journal, "e::x", "e", {"prompt": "p"}, 2.0, seconds=5, fal_key="k")
+
+    def journal(self, **options):
+        journal = harness.Journal(None, **{"max_usd": 10, **options})
+        journal.begin()
+        return journal
+
+    def test_a_made_clip_is_read_back_not_made_again(self):
+        journal = self.journal()
+        with self.fal():
+            first = self.make(journal)
+            self.assertEqual(first, self.make(journal))
+        self.assertEqual((1, 2.0, "https://v/1.mp4"), (self.sent, journal.committed(), first["url"]))
+        self.assertTrue(journal.job("e::x")["tasks"][0]["ok"])
+
+    def test_the_limit_stops_before_the_job_is_sent(self):
+        journal = self.journal(max_usd=1.99)
+        with self.fal(), self.assertRaises(harness.RunStop):
+            self.make(journal)
+        self.assertEqual(0, self.sent)
+
+    def test_an_unknown_job_counts_and_is_never_sent_again_by_itself(self):
+        for trouble in (TimeoutError(), http_error(500), ConnectionResetError()):
+            self.sent, journal = 0, self.journal()
+            with self.fal(submit=trouble):
+                self.assertTrue(self.make(journal)["error"])
+                self.assertEqual("unknown_job", self.make(journal)["code"])
+            self.assertEqual((1, 2.0), (self.sent, journal.committed()), trouble)
+        journal.end()
+        journal.begin()
+        self.assertEqual(2.0, journal.committed())  # still counted in the next round
+        journal.resend_unknown = True
+        with self.fal():
+            self.assertIn("url", self.make(journal))
+
+    def test_an_accepted_job_is_polled_after_a_lost_connection(self):
+        journal = self.journal()
+        with self.fal(status=ConnectionResetError()):
+            self.assertTrue(self.make(journal)["error"])
+        self.assertEqual("accepted", journal.job("e::x")["status"])
+        with self.fal():
+            made = self.make(journal)
+        self.assertEqual((1, 2.0), (self.sent, journal.committed()))
+        self.assertNotIn("seconds_to_video", made)  # the wait across two runs is not the model's
+
+    def test_a_failure_fal_reports_is_an_error_tried_again_and_not_counted(self):
+        journal = self.journal()
+        with self.fal(status={"status": "COMPLETED", "error": "worker died"}, response=http_error(500)):
+            out = self.make(journal)
+        self.assertEqual((True, harness.TRIES, 0.0), (out["error"], self.sent, journal.committed()))
+        self.assertEqual([False] * harness.TRIES, [t["ok"] for t in journal.job("e::x")["tasks"]])
+
+    def test_a_server_error_fal_does_not_confirm_is_never_sent_again(self):
+        journal = self.journal()
+        with self.fal(response=http_error(500)):
+            self.assertTrue(self.make(journal)["error"])
+        self.assertEqual((1, 2.0, "accepted"), (self.sent, journal.committed(), journal.job("e::x")["status"]))
+
+    def test_a_refusal_is_the_models_fail_and_our_own_bad_field_is_not(self):
+        for detail, error in (
+            ({"type": "content_policy_violation"}, False), ({"type": "value_error", "loc": ["body", "video_urls", 0]}, False),
+            ({"type": "value_error", "loc": ["body", "duration"]}, True),
+        ):
+            journal = self.journal()
+            with self.fal(submit=http_error(422, {"detail": [detail]})):
+                self.assertEqual(error, self.make(journal)["error"], detail)
+            self.assertEqual(0.0, journal.committed())
+
+    def test_a_refused_key_stops_the_run(self):
+        with self.fal(submit=http_error(403)), self.assertRaises(harness.RunStop) as stop:
+            self.make(self.journal())
+        self.assertEqual(4, stop.exception.code)
+
+    def test_a_killed_run_resumes_its_spend_and_clips_from_disk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "state.json"
+            first = harness.Journal(path, max_usd=10, identity="i")
+            first.begin()
+            with self.fal():
+                self.make(first)
+            again = harness.Journal(path, max_usd=10, identity="i")  # never reached end()
+            again.begin()
+            self.assertEqual((2.0, "made"), (again.committed(), again.job("e::x")["status"]))
+            again.end()
+            third = harness.Journal(path, max_usd=10, identity="i")
+            third.begin()
+            self.assertEqual(0.0, third.committed())
+            self.assertEqual({}, harness.Journal(path, max_usd=10, identity="other").state["jobs"])
+
+    def test_the_reserve_is_above_the_listed_price(self):
+        self.assertEqual(2.0, harness.reserve_usd({"unit": "seconds", "unit_price": 0.1}, 5))  # 5 s in and out, doubled
+        self.assertEqual(5.05, harness.reserve_usd({"unit": "1000 tokens", "unit_price": 0.0234}, 5))
+        for price in (None, {"unit": "videos", "unit_price": 1}, {"unit": "tokens", "unit_price": 1}):
+            self.assertEqual(harness.UNKNOWN_UNIT_USD, harness.reserve_usd(price, 5))
+
+
+class RowTests(unittest.TestCase):
+    def test_a_model_is_made_judged_and_written_as_the_contract_row(self):
+        candidate = {"model": "M 1", "endpoint": "m/1/reference-to-video", "organization": "m", "arena": {"board": "video_edit", "name": "M 1", "rank": 3}}
+        made = {"url": "https://v/1.mp4", "seconds_to_video": 60.0}
+        checks = {"format": True, "no_cut": True, "action": True, "subject": True, "intact": True, "quality": 4, "probe": {"seconds": 5.04}}
+        journal = harness.Journal(None, max_usd=1)
+
+        def make(journal, key, *_, **__):
+            journal.state["jobs"][key] = {"status": "made", "tasks": [{"task_id": key, "usd": None, "seconds": 5, "wall_s": 9, "ok": True}]}
+            return made
+
+        def check(raw, item, *_, **__):
+            return {**checks, "intact": item["id"] not in {"stirring"}}
+
+        with (
+            patch.object(harness, "model_inputs", return_value=(PROPS, [])), patch.object(clip, "list_price", return_value=None),
+            patch.object(harness, "make", side_effect=make), patch.object(harness, "check_clip", side_effect=check), patch.object(clip, "_fetch", return_value=b"mp4"),
+        ):
+            urls = {part["file"]: "u" for i in harness.items()["items"] for part in (i["still"], i["guide"])}
+            row = harness.score_model(candidate, urls, journal=journal, fal_key="k", api_key="k", keep=None)
+        self.assertEqual((8, 7, 0, False, False, 0.875, 0.7), tuple(row[k] for k in ("clips", "passed", "errors", "stopped", "excluded", "pass_rate", "score")))
+        self.assertEqual((8, 5.04), (len(row["billing"]["tasks"]), row["billing"]["tasks"][0]["seconds"]))
+        check_row(self, row)
+
+    def test_calibrate_reports_misses_and_the_bar(self):
+        sample = [{"video": v, "still": "s", "guide": "g", "direction": "d", "aspect": "9:16", "seconds": 5, "passed": ok, "critical": not ok, "labels": {"intact": ok}} for v, ok in (("good", True), ("bad", False))]
+
+        def report(bad_intact):
+            got = {"format": True, "no_cut": True, "action": True, "subject": True, "quality": 4, "cuts": [], "verdicts": [], "judge_usd": 0.1}
+            with patch.object(harness, "check_clip", side_effect=lambda v, *_, **__: {**got, "intact": str(v) == "good" or bad_intact}):
+                return harness.calibrate(sample, journal=harness.Journal(None, max_usd=1), api_key="k")
+
+        self.assertTrue(report(False)["meets_bar"])
+        missed = report(True)
+        self.assertEqual((False, ["bad"], ["bad"], 0.5), (missed["meets_bar"], missed["critical_misses"], missed["misses"], missed["agreement"]))
+        self.assertEqual({"agree": 1, "disagree": 1, "undecided": 0}, missed["per_check"]["intact"])
+
+
+def check_row(test: unittest.TestCase, row: dict) -> None:
+    clips = row["clip_results"]
+    judged = [c for c in clips if not c["error"]]
+    test.assertEqual((len(clips), sum(c["passed"] for c in judged), len(clips) - len(judged)), (row["clips"], row["passed"], row["errors"]))
+    test.assertEqual(row["stopped"] or row["errors"] > harness.MAX_ERRORS, row["excluded"])
+    test.assertEqual(row["stopped"], len(judged) - row["passed"] >= harness.MAX_FAILS)
+    test.assertAlmostEqual(sum(c["quality"] / 5 for c in judged if c["passed"]) / max(1, len(judged)), row["score"], places=4)
+    test.assertEqual({"board", "name", "rank"}, set(row["arena"]))
+    for c in clips:
+        test.assertEqual({"case_id", "aspect", "passed", "error", "code", *harness.CHECKS, "quality"}, set(c))
+        if c["passed"]:
+            test.assertTrue(all(c[name] is True for name in harness.CHECKS))
+
+
+class BoardTests(unittest.TestCase):
+    def test_items_are_four_tall_four_wide_pinned_silent_and_small(self):
+        spec = harness.items()
+        self.assertEqual([4, 4], [sum(i["aspect"] == a for i in spec["items"]) for a in ("9:16", "16:9")])
+        self.assertEqual(8, len({i["id"] for i in spec["items"]}))
+        self.assertTrue({"pouring", "stirring"} <= {i["id"] for i in spec["items"]})
+        files = [part for i in spec["items"] for part in (i["still"], i["guide"])]
+        for part in files:
+            self.assertEqual(part["sha256"], hashlib.sha256((BOARD / part["file"]).read_bytes()).hexdigest(), part["file"])
+        self.assertLess(sum((BOARD / p["file"]).stat().st_size for p in files), 12_000_000)
+
+    def test_the_published_board_matches_the_harness_and_its_clips(self):
+        board = json.loads((BOARD / "results.json").read_text(encoding="utf-8"))
+        fresh = harness.empty_results()
+        for key in ("object", "metric", "datasets", *harness.IDENTITY):
+            self.assertEqual(fresh[key], board[key], key)
+        for row in board["models"]:
+            check_row(self, row)
+
+    def test_the_panel_is_the_shared_one_and_sees_a_dense_clip(self):
+        self.assertEqual(clip.JUDGES, harness.JUDGES)
+        self.assertGreaterEqual(harness.FPS, 8)
+
+    def test_the_workflow_caps_spend_and_shares_the_billing_queue(self):
+        text = (ROOT / ".github/workflows/reference-motion-board.yml").read_text()
+        for needed in ("group: video-board-billing", "--max-models 1 --keep-board", "--max-usd", "  # schedule:", "if: always()"):
+            self.assertIn(needed, text)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,114 @@
+# Reference-motion board
+
+An open EvalRank board that ranks **reference-motion video models**: one photo plus one silent
+guide clip becomes a new clip. The photo gives the looks (person, clothes, product, place). The
+guide gives only the action, its timing and the camera path. A small business uses this to put its
+own product or person into a movement filmed once.
+
+No public leaderboard measures following a guide clip (checked 2026-12-31). The closest is
+LMArena's video-edit ranking, where the model is also given a source video, so it sets the order
+in which models are tried here. This board then decides.
+
+**No model has been scored yet.** `results.json` is an empty board: the panel must first agree with
+clips judged by eye (see Check validation).
+
+## Method
+
+- **Clips** (8 per model, `items.json`, every file sha256-pinned): 5 s at 720p, 4 tall and 4 wide,
+  one photo and one guide each, hardest first. Photos and guides are generated or drawn; they show
+  no real person. Guides are 30 fps, silent, exactly 5 s.
+
+  | Tall (9:16) | Wide (16:9) |
+  | --- | --- |
+  | stirring pasta | pouring juice from a jug |
+  | putting on sunglasses | walking through a shop |
+  | a spoken introduction with gestures | opening a gift box |
+  | moving in on a candle | ticking a row on a screen |
+
+  Stirring and pouring are first because they broke the models they were written against: food that
+  melts, a jug that jumps into a hand.
+- **Candidates:** found every run, with no hand list. The order is LMArena's `video_edit` ranking,
+  then its `image_to_video` ranking for a model the first does not list (both CC BY 4.0). Each name
+  is joined to a live fal endpoint that ends in `reference-to-video` or `motion-control` only when
+  brand, version and tier are all equal: "Seedance 2.6" is never "2.6 Flash". A regional twin
+  stands in only when fal has no base endpoint. The endpoint's own input schema must take a list of
+  photos and a list of guide videos, 720p, 5 s, and both 9:16 and 16:9.
+  `python3 harness.py candidates` prints the queue and why each other ranked model is left out.
+- **Input:** `reference_inputs` shapes the request a product sends: the photo and the guide as
+  references, sound and captions off where the schema has the switch, and a prompt that says what
+  each reference is for before the direction.
+- **Checks:** a clip passes only if all pass.
+  - **delivered:** fal returned a video. A content-policy refusal, or a refusal of the valid photo
+    or guide, fails the clip and its code is published. Any other failure is an error.
+  - **format:** the asked shape within 3%, 4.75 to 5.5 s, and no audio track after the delivery
+    step, which drops it. A model that always adds sound is not failed for it.
+  - **no_cut:** no sudden picture change that the guide lacks. Every frame is compared with the next
+    on a 64-block-long picture. A block counts when it changes by at least 20 of 255 and at least 3
+    times as much as in any of the 4 frames on each side; 8% of the blocks make a jump. So a jug
+    that is on the table in one frame and in a hand in the next is caught, and a pan or a fast hand
+    is not.
+  - **action, subject, intact:** a three-maker vision panel sees the photo, 10 frames of the guide
+    and 8 frames a second of the clip, each labelled with its time. `action`: the direction is
+    followed with the guide's timing and camera. `subject`: the photo's people, products and place,
+    each the right number of times. `intact`: nothing melts, appears, vanishes, swaps or jumps, and
+    nothing of the guide's scene shows. The majority decides; an even split is undecided.
+- **Board metric:** `motion_score`, the mean over judged clips of the panel's median quality / 5 for
+  a pass and 0 for a fail. `pass_rate` (passed / judged) is beside it; the bar is 7 of 8.
+- **Errors:** a clip that could not be made or judged is an error, not a fail. A row with more than
+  one is `excluded`, never ranked, and tried again (3 runs in all). The clips it already has are kept.
+- **Stop rules:** a model stops at its second failed clip, because 7 of 8 is then out of reach. Its
+  row has `stopped: true`, is `excluded`, and is final. A round stops once two makers pass, one of
+  them on the US and EU list (`US_EU_MAKERS`).
+- **Price:** `billing.tasks` has one line per task fal accepted, `{task_id, usd, seconds, wall_s, ok}`,
+  with `usd: null`: a reader with a billing key prices the task by its id. The guide is as long as
+  the clip, so the bill per output second is the dearest case. A passer's price is measured again
+  with one clip when its last bill is 20 days old.
+- **Identity:** a change to the items, the prompts, the judge schema, a frame or jump setting, the
+  panel, `HARNESS_VERSION` or the stylised-clip harness version starts a new board.
+
+## Money
+
+`--max-usd` is required. Every job is counted before it is sent, at a deliberately high estimate
+(`reserve_usd`), because the board's key cannot read fal's bills. Only a job that cannot have been
+billed is taken off again: one fal never accepted, or one fal itself reports as failed. Panel calls
+are counted at their real cost.
+
+`state.json`, beside the results, is written before and after every paid step. A killed run started
+again counts what it had spent, reads back finished clips, and polls jobs fal had accepted. A job that
+was sent with no answer is **never sent again on its own**; its clip is an error (`unknown_job`) until
+someone runs with `--resend-unknown`. The workflow commits the file even when a step fails. Losing the
+file loses this protection.
+
+## Check validation
+
+`python3 harness.py calibrate --sample <jsonl> --max-usd 15` runs the checks on local clips judged by
+eye and prints agreement per check, the misses and the false alarms. It exits 0 only if the panel
+passes the bar: no clip judged critical gets through, and at least 90% of all clips get the eye's
+verdict. Until it does, no model should be scored.
+
+`no_cut` alone was measured on 2026-12-31 on 28 clips judged by eye (19 good, 9 broken, one of them by
+a jump):
+
+| | Result |
+| --- | --- |
+| The jug that jumps into a hand between two frames | found, 15.3% of the blocks at 0.67 s |
+| False alarms on the other 27 clips | 0 (largest step 5.7%; on a good clip 4.3%) |
+| 18 frames cut out of a good clip, where at least 8% of the picture then differs | 38 of 42 found |
+| Hard cut from one clip to another | 56 of 57 found |
+
+The settings were chosen on these same clips, so the first rounds are their real test. It does not
+see things that melt, double or fade: those are the panel's, which has not been measured yet.
+
+## Run
+
+Needs Python 3.12, `ffmpeg`, `FAL_API_KEY` and `OPENROUTER_API_KEY`.
+
+```sh
+python3 harness.py candidates
+python3 harness.py run --results results.json --max-usd 60
+python3 harness.py run --results results.json --max-usd 45 --models alibaba/wan-3.0/reference-to-video
+python3 harness.py reprice --results results.json --max-usd 11
+```
+
+The weekly workflow (`.github/workflows/reference-motion-board.yml`) scores at most one new model and
+renews old prices. Its schedule is off until the first priced round.

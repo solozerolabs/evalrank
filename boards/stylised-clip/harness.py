@@ -61,7 +61,7 @@ from pathlib import Path
 HARNESS_VERSION = "1"
 HERE = Path(__file__).resolve().parent
 ITEMS = HERE / "items.json"
-ARENA_ROWS = "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai/leaderboard-dataset&config=image_to_video&split=latest"
+ARENA_ROWS = "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai/leaderboard-dataset&split=latest"
 FAL_QUEUE = "https://queue.fal.run"
 FAL_API = "https://api.fal.ai/v1"
 FAL_OPENAPI = "https://fal.ai/api/openapi/queue/openapi.json"
@@ -234,11 +234,11 @@ def join(arena: list[dict], endpoints: list[dict]) -> list[dict]:
     return out
 
 
-def fal_endpoints() -> list[dict]:
-    """Every active fal image-to-video endpoint (fal pages at 100)."""
+def fal_endpoints(category: str = "image-to-video") -> list[dict]:
+    """Every active fal endpoint of one category (fal pages at 100)."""
     out, cursor = [], ""
     while True:
-        url = f"{FAL_API}/models?category=image-to-video&limit=100" + (f"&cursor={cursor}" if cursor else "")
+        url = f"{FAL_API}/models?category={category}&limit=100" + (f"&cursor={cursor}" if cursor else "")
         body = json.loads(_retry(lambda url=url: _fetch(url)))
         for model in body.get("models", []):
             meta = model.get("metadata") or {}
@@ -249,10 +249,10 @@ def fal_endpoints() -> list[dict]:
         cursor = body["next_cursor"]
 
 
-def arena_rows() -> list[dict]:
+def arena_rows(config: str = "image_to_video") -> list[dict]:
     rows, offset = [], 0
     while True:
-        body = json.loads(_retry(lambda offset=offset: _fetch(f"{ARENA_ROWS}&offset={offset}&length=100")))
+        body = json.loads(_retry(lambda offset=offset: _fetch(f"{ARENA_ROWS}&config={config}&offset={offset}&length=100")))
         rows += [r["row"] for r in body.get("rows", [])]
         offset += 100
         if offset >= body.get("num_rows_total", 0):

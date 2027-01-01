@@ -1,0 +1,121 @@
+{
+  "license": "Apache-2.0",
+  "attribution": "EvalRank reference-motion board: generated stills and guide clips (no real person) and drawn screens (solozerolabs/evalrank)",
+  "dataset_id": "evalrank-reference-motion",
+  "seconds": 5,
+  "resolution": "720p",
+  "items": [
+    {
+      "id": "stirring",
+      "aspect": "9:16",
+      "direction": "Straight top-down view. One hand holds the wooden spoon and stirs the penne, basil and yellow tomatoes round in the matte black bowl. The bowl stays in place. The camera is still. One shot, no cuts, no text.",
+      "still": {
+        "file": "stills/stirring.jpg",
+        "content_type": "image/jpeg",
+        "sha256": "a668e8df3a78b32461ea64b657102aff5152e03dc1f2e7a12bed7c6d76da1beb"
+      },
+      "guide": {
+        "file": "guides/stirring.mp4",
+        "sha256": "2f31c1dad06fd2a186f8a34f50566d9afc615f5f775533f8eda1d5071fb5fac2"
+      }
+    },
+    {
+      "id": "pouring",
+      "aspect": "16:9",
+      "direction": "Side view at table height. A hand tips the sage green ceramic jug and pours orange juice into the empty clear glass. The juice rises until the glass is about half full, and the jug is still pouring at the end. The camera is still. One shot, no cuts, no text.",
+      "still": {
+        "file": "stills/pouring.jpg",
+        "content_type": "image/jpeg",
+        "sha256": "02afa5aaa9d9966337edf9fa6be9760427224837d6aa6d2f1226ba57c417080e"
+      },
+      "guide": {
+        "file": "guides/pouring.mp4",
+        "sha256": "50f62b0b0dc78e9bdb4ffaacc9d9f3220ddf73d16b87a2de87aa58be71a8d6d7"
+      }
+    },
+    {
+      "id": "sunglasses",
+      "aspect": "9:16",
+      "direction": "The woman with the braids holds the tortoiseshell sunglasses in front of her, puts them on with both hands, then lowers her hands and looks at the camera with the sunglasses on. The camera stays in front of her. One shot, no cuts, no text.",
+      "still": {
+        "file": "stills/sunglasses.jpg",
+        "content_type": "image/jpeg",
+        "sha256": "b5a75d3fe7f03efc9c2096f45e17bfb6ce406ea5c4ac1d4b598e3b78efdfc9a0"
+      },
+      "guide": {
+        "file": "guides/sunglasses.mp4",
+        "sha256": "0b51eb7c668a4b92e243d90b3c64ed1d946ef7451a727d8f592be3b961c5537d"
+      }
+    },
+    {
+      "id": "plant-shop",
+      "aspect": "16:9",
+      "direction": "A walk through the empty plant shop at eye height. The camera moves steadily forward along the aisle, past the shelves of plants on both sides, toward the tall arched window at the far end. No people. One shot, no cuts, no text.",
+      "still": {
+        "file": "stills/plant-shop.jpg",
+        "content_type": "image/jpeg",
+        "sha256": "1f463bd59783517d0cc71ebd8f6de429f06917879b2a282185638af55be9c3a2"
+      },
+      "guide": {
+        "file": "guides/plant-shop.mp4",
+        "sha256": "b58425db05d265e9065638290bb3d1d17ae90f506cbf409b29d87e6a5c236652"
+      }
+    },
+    {
+      "id": "introduction",
+      "aspect": "9:16",
+      "direction": "The woman introduces herself to the camera in her pottery studio. She raises one hand, waves hello and lowers it. Then she talks to the camera and gestures with both open hands in front of her. The camera is still. One shot, no cuts, no text.",
+      "still": {
+        "file": "stills/introduction.jpg",
+        "content_type": "image/jpeg",
+        "sha256": "deab2a5ef713c5fa5993991d58b963b66762bf21825db181240934a90ba14d38"
+      },
+      "guide": {
+        "file": "guides/introduction.mp4",
+        "sha256": "0cb8e5b260d1108092f816f0e35439b67c9c3fc960e40f1773774cb5e11af78b"
+      }
+    },
+    {
+      "id": "gift-box",
+      "aspect": "16:9",
+      "direction": "Two hands come in and hold the closed navy blue box on the birch table. At the end one hand lifts the hinged lid open and a folded cream knitted scarf shows inside. The camera is still. One shot, no cuts, no text.",
+      "still": {
+        "file": "stills/gift-box.jpg",
+        "content_type": "image/jpeg",
+        "sha256": "b47515c1292d8f585e2637bebe37cdc48f3b5064c209d6009e8c08ead8c8352d"
+      },
+      "guide": {
+        "file": "guides/gift-box.mp4",
+        "sha256": "95a17e2ecf9610b6d4ad14a4626e7af1d61443ec421d9ee9b14984c665bb6e51"
+      }
+    },
+    {
+      "id": "candle",
+      "aspect": "9:16",
+      "direction": "The camera moves in slowly and smoothly toward the amber glass candle on the oak shelf, from a wide view to a close-up in which the candle fills most of the picture. The candle stays where it is. One shot, no cuts, no text.",
+      "still": {
+        "file": "stills/candle.jpg",
+        "content_type": "image/jpeg",
+        "sha256": "39e7fb09abcbb5b1255f71a8674dc48e3eda268d590d1fd8a924e02865fd8bd1"
+      },
+      "guide": {
+        "file": "guides/candle.mp4",
+        "sha256": "ccba4b1c2886574b432181456e0db2e8134284d86038a0e705ccf58425183951"
+      }
+    },
+    {
+      "id": "checklist",
+      "aspect": "16:9",
+      "direction": "On this checklist screen the pointer moves up to the second row and selects it. A check mark appears in the second row and its line is struck through. Then the pointer moves away. Only the second row becomes checked. The screen itself stays still. No cuts.",
+      "still": {
+        "file": "stills/checklist.png",
+        "content_type": "image/png",
+        "sha256": "9ef5be271b188fe7d1e1cb049dc3a7e6901cea7a18ef4debfbf2ebdc9f515fad"
+      },
+      "guide": {
+        "file": "guides/checklist.mp4",
+        "sha256": "45f46c1fabbb8420b80bf838065026b532c5a1c3086e13b02d1ee547921a1a52"
+      }
+    }
+  ]
+}

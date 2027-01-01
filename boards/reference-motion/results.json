@@ -1,0 +1,27 @@
+{
+  "object": "evalrank_reference_motion_board",
+  "schema_version": "1",
+  "harness_version": "1+clip1",
+  "metric": "motion_score",
+  "metric_direction": "higher",
+  "prompt_sha256": "edd20885ebe485ed703c338e6807c111fb81a85bf9eefbd5f23f292e7fdb325a",
+  "item_set_sha256": "e0426aa9ffc8b3d52653bb342a31b68e546ab29b4402139ba0e0f7e0d6076e3c",
+  "judges": [
+    "anthropic/claude-sonnet-5.5",
+    "google/gemini-3.8-flash",
+    "openai/gpt-6.1-terra-pro"
+  ],
+  "judge_effort": "low",
+  "datasets": [
+    {
+      "dataset_id": "evalrank-reference-motion",
+      "url": "boards/reference-motion/items.json",
+      "sha256": "dc4f5353183377488068430cec986a4dae8ade1af10ff0b30d8f0fbaccc02c49",
+      "license": "Apache-2.0",
+      "attribution": "EvalRank reference-motion board: generated stills and guide clips (no real person) and drawn screens (solozerolabs/evalrank)",
+      "items": 8
+    }
+  ],
+  "updated_at": null,
+  "models": []
+}

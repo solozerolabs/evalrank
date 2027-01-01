@@ -72,6 +72,7 @@ Refused = clip.Refused
 
 HARNESS_VERSION = f"5+clip{clip.HARNESS_VERSION}"
 ITEMS = HERE / "items.json"
+NORMAL_PRICES = HERE / "normal_prices.json"  # list prices without limited-time offers
 SET_ASIDE = HERE / "set_aside.json"  # fitting endpoints left out of the round, each with its reason and source
 ARENA_BOARDS = ("video_edit", "image_to_video")  # the closest public job first
 #: Every category whose endpoints make a video. Which of them fit is read from their input schemas.
@@ -903,6 +904,13 @@ def play_model(todo: list[dict], play_one) -> tuple[list[dict], bool]:
 CLIP_FIELDS = ("case_id", "aspect", "passed", "error", "code", *CHECKS, "quality", "judge_answers")
 
 
+def normal_price(endpoint: str) -> float | None:
+    """The price to publish and rank by, per second of the clip: never a discounted bill. None when
+    nobody has recorded it, and then the row has no price to publish."""
+    row = json.loads(NORMAL_PRICES.read_text(encoding="utf-8"))["endpoints"].get(endpoint)
+    return row["usd_per_second"] if row else None
+
+
 def summarize(candidate: dict, clips: list[dict], stopped: bool, price: dict | None, resolution: str) -> dict:
     judged = [c for c in clips if not c["error"]]
     errors, passed = len(clips) - len(judged), sum(c["passed"] for c in judged)
@@ -928,7 +936,8 @@ def summarize(candidate: dict, clips: list[dict], stopped: bool, price: dict | N
         "quality_median": statistics.median(quality) if quality else None,
         "refusals": sorted({c["code"] for c in judged if c["delivered"] is False}),
         "seconds_to_video_p50": round(statistics.median(seconds), 1) if seconds else None,
-        "list_price": price,
+        "list_price": price,  # fal's live unit price, offers included
+        "usd_per_second": normal_price(candidate["endpoint"]),
         "scored_at": clip._now(),
         "clip_results": [
             {**{k: c.get(k) for k in CLIP_FIELDS}, "first_take": {k: c["first_take"].get(k) for k in CLIP_FIELDS} if c.get("first_take") else None} for c in clips
@@ -1049,7 +1058,7 @@ def reprice_row(row: dict, *, journal: Journal, fal_key: str) -> dict:
         path = Path(tmp) / "clip.mp4"
         path.write_bytes(clip._retry(lambda: clip._fetch(made["url"])))
         task["seconds"] = round(clip.probe(path)["seconds"], 3)
-    return {**row, "billing": clip.billing([task])}
+    return {**row, "usd_per_second": normal_price(row["endpoint"]), "billing": clip.billing([task])}
 
 
 # --- calibration -----------------------------------------------------------------------------

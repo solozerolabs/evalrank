@@ -488,6 +488,15 @@ class JournalTests(unittest.TestCase):
         self.assertNotEqual(key, harness.clip_key("e", {**first, "direction": "another"}))
         self.assertTrue(harness.clip_key("e", second).startswith(f"e::{second['id']}::"))
 
+    def test_the_published_price_is_the_normal_one_not_the_discounted_one(self):
+        flux = {"model": "F", "endpoint": "blackforestlabs/flux-3.1/reference-to-video", "arena": None}
+        row = harness.summarize(flux, [], False, {"unit": "seconds", "unit_price": 0.0975}, "720p")
+        self.assertEqual(0.13, row["usd_per_second"])  # fal's live price that day had 25% off
+        self.assertIsNone(harness.summarize({**flux, "endpoint": "new/model"}, [], False, {"unit": "seconds", "unit_price": 0.1}, "720p")["usd_per_second"])
+        for endpoint, price in json.loads(harness.NORMAL_PRICES.read_text(encoding="utf-8"))["endpoints"].items():
+            self.assertGreater(price["usd_per_second"], 0, endpoint)
+            self.assertEqual(f"https://fal.ai/models/{endpoint}", price["source"])
+
     def test_the_reserve_is_above_the_listed_price(self):
         self.assertEqual(2.0, harness.reserve_usd({"unit": "seconds", "unit_price": 0.1}, 5, "720p"))  # 5 s in and out, doubled
         self.assertEqual(5.05, harness.reserve_usd({"unit": "1000 tokens", "unit_price": 0.0234}, 5, "720p"))
@@ -692,6 +701,7 @@ class BoardTests(unittest.TestCase):
             self.assertEqual(fresh[key], board[key], key)
         for row in board["models"]:
             check_row(self, row)
+            self.assertTrue(row["excluded"] or row["usd_per_second"], "a model that passed needs its normal price")
 
     def test_the_panel_is_the_shared_one_and_sees_a_dense_clip(self):
         self.assertEqual(clip.JUDGES, harness.JUDGES)

@@ -1,0 +1,31 @@
+{
+  "read": "2026-12-31",
+  "note": "The normal list price of this board's request (5 s clip, 5 s guide, the board's resolution), per second of the clip. Read by a person from the linked page. `offer` is a limited-time discount the page named that day; it is never in the price.",
+  "endpoints": {
+    "bytedance/seedance-2.6/reference-to-video": {
+      "usd_per_second": 0.6073,
+      "offer": null,
+      "source": "https://fal.ai/models/bytedance/seedance-2.6/reference-to-video"
+    },
+    "alibaba/happy-wan/reference-to-video": {
+      "usd_per_second": 0.2,
+      "offer": "50% off until 2027-01-14 00:00 UTC",
+      "source": "https://fal.ai/models/alibaba/happy-wan/reference-to-video"
+    },
+    "blackforestlabs/flux-3.1/reference-to-video": {
+      "usd_per_second": 0.13,
+      "offer": "25% off until 2027-01-06 08:00 UTC",
+      "source": "https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video"
+    },
+    "heygen/heygen-video/reference-to-video": {
+      "usd_per_second": 0.1,
+      "offer": null,
+      "source": "https://fal.ai/models/heygen/heygen-video/reference-to-video"
+    },
+    "meta/muse-video-2/video-to-video": {
+      "usd_per_second": 0.16,
+      "offer": null,
+      "source": "https://fal.ai/models/meta/muse-video-2/video-to-video"
+    }
+  }
+}

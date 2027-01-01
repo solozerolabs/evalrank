@@ -70,7 +70,7 @@ panel sees them.
     `no_cut` passed, is made once more from the same inputs. **The second clip's verdict is final**, under
     the same rule. A clip two or three judges fail, or that fails `format` or `no_cut`, gets no retake.
     The row keeps both clips' answers (`first_take` holds the first one's) and both task lines in
-    `billing`. The price per second is the bill of a single clip.
+    `billing`. The published price is that of a single clip.
 - **Board metric:** `motion_score`, the mean over judged clips of the panel's median quality / 5 for
   a pass and 0 for a fail. `pass_rate` (passed / judged) is beside it; the bar is 7 of 8.
 - **Status:** `passed` with 7 passed clips of 8, `failed` at the second failed clip, otherwise
@@ -88,7 +88,12 @@ panel sees them.
   its maker are skipped; if it fails, they stay. Once two makers pass, only makers on the US and EU
   list (`US_EU_MAKERS`) are still tried, until one of them passes; if one already has, the round is
   over. Only passers ranked ahead of a model count, so a better-ranked newcomer is always tried.
-- **Price:** `billing.tasks` has one line per task fal accepted, `{task_id, usd, seconds, wall_s, ok}`,
+- **Published price:** a row's `usd_per_second`, the normal list price of this board's request without
+  limited-time offers. A person reads it from the model's page into `normal_prices.json`, with the link,
+  the date and any offer named there. It is `null` until recorded, and a model that passes cannot be
+  published without it. A bill or `list_price` may hold a discount, so neither is the published price;
+  a bill above the normal price means the recorded one is out of date.
+- **Bills:** `billing.tasks` has one line per task fal accepted, `{task_id, usd, seconds, wall_s, ok}`,
   with `usd: null`: a reader with a billing key prices the task by its id. The guide is as long as
   the clip, so the bill per output second is the dearest case. A passer's price is measured again
   with one clip when its last bill is 20 days old.
@@ -162,6 +167,10 @@ catch.
 
 So the first round is the next blind test. Each of its clips is judged by eye first, and the round stops
 if the panel passes a clip the eye calls critical or disagrees on more than 1 in 10 clips.
+
+**The first round stopped on that rule after 17 clips** (2026-12-31): the panel agreed with the eye on 13.
+It passed no critical clip. It failed three clips the eye passed, each on one judge's word, and passed one
+the eye failed. All four are the stirring brief. No model has a final result.
 
 **The retake rule was added after seeing results** (2026-12-31, 8 clips into the first round). Two models
 had been put out by a clip that one judge alone failed and the eye had passed. Up to then the strict rule

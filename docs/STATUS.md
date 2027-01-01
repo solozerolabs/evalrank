@@ -4,7 +4,7 @@ Last updated: 2026-12-27
 
 Native generation now covers Android and React Native. [Design taste](../boards/design-taste/README.md) measures visual preference prediction separately.
 
-Board added (2026-12-31). `boards/reference-motion` ranks models that make a clip from one photo and one guide clip. Its board is empty: no model is scored yet. The panel missed its bar in three tries and in both blind tests (13 and 14 of 16; the bar is 15). It now uses the strict rule, where any one judge fails a clip, with one retake of a clip only one judge failed (added after seeing results, not blind-tested). Candidates are every fal endpoint whose inputs fit, newest version only, the first round's clips are also judged by eye first, and its weekly schedule is off. It has no catalog cell yet.
+Board added (2026-12-31). `boards/reference-motion` ranks models that make a clip from one photo and one guide clip. Its board is empty: no model is scored yet. The panel missed its bar in three tries and in both blind tests (13 and 14 of 16; the bar is 15). It now uses the strict rule, where any one judge fails a clip, with one retake of a clip only one judge failed (added after seeing results, not blind-tested). Candidates are every fal endpoint whose inputs fit, newest version only, the first round stopped after 17 clips because the panel disagreed with the eye on 4, and its weekly schedule is off. It has no catalog cell yet.
 
 Board update (2026-12-12). Clip and avatar boards renew their leading passers ahead of expiry. Bounded manual runs can prioritize a serving endpoint.
 

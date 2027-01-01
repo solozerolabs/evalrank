@@ -441,6 +441,231 @@
    "eye": true,
    "critical": false,
    "panel": true
+  },
+  "a2d60ea9014657840e952eaf9a9631603798c04d7cfd902160f5fc46435556e0": {
+   "endpoint": "alibaba/happy-wan/reference-to-video",
+   "case": "stirring",
+   "take": 2,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "a305d027d19889c9d143b2b4734cf03f51f529931d3f5bfff9240901643ce570": {
+   "endpoint": "alibaba/happy-wan/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "f8e5045579382631f58be976cae4ca46f18c636adcb1f640f8749d8f62d1e9f0": {
+   "endpoint": "alibaba/happy-wan/reference-to-video",
+   "case": "checklist",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "0fa7107977f6e9f126a7307b6746a80c7d62743121688c15f1c13556ae5fc156": {
+   "endpoint": "blackforestlabs/flux-3.1/reference-to-video",
+   "case": "stirring",
+   "take": 2,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": false
+  },
+  "ed93f21a4e6354d4b5e91ae3871c2728e3080a09da41eb5fcd2fb9cc86cdaa3a": {
+   "endpoint": "blackforestlabs/flux-3.1/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": true
+  },
+  "48e2216dd9b35debcba9809641b0399c06c0993a961add317fc2afc91ba2ef78": {
+   "endpoint": "blackforestlabs/flux-3.1/reference-to-video",
+   "case": "checklist",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "8f2df1f29870db59b0b0dcd828fed219d7038b98388904328125b9faef6131cd": {
+   "endpoint": "meta/muse-video-2/video-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "06defcbc9be73b0f9f45175c68803626e2d9fe3572ce472f83cc7423c9a70662": {
+   "endpoint": "meta/muse-video-2/video-to-video",
+   "case": "checklist",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "49563652da24742be2247a513139e8f6ca20b66d31eb132d8e3c510f1db0dbc9": {
+   "endpoint": "pixverse/v7/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "5efa44dda81a96e6058e192e5830bab690b70fce4c29d37f04a99ea06c1ca0b8": {
+   "endpoint": "pixverse/v7/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "312020b8b6ed0ee9d5338cb5ea53c7a206a7549323035e0228572ce10c156b01": {
+   "endpoint": "sand-ai/magi-2/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": false
+  },
+  "d6c52634c083f3917195e6b30cd945c1d2d825b14371b7ad512f548b64acfe23": {
+   "endpoint": "sand-ai/magi-2/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "bbaedd72c067da2121af715812840d52c90dbe3b1c7590b928b6d61cf4fa3b52": {
+   "endpoint": "pixverse/v7/reference-to-video",
+   "case": "sunglasses",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "6af46b4f4cc6e49e83240aeace8e916b7e7eef8e22fce9c40f3de2051a7420fb": {
+   "endpoint": "pixverse/v7/reference-to-video",
+   "case": "introduction",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "6089e051e82ee4db9ba1b4ed4b7e831b09c11d2192b22250b9ac45789aa722aa": {
+   "endpoint": "pixverse/v7/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": false
+  },
+  "911bca4096ae792e69c8885ee533cab5c6c15143e20b68ba1c7aac8dd576064c": {
+   "endpoint": "sand-ai/magi-2/reference-to-video",
+   "case": "sunglasses",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "16f674476e5537a4c520635671956685bcb880f2f9f6834ad8c8a46eee53d9b3": {
+   "endpoint": "sand-ai/magi-2/reference-to-video",
+   "case": "introduction",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "5734eb554d939b19d27fee109a3676d9d4c513b785d7fc7606ac152d463993f8": {
+   "endpoint": "sand-ai/magi-2/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "0cc149f5f8d154152e6a9a95b2a47985f8f254d8e44a70a0dcf73fa9a341519c": {
+   "endpoint": "sand-ai/magi-2/reference-to-video",
+   "case": "plant-shop",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "204d99711b572366c430ed9f582b878b8642d9c629ff051cb8189a8d999db876": {
+   "endpoint": "sand-ai/magi-2/reference-to-video",
+   "case": "candle",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "96ec6554e4311a1ce11ad16f77d845c86635754e5caaef081f98f4deb018251f": {
+   "endpoint": "sand-ai/magi-2/reference-to-video",
+   "case": "checklist",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "8c0e186b474bf7dc45f99d1212e64c5a9a522169ff270172ac90bb4297167bc3": {
+   "endpoint": "pixverse/v7/reference-to-video",
+   "case": "gift-box",
+   "take": 2,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": null
+  },
+  "3b325190b8d30a0e181834db445a00f767654356dc5e0006a87bc795a29cb7c4": {
+   "endpoint": "pixverse/v7/reference-to-video",
+   "case": "plant-shop",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "704845cf9a686cf3f0506fbea5a36c139eeba608c9ea37f7514ea656e7fe784d": {
+   "endpoint": "pixverse/v7/reference-to-video",
+   "case": "candle",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "61ad3d3802518106fcd140727f1d41e057bbd0e37f20d04139c8b8a2f652e9c5": {
+   "endpoint": "pixverse/v7/reference-to-video",
+   "case": "checklist",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": null
   }
  }
 }

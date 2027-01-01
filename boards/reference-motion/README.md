@@ -15,7 +15,7 @@ in which models are tried here. This board then decides.
 (normal list price, 2026-12-31). It failed the stirring brief: the picture jumps at 4.96 s.
 
 **A clip counts only if the judges and a blind check by eye both pass it.** The judges alone are not good
-enough yet. They gave the eye's verdict on 41 of 51 (80%) of this round's clips and on 69 of 83 (83%) of all clips
+enough yet. They gave the eye's verdict on 43 of 53 (81%) of this round's clips and on 71 of 85 (84%) of all clips
 checked by eye. The planned bar was 90%, so **they missed it**, and this round is published on both
 checks together. They passed no clip the eye called critical. Weekly runs stay off (see Check validation).
 
@@ -23,7 +23,9 @@ checks together. They passed no clip the eye called critical. Weekly runs stay o
 | --- | --- | --- | --- |
 | Magi 2 | passed | 7 of 8 | stirring |
 | MiniMax H3 | failed | 5 of 7 | candle, checklist |
-| Wan 3.0 Prime | undecided | 0 of 1 | pouring |
+| Seedance 2.6 Flash | undecided | 1 of 1 | |
+| Wan 3.0 Prime | undecided, stopped | 0 of 1 | pouring |
+| Kling 4.0 Flash | undecided | 0 of 1 | gift-box |
 | Wan 3.0 | failed | 4 of 6 | pouring, gift-box |
 | PixVerse V7 | failed | 3 of 5 | pouring, plant-shop |
 | HappyWan Prime | failed | 2 of 4 | sunglasses, gift-box |
@@ -38,8 +40,9 @@ checks together. They passed no clip the eye called critical. Weekly runs stay o
 
 "Clips passed" counts the clips with a final verdict. A model stops at its second failed clip, so most
 failed models have fewer than 8, and a clip whose retake was never made or judged is left out. Two of
-Seedance 2.6's fails are refusals: it took our generated photos of people for real ones. Wan 3.0 Prime
-has one final fail and a retake not made yet, so it is undecided. One clip per brief is a small sample: this board says which
+Seedance 2.6's fails are refusals: it took our generated photos of people for real ones. We stopped
+testing Wan 3.0 Prime after two clips. Pouring is a final fail; one judge and the check by eye failed gift-box, and its
+retake was not made, so it stays undecided. Seedance 2.6 Flash and Kling 4.0 Flash have one judged clip each. One clip per brief is a small sample: this board says which
 models can do the job, not by how much one beats another.
 
 ## Method
@@ -69,7 +72,7 @@ models can do the job, not by how much one beats another.
   inputs. That is a person's decision, never a rule that reads version numbers out of names. Each one is
   recorded in `set_aside.json` with the newer endpoint, its listing date and a link. The same file lists
   the fitting endpoints this round does not test (faster tiers, regions, variants tuned by the host), a
-  tiers and variants taken back as candidates (HappyWan Prime, Wan 3.0 Prime, H3 Max, Seedance 2.6 Flash, Kling 4.0 Flash; the last two have no result yet), and the open questions, such as whether HappyWan replaces Wan 3.0: not known, so both are candidates.
+  tiers and variants taken back as candidates (HappyWan Prime, Wan 3.0 Prime, H3 Max, Seedance 2.6 Flash, Kling 4.0 Flash), and the open questions, such as whether HappyWan replaces Wan 3.0: not known, so both are candidates.
   `python3 harness.py candidates` prints the queue, and every other endpoint that takes some picture and
   some video with the reason it is left out.
 - **Data terms:** only a model fal marks `ready` for its enterprise terms (`enterprise_status` in its public
@@ -225,7 +228,7 @@ results and before any further clip):
   agreement, `eye_agreement`, counted from that file. So the results rest on a person's check as much as on
   the panel, and the weekly run stays off until the judges pass a fresh blind check alone.
 
-**By 2027-01-01 the judges agreed with the eye on 41 of 51 (80%) of the round's clips and on 69 of 83 (83%) of
+**By 2027-01-01 the judges agreed with the eye on 43 of 53 (81%) of the round's clips and on 71 of 85 (84%) of
 all clips checked.** The bar of 90% is missed on both counts. **No critical clip ever passed.** Of the 14
 disagreements, 10 are clips the panel failed and the eye passed. One of those was the eye's own miss: the jump at
 the end of Magi 2's stirring clip, which the jump measure found. The eye's verdict is kept as it was written, so it
@@ -235,7 +238,7 @@ counts as a disagreement, and the clip stays failed.
 |---|---|
 | stirring | 10 of 17 |
 | candle | 5 of 7 |
-| gift-box | 12 of 14 |
+| gift-box | 14 of 16 |
 | introduction | 5 of 6 |
 | sunglasses | 6 of 8 |
 | checklist | 10 of 10 |

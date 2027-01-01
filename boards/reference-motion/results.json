@@ -24,12 +24,12 @@
   ],
   "eye_agreement": {
     "first_round": {
-      "clips": 51,
-      "agree": 41
+      "clips": 53,
+      "agree": 43
     },
     "all": {
-      "clips": 83,
-      "agree": 69
+      "clips": 85,
+      "agree": 71
     },
     "by_case": {
       "candle": {
@@ -41,8 +41,8 @@
         "agree": 10
       },
       "gift-box": {
-        "clips": 14,
-        "agree": 12
+        "clips": 16,
+        "agree": 14
       },
       "introduction": {
         "clips": 6,
@@ -67,7 +67,7 @@
     },
     "critical_clips_passed": 0
   },
-  "updated_at": "2027-01-01T09:03:45Z",
+  "updated_at": "2027-01-01T09:14:19Z",
   "models": [
     {
       "model": "HappyWan Prime Reference to Video",
@@ -1651,6 +1651,107 @@
       "attempts": 1
     },
     {
+      "model": "Seedance 2.6 Flash Reference to Video",
+      "host": "fal",
+      "endpoint": "bytedance/seedance-2.6/flash/reference-to-video",
+      "arena": null,
+      "resolution": "720p",
+      "score": 0.8,
+      "pass_rate": 1.0,
+      "clips": 1,
+      "passed": 1,
+      "errors": 0,
+      "stopped": false,
+      "status": "undecided",
+      "excluded": true,
+      "check_passes": {
+        "delivered": 1,
+        "format": 1,
+        "no_cut": 1,
+        "action": 1,
+        "subject": 1,
+        "intact": 1
+      },
+      "quality_median": 4,
+      "refusals": [],
+      "seconds_to_video_p50": 123.3,
+      "list_price": {
+        "unit_price": 0.0094,
+        "unit": "1000 tokens",
+        "currency": "USD"
+      },
+      "usd_per_second": 0.2429,
+      "scored_at": "2027-01-01T09:14:16Z",
+      "clip_results": [
+        {
+          "case_id": "gift-box",
+          "aspect": "16:9",
+          "clip_sha256": "be4c76230a61fb9c88d86b14f3a4a6ff41f483b832ecf5803ae0c2de1cfe394a",
+          "passed": true,
+          "panel_passed": true,
+          "eye_passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": true,
+          "action": true,
+          "subject": true,
+          "intact": true,
+          "quality": 4,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0.00s closed navy box alone on birch table. 0.12-0.75s two hands enter from both sides, motion blurred, and settle on the box sides. 1.0-2.5s hands hold the box still. 2.6-3.25s right hand lifts the lid, which swings up and lifts off the base, showing a cream strip. 3.4-3.75s the lid lifts higher and a folded cream knitted scarf shows in the base. 3.9-4.9s the lid is held open and the scarf stays visible. Camera still, one shot. One possible flaw: in 2.6-3.0s the box looks slightly taller and the lid shape shifts, but this is explained by the lid lifting. The lid seems to rise a bit much in 3.25-3.75s but is plausible. No guide elements seen.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "Hands and box are consistent, and the scarf is cream and knitted. The lid opening is a little odd, with a deep lid and a slight change in proportions, but most viewers would not notice."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From 0.00s to 1.00s, two hands enter the frame and take hold of the sides of the navy blue box. Between 1.00s and 3.12s, the hands rest on the box. Starting at 3.25s, the right hand lifts the lid open, revealing a folded cream knitted scarf inside through 4.88s.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The action accurately follows the guide and prompt instructions, keeping the object, hands, and environment stable and intact."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00s: One closed navy box sits on the birch table. 0.12–0.88s: Two hands enter and grasp it. 1.00–2.50s: Both hands hold the box closed. 2.62–4.25s: The right hand lifts the lid while the left steadies the box, revealing one folded cream knitted scarf. 4.25–4.88s: The box remains open. The camera stays still, with no obvious unexplained changes.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 5,
+                "notes": "The box, table and reveal match the direction; no obvious continuity faults are visible."
+              }
+            }
+          ],
+          "first_take": null
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2d079-9415-73e0-a3bc-653bab97d404",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 123.3,
+            "ok": true
+          }
+        ],
+        "billed_at": "2027-01-01T09:14:16Z"
+      },
+      "attempts": 1
+    },
+    {
       "model": "Dreamina Seedance 2.6 (720p)",
       "host": "fal",
       "endpoint": "bytedance/seedance-2.6/reference-to-video",
@@ -2617,6 +2718,107 @@
           }
         ],
         "billed_at": "2027-01-01T07:27:36Z"
+      },
+      "attempts": 1
+    },
+    {
+      "model": "Kling 4.0 Flash Reference to Video",
+      "host": "fal",
+      "endpoint": "kling/v4/flash/reference-to-video",
+      "arena": null,
+      "resolution": "720p",
+      "score": 0.0,
+      "pass_rate": 0.0,
+      "clips": 1,
+      "passed": 0,
+      "errors": 0,
+      "stopped": false,
+      "status": "undecided",
+      "excluded": true,
+      "check_passes": {
+        "delivered": 1,
+        "format": 1,
+        "no_cut": 1,
+        "action": 1,
+        "subject": 0,
+        "intact": 0
+      },
+      "quality_median": 3,
+      "refusals": [],
+      "seconds_to_video_p50": 98.0,
+      "list_price": {
+        "unit_price": 0.094,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "usd_per_second": 0.126,
+      "scored_at": "2027-01-01T09:14:19Z",
+      "clip_results": [
+        {
+          "case_id": "gift-box",
+          "aspect": "16:9",
+          "clip_sha256": "b32e2bd1df186dfac370b300951436b5524da901be6ec003a4a5259110f91c36",
+          "passed": false,
+          "panel_passed": false,
+          "eye_passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": true,
+          "action": true,
+          "subject": false,
+          "intact": false,
+          "quality": 3,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0-0.4s the closed navy box sits alone, then two blurred hands enter from the left and bottom. 0.5-1.0s both hands settle on the box, left hand on the left side and right hand on the front right. 1.0-2.9s the hands hold the box while the camera slowly pushes in and the box looks slightly larger. 2.9-3.1s a tab (clasp flap) appears on the front of the box, which the photo does not show, and it stays visible through the rest of the clip. 3.2-4.0s the right hand slides over and the lid starts to lift. 4.1-4.9s the lid lifts open and a folded cream knitted scarf is visible, with the right hand resting on the lid. The lid also seems to stay attached at the back while the front of the lid lifts. No cuts, no text, and no guide objects appear.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "Hands, box and scarf stay consistent. The front tab emerges at about 2.9s from the box face as the hand moves, which is plausible as a clasp flap the photo could not show. The camera drifts in slightly, where the direction says it is still, which is a minor deviation."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From t=0.00s to t=0.88s, two hands enter the frame and grasp the closed navy blue box. Between t=2.75s and t=3.38s, a flap/tab spontaneously emerges on the front edge of the box. At t=4.00s to t=4.88s, the right hand lifts the hinged lid, revealing a folded cream knitted scarf inside.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "broken",
+                "quality": 3,
+                "notes": "A blue closure flap unnaturally morphs and generates onto the front of the box around t=3.00s."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00–0.62s: One closed navy box sits on the pale table; two hands enter and grasp it. 0.75–2.75s: The hands hold and adjust the box. 2.88–3.38s: A blue tab appears on the previously plain front and folds down. 3.75–4.25s: One hand lifts the lid while the other steadies the box; the tab appears duplicated on the lid and base. 4.38–4.88s: The lid opens to reveal one folded cream knitted scarf. The camera remains still.",
+                "action": "followed",
+                "subject": "changed",
+                "intact": "broken",
+                "quality": 2,
+                "notes": "The box gains a front tab absent from the photo, and the tab duplicates as the lid opens."
+              }
+            }
+          ],
+          "first_take": null
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2d079-63ff-7c03-8c91-3fc68b4825d3",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 98.0,
+            "ok": true
+          }
+        ],
+        "billed_at": "2027-01-01T09:14:19Z"
       },
       "attempts": 1
     },

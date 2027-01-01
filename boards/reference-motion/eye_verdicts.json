@@ -774,6 +774,24 @@
    "eye": false,
    "critical": false,
    "panel": false
+  },
+  "b32e2bd1df186dfac370b300951436b5524da901be6ec003a4a5259110f91c36": {
+   "endpoint": "kling/v4/flash/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "be4c76230a61fb9c88d86b14f3a4a6ff41f483b832ecf5803ae0c2de1cfe394a": {
+   "endpoint": "bytedance/seedance-2.6/flash/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
   }
  }
 }

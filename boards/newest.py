@@ -19,7 +19,7 @@ import sys
 import urllib.request
 from collections.abc import Callable, Iterable
 
-URL = "https://api.syndai.ai/v1/boards/model-lines/results.json"
+URL = "https://evalrank.ai/v1/boards/model-lines/results.json"
 
 
 def read() -> dict[str, dict]:

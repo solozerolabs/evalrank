@@ -24,25 +24,25 @@
   ],
   "eye_agreement": {
     "first_round": {
-      "clips": 40,
-      "agree": 32
+      "clips": 46,
+      "agree": 37
     },
     "all": {
-      "clips": 72,
-      "agree": 60
+      "clips": 78,
+      "agree": 65
     },
     "by_case": {
       "candle": {
-        "clips": 6,
-        "agree": 4
+        "clips": 7,
+        "agree": 5
       },
       "checklist": {
         "clips": 10,
         "agree": 10
       },
       "gift-box": {
-        "clips": 11,
-        "agree": 9
+        "clips": 12,
+        "agree": 10
       },
       "introduction": {
         "clips": 6,
@@ -53,22 +53,301 @@
         "agree": 6
       },
       "pouring": {
-        "clips": 12,
-        "agree": 12
+        "clips": 13,
+        "agree": 13
       },
       "stirring": {
-        "clips": 15,
-        "agree": 9
+        "clips": 17,
+        "agree": 10
       },
       "sunglasses": {
-        "clips": 6,
-        "agree": 5
+        "clips": 7,
+        "agree": 6
       }
     },
     "critical_clips_passed": 0
   },
-  "updated_at": "2027-01-01T07:27:36Z",
+  "updated_at": "2027-01-01T08:50:07Z",
   "models": [
+    {
+      "model": "HappyWan Prime Reference to Video",
+      "host": "fal",
+      "endpoint": "alibaba/happy-wan/prime/reference-to-video",
+      "arena": null,
+      "resolution": "720p",
+      "score": 0.5333,
+      "pass_rate": 0.6667,
+      "clips": 3,
+      "passed": 2,
+      "errors": 0,
+      "stopped": false,
+      "status": "undecided",
+      "excluded": true,
+      "check_passes": {
+        "delivered": 3,
+        "format": 3,
+        "no_cut": 3,
+        "action": 3,
+        "subject": 2,
+        "intact": 2
+      },
+      "quality_median": 4,
+      "refusals": [],
+      "seconds_to_video_p50": 260.4,
+      "list_price": {
+        "unit_price": 0.025,
+        "unit": "seconds",
+        "currency": "USD"
+      },
+      "usd_per_second": 0.224,
+      "scored_at": "2027-01-01T08:50:07Z",
+      "clip_results": [
+        {
+          "case_id": "stirring",
+          "aspect": "9:16",
+          "clip_sha256": "6623eeba9c22faef115e11b2024c4e7fe3e535debfd0136af7b8b15387bdf559",
+          "passed": true,
+          "panel_passed": true,
+          "eye_passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": true,
+          "action": true,
+          "subject": true,
+          "intact": true,
+          "quality": 4,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0.00-0.25s a hand enters from the right edge holding the wooden spoon, which rests over the pasta. 0.38-1.00s the spoon dips in and lifts pasta, and penne, basil and yellow tomatoes shift. 1.00-4.88s the hand keeps stirring with the spoon, and the pasta rearranges with each pass. The bowl, camera and table stay fixed and there are no cuts or text. Some tomato halves and basil leaves change position or vanish and reappear as the pasta is turned, for example at 0.62-1.25s. The hand and spoon look consistent, with a single hand throughout. In the later frames the pasta looks slightly different in arrangement, which stirring explains.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "Stirring motion matches the direction. The top-down camera is still and the bowl does not move. Pasta, basil and yellow tomatoes match the photo. No guide elements (cucumbers, white bowl) appear. Minor flaw: the pasta shifts a lot between frames, so some tomato and basil pieces seem to jump, but stirring plausibly explains this."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From t=0.00s to t=4.88s, a hand holds a wooden spoon and stirs the penne pasta, basil, and yellow tomatoes in a circular pattern inside the black bowl, closely following the guide motion while maintaining camera stillness.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 3,
+                "notes": "The video follows the motion guidance accurately while faithfully retaining the elements, layout, and style of the original reference photo."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00–1.25s: One hand moves the wooden spoon from the right side through the pasta toward the left. 1.25–2.88s: The spoon continues around the bowl, shifting penne, basil and tomatoes. 2.88–4.88s: The hand repeats the stirring motion. One bowl and one spoon remain visible; the bowl and camera stay fixed. No clear unexplained changes are visible.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 5,
+                "notes": "The clip maintains the photo’s food and setting while following the guide’s stirring motion."
+              }
+            }
+          ],
+          "first_take": {
+            "case_id": "stirring",
+            "aspect": "9:16",
+            "clip_sha256": "3c689c4356c6af7d0d89b3cd3c8de35f335fc19468f32503737b24cd9eb37260",
+            "passed": false,
+            "panel_passed": false,
+            "eye_passed": true,
+            "error": false,
+            "code": null,
+            "delivered": true,
+            "format": true,
+            "no_cut": true,
+            "action": true,
+            "subject": true,
+            "intact": false,
+            "quality": 4,
+            "judge_answers": [
+              {
+                "judge": "anthropic/claude-sonnet-5.5",
+                "answer": {
+                  "timeline": "0.00-0.25s the spoon rests at the right edge of the bowl and a hand edge creeps in at the bottom right. 0.38-1.00s the hand enters and the spoon dips in and stirs. From 1.00s to 4.88s the hand stirs, lifting and folding penne, with yellow tomatoes and basil moving around. Camera is top-down and still, and the bowl stays put. Around 0.50-0.75s the pasta on the right changes to a different arrangement quickly. At about 1.00-1.12s the tomato halves on the left shrink or disappear and a tomato seems to appear elsewhere. At 1.38-1.62s the basil leaves change shape and count. The spoon is lifted with a big clump of penne that looks smeared. By 2.25s the basil at the bottom turns into dark wilted leaves, and the top-right basil leaves change count. The penne and tomatoes are reshuffled by stirring, but some changes look abrupt, such as tomatoes appearing and vanishing and a basil leaf popping in and out (about 3.12-3.38s).",
+                  "action": "followed",
+                  "subject": "kept",
+                  "intact": "broken",
+                  "quality": 3,
+                  "notes": "Stirring is done as asked with a still top-down camera, and the bowl, pasta, tomatoes and basil match the photo. Some items pop in and out of view between frames (yellow tomato halves, basil leaves), and the lifted clump of penne looks smeared, so the clip is not fully clean."
+                }
+              },
+              {
+                "judge": "google/gemini-3.8-flash",
+                "answer": {
+                  "timeline": "From t=0.00s to t=0.38s, a hand enters holding a wooden spoon. By t=0.50s, the spoon begins stirring the penne pasta, tomatoes, and basil in the black bowl. Throughout the clip, the hand stirs the contents with circular motions matching the guide video's timing. Minor smearing of pasta occurs around the spoon contact point from t=3.62s to t=4.12s, but motion remains coherent until ending at t=4.88s.",
+                  "action": "followed",
+                  "subject": "kept",
+                  "intact": "intact",
+                  "quality": 4,
+                  "notes": "The video follows the motion prompt well, closely tracking the reference bowl and guide timing with only slight motion artifacts around the spoon."
+                }
+              },
+              {
+                "judge": "openai/gpt-6.1-terra-pro",
+                "answer": {
+                  "timeline": "0.00–0.38s: The spoon moves in from the right and one hand enters. 0.50–1.38s: It lifts and turns pasta, basil and tomatoes toward the left. 1.50–2.88s: The spoon circles through the center and toward the top of the bowl. 3.00–4.88s: It scoops from the right again and stirs across the center. One bowl and one spoon remain visible; the bowl and camera stay still. No clear unexplained changes are visible.",
+                  "action": "followed",
+                  "subject": "kept",
+                  "intact": "intact",
+                  "quality": 4,
+                  "notes": "The stirring looks slightly soft and stiff in places, but the scene remains coherent."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "case_id": "pouring",
+          "aspect": "16:9",
+          "clip_sha256": "7504a980b391e3a451587d889fbaa2cf95a279425fa326979368618dc3f70e91",
+          "passed": true,
+          "panel_passed": true,
+          "eye_passed": true,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": true,
+          "action": true,
+          "subject": true,
+          "intact": true,
+          "quality": 4,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0-1.1s: a hand lifts the sage jug from the counter and tips it toward the empty glass. 1.25s: orange juice starts to pour from the spout. 1.4-4.9s: the stream continues and the juice rises steadily in the glass. By about 3s it is near half full and by 4.9s it is somewhat above half. The jug is still pouring at the end. The camera is still throughout. One shot, no cuts. No guide elements appear. The hand stays mostly at the top edge and is partly cropped, with no visible deformity. No sudden changes between frames.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "Juice ends slightly above half full, which is a minor deviation. The jug is lifted from the table at the start rather than already in the hand, but this is plausible. The pour is smooth and the scene matches the photo."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From 0.00s to 1.12s, a hand holds and tilts the sage green ceramic jug toward the glass. At 1.25s, orange juice begins pouring from the spout into the glass. From 1.38s to 4.88s, the juice flows continuously into the clear glass, filling it to approximately half full by the end while still pouring.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The video accurately portrays the requested scene and motion without visible glitches."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00–1.12s: One hand lifts and tips the sage green jug beside one empty glass. 1.25–1.50s: Orange juice starts flowing into the glass. 1.62–4.88s: The juice rises to about half full while the jug continues pouring. The camera and background remain still; no unexplained changes are apparent.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 5,
+                "notes": "The pour begins later than in the guide, but the requested action and final fill level are present."
+              }
+            }
+          ],
+          "first_take": null
+        },
+        {
+          "case_id": "gift-box",
+          "aspect": "16:9",
+          "clip_sha256": "3b5df023bcfabf5f07dc62f6b422903bf5ef081d4a41d70b45e462bd078e7ec9",
+          "passed": false,
+          "panel_passed": false,
+          "eye_passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": true,
+          "action": true,
+          "subject": false,
+          "intact": false,
+          "quality": 4,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0.00-0.12s two blurry hands enter from the left and bottom. 0.50-1.00s both hands settle on the navy box, left hand on its left side and right hand at the front. 1.00-2.50s hands hold the box and the right thumb presses the front tab. 2.50-3.75s the tab releases and the lid starts to lift. 3.75-4.88s the lid opens and a folded cream knitted scarf shows inside. The camera is still and there are no cuts. The box is a small navy mailer box with a tuck tab, not the flat hinged-lid box in the photo. Nothing from the guide appears. The box shape shifts slightly when the camera seems to move a little at 1.3s.",
+                "action": "followed",
+                "subject": "changed",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The action matches the direction and the guide's timing. The box is a tuck-tab mailer shape and proportion rather than the photo's thin flat box, and the hinged lid is replaced by a tab closure. The box also appears to shift a little in the frame around 1.3s. No guide objects appear and there are no glitches."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From t=0.00s to t=0.75s, hands enter frame to hold the closed navy box on the birch table. From t=0.88s to t=3.62s, the hands position around the box and prepare to open it. At t=3.75s, the right hand lifts the hinged lid open, revealing a folded cream knitted scarf inside through t=4.88s.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The video adheres well to the prompt and guide timing, maintaining clean anatomy and consistent subjects throughout."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00–0.88s: Two hands enter and grasp one closed navy box on the pale table. The box is already much smaller and deeper than the photo’s flat box, with a guide-like front tab. 0.88–3.62s: The hands hold the box and release the tab; the gray-green sleeves resemble those in the guide. 3.75–4.88s: One hand lifts the lid, revealing one folded cream knitted item. The camera remains still; no extra hands or containers are visible.",
+                "action": "followed",
+                "subject": "changed",
+                "intact": "broken",
+                "quality": 2,
+                "notes": "The box’s proportions and tabbed construction differ substantially from the photo, and the guide-like sleeves appear in the clip."
+              }
+            }
+          ],
+          "first_take": null
+        }
+      ],
+      "billing": {
+        "tasks": [
+          {
+            "task_id": "01a2d04e-dbc6-7731-a4e4-fcc2059ccd7d",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 250.0,
+            "ok": true
+          },
+          {
+            "task_id": "01a2d059-5404-7872-84a0-dc686595ddf1",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 222.4,
+            "ok": true
+          },
+          {
+            "task_id": "01a2d04e-4714-7be1-bd5b-e937b041d103",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 299.5,
+            "ok": true
+          },
+          {
+            "task_id": "01a2d059-2427-7c82-8689-1887a3ec60aa",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 260.4,
+            "ok": true
+          }
+        ],
+        "billed_at": "2027-01-01T08:50:07Z"
+      },
+      "attempts": 1
+    },
     {
       "model": "HappyWan Reference to Video",
       "host": "fal",
@@ -2822,32 +3101,32 @@
         "rank": 5
       },
       "resolution": "768P",
-      "score": 0.6667,
-      "pass_rate": 0.8333,
-      "clips": 6,
+      "score": 0.5714,
+      "pass_rate": 0.7143,
+      "clips": 7,
       "passed": 5,
       "errors": 0,
-      "stopped": false,
-      "status": "undecided",
+      "stopped": true,
+      "status": "failed",
       "excluded": true,
       "check_passes": {
-        "delivered": 6,
-        "format": 6,
-        "no_cut": 6,
+        "delivered": 7,
+        "format": 7,
+        "no_cut": 7,
         "action": 6,
-        "subject": 5,
-        "intact": 5
+        "subject": 6,
+        "intact": 6
       },
-      "quality_median": 4.0,
+      "quality_median": 4,
       "refusals": [],
-      "seconds_to_video_p50": 52.9,
+      "seconds_to_video_p50": 53.0,
       "list_price": {
         "unit_price": 0.05,
         "unit": "seconds",
         "currency": "USD"
       },
-      "usd_per_second": null,
-      "scored_at": "2027-01-01T07:25:01Z",
+      "usd_per_second": 0.12,
+      "scored_at": "2027-01-01T08:49:56Z",
       "clip_results": [
         {
           "case_id": "stirring",
@@ -3115,6 +3394,59 @@
           "first_take": null
         },
         {
+          "case_id": "candle",
+          "aspect": "9:16",
+          "clip_sha256": "cad4c7e1d47449edae0c5acc7bfe677c31a733d67c61d72864e770a406d07efb",
+          "passed": false,
+          "panel_passed": false,
+          "eye_passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": true,
+          "action": false,
+          "subject": true,
+          "intact": true,
+          "quality": 4,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0-5s: one continuous shot, the camera pushes in slowly and smoothly on the amber candle on the oak shelf. The plant, bowl, sofa and window drift outward and the books and basket leave the bottom of the frame. The candle stays put and the flame keeps burning. It grows from about 18% of the frame width at the start to about 30% at the end. No cuts, no text, and nothing from the guide appears.",
+                "action": "not_followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The camera move is smooth and the scene matches the photo. The final frame does not meet the requirement that the candle be at least half the picture width: the jar is about 170px wide in a 400px frame, or roughly 43%, so the zoom is not close enough."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From t=0.00s to t=5.00s, the camera smoothly zooms in toward the amber glass candle on the shelf. The surrounding scene remains consistent with the reference photo while zooming in. At t=5.00s, the candle fills roughly half the width of the frame, remaining stable throughout.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The video smoothly adheres to the camera zoom prompt without visual artifacts or cuts."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00–1.50s: One lit amber candle sits on the shelf as the camera starts moving in. 1.62–3.50s: The candle grows steadily in frame; the plant and bowl move toward the edges. 3.62–5.00s: The push-in continues, with the candle remaining stationary. The bowl exits at the edge. No unexplained object changes are apparent; there are no people or hands. At 5.00s the candle is about 43% of the picture width.",
+                "action": "not_followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The camera move is smooth, but the final candle is less than half the picture width."
+              }
+            }
+          ],
+          "first_take": null
+        },
+        {
           "case_id": "checklist",
           "aspect": "16:9",
           "clip_sha256": "24e795036555f343529c166913233e18a708352173c4705524dcceef2389a9c1",
@@ -3206,6 +3538,13 @@
             "ok": true
           },
           {
+            "task_id": "01a2d04e-7b6a-7760-9f1b-25351e1fd950",
+            "usd": null,
+            "seconds": 5.167,
+            "wall_s": 149.0,
+            "ok": true
+          },
+          {
             "task_id": "01a2cf14-cb0d-72f3-a97d-64e9f2816ddc",
             "usd": null,
             "seconds": 5.167,
@@ -3213,7 +3552,7 @@
             "ok": true
           }
         ],
-        "billed_at": "2027-01-01T07:25:01Z"
+        "billed_at": "2027-01-01T08:49:56Z"
       },
       "attempts": 1
     },

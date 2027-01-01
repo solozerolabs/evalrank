@@ -48,6 +48,18 @@
       "offer": "50% off until 2027-01-14 00:00 UTC",
       "read": "2027-01-01",
       "source": "https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video"
+    },
+    "alibaba/wan-3.0-prime/reference-to-video": {
+      "usd_per_second": 0.28,
+      "offer": null,
+      "read": "2027-01-01",
+      "source": "https://fal.ai/models/alibaba/wan-3.0-prime/reference-to-video"
+    },
+    "minimax/h3-max/reference-to-video": {
+      "usd_per_second": 0.2,
+      "offer": null,
+      "read": "2027-01-01",
+      "source": "https://fal.ai/models/minimax/h3-max/reference-to-video"
     }
   }
 }

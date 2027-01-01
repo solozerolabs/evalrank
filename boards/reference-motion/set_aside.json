@@ -14,9 +14,7 @@
     "bytedance/seedance-2.6/flash/reference-to-video": {"why": "not_tested", "by": "a faster tier of bytedance/seedance-2.6/reference-to-video", "listed": "2026-12-18", "source": "https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video"},
     "kling/v4/flash/reference-to-video": {"why": "not_tested", "by": "a faster tier of kling/v4/reference-to-video", "listed": "2026-09-28", "source": "https://fal.ai/models/kling/v4/flash/reference-to-video"},
     "blackforestlabs/flux-3.1/fast/reference-to-video": {"why": "not_tested", "by": "a faster tier of blackforestlabs/flux-3.1/reference-to-video", "listed": "2026-12-09", "source": "https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video"},
-    "alibaba/wan-3.0-prime/reference-to-video": {"why": "not_tested", "by": "another tier of alibaba/wan-3.0/reference-to-video", "listed": "2026-08-24", "source": "https://fal.ai/models/alibaba/wan-3.0-prime/reference-to-video"},
     "alibaba/happy-wan/us/prime/reference-to-video": {"why": "not_tested", "by": "the US region of alibaba/happy-wan/prime/reference-to-video", "listed": "2026-12-08", "source": "https://fal.ai/models/alibaba/happy-wan/us/prime/reference-to-video"},
-    "minimax/h3-max/reference-to-video": {"why": "not_tested", "by": "the host's own tuned variant of minimax/h3/reference-to-video", "listed": "2026-08-29", "source": "https://fal.ai/models/minimax/h3-max/reference-to-video"},
     "minimax/h3-max-turbo/reference-to-video": {"why": "not_tested", "by": "the host's own tuned variant of minimax/h3/reference-to-video", "listed": "2026-10-09", "source": "https://fal.ai/models/minimax/h3-max-turbo/reference-to-video"}
   },
   "open_questions": [
@@ -36,6 +34,21 @@
       "why": "first set aside as another tier of alibaba/happy-wan/reference-to-video. Prime is a line of its own, with nothing newer in it, so it is a candidate.",
       "listed": "2026-12-07",
       "source": "https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video"
+    },
+    {
+      "endpoint": "alibaba/wan-3.0-prime/reference-to-video",
+      "on": "2027-01-01",
+      "why": "first set aside as another tier of alibaba/wan-3.0/reference-to-video. Its page does not say it is the same model and nothing in its line is newer, so it is a candidate. The maker says it has the same capabilities as Wan 3.0 and that a job may run as Wan 3.0, at that price, when it is busy. So it may be a faster way to run Wan 3.0: not known.",
+      "listed": "2026-08-24",
+      "source": "https://fal.ai/models/alibaba/wan-3.0-prime/reference-to-video",
+      "maker_source": "https://www.alibabacloud.com/help/en/model-studio/wan3-0-video-prime"
+    },
+    {
+      "endpoint": "minimax/h3-max/reference-to-video",
+      "on": "2027-01-01",
+      "why": "first set aside as the host's own tuned variant of minimax/h3/reference-to-video. The page says it was trained further than MiniMax H3, so it is another model, with nothing newer in its line, and it is a candidate.",
+      "listed": "2026-08-29",
+      "source": "https://fal.ai/models/minimax/h3-max/reference-to-video"
     }
   ]
 }

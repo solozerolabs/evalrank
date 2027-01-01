@@ -1,0 +1,30 @@
+{
+  "recorded": "2026-12-31",
+  "note": "Endpoints that fit this board's request and are not candidates in this round. Each is a decision made by a person from the linked page, not a rule read from a name. `replaced`: `by` is a newer version of the same line that takes the same inputs; the page shows the newer version and its fal listing date, and is not the maker's own statement that the old one is retired. `not_tested`: a cheaper or faster tier, a region, or a variant tuned by the host.",
+  "endpoints": {
+    "bytedance/seedance-2.5/reference-to-video": {"why": "replaced", "by": "bytedance/seedance-2.6/reference-to-video", "listed": "2026-12-18", "source": "https://fal.ai/models/bytedance/seedance-2.6/reference-to-video"},
+    "bytedance/seedance-2.5/us/reference-to-video": {"why": "replaced", "by": "bytedance/seedance-2.6/reference-to-video", "listed": "2026-12-18", "source": "https://fal.ai/models/bytedance/seedance-2.6/reference-to-video"},
+    "bytedance/seedance-2.5/flash/reference-to-video": {"why": "replaced", "by": "bytedance/seedance-2.6/flash/reference-to-video", "listed": "2026-12-18", "source": "https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video"},
+    "bytedance/seedance-2.0/us/reference-to-video": {"why": "replaced", "by": "bytedance/seedance-2.6/reference-to-video", "listed": "2026-12-18", "source": "https://fal.ai/models/bytedance/seedance-2.6/reference-to-video"},
+    "bytedance/seedance-2.0/fast/reference-to-video": {"why": "replaced", "by": "bytedance/seedance-2.6/flash/reference-to-video", "listed": "2026-12-18", "source": "https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video"},
+    "bytedance/seedance-2.0/mini/reference-to-video": {"why": "replaced", "by": "bytedance/seedance-2.6/flash/reference-to-video", "listed": "2026-12-18", "source": "https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video"},
+    "google/gemini-omni-flash/v1.1/reference-to-video": {"why": "replaced", "by": "google/gemini-omni-flash/v1.2/reference-to-video", "listed": "2026-11-05", "source": "https://fal.ai/models/google/gemini-omni-flash/v1.2/reference-to-video"},
+    "fal-ai/wan/v2.7/reference-to-video": {"why": "replaced", "by": "alibaba/wan-3.0/reference-to-video", "listed": "2026-08-03", "source": "https://fal.ai/models/alibaba/wan-3.0/reference-to-video"},
+    "wan/v2.6/reference-to-video/flash": {"why": "replaced", "by": "alibaba/wan-3.0/reference-to-video", "listed": "2026-08-03", "source": "https://fal.ai/models/alibaba/wan-3.0/reference-to-video"},
+    "bytedance/seedance-2.6/flash/reference-to-video": {"why": "not_tested", "by": "a faster tier of bytedance/seedance-2.6/reference-to-video", "listed": "2026-12-18", "source": "https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video"},
+    "kling/v4/flash/reference-to-video": {"why": "not_tested", "by": "a faster tier of kling/v4/reference-to-video", "listed": "2026-09-28", "source": "https://fal.ai/models/kling/v4/flash/reference-to-video"},
+    "blackforestlabs/flux-3.1/fast/reference-to-video": {"why": "not_tested", "by": "a faster tier of blackforestlabs/flux-3.1/reference-to-video", "listed": "2026-12-09", "source": "https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video"},
+    "alibaba/wan-3.0-prime/reference-to-video": {"why": "not_tested", "by": "another tier of alibaba/wan-3.0/reference-to-video", "listed": "2026-08-24", "source": "https://fal.ai/models/alibaba/wan-3.0-prime/reference-to-video"},
+    "alibaba/happy-wan/prime/reference-to-video": {"why": "not_tested", "by": "another tier of alibaba/happy-wan/reference-to-video", "listed": "2026-12-07", "source": "https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video"},
+    "alibaba/happy-wan/us/prime/reference-to-video": {"why": "not_tested", "by": "the US region of another tier of alibaba/happy-wan/reference-to-video", "listed": "2026-12-08", "source": "https://fal.ai/models/alibaba/happy-wan/us/prime/reference-to-video"},
+    "minimax/h3-max/reference-to-video": {"why": "not_tested", "by": "the host's own tuned variant of minimax/h3/reference-to-video", "listed": "2026-08-29", "source": "https://fal.ai/models/minimax/h3-max/reference-to-video"},
+    "minimax/h3-max-turbo/reference-to-video": {"why": "not_tested", "by": "the host's own tuned variant of minimax/h3/reference-to-video", "listed": "2026-10-09", "source": "https://fal.ai/models/minimax/h3-max-turbo/reference-to-video"}
+  },
+  "open_questions": [
+    {
+      "question": "Does HappyWan (listed 2026-12-06) replace Wan 3.0 (listed 2026-08-03)?",
+      "answer": "not known: the maker's launch post does not mention Wan 3.0. A news report says HappyWan is an architectural upgrade based on Wan and HappyHorse, and cites no statement by the maker. Both are candidates.",
+      "sources": ["https://www.alibabacloud.com/blog/from-brief-to-final-cut-happywan-is-now-available_603885", "https://technode.com/2026/12/08/alibaba-unveils-happywan-ai-video-model-with-up-to-45-seconds-of-video-generation-in-a-single-run/"]
+    }
+  ]
+}

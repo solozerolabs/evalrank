@@ -15,6 +15,9 @@ A clip PASSES only when every check passes:
   ``FPS`` frames a second of the clip, each labelled with its time. A fault any one judge
   finds fails the clip; while a judge's answer is missing the clip is undecided, never passed.
 
+A clip that exactly ONE judge fails, with nothing else wrong, is made once more from the same inputs.
+The second clip's verdict is final (``retake_due``).
+
 The panel also rates the clip 1-5 (``quality``). The metric is ``motion_score``: the mean over
 judged clips of ``quality / 5`` for a pass and 0 for a fail. ``pass_rate`` is beside it.
 
@@ -67,20 +70,21 @@ sys.modules.setdefault("_reference_motion_clip", clip)
 _SPEC.loader.exec_module(clip)
 Refused = clip.Refused
 
-HARNESS_VERSION = f"4+clip{clip.HARNESS_VERSION}"
+HARNESS_VERSION = f"5+clip{clip.HARNESS_VERSION}"
 ITEMS = HERE / "items.json"
+SET_ASIDE = HERE / "set_aside.json"  # fitting endpoints left out of the round, each with its reason and source
 ARENA_BOARDS = ("video_edit", "image_to_video")  # the closest public job first
-FAL_CATEGORIES = ("image-to-video", "video-to-video")
-TASKS = ("reference-to-video", "motion-control")
+#: Every category whose endpoints make a video. Which of them fit is read from their input schemas.
+FAL_CATEGORIES = ("image-to-video", "video-to-video", "text-to-video", "audio-to-video")
+SCHEMAS_AT_ONCE = 8
 JUDGES = clip.JUDGES
 JUDGE_EFFORT = clip.JUDGE_EFFORT
-MAX_ERRORS = 1
 MAX_FAILS = 2  # the second failed clip puts PASS_BAR out of reach
 HARDEST = 2  # the first clips of ``items.json``, played one at a time: a weak model ends there
 PASS_BAR = 0.875  # 7 of 8
 MAKERS_TO_PASS = 2
-#: LMArena organizations on the US and EU list. One left off only makes a round longer.
-US_EU_MAKERS = frozenset({"bfl", "google", "heygen", "krea", "meta", "nvidia", "openai", "runway", "xai"})
+#: LMArena organizations and fal vendors on the US and EU list. One left off only makes a round longer.
+US_EU_MAKERS = frozenset({"bfl", "blackforestlabs", "google", "heygen", "krea", "meta", "nvidia", "openai", "runway", "xai"})
 TRIES = 2  # new requests per clip and run, after one fal itself reports as failed (fal does not bill those)
 #: fal's final answer when the provider behind it was down: nothing was made and nothing is billed.
 OUTAGES = frozenset({"downstream_service_unavailable", "downstream_service_error"})
@@ -93,11 +97,7 @@ ASPECT_SLACK = 0.03  # encoders round each edge to a multiple of 8 or 16
 _IMAGE_KEYS = ("reference_image_urls", "image_urls")
 _VIDEO_KEYS = ("reference_video_urls", "video_urls")
 #: The pairs of reference lists a schema may name.
-REFERENCE_KEYS = (
-    ("reference_image_urls", "reference_video_urls"),
-    ("image_urls", "video_urls"),
-    ("image_urls", "reference_video_urls"),
-)
+REFERENCE_KEYS = tuple((photo, guide) for photo in _IMAGE_KEYS for guide in _VIDEO_KEYS)
 _OFF_KEYS = ("generate_audio", "audio", "enable_audio", "with_audio", "caption", "captions", "enable_captions", "add_captions")
 
 PROMPT = (
@@ -237,10 +237,32 @@ def same_model(name: str, organization: str, row: dict) -> bool:
     return theirs == ours or (len(brand) > 1 and theirs == "".join(brand[1:]) and plain(organization) == plain(vendor))
 
 
-def fal_endpoints() -> list[dict]:
-    """Every active fal endpoint that ends in one of ``TASKS``."""
-    rows = {row["endpoint"]: row for category in FAL_CATEGORIES for row in clip.fal_endpoints(category)}
-    return [row for key, row in sorted(rows.items()) if key.rsplit("/", 1)[-1] in TASKS]
+def catalogue() -> list[dict]:
+    """Every active fal endpoint that makes a video, with its request schema and listing date. One
+    whose schema fal does not serve (a retired one) is named and skipped: nothing can be sent to it."""
+    listed = {}
+    for category in FAL_CATEGORIES:
+        cursor, more = "", True
+        while more:
+            url = f"{clip.FAL_API}/models?category={category}&status=active&limit=100" + (f"&cursor={cursor}" if cursor else "")
+            body = json.loads(clip._retry(lambda url=url: clip._fetch(url)))
+            for model in body["models"]:
+                meta = model["metadata"]
+                listed[model["endpoint_id"]] = {"endpoint": model["endpoint_id"], "name": meta.get("display_name") or model["endpoint_id"], "listed": (meta.get("date") or "")[:10]}
+            more, cursor = body.get("has_more"), body.get("next_cursor")
+
+    def read(row: dict) -> dict | None:
+        try:
+            props, required = model_inputs(row["endpoint"])
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 or exc.code >= 500:  # noqa: PLR2004 - trouble, not an answer: never drop a model for it
+                raise
+            print(f"{row['endpoint']}: no schema (HTTP {exc.code})", file=sys.stderr)
+            return None
+        return {**row, "props": props, "required": required}
+
+    with concurrent.futures.ThreadPoolExecutor(SCHEMAS_AT_ONCE) as pool:
+        return [row for row in pool.map(read, listed.values()) if row]
 
 
 def request_schema(doc: dict) -> tuple[dict, list[str]]:
@@ -267,46 +289,56 @@ def left_out(props: dict, required: list[str]) -> str | None:
     return f"needs_{missing[0]}" if (missing := [k for k in required if k not in body]) else None
 
 
-def match(rows_by_board: dict[str, list[dict]], endpoints: list[dict], schema) -> tuple[list[dict], list[dict]]:
-    """``(candidates, left out)`` in queue order. ``schema(endpoint)`` reads one live schema.
+def takes_both(props: dict) -> bool:
+    """Whether a schema has any field for a picture and any for a video: worth naming when left out."""
+    names = [k for k in props if re.search(r"url|reference", k)]
+    return any("image" in k for k in names) and any("video" in k for k in names)
 
-    A regional twin stands in only when fal has no base endpoint. Two endpoints that fit one
-    name equally are no match.
+
+def match(rows_by_board: dict[str, list[dict]], endpoints: list[dict], aside: dict[str, dict]) -> tuple[list[dict], list[dict]]:
+    """``(candidates, left out)``. A candidate is any endpoint whose SCHEMA takes this board's request,
+    whatever it is called and whether or not a ranking knows it, unless ``aside`` records why not.
+
+    The rankings only set the order: ranked models first, in ``ARENA_BOARDS`` and rank order, then
+    the others, newest fal listing first.
     """
-    found, out, seen = [], [], set()
-    for board in ARENA_BOARDS:
-        for row in sorted(rows_by_board[board], key=lambda r: r["rank"]):
-            name, organization = row["model_name"], (row.get("organization") or "").lower()
-            brand, versions, tiers, _ = parse_name(name)
-            if (key := ("".join(brand), versions, tiers)) in seen:
-                continue
-            seen.add(key)
-            base = {"model": name, "organization": organization, "arena": {"board": board, "name": name, "rank": row["rank"]}, "order": len(seen)}
-            rows = [e for e in endpoints if same_model(name, organization, e)]
-            rows = [e for e in rows if not parse_name(e["endpoint"])[3]] or rows
-            reasons, fits = [], []
-            for endpoint in (e["endpoint"] for e in rows):
-                why = left_out(*schema(endpoint))
-                fits += [endpoint] if why is None else []
-                reasons += [f"{endpoint}: {why}"] if why else []
-            if len(fits) == 1 and fits[0] not in {c["endpoint"] for c in found}:
-                found.append({**base, "endpoint": fits[0]})
-            else:
-                out.append({**base, "why": "ambiguous: " + ", ".join(fits) if fits else "; ".join(reasons) or "no matching fal endpoint"})
-    return found, out
+    ranked = [(board, row) for board in ARENA_BOARDS for row in sorted(rows_by_board[board], key=lambda r: r["rank"])]
+    found, out = [], []
+    for row in endpoints:
+        place = next(((at, board, r) for at, (board, r) in enumerate(ranked) if same_model(r["model_name"], r.get("organization") or "", row)), None)
+        at, board, rank = place or (len(ranked), None, None)
+        entry = {
+            "model": rank["model_name"] if rank else row["name"], "endpoint": row["endpoint"], "listed": row["listed"],
+            "organization": ((rank or {}).get("organization") or row["endpoint"].split("/")[0]).lower(),
+            "arena": {"board": board, "name": rank["model_name"], "rank": rank["rank"]} if rank else None,
+        }
+        why = left_out(row["props"], row["required"])
+        if why is None and (decision := aside.get(row["endpoint"])):
+            why = f"{decision['why']}: {decision['by']}"
+        if why is None:
+            found.append((at, entry))
+        elif takes_both(row["props"]):
+            out.append((at, {**entry, "why": why}))
+    order = lambda rows: [e for _, e in sorted(sorted(rows, key=lambda r: (r[1]["listed"], r[1]["endpoint"]), reverse=True), key=lambda r: r[0])]  # noqa: E731
+    return order(found), order(out)
 
 
 def candidates() -> tuple[list[dict], list[dict]]:
-    return match({board: clip.arena_rows(board) for board in ARENA_BOARDS}, fal_endpoints(), model_inputs)
+    return match({board: clip.arena_rows(board) for board in ARENA_BOARDS}, catalogue(), json.loads(SET_ASIDE.read_text(encoding="utf-8"))["endpoints"])
 
 
 # --- the request ------------------------------------------------------------------------------
 
 
+def choices(prop: dict | None) -> tuple:
+    """A field's allowed values, also when the schema lets it be null (``anyOf``)."""
+    return tuple((prop or {}).get("enum") or next((b["enum"] for b in (prop or {}).get("anyOf", []) if b.get("enum")), ()))
+
+
 def pick_resolution(props: dict) -> str:
     """``720p`` when offered, else the smallest ``<n>p`` with 720 < n <= 1080, spelled as the
     schema spells it ("768P"). ``Refused`` when there is none."""
-    enum = (props.get("resolution") or {}).get("enum") or ()
+    enum = choices(props.get("resolution"))
     fits = {value: int(str(value)[:-1]) for value in enum if re.fullmatch(r"\d+[pP]", str(value)) and 720 <= int(str(value)[:-1]) <= 1080}  # noqa: PLR2004
     if not fits:
         raise Refused("no_resolution_720p_to_1080p")
@@ -320,7 +352,7 @@ def reference_inputs(props: dict, *, image: str, guide: str, seconds: float, asp
     pair = next(((i, v) for i, v in REFERENCE_KEYS if i in props and v in props), None)
     if pair is None:
         raise Refused("no_photo_and_guide_lists")
-    if aspect not in (props.get("aspect_ratio") or {}).get("enum", ()):
+    if aspect not in choices(props.get("aspect_ratio")):
         raise Refused(f"no_aspect_ratio_{aspect}")
     if not isinstance(props.get("duration"), dict):
         raise Refused("no_duration")
@@ -408,6 +440,7 @@ class Journal:
             saved.update(identity=identity, scored=[])
             for job in saved["jobs"].values():
                 job.pop("clip", None)
+                job.pop("first_take", None)
 
     def save(self) -> None:
         if self.path:
@@ -761,9 +794,10 @@ def fetch_clip(journal: Journal, key: str, url: str, folder: Path) -> Path:
     return path
 
 
-def make_clips(chosen: list[dict], cases: set[str], *, journal: Journal, fal_key: str, keep: Path) -> int:
+def make_clips(chosen: list[dict], cases: set[str], *, journal: Journal, fal_key: str, keep: Path, retake: bool = False) -> int:
     """Make clips and judge none, so they can be labelled by eye first. Every case is made, with
-    no stop at a second fail. The jobs stay ``made`` for ``run`` to judge. 1 when a clip is missing."""
+    no stop at a second fail. The jobs stay ``made`` for ``run`` to judge. ``retake`` makes the second
+    clip of a case whose first one exists. 1 when a clip is missing."""
     spec = items()
     todo = [i for i in spec["items"] if not cases or i["id"] in cases]
     urls, jobs = upload_items(fal_key, todo), []
@@ -776,6 +810,11 @@ def make_clips(chosen: list[dict], cases: set[str], *, journal: Journal, fal_key
     def one(job: tuple) -> bool:
         endpoint, item, body, usd = job
         key = clip_key(endpoint, item)
+        if retake:
+            if "url" not in journal.job(key).get("made", {}):
+                print(f"{key}: no first clip to take again", file=sys.stderr)
+                return False
+            key += RETAKE
         made = make(journal, key, endpoint, body, usd, seconds=spec["seconds"], fal_key=fal_key)
         try:
             code = made["code"] if "url" not in made else fetch_clip(journal, key, made["url"], keep).name
@@ -788,20 +827,40 @@ def make_clips(chosen: list[dict], cases: set[str], *, journal: Journal, fal_key
         return 0 if all(list(pool.map(one, jobs))) else 1
 
 
+RETAKE = "::retake"
+
+
+def retake_due(out: dict) -> bool:
+    """Whether exactly one judge fails a clip that has nothing else wrong: it is made once more."""
+    if out["error"] or not out["delivered"] or not (out["format"] and out["no_cut"]):
+        return False
+    return sum(any(a["answer"][name] != good for name, good in GOOD.items()) for a in out["judge_answers"]) == 1
+
+
 def play(candidate: dict, item: dict, schema: dict, urls: dict, usd: float, *, journal: Journal, fal_key: str, api_key: str, keep: Path | None, answers: Answers | None = None) -> dict:
-    """One clip, made and judged, or read back from the journal."""
-    spec, endpoint = items(), candidate["endpoint"]
-    key = clip_key(endpoint, item)
+    """One clip's final result, made and judged, or read back from the journal. After a retake it is
+    the second clip's, with the first one's in ``first_take``; both keep their task lines."""
+    key = clip_key(candidate["endpoint"], item)
     if (saved := journal.job(key).get("clip")) is not None:
         return saved
+    take = lambda key: _take(candidate["endpoint"], key, item, schema, urls, usd, journal=journal, fal_key=fal_key, api_key=api_key, keep=keep, answers=answers)  # noqa: E731
+    out = journal.job(key).get("first_take") or take(key)
+    if retake_due(out):
+        journal.update(key, first_take=out)
+        out = {**take(key + RETAKE), "first_take": out}
+    if not out["error"]:
+        journal.update(key, status="done", clip=out)
+    return out
+
+
+def _take(endpoint: str, key: str, item: dict, schema: dict, urls: dict, usd: float, *, journal: Journal, fal_key: str, api_key: str, keep: Path | None, answers: Answers | None) -> dict:
+    """One clip, made (or read back) and judged."""
+    spec = items()
     base = {"case_id": item["id"], "aspect": item["aspect"], "passed": False, "error": False, "code": None}
     body = item_inputs(schema, item, urls)
     made = make(journal, key, endpoint, body, usd, seconds=spec["seconds"], fal_key=fal_key)
     if "url" not in made:
-        out = {**base, "error": made["error"], "code": made["code"], "delivered": None if made["error"] else False}
-        if not made["error"]:
-            journal.update(key, status="done", clip=out)
-        return out
+        return {**base, "error": made["error"], "code": made["code"], "delivered": None if made["error"] else False}
     out = {**base, "delivered": True, **{k: made[k] for k in ("seconds_to_video",) if k in made}}
     try:
         with tempfile.TemporaryDirectory() as tmp:
@@ -812,11 +871,10 @@ def play(candidate: dict, item: dict, schema: dict, urls: dict, usd: float, *, j
     except Exception as exc:  # noqa: BLE001
         return {**out, "error": True, "code": type(exc).__name__}
     passed, error = verdict(checks)
-    out |= {**checks, "passed": passed, "error": error, "code": "panel_undecided" if error else None}
     if tasks := journal.job(key).get("tasks"):
         tasks[-1]["seconds"] = round(checks["probe"]["seconds"], 3)
-    journal.update(key, **({} if error else {"status": "done", "clip": out}))
-    return out
+        journal.update(key, tasks=tasks)
+    return {**out, **checks, "passed": passed, "error": error, "code": "panel_undecided" if error else None}
 
 
 def play_model(todo: list[dict], play_one) -> tuple[list[dict], bool]:
@@ -842,9 +900,13 @@ def play_model(todo: list[dict], play_one) -> tuple[list[dict], bool]:
     return [clips[i["id"]] for i in todo if i["id"] in clips], fails >= MAX_FAILS
 
 
+CLIP_FIELDS = ("case_id", "aspect", "passed", "error", "code", *CHECKS, "quality", "judge_answers")
+
+
 def summarize(candidate: dict, clips: list[dict], stopped: bool, price: dict | None, resolution: str) -> dict:
     judged = [c for c in clips if not c["error"]]
     errors, passed = len(clips) - len(judged), sum(c["passed"] for c in judged)
+    status = "failed" if stopped else "passed" if passed >= PASS_BAR * len(items()["items"]) else "undecided"
     seconds = [c["seconds_to_video"] for c in clips if "seconds_to_video" in c]
     quality = [c["quality"] for c in judged if c.get("quality")]
     score = sum(c["quality"] / 5 for c in judged if c["passed"]) / len(judged) if judged else 0.0
@@ -860,14 +922,17 @@ def summarize(candidate: dict, clips: list[dict], stopped: bool, price: dict | N
         "passed": passed,
         "errors": errors,
         "stopped": stopped,
-        "excluded": stopped or errors > MAX_ERRORS,
+        "status": status,  # undecided: not finished, so neither
+        "excluded": status != "passed",
         "check_passes": {name: sum(c.get(name) is True for c in judged) for name in CHECKS},
         "quality_median": statistics.median(quality) if quality else None,
         "refusals": sorted({c["code"] for c in judged if c["delivered"] is False}),
         "seconds_to_video_p50": round(statistics.median(seconds), 1) if seconds else None,
         "list_price": price,
         "scored_at": clip._now(),
-        "clip_results": [{k: c.get(k) for k in ("case_id", "aspect", "passed", "error", "code", *CHECKS, "quality", "judge_answers")} for c in clips],
+        "clip_results": [
+            {**{k: c.get(k) for k in CLIP_FIELDS}, "first_take": {k: c["first_take"].get(k) for k in CLIP_FIELDS} if c.get("first_take") else None} for c in clips
+        ],
     }
 
 
@@ -886,7 +951,7 @@ def score_model(candidate: dict, urls: dict, *, journal: Journal, fal_key: str, 
     if not stopped and (missing := [c["case_id"] for c in clips if c["code"] == NOT_MADE]):
         raise RuntimeError(f"undecided, the provider was down for {', '.join(missing)}")  # no row: a later run makes only these
     played = {c["case_id"] for c in clips}
-    tasks = [t for key in (clip_key(endpoint, i) for i in spec["items"] if i["id"] in played) for t in journal.job(key).get("tasks", [])]
+    tasks = [t for i in spec["items"] if i["id"] in played for key in (clip_key(endpoint, i), clip_key(endpoint, i) + RETAKE) for t in journal.job(key).get("tasks", [])]
     return {**summarize(candidate, clips, stopped, price, resolution), **clip.row_billing(tasks)}
 
 
@@ -1077,7 +1142,7 @@ def _bad_file() -> str | None:
 def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912 - one CLI
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("candidates", help="print the queue and the ranked models left out (free)")
+    sub.add_parser("candidates", help="print the queue, and what else takes a picture and a video with why it is left out (free)")
     run = sub.add_parser("run")
     run.add_argument("--models", default="", help="comma-separated fal endpoints; default: the queue until the round stops")
     run.add_argument("--rescore", action="store_true")
@@ -1088,6 +1153,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912 
     mak = sub.add_parser("make", help="make clips and judge none; a later run judges them and does not pay for them again")
     mak.add_argument("--models", required=True, help="comma-separated fal endpoints")
     mak.add_argument("--cases", default="", help="comma-separated item ids; default: all")
+    mak.add_argument("--retake", action="store_true", help="make the second clip of each case in --cases, for one judge's fail")
     mak.add_argument("--keep-clips", type=Path, required=True, help="where the clips go; give the later run the same folder")
     rep = sub.add_parser("reprice", help="re-measure passers' prices with one clip each")
     rep.add_argument("--endpoint", default="", help="renew only this passing endpoint when due")
@@ -1104,8 +1170,9 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912 
 
     if args.command == "candidates":
         found, out = candidates()
-        for row in sorted([*found, *out], key=lambda r: r["order"]):
-            print(f"{row['arena']['board']}#{row['arena']['rank']}\t{row['model']}\t{row.get('endpoint') or '- ' + row['why']}")
+        for row in [*found, *out]:
+            place = f"{row['arena']['board']}#{row['arena']['rank']}" if row["arena"] else "unranked"
+            print(f"{'left out' if 'why' in row else 'candidate'}\t{place}\t{row['listed']}\t{row['model']}\t{row['endpoint']}\t{row.get('why', '')}")
         return 0
     fal_key, api_key = os.environ.get("FAL_API_KEY", ""), os.environ.get("OPENROUTER_API_KEY", "")
     if (not api_key and args.command != "make") or (not fal_key and args.command != "calibrate"):
@@ -1140,7 +1207,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912 
     try:
         if args.command == "make":
             args.keep_clips.mkdir(parents=True, exist_ok=True)
-            failed = make_clips(chosen, {*filter(None, args.cases.split(","))}, journal=journal, fal_key=fal_key, keep=args.keep_clips)
+            failed = make_clips(chosen, {*filter(None, args.cases.split(","))}, journal=journal, fal_key=fal_key, keep=args.keep_clips, retake=args.retake)
         elif args.command == "reprice":
             due = due_for_price(results, found, now=datetime.now(UTC), endpoint=args.endpoint)
             for row in due[: args.max_models or None]:

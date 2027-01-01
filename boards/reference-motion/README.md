@@ -6,7 +6,7 @@ guide gives only the action, its timing and the camera path. A small business us
 own product or person into a movement filmed once.
 
 No public leaderboard measures following a guide clip (checked 2026-12-31). The closest is
-LMArena's video-edit ranking, where the model is also given a source video, so it sets the order
+LMArena's video-edit ranking, where the model is also given a source video, so it helps set the order
 in which models are tried here. This board then decides.
 
 **No model has been scored yet.** `results.json` is an empty board. The panel has missed its bar in both
@@ -28,13 +28,21 @@ panel sees them.
 
   Stirring and pouring are first because they broke the models they were written against: food that
   melts, a jug that jumps into a hand.
-- **Candidates:** found every run, with no hand list. The order is LMArena's `video_edit` ranking,
-  then its `image_to_video` ranking for a model the first does not list (both CC BY 4.0). Each name
-  is joined to a live fal endpoint that ends in `reference-to-video` or `motion-control` only when
-  brand, version and tier are all equal: "Seedance 2.6" is never "2.6 Flash". A regional twin
-  stands in only when fal has no base endpoint. The endpoint's own input schema must take a list of
-  photos and a list of guide videos, a usable resolution, 5 s, and both 9:16 and 16:9.
-  `python3 harness.py candidates` prints the queue and why each other ranked model is left out.
+- **Candidates:** found every run in fal's catalogue, with no hand list and whatever the endpoint is
+  called: every active endpoint that makes a video and whose input schema takes a list of photos and a
+  list of guide videos together, a usable resolution, 5 s, and both 9:16 and 16:9. A model no public
+  ranking knows yet is a candidate like any other.
+- **Order:** the rankings only set the order. Models in LMArena's `video_edit` ranking come first, then
+  those only in its `image_to_video` ranking (both CC BY 4.0), each in rank order; then unranked models,
+  newest fal listing first. A rank is joined to an endpoint only when brand, version and tier are all
+  equal: "Seedance 2.6" is never "2.6 Flash".
+- **Newest version only:** an older version of a line is not a candidate once a newer one takes the same
+  inputs. That is a person's decision, never a rule that reads version numbers out of names. Each one is
+  recorded in `set_aside.json` with the newer endpoint, its listing date and a link. The same file lists
+  the fitting endpoints this round does not test (faster tiers, regions, variants tuned by the host) and
+  the open questions, such as whether HappyWan replaces Wan 3.0: not known, so both are candidates.
+  `python3 harness.py candidates` prints the queue, and every other endpoint that takes some picture and
+  some video with the reason it is left out.
 - **Resolution:** `720p` when the schema offers it, else the smallest `<n>p` (any case) with
   720 < n <= 1080, so "768P" counts and "2K" does not. The row's `resolution` says which was used.
 - **Input:** `reference_inputs` shapes the request a product sends: the photo and the guide as
@@ -58,10 +66,17 @@ panel sees them.
     fails the clip.** While any judge's answer is missing, the clip is an error, never a pass. A clip
     that fails `format` or `no_cut` fails whatever the judges say. Each clip's row has every judge's
     answer in `judge_answers`.
+- **Retake:** a clip that exactly one judge fails, with every judge's answer present and `format` and
+    `no_cut` passed, is made once more from the same inputs. **The second clip's verdict is final**, under
+    the same rule. A clip two or three judges fail, or that fails `format` or `no_cut`, gets no retake.
+    The row keeps both clips' answers (`first_take` holds the first one's) and both task lines in
+    `billing`. The price per second is the bill of a single clip.
 - **Board metric:** `motion_score`, the mean over judged clips of the panel's median quality / 5 for
   a pass and 0 for a fail. `pass_rate` (passed / judged) is beside it; the bar is 7 of 8.
-- **Errors:** a clip that could not be made or judged is an error, not a fail. A row with more than
-  one is `excluded`, never ranked, and tried again (3 runs in all). The clips it already has are kept.
+- **Status:** `passed` with 7 passed clips of 8, `failed` at the second failed clip, otherwise
+  `undecided`: a model that is not finished is never called passed or failed.
+- **Errors:** a clip that could not be made or judged is an error, not a fail. An undecided row is
+  `excluded`, never ranked, and tried again (3 runs in all). The clips it already has are kept.
 - **Provider outages:** when fal's final answer is that the provider behind it was down, that request is
   over and not billed. A run sends at most 2 new requests for a clip. Then the clip is `not_made` and
   the model is undecided: it gets no row, and a later run makes only what is missing. A refusal or a
@@ -130,7 +145,7 @@ models, judged by eye before any judge saw them, and a rule fixed before the cli
 | 1 | strict: any one judge fails a clip; the candle's old wording | 13 of 16 | 0 | 0 | 3 |
 | 2 | second look: a fault only one judge reports counts only if another judge agrees; the candle's new wording | 14 of 16 | 1 | 1 | 0 |
 
-The second look is removed. The harness uses the strict rule with the candle's new wording. Counted again
+The second look is removed. The harness uses the strict rule with the candle's new wording, and since version 5 the retake. Counted again
 from the stored answers, at no cost:
 
 | Clips | Strict rule, right | Critical clips let through |
@@ -147,6 +162,19 @@ catch.
 
 So the first round is the next blind test. Each of its clips is judged by eye first, and the round stops
 if the panel passes a clip the eye calls critical or disagrees on more than 1 in 10 clips.
+
+**The retake rule was added after seeing results** (2026-12-31, 8 clips into the first round). Two models
+had been put out by a clip that one judge alone failed and the eye had passed. Up to then the strict rule
+had failed 2 of the 19 clips the eye called good. At that rate a model with no real fault would fail two
+of its eight clips, and be out, about 1 time in 5. A second clip lets chance faults and one judge's
+mistakes go, and still fails a model that repeats a fault. It also gives a model with a real fault only
+one judge saw a second chance, so a pass now means a little less. **No blind test has measured this rule.**
+The tests before it missed the bar or are hindsight.
+
+The rule applies to every model alike. Counted from the stored answers of the five candidates
+judged so far, 7 clips would be taken again: MiniMax H3 1, Wan 3.0 1, Gemini Omni 1.2 Flash 2, Kling 4.0 2,
+Seedance 2.6 1. Wan 3.0, Gemini Omni 1.2 Flash and Kling 4.0 each have at least two clips that
+two or more judges failed, so they stay out. H3 and Seedance 2.6 have one each and could still pass.
 
 `no_cut` alone was measured on 2026-12-31 on 28 clips judged by eye (19 good, 9 broken, one of them by
 a jump):

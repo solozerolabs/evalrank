@@ -40,6 +40,12 @@ def ep(endpoint: str, name: str = "") -> dict:
     return {"endpoint": endpoint, "name": name}
 
 
+def judged(*faults: int, **changes) -> dict:
+    """``check_clip``'s answer when the judges at ``faults`` see a broken clip."""
+    answers = [{"judge": j, "answer": {"action": "followed", "subject": "kept", "intact": "broken" if n in faults else "intact"}} for n, j in enumerate(harness.JUDGES)]
+    return {"format": True, "no_cut": True, "action": True, "subject": True, "intact": not faults, "quality": 4, "probe": {"seconds": 5.04}, "judge_answers": answers, **changes}
+
+
 class MatchTests(unittest.TestCase):
     def same(self, name, organization, endpoint, shown=""):
         return harness.same_model(name, organization, ep(endpoint, shown))
@@ -78,27 +84,60 @@ class MatchTests(unittest.TestCase):
         ):
             self.assertFalse(self.same(*args), args)
 
-    def match(self, edit, i2v, endpoints, props=PROPS):
+    def match(self, edit, endpoints, aside=None, i2v=(), **props):
         rows = lambda names: [{"model_name": n, "organization": "bytedance", "rank": r} for r, n in names]  # noqa: E731
-        return harness.match({"video_edit": rows(edit), "image_to_video": rows(i2v)}, [ep(e) for e in endpoints], lambda e: (props, ["prompt"]))
+        found = [{**ep(e, e), "listed": day, "props": props.get(e.split("/")[0], PROPS), "required": ["prompt"]} for e, day in endpoints.items()]
+        return harness.match({"video_edit": rows(edit), "image_to_video": rows(i2v)}, found, aside or {})
 
-    def test_the_queue_is_video_edit_then_image_to_video_for_absent_models(self):
-        found, out = self.match(
-            [(2, "Seedance 2.5 (720p)"), (1, "Seedance 2.6 (720p)")], [(1, "Seedance 2.6"), (3, "Seedance 2.0"), (4, "Muse 2")],
-            ["bytedance/seedance-2.0/reference-to-video", "bytedance/seedance-2.5/reference-to-video", "bytedance/seedance-2.6/reference-to-video"],
+    def test_any_endpoint_that_takes_the_request_is_a_candidate_and_rankings_only_set_the_order(self):
+        found, _ = self.match(
+            [(2, "Seedance 2.5"), (1, "Muse Video 2")],
+            {"new/thing/whatever": "2026-12-09", "old/thing/reference-to-video": "2026-10-20", "bytedance/seedance-2.5/reference-to-video": "2026-07-20",
+             "meta/muse-video-2/video-to-video": "2026-12-15", "bytedance/seedance-2.0/reference-to-video": "2026-04-01"},
+            i2v=[(1, "Seedance 2.5"), (3, "Seedance 2.0")],
         )
-        self.assertEqual([("video_edit", 1), ("video_edit", 2), ("image_to_video", 3)], [(c["arena"]["board"], c["arena"]["rank"]) for c in found])
-        self.assertEqual([("Muse 2", "no matching fal endpoint")], [(c["model"], c["why"]) for c in out])
+        self.assertEqual(["meta/muse-video-2/video-to-video", "bytedance/seedance-2.5/reference-to-video", "bytedance/seedance-2.0/reference-to-video", "new/thing/whatever", "old/thing/reference-to-video"], [c["endpoint"] for c in found])
+        self.assertEqual([("video_edit", 1), ("video_edit", 2), ("image_to_video", 3), None, None], [c["arena"] and (c["arena"]["board"], c["arena"]["rank"]) for c in found])
+        self.assertEqual("new", found[3]["organization"])
 
-    def test_a_regional_twin_stands_in_only_without_a_base(self):
-        base, twin = "bytedance/seedance-2.0/reference-to-video", "bytedance/seedance-2.0/us/reference-to-video"
-        self.assertEqual(twin, self.match([(1, "Seedance 2.0")], [], [twin])[0][0]["endpoint"])
-        self.assertEqual(base, self.match([(1, "Seedance 2.0")], [], [twin, base])[0][0]["endpoint"])
+    def test_what_is_set_aside_or_cannot_take_the_request_is_named_with_its_reason(self):
+        photo_only = {k: v for k, v in PROPS.items() if k != "video_urls"}
+        found, out = self.match(
+            [], {"a/2/x": "2026-02-01", "a/1/x": "2026-01-01", "photo/1/x": "2026-01-01", "source/1/x": "2026-01-01"}, {"a/1/x": {"why": "replaced", "by": "a/2/x"}},
+            photo=photo_only, source={**photo_only, "video_url": {"type": "string"}},
+        )
+        self.assertEqual(["a/2/x"], [c["endpoint"] for c in found])
+        self.assertEqual({"a/1/x": "replaced: a/2/x", "source/1/x": "no_photo_and_guide_lists"}, {c["endpoint"]: c["why"] for c in out})
 
-    def test_two_equal_fits_are_no_match(self):
-        found, out = self.match([(1, "Seedance 2.0")], [], ["bytedance/seedance-2.0/reference-to-video", "fal-ai/seedance-2.0/reference-to-video"])
-        self.assertEqual([], found)
-        self.assertIn("ambiguous", out[0]["why"])
+    def test_every_recorded_decision_has_a_reason_a_date_and_a_source(self):
+        aside = json.loads((BOARD / "set_aside.json").read_text(encoding="utf-8"))["endpoints"]
+        for endpoint, row in aside.items():
+            self.assertIn(row["why"], {"replaced", "not_tested"}, endpoint)
+            self.assertRegex(row["listed"], r"^20\d\d-\d\d-\d\d$")
+            self.assertTrue(row["source"].startswith("https://"), endpoint)
+            if row["why"] == "replaced":
+                self.assertNotIn(aside.get(row["by"], {}).get("why"), {"replaced"}, endpoint)  # by the newest one
+
+    def test_the_catalogue_is_read_page_by_page_with_schemas_and_dates(self):
+        doc = {"components": {"schemas": {"XInput": {"properties": {"prompt": {}, "image_urls": {}}, "required": ["prompt"]}}}}
+        row = lambda e: {"endpoint_id": e, "metadata": {"display_name": e.upper(), "date": "2026-12-09T11:00:00Z"}}  # noqa: E731
+        pages = {"=image-to-video&": {"models": [row("a")], "has_more": True, "next_cursor": "2"}, "cursor=2": {"models": [row("c")], "has_more": False}, "=video-to-video&": {"models": [row("b"), row("gone")], "has_more": False}}
+
+        def fetch(code):
+            def one(url, **_):
+                if url.startswith(clip.FAL_OPENAPI):
+                    if url.endswith("gone"):
+                        raise http_error(code)
+                    return json.dumps(doc).encode()
+                return json.dumps(next((page for part, page in reversed(pages.items()) if part in url), {"models": [], "has_more": False})).encode()
+            return one
+
+        with patch.object(clip, "_fetch", side_effect=fetch(404)):
+            got = harness.catalogue()
+        self.assertEqual([("a", "2026-12-09"), ("c", "2026-12-09"), ("b", "2026-12-09")], [(r["endpoint"], r["listed"]) for r in got])
+        self.assertEqual((["prompt", "image_urls"], ["prompt"]), (list(got[0]["props"]), got[0]["required"]))
+        with patch.object(clip, "_fetch", side_effect=fetch(500)), patch.object(clip.time, "sleep"), self.assertRaises(urllib.error.HTTPError):
+            harness.catalogue()  # trouble never drops a model in silence
 
     def test_a_schema_that_cannot_take_the_job_is_left_out_with_its_reason(self):
         for change, why in (
@@ -121,6 +160,12 @@ class RequestTests(unittest.TestCase):
         self.assertEqual((["I"], ["G"], "9:16", "720p", "5", False), tuple(body[k] for k in ("image_urls", "video_urls", "aspect_ratio", "resolution", "duration", "generate_audio")))
         self.assertTrue(body["prompt"].startswith("Take the subject, clothes, product and setting from every reference image."))
         self.assertTrue(body["prompt"].endswith("\n\nShe waves."))
+
+    def test_a_nullable_shape_and_every_pair_of_reference_lists_work(self):
+        props = {**PROPS, "reference_image_urls": {}, "aspect_ratio": {"anyOf": [{"enum": ["16:9", "9:16"]}, {"type": "null"}]}}
+        del props["image_urls"]
+        body = self.body(props)
+        self.assertEqual((["I"], ["G"], "9:16"), (body["reference_image_urls"], body["video_urls"], body["aspect_ratio"]))
 
     def test_the_resolution_is_720p_or_the_next_size_up_to_1080(self):
         for enum, want in ((["480p", "720p", "1080p"], "720p"), (["480P", "768P", "2K", "4K"], "768P"), (["1080p", "768p"], "768p"), (["1080p", "4k"], "1080p")):
@@ -454,7 +499,6 @@ class RowTests(unittest.TestCase):
     def test_a_model_is_made_judged_and_written_as_the_contract_row(self):
         candidate = {"model": "M 1", "endpoint": "m/1/reference-to-video", "organization": "m", "arena": {"board": "video_edit", "name": "M 1", "rank": 3}}
         made = {"url": "https://v/1.mp4", "seconds_to_video": 60.0}
-        checks = {"format": True, "no_cut": True, "action": True, "subject": True, "intact": True, "quality": 4, "probe": {"seconds": 5.04}}
         journal = harness.Journal(None, max_usd=1)
 
         def make(journal, key, *_, **__):
@@ -462,7 +506,7 @@ class RowTests(unittest.TestCase):
             return made
 
         def check(raw, item, *_, **__):
-            return {**checks, "intact": item["id"] not in {"stirring"}}
+            return judged(0, 1) if item["id"] == "stirring" else judged()
 
         with (
             patch.object(harness, "model_inputs", return_value=(PROPS, [])), patch.object(clip, "list_price", return_value=None),
@@ -470,9 +514,59 @@ class RowTests(unittest.TestCase):
         ):
             urls = {part["file"]: "u" for i in harness.items()["items"] for part in (i["still"], i["guide"])}
             row = harness.score_model(candidate, urls, journal=journal, fal_key="k", api_key="k", keep=None)
-        self.assertEqual((8, 7, 0, False, False, 0.875, 0.7), tuple(row[k] for k in ("clips", "passed", "errors", "stopped", "excluded", "pass_rate", "score")))
+        self.assertEqual((8, 7, 0, False, "passed", False, 0.875, 0.7), tuple(row[k] for k in ("clips", "passed", "errors", "stopped", "status", "excluded", "pass_rate", "score")))
         self.assertEqual((8, 5.04, "720p"), (len(row["billing"]["tasks"]), row["billing"]["tasks"][0]["seconds"], row["resolution"]))
         check_row(self, row)
+
+    def retaken(self, first, second):
+        """``play`` on one case whose two clips get these checks: ``(result, journal, clips made)``."""
+        item, made, checks = harness.items()["items"][0], [], [first, second]
+        journal = harness.Journal(None, max_usd=1)
+
+        def make(journal, key, *_, **__):
+            made.append(key)
+            job = journal.state["jobs"].setdefault(key, {"tasks": [{"task_id": key, "seconds": 5}]})
+            return job.setdefault("made", {"url": "https://v/1.mp4"})
+
+        def play():
+            with patch.object(harness, "make", side_effect=make), patch.object(harness, "check_clip", side_effect=lambda *_, **__: checks.pop(0)), patch.object(clip, "_fetch", return_value=b"mp4"):
+                urls = {part["file"]: "u" for part in (item["still"], item["guide"])}
+                return harness.play({"endpoint": "e"}, item, PROPS, urls, 1.0, journal=journal, fal_key="k", api_key="k", keep=None)
+        return play(), journal, made, play, checks
+
+    def test_one_judges_fail_is_made_again_once_and_the_second_clip_decides(self):
+        for second, passed in ((judged(), True), (judged(1), False), (judged(0, 1, 2), False), (judged(format=False), False)):
+            out, journal, made, play, _ = self.retaken(judged(2), second)
+            self.assertEqual((passed, False, 2), (out["passed"], out["error"], len(made)))
+            self.assertEqual((False, made[0] + harness.RETAKE), (out["first_take"]["passed"], made[1]))
+            self.assertEqual(3, len(out["first_take"]["judge_answers"]))
+            self.assertEqual([1, 1], [len(journal.job(key)["tasks"]) for key in made])  # both bills
+            self.assertEqual(out, play())
+            self.assertEqual(2, len(made))
+
+    def test_no_retake_after_a_pass_two_judges_a_measured_fault_or_a_missing_answer(self):
+        unanswered = judged(0, action=None, subject=None, intact=None)
+        unanswered["judge_answers"][1]["answer"] = None
+        for first in (judged(), judged(0, 1), judged(0, format=False), judged(0, no_cut=False), unanswered):
+            out, _, made, _, left = self.retaken(first, judged())
+            self.assertEqual((1, 1), (len(made), len(left)))
+            self.assertNotIn("first_take", out)
+
+    def test_an_undecided_second_clip_is_judged_again_later_and_the_first_is_not(self):
+        missing = judged(action=None, subject=None, intact=None)
+        out, journal, made, play, checks = self.retaken(judged(2), missing)
+        self.assertEqual((True, None), (out["error"], journal.job(made[0]).get("clip")))
+        checks.append(judged())
+        self.assertTrue(play()["passed"])
+        self.assertEqual([made[0], made[0] + harness.RETAKE, made[0] + harness.RETAKE], made)
+
+    def test_an_unfinished_model_is_undecided(self):
+        base = {"delivered": True, "code": None, "quality": 4}
+        ok, lost, bad = {**base, "passed": True, "error": False}, {**base, "passed": False, "error": True}, {**base, "passed": False, "error": False}
+        candidate = {"model": "M", "endpoint": "e", "arena": None}
+        for clips, stopped, want in (([ok] * 7 + [lost], False, "passed"), ([ok] * 6 + [lost, bad], False, "undecided"), ([ok] * 4, False, "undecided"), ([bad, bad], True, "failed")):
+            row = harness.summarize(candidate, clips, stopped, None, "720p")
+            self.assertEqual((want, want != "passed"), (row["status"], row["excluded"]))
 
     def test_an_outage_leaves_the_model_undecided_and_a_refusal_or_bad_format_fails_it(self):
         candidate = {"model": "M", "organization": "v", "arena": {"board": "video_edit", "name": "M", "rank": 1}, "endpoint": "e"}
@@ -500,7 +594,7 @@ class RowTests(unittest.TestCase):
     def test_make_judges_nothing_and_the_later_run_judges_the_same_clips_without_paying_again(self):
         endpoint = "v/m/reference-to-video"
         candidate = {"model": "M", "organization": "v", "arena": {"board": "video_edit", "name": "M", "rank": 1}, "endpoint": endpoint}
-        bad = {"format": True, "no_cut": True, "action": True, "subject": True, "intact": False, "quality": 2, "probe": {"seconds": 5.0}}
+        bad = judged(0, 1)
         urls = {part["file"]: "u" for i in harness.items()["items"] for part in (i["still"], i["guide"])}
         sent = []
 
@@ -521,13 +615,17 @@ class RowTests(unittest.TestCase):
             journal.begin()
             self.assertEqual(0, harness.make_clips([candidate], set(), journal=journal, fal_key="k", keep=keep))
             self.assertEqual((8, 8, 8.0), (len(sent), len(list(keep.glob("*.mp4"))), journal.committed()))  # no stop at a second fail
+            self.assertEqual(0, harness.make_clips([candidate], {"stirring"}, journal=journal, fal_key="k", keep=keep, retake=True))
+            self.assertEqual((9, 9), (len(sent), len(list(keep.glob("*.mp4")))))  # the second clip stands beside the first
+            self.assertEqual(1, harness.make_clips([{**candidate, "endpoint": "other"}], {"stirring"}, journal=journal, fal_key="k", keep=keep, retake=True))
+            self.assertEqual(9, len(sent))  # no first clip, no retake
             judge.assert_not_called()
             check.assert_not_called()
             fetched.reset_mock()
             later = harness.Journal(state, max_usd=80)
             later.begin()
             row = harness.score_model(candidate, urls, journal=later, fal_key="k", api_key="k", keep=keep)
-            self.assertEqual((8, True, 8.0), (len(sent), row["stopped"], later.committed()))
+            self.assertEqual((9, True, 9.0), (len(sent), row["stopped"], later.committed()))
             fetched.assert_not_called()
             self.assertEqual(keep, check.call_args.args[0].parent)
 
@@ -565,12 +663,13 @@ def check_row(test: unittest.TestCase, row: dict) -> None:
     clips = row["clip_results"]
     judged = [c for c in clips if not c["error"]]
     test.assertEqual((len(clips), sum(c["passed"] for c in judged), len(clips) - len(judged)), (row["clips"], row["passed"], row["errors"]))
-    test.assertEqual(row["stopped"] or row["errors"] > harness.MAX_ERRORS, row["excluded"])
+    test.assertEqual(("failed" if row["stopped"] else "passed" if row["passed"] >= 7 else "undecided"), row["status"])
+    test.assertEqual(row["status"] != "passed", row["excluded"])
     test.assertEqual(row["stopped"], len(judged) - row["passed"] >= harness.MAX_FAILS)
     test.assertAlmostEqual(sum(c["quality"] / 5 for c in judged if c["passed"]) / max(1, len(judged)), row["score"], places=4)
-    test.assertEqual({"board", "name", "rank"}, set(row["arena"]))
+    test.assertTrue(row["arena"] is None or {"board", "name", "rank"} == set(row["arena"]))
     for c in clips:
-        test.assertEqual({"case_id", "aspect", "passed", "error", "code", *harness.CHECKS, "quality", "judge_answers"}, set(c))
+        test.assertEqual({*harness.CLIP_FIELDS, "first_take"}, set(c))
         if c["passed"]:
             test.assertTrue(all(c[name] is True for name in harness.CHECKS))
 

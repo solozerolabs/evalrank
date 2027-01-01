@@ -68,7 +68,7 @@ def _load(board: str):
 BY_ID = {
     "content-safety-classification": ([], {"_models": [], "load_items": []}),
     "document-reading": ([], {"_fetch": b'{"data": []}', "load_pages": []}),
-    "site-translation": ([], {"_models": None, "load_items": []}),
+    "site-translation": (["--cache-dir", "TMP"], {"_models": None, "load_items": []}),
 }
 BY_ENDPOINT = {
     "mesh-generation": {"upload_items": {}},

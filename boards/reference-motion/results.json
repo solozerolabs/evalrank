@@ -1,7 +1,7 @@
 {
   "object": "evalrank_reference_motion_board",
   "schema_version": "1",
-  "harness_version": "1+clip1",
+  "harness_version": "2+clip1",
   "metric": "motion_score",
   "metric_direction": "higher",
   "prompt_sha256": "edd20885ebe485ed703c338e6807c111fb81a85bf9eefbd5f23f292e7fdb325a",

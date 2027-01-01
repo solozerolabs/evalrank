@@ -157,13 +157,15 @@ class CheckTests(unittest.TestCase):
         for change in ({"audio": True}, {"seconds": 4.5}, {"seconds": 6}, {"width": 1280, "height": 720}, {"width": 0}):
             self.assertFalse(harness.format_ok({**good, **change}, "9:16", 5), change)
 
-    def test_the_panel_is_a_majority_and_an_even_split_is_undecided(self):
+    def test_one_judge_fails_a_check_and_a_missing_answer_decides_nothing(self):
         good = {"action": "followed", "subject": "kept", "intact": "intact", "quality": 5}
         bad = {**good, "intact": "broken", "quality": 2}
-        self.assertEqual({"action": True, "subject": True, "intact": False, "quality": 2}, harness.panel([good, bad, bad]))
-        self.assertTrue(harness.panel([good, good, bad])["intact"])
-        self.assertIsNone(harness.panel([good, None, bad])["intact"])
-        self.assertIsNone(harness.panel([good, None, None])["action"])
+        self.assertEqual({"action": True, "subject": True, "intact": False, "quality": 5}, harness.panel([good, bad, good]))
+        self.assertEqual({"action": True, "subject": True, "intact": True, "quality": 5}, harness.panel([good, good, good]))
+        for short in ([good, None, good], [good, None, bad], [None, None, None]):
+            got = harness.panel(short)
+            self.assertEqual({None}, set(got.values()))
+            self.assertEqual((False, True), harness.verdict({"format": True, "no_cut": True, **got}))
 
     @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
     def test_real_files_reach_every_judge_as_labelled_frames(self):
@@ -412,6 +414,40 @@ class RowTests(unittest.TestCase):
         self.assertEqual((8, 7, 0, False, False, 0.875, 0.7), tuple(row[k] for k in ("clips", "passed", "errors", "stopped", "excluded", "pass_rate", "score")))
         self.assertEqual((8, 5.04, "720p"), (len(row["billing"]["tasks"]), row["billing"]["tasks"][0]["seconds"], row["resolution"]))
         check_row(self, row)
+
+    def test_make_judges_nothing_and_the_later_run_judges_the_same_clips_without_paying_again(self):
+        endpoint = "v/m/reference-to-video"
+        candidate = {"model": "M", "organization": "v", "arena": {"board": "video_edit", "name": "M", "rank": 1}, "endpoint": endpoint}
+        bad = {"format": True, "no_cut": True, "action": True, "subject": True, "intact": False, "quality": 2, "probe": {"seconds": 5.0}}
+        urls = {part["file"]: "u" for i in harness.items()["items"] for part in (i["still"], i["guide"])}
+        sent = []
+
+        def submit(url, headers, body):
+            sent.append(url)
+            return json.dumps({"request_id": f"r{len(sent)}", "status_url": "https://q/status", "response_url": "https://q/result"}).encode()
+
+        def fetch(url, **_):
+            return {"https://q/status": b'{"status": "COMPLETED"}', "https://q/result": b'{"video": {"url": "https://v/clip.mp4"}}'}.get(url, b"mp4")
+
+        with (
+            tempfile.TemporaryDirectory() as tmp, patch.object(harness, "_stylised_submit", side_effect=submit), patch.object(clip, "_fetch", side_effect=fetch) as fetched,
+            patch.object(harness, "model_inputs", return_value=(PROPS, [])), patch.object(clip, "list_price", return_value={"unit": "seconds", "unit_price": 0.05}),
+            patch.object(harness, "upload_items", return_value=urls), patch.object(harness, "judge") as judge, patch.object(harness, "check_clip", return_value=bad) as check,
+        ):
+            keep, state = Path(tmp), Path(tmp) / "state.json"
+            journal = harness.Journal(state, max_usd=10)
+            journal.begin()
+            self.assertEqual(0, harness.make_clips([candidate], set(), journal=journal, fal_key="k", keep=keep))
+            self.assertEqual((8, 8, 8.0), (len(sent), len(list(keep.glob("*.mp4"))), journal.committed()))  # no stop at a second fail
+            judge.assert_not_called()
+            check.assert_not_called()
+            fetched.reset_mock()
+            later = harness.Journal(state, max_usd=80)
+            later.begin()
+            row = harness.score_model(candidate, urls, journal=later, fal_key="k", api_key="k", keep=keep)
+            self.assertEqual((8, True, 8.0), (len(sent), row["stopped"], later.committed()))
+            fetched.assert_not_called()
+            self.assertEqual(keep, check.call_args.args[0].parent)
 
     def test_answers_are_read_back_and_an_unanswered_call_keeps_its_reserve(self):
         with tempfile.TemporaryDirectory() as tmp:

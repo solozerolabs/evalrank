@@ -53,7 +53,8 @@ clips judged by eye (see Check validation).
     and 8 frames a second of the clip, each labelled with its time. `action`: the direction is
     followed with the guide's timing and camera. `subject`: the photo's people, products and place,
     each the right number of times. `intact`: nothing melts, appears, vanishes, swaps or jumps, and
-    nothing of the guide's scene shows. The majority decides; an even split is undecided.
+    nothing of the guide's scene shows. One judge that finds a fault fails the check. A clip needs all
+    three answers: while one is missing the clip is an error, never a pass.
 - **Board metric:** `motion_score`, the mean over judged clips of the panel's median quality / 5 for
   a pass and 0 for a fail. `pass_rate` (passed / judged) is beside it; the bar is 7 of 8.
 - **Errors:** a clip that could not be made or judged is an error, not a fail. A row with more than
@@ -108,6 +109,12 @@ few frames while they are stirred, and a person's forearms that become someone e
 saw the fault and the other two outvoted it. The same clip can get another verdict in another try, so
 a difference of one or two clips between tries means little.
 
+These tries used a majority vote. The rule is now strict: one judge fails a check. Applied afterwards
+to try 1's answers it lets none of the 9 broken clips through and fails 4 good ones (24 of 28). Three of
+those 4 do show another product than the photo and were then relabelled, which makes it 27 of 28. Both
+the rule and the new labels came after those answers were seen, so this proves nothing: the rule is fixed before 16 new clips are
+made, and those are labelled by eye before any judge sees them.
+
 `no_cut` alone was measured on 2026-12-31 on 28 clips judged by eye (19 good, 9 broken, one of them by
 a jump):
 
@@ -123,12 +130,17 @@ see things that melt, double or fade: those are the panel's.
 
 ## Run
 
+`make` makes clips and judges none, all 8 per model, so they can be labelled first. Its spend stays in
+the open round: a later `run` with the same `--results` and `--keep-clips` counts it, judges those
+clips and does not pay for them again.
+
 Needs Python 3.12, `ffmpeg`, `FAL_API_KEY` and `OPENROUTER_API_KEY`.
 
 ```sh
 python3 harness.py candidates
 python3 harness.py run --results results.json --max-usd 80
 python3 harness.py run --results results.json --max-usd 45 --models alibaba/wan-3.0/reference-to-video
+python3 harness.py make --results results.json --max-usd 25 --keep-clips clips --models minimax/h3/reference-to-video
 python3 harness.py reprice --results results.json --max-usd 11
 ```
 

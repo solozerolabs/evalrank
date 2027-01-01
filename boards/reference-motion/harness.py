@@ -66,7 +66,7 @@ sys.modules.setdefault("_reference_motion_clip", clip)
 _SPEC.loader.exec_module(clip)
 Refused = clip.Refused
 
-HARNESS_VERSION = f"1+clip{clip.HARNESS_VERSION}"
+HARNESS_VERSION = f"2+clip{clip.HARNESS_VERSION}"
 ITEMS = HERE / "items.json"
 ARENA_BOARDS = ("video_edit", "image_to_video")  # the closest public job first
 FAL_CATEGORIES = ("image-to-video", "video-to-video")
@@ -324,6 +324,12 @@ def reference_inputs(props: dict, *, image: str, guide: str, seconds: float, asp
     }
 
 
+def item_inputs(schema: dict, item: dict, urls: dict) -> dict:
+    return reference_inputs(
+        schema, image=urls[item["still"]["file"]], guide=urls[item["guide"]["file"]], seconds=items()["seconds"], aspect=item["aspect"], direction=item["direction"],
+    )
+
+
 def model_refusal(exc: urllib.error.HTTPError) -> str | None:
     """The stylised-clip refusals, plus a 422 that rejects our valid photo or guide: a model that
     cannot take what a product sends fails the clip. A 422 on another field is our own error."""
@@ -352,6 +358,7 @@ class RunStop(Exception):
         self.code = code
 
 
+MAKE_AT_ONCE = 4  # clips in flight when none is judged
 UNKNOWN_UNIT_USD = 5.0  # a clip's reserve when fal's price is missing or in a unit this board does not know
 JUDGE_USD_PER_FRAME = 0.01  # a panel's reserve; replaced by the bill when every judge answers
 
@@ -669,16 +676,12 @@ def judge(api_key: str, model: str, direction: str, still: bytes, guide: list[tu
 
 
 def panel(verdicts: list[dict | None]) -> dict:
-    """Per check, the majority of the judges that answered, and the median quality. None for
-    every check below two answers, and for a check the answers split evenly on."""
-    got = [v for v in verdicts if v is not None]
-    if len(got) < clip.MIN_JUDGES:
+    """Per check, whether EVERY judge passes it, and the median quality. One judge's fault fails
+    the check: a fault is small and short, and two judges that overlook it prove nothing. None for
+    all of them while any judge's answer is missing."""
+    if any(v is None for v in verdicts):
         return dict.fromkeys((*GOOD, "quality"))
-    out: dict = {}
-    for name, good in GOOD.items():
-        yes = sum(v[name] == good for v in got)
-        out[name] = None if yes * 2 == len(got) else yes * 2 > len(got)
-    return {**out, "quality": statistics.median(v["quality"] for v in got)}
+    return {**{name: all(v[name] == good for v in verdicts) for name, good in GOOD.items()}, "quality": statistics.median(v["quality"] for v in verdicts)}
 
 
 def check_clip(raw: Path, item: dict, still: Path, guide: Path, seconds: float, *, journal: Journal, api_key: str, answers: Answers | None = None) -> dict:
@@ -717,6 +720,49 @@ def verdict(checks: dict) -> tuple[bool, bool]:
 # --- a row ------------------------------------------------------------------------------------
 
 
+def fetch_clip(journal: Journal, key: str, url: str, folder: Path) -> Path:
+    """The made clip in ``folder``; one already there is never fetched or paid for again."""
+    path = folder / (key.replace("::", "__").replace("/", "__") + ".mp4")
+    if not path.exists():
+        try:
+            data = clip._retry(lambda: clip._fetch(url))
+        except urllib.error.HTTPError as exc:
+            if exc.code in {403, 404, 410}:  # the host no longer keeps it: only a new clip helps
+                journal.release(key, refund=False)
+            raise
+        part = path.with_suffix(".part")
+        part.write_bytes(data)
+        part.replace(path)
+    return path
+
+
+def make_clips(chosen: list[dict], cases: set[str], *, journal: Journal, fal_key: str, keep: Path) -> int:
+    """Make clips and judge none, so they can be labelled by eye first. Every case is made, with
+    no stop at a second fail. The jobs stay ``made`` for ``run`` to judge. 1 when a clip is missing."""
+    spec = items()
+    todo = [i for i in spec["items"] if not cases or i["id"] in cases]
+    urls, jobs = upload_items(fal_key, todo), []
+    for candidate in chosen:
+        endpoint = candidate["endpoint"]
+        schema, _ = model_inputs(endpoint)
+        usd = reserve_usd(clip.list_price(fal_key, endpoint), spec["seconds"], pick_resolution(schema))
+        jobs += [(endpoint, item, item_inputs(schema, item, urls), usd) for item in todo]
+
+    def one(job: tuple) -> bool:
+        endpoint, item, body, usd = job
+        key = f"{endpoint}::{item['id']}"
+        made = make(journal, key, endpoint, body, usd, seconds=spec["seconds"], fal_key=fal_key)
+        try:
+            code = made["code"] if "url" not in made else fetch_clip(journal, key, made["url"], keep).name
+        except (OSError, clip.http.client.HTTPException) as exc:  # made and journaled: the next run fetches it
+            made, code = {}, type(exc).__name__
+        print(f"{key}: {code}", file=sys.stderr)
+        return "url" in made
+
+    with concurrent.futures.ThreadPoolExecutor(MAKE_AT_ONCE) as pool:
+        return 0 if all(list(pool.map(one, jobs))) else 1
+
+
 def play(candidate: dict, item: dict, schema: dict, urls: dict, usd: float, *, journal: Journal, fal_key: str, api_key: str, keep: Path | None) -> dict:
     """One clip, made and judged, or read back from the journal."""
     spec, endpoint = items(), candidate["endpoint"]
@@ -724,7 +770,7 @@ def play(candidate: dict, item: dict, schema: dict, urls: dict, usd: float, *, j
     if (saved := journal.job(key).get("clip")) is not None:
         return saved
     base = {"case_id": item["id"], "aspect": item["aspect"], "passed": False, "error": False, "code": None}
-    body = reference_inputs(schema, image=urls[item["still"]["file"]], guide=urls[item["guide"]["file"]], seconds=spec["seconds"], aspect=item["aspect"], direction=item["direction"])
+    body = item_inputs(schema, item, urls)
     made = make(journal, key, endpoint, body, usd, seconds=spec["seconds"], fal_key=fal_key)
     if "url" not in made:
         out = {**base, "error": made["error"], "code": made["code"], "delivered": None if made["error"] else False}
@@ -734,15 +780,7 @@ def play(candidate: dict, item: dict, schema: dict, urls: dict, usd: float, *, j
     out = {**base, "delivered": True, **{k: made[k] for k in ("seconds_to_video",) if k in made}}
     try:
         with tempfile.TemporaryDirectory() as tmp:
-            raw = Path(tmp) / "raw.mp4"
-            try:
-                raw.write_bytes(clip._retry(lambda: clip._fetch(made["url"])))
-            except urllib.error.HTTPError as exc:
-                if exc.code in {403, 404, 410}:  # the host no longer keeps it: only a new clip helps
-                    journal.release(key, refund=False)
-                raise
-            if keep is not None:
-                (keep / f"{endpoint.replace('/', '__')}__{item['id']}.mp4").write_bytes(raw.read_bytes())
+            raw = fetch_clip(journal, key, made["url"], keep or Path(tmp))
             checks = check_clip(raw, item, HERE / item["still"]["file"], HERE / item["guide"]["file"], spec["seconds"], journal=journal, api_key=api_key)
     except RunStop:
         raise
@@ -907,7 +945,7 @@ def reprice_row(row: dict, *, journal: Journal, fal_key: str) -> dict:
     spec = items()
     item, key = spec["items"][0], f"{row['endpoint']}::price"
     urls, (schema, _) = upload_items(fal_key, [item]), model_inputs(row["endpoint"])
-    body = reference_inputs(schema, image=urls[item["still"]["file"]], guide=urls[item["guide"]["file"]], seconds=spec["seconds"], aspect=item["aspect"], direction=item["direction"])
+    body = item_inputs(schema, item, urls)
     made = make(journal, key, row["endpoint"], body, reserve_usd(row.get("list_price"), spec["seconds"], body["resolution"]), seconds=spec["seconds"], fal_key=fal_key)
     if "url" not in made:
         if not made["error"]:
@@ -1017,17 +1055,21 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912 
     run.add_argument("--rescore", action="store_true")
     run.add_argument("--max-models", type=int, default=0, help="score at most this many models")
     run.add_argument("--keep-board", action="store_true", help="refuse instead of starting a new board when the prompt, items or panel changed")
-    run.add_argument("--keep-clips", type=Path, default=None, help="save every clip here (for calibration)")
+    run.add_argument("--keep-clips", type=Path, default=None, help="save every clip here, and read back one that is already here")
+    mak = sub.add_parser("make", help="make clips and judge none; a later run judges them and does not pay for them again")
+    mak.add_argument("--models", required=True, help="comma-separated fal endpoints")
+    mak.add_argument("--cases", default="", help="comma-separated item ids; default: all")
+    mak.add_argument("--keep-clips", type=Path, required=True, help="where the clips go; give the later run the same folder")
     rep = sub.add_parser("reprice", help="re-measure passers' prices with one clip each")
     rep.add_argument("--endpoint", default="", help="renew only this passing endpoint when due")
     rep.add_argument("--max-models", type=int, default=1, help="0 = every passer that is due")
-    for paid in (run, rep):
+    for paid in (run, mak, rep):
         paid.add_argument("--results", type=Path, required=True)
         paid.add_argument("--resend-unknown", action="store_true", help="send again a job whose fate is unknown (it may have been billed)")
     cal = sub.add_parser("calibrate", help="the checks against clips judged by eye (panel cost only)")
     cal.add_argument("--sample", type=Path, required=True)
     cal.add_argument("--answers", type=Path, required=True, help="every panel answer, kept across tries; --max-usd counts all of it")
-    for paid in (run, rep, cal):
+    for paid in (run, mak, rep, cal):
         paid.add_argument("--max-usd", type=float, required=True, help="stop before a step that could pass this")
     args = parser.parse_args(argv)
 
@@ -1037,7 +1079,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912 
             print(f"{row['arena']['board']}#{row['arena']['rank']}\t{row['model']}\t{row.get('endpoint') or '- ' + row['why']}")
         return 0
     fal_key, api_key = os.environ.get("FAL_API_KEY", ""), os.environ.get("OPENROUTER_API_KEY", "")
-    if not api_key or (not fal_key and args.command != "calibrate"):
+    if (not api_key and args.command != "make") or (not fal_key and args.command != "calibrate"):
         print("error: FAL_API_KEY and OPENROUTER_API_KEY must both be set", file=sys.stderr)
         return 2
     if args.command == "calibrate":
@@ -1059,9 +1101,18 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912 
     journal = Journal(args.results.with_name("state.json"), max_usd=args.max_usd, identity=identity, resend_unknown=args.resend_unknown)
     found, _ = candidates()
     failed = 0
+    if args.command == "make":
+        chosen = [c for c in found if c["endpoint"] in args.models.split(",")]
+        unknown = {*args.models.split(",")} - {c["endpoint"] for c in chosen} | ({*filter(None, args.cases.split(","))} - {i["id"] for i in items()["items"]})
+        if unknown:
+            print(f"error: not in the queue or the items: {', '.join(sorted(unknown))}", file=sys.stderr)
+            return 2
     journal.begin()
     try:
-        if args.command == "reprice":
+        if args.command == "make":
+            args.keep_clips.mkdir(parents=True, exist_ok=True)
+            failed = make_clips(chosen, {*filter(None, args.cases.split(","))}, journal=journal, fal_key=fal_key, keep=args.keep_clips)
+        elif args.command == "reprice":
             due = due_for_price(results, found, now=datetime.now(UTC), endpoint=args.endpoint)
             for row in due[: args.max_models or None]:
                 try:
@@ -1087,7 +1138,8 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912 
     except RunStop as stop:
         print(f"stopped: {stop}", file=sys.stderr)
         failed = stop.code
-    journal.end()
+    if args.command != "make":  # the round stays open: the run that judges these clips counts them too
+        journal.end()
     print(f"counted against --max-usd: {journal.committed():.2f}", file=sys.stderr)
     return failed
 

@@ -3,7 +3,7 @@
 
 The photo gives the looks (person, clothes, product, place); the guide clip gives only the action,
 its timing and the camera path. Every candidate makes 8 clips (``items.json``): 4 tall, 4 wide,
-5 s, 720p, hardest first, from the same kind of request a product sends (``reference_inputs``).
+5 s, 720p or the next size up, hardest first, from the same kind of request a product sends (``reference_inputs``).
 
 A clip PASSES only when every check passes:
 
@@ -21,8 +21,8 @@ Candidates are discovered every run with no hand list: the LMArena video-edit ra
 image-to-video ranking for a model the first does not list, each joined to a live fal endpoint
 whose own input schema takes the request.
 
-Money: a model stops at its second failed clip; a round stops once two makers pass, one of them
-on the US and EU list; ``--max-usd`` counts every job from before it is sent, at a deliberately
+Money: a model stops at its second failed clip; a maker is done once one of its models passes; once
+two makers pass, only makers on the US and EU list are tried, until one of them passes; ``--max-usd`` counts every job from before it is sent, at a deliberately
 high estimate. ``state.json`` beside the results is written before and after every paid step, so a
 killed run resumes: a finished clip is not made again, an accepted job is polled, and a job whose
 fate is unknown is never sent again unless ``--resend-unknown`` says so.
@@ -75,6 +75,7 @@ JUDGES = clip.JUDGES
 JUDGE_EFFORT = clip.JUDGE_EFFORT
 MAX_ERRORS = 1
 MAX_FAILS = 2  # the second failed clip puts PASS_BAR out of reach
+HARDEST = 2  # the first clips of ``items.json``, played one at a time: a weak model ends there
 PASS_BAR = 0.875  # 7 of 8
 MAKERS_TO_PASS = 2
 #: LMArena organizations on the US and EU list. One left off only makes a round longer.
@@ -249,7 +250,7 @@ def left_out(props: dict, required: list[str]) -> str | None:
     spec = items()
     try:
         for aspect in ("9:16", "16:9"):
-            body = reference_inputs(props, image="photo", guide="guide", seconds=spec["seconds"], aspect=aspect, resolution=spec["resolution"], direction="x")
+            body = reference_inputs(props, image="photo", guide="guide", seconds=spec["seconds"], aspect=aspect, direction="x")
     except Refused as exc:
         return str(exc)
     return f"needs_{missing[0]}" if (missing := [k for k in required if k not in body]) else None
@@ -291,16 +292,25 @@ def candidates() -> tuple[list[dict], list[dict]]:
 # --- the request ------------------------------------------------------------------------------
 
 
-def reference_inputs(props: dict, *, image: str, guide: str, seconds: float, aspect: str, resolution: str, direction: str) -> dict:
-    """The body a product sends: the photo and the guide as references, this exact shape,
-    resolution and length, sound and captions off where the schema has the switch. ``Refused``
+def pick_resolution(props: dict) -> str:
+    """``720p`` when offered, else the smallest ``<n>p`` with 720 < n <= 1080, spelled as the
+    schema spells it ("768P"). ``Refused`` when there is none."""
+    enum = (props.get("resolution") or {}).get("enum") or ()
+    fits = {value: int(str(value)[:-1]) for value in enum if re.fullmatch(r"\d+[pP]", str(value)) and 720 <= int(str(value)[:-1]) <= 1080}  # noqa: PLR2004
+    if not fits:
+        raise Refused("no_resolution_720p_to_1080p")
+    return min(fits, key=fits.__getitem__)
+
+
+def reference_inputs(props: dict, *, image: str, guide: str, seconds: float, aspect: str, direction: str) -> dict:
+    """The body a product sends: the photo and the guide as references, this exact shape and
+    length, ``pick_resolution``, sound and captions off where the schema has the switch. ``Refused``
     when the schema cannot take it."""
     pair = next(((i, v) for i, v in REFERENCE_KEYS if i in props and v in props), None)
     if pair is None:
         raise Refused("no_photo_and_guide_lists")
-    for name, value in (("aspect_ratio", aspect), ("resolution", resolution)):
-        if value not in (props.get(name) or {}).get("enum", ()):
-            raise Refused(f"no_{name}_{value}")
+    if aspect not in (props.get("aspect_ratio") or {}).get("enum", ()):
+        raise Refused(f"no_aspect_ratio_{aspect}")
     if not isinstance(props.get("duration"), dict):
         raise Refused("no_duration")
     length = clip.shape_duration(props["duration"], seconds)
@@ -310,7 +320,7 @@ def reference_inputs(props: dict, *, image: str, guide: str, seconds: float, asp
     off = {k: False for k in _OFF_KEYS if (props.get(k) or {}).get("type") == "boolean"}
     return {
         "prompt": direction if isinstance(limit, int) and len(prompt) > limit else prompt,
-        pair[0]: [image], pair[1]: [guide], "aspect_ratio": aspect, "resolution": resolution, **length, **off,
+        pair[0]: [image], pair[1]: [guide], "aspect_ratio": aspect, "resolution": pick_resolution(props), **length, **off,
     }
 
 
@@ -346,8 +356,8 @@ UNKNOWN_UNIT_USD = 5.0  # a clip's reserve when fal's price is missing or in a u
 JUDGE_USD_PER_FRAME = 0.01  # a panel's reserve; replaced by the bill when every judge answers
 
 
-def reserve_usd(price: dict | None, seconds: float) -> float:
-    """A deliberately high estimate of one 720p clip's bill, guide seconds included. The board's
+def reserve_usd(price: dict | None, seconds: float, resolution: str) -> float:
+    """A deliberately high estimate of one clip's bill, guide seconds included. The board's
     key cannot read fal's bills, so this stays the amount ``--max-usd`` counts."""
     try:
         unit, each = str(price["unit"]).lower(), float(price["unit_price"])  # type: ignore[index]
@@ -355,7 +365,7 @@ def reserve_usd(price: dict | None, seconds: float) -> float:
         return UNKNOWN_UNIT_USD
     both = 2 * seconds
     if "token" in unit:
-        tokens = 1280 * 720 * both * 24 / 1024
+        tokens = int(resolution[:-1]) ** 2 * 16 / 9 * both * 24 / 1024
         size = 1_000_000 if re.search(r"1m\b|million|1,?000,?000", unit) else 1000 if re.search(r"1k\b|thousand|1,?000", unit) else 0
         return round(each * tokens / size, 2) if size else UNKNOWN_UNIT_USD
     # Twice: some models list the price of a smaller picture.
@@ -666,7 +676,7 @@ def play(candidate: dict, item: dict, schema: dict, urls: dict, usd: float, *, j
     if (saved := journal.job(key).get("clip")) is not None:
         return saved
     base = {"case_id": item["id"], "aspect": item["aspect"], "passed": False, "error": False, "code": None}
-    body = reference_inputs(schema, image=urls[item["still"]["file"]], guide=urls[item["guide"]["file"]], seconds=spec["seconds"], aspect=item["aspect"], resolution=spec["resolution"], direction=item["direction"])
+    body = reference_inputs(schema, image=urls[item["still"]["file"]], guide=urls[item["guide"]["file"]], seconds=spec["seconds"], aspect=item["aspect"], direction=item["direction"])
     made = make(journal, key, endpoint, body, usd, seconds=spec["seconds"], fal_key=fal_key)
     if "url" not in made:
         out = {**base, "error": made["error"], "code": made["code"], "delivered": None if made["error"] else False}
@@ -701,15 +711,16 @@ def play(candidate: dict, item: dict, schema: dict, urls: dict, usd: float, *, j
 def play_model(todo: list[dict], play_one) -> tuple[list[dict], bool]:
     """Play clips until the second fail; ``(clips in item order, stopped)``.
 
-    No more clips are in flight than fails are left before the stop, so a clip is never paid for
-    after the result is known.
+    The ``HARDEST`` clips go one at a time. After them no more clips are in flight than fails are
+    left before the stop, so a clip is never paid for after the result is known.
     """
     clips: dict[str, dict] = {}
     queue, running = list(todo), {}
     with concurrent.futures.ThreadPoolExecutor(MAX_FAILS) as pool:
         while True:
             fails = sum(not c["passed"] and not c["error"] for c in clips.values())
-            while queue and len(running) < MAX_FAILS - fails:
+            room = 1 if len(clips) < HARDEST else MAX_FAILS - fails
+            while queue and len(running) < room:
                 item = queue.pop(0)
                 running[pool.submit(play_one, item)] = item["id"]
             if not running:
@@ -720,7 +731,7 @@ def play_model(todo: list[dict], play_one) -> tuple[list[dict], bool]:
     return [clips[i["id"]] for i in todo if i["id"] in clips], fails >= MAX_FAILS
 
 
-def summarize(candidate: dict, clips: list[dict], stopped: bool, price: dict | None) -> dict:
+def summarize(candidate: dict, clips: list[dict], stopped: bool, price: dict | None, resolution: str) -> dict:
     judged = [c for c in clips if not c["error"]]
     errors, passed = len(clips) - len(judged), sum(c["passed"] for c in judged)
     seconds = [c["seconds_to_video"] for c in clips if "seconds_to_video" in c]
@@ -731,6 +742,7 @@ def summarize(candidate: dict, clips: list[dict], stopped: bool, price: dict | N
         "host": "fal",
         "endpoint": candidate["endpoint"],
         "arena": candidate["arena"],
+        "resolution": resolution,
         "score": round(score, 4),
         "pass_rate": round(passed / len(judged), 4) if judged else 0.0,
         "clips": len(clips),
@@ -757,10 +769,11 @@ def score_model(candidate: dict, urls: dict, *, journal: Journal, fal_key: str, 
     spec, endpoint = items(), candidate["endpoint"]
     schema, _ = model_inputs(endpoint)
     price = clip.list_price(fal_key, endpoint)
-    usd = reserve_usd(price, spec["seconds"])
+    resolution = pick_resolution(schema)
+    usd = reserve_usd(price, spec["seconds"], resolution)
     clips, stopped = play_model(spec["items"], lambda item: play(candidate, item, schema, urls, usd, journal=journal, fal_key=fal_key, api_key=api_key, keep=keep))
     tasks = [t for c in clips for t in journal.job(f"{endpoint}::{c['case_id']}").get("tasks", [])]
-    return {**summarize(candidate, clips, stopped, price), **clip.row_billing(tasks)}
+    return {**summarize(candidate, clips, stopped, price, resolution), **clip.row_billing(tasks)}
 
 
 # --- a round ---------------------------------------------------------------------------------
@@ -773,12 +786,21 @@ def passers(results: dict, found: list[dict]) -> list[dict]:
     return sorted(rows, key=lambda r: (-r["score"], r["endpoint"]))
 
 
-def enough(results: dict, ahead: list[dict]) -> bool:
-    """Whether the candidates ahead in the queue already hold two passing makers, one of them on
-    the US and EU list: then nothing further back is worth its price."""
+def not_needed(results: dict, ahead: list[dict], candidate: dict) -> str | None:
+    """Why what already passed ahead in the queue makes this candidate not worth its price.
+
+    A maker needs one passing model. Once two makers pass, only a maker on the US and EU list
+    still adds something, and only while none of the passing makers is on it.
+    """
     passed = {r["endpoint"] for r in passers(results, ahead)}
     makers = {c["organization"] for c in ahead if c["endpoint"] in passed}
-    return len(makers) >= MAKERS_TO_PASS and bool(makers & US_EU_MAKERS)
+    if candidate["organization"] in makers:
+        return "a better-ranked model of this maker passes"
+    if len(makers) < MAKERS_TO_PASS:
+        return None
+    if makers & US_EU_MAKERS:
+        return "two makers pass, one on the US and EU list"
+    return None if candidate["organization"] in US_EU_MAKERS else "two makers pass; only the US and EU list is still tried"
 
 
 def wants_score(results: dict, candidate: dict) -> bool:
@@ -796,10 +818,10 @@ def score_round(results: dict, found: list[dict], path: Path, journal: Journal, 
         endpoint = candidate["endpoint"]
         if (wanted and endpoint not in wanted) or endpoint in journal.state["scored"]:
             continue
-        if not wanted and enough(results, found[:index]):
-            print("two makers pass, one on the US and EU list: the round is over", file=sys.stderr)
-            break
         if not (wanted or rescore or wants_score(results, candidate)):
+            continue
+        if not wanted and (why := not_needed(results, found[:index], candidate)):
+            print(f"{endpoint}: skipped, {why}", file=sys.stderr)
             continue
         if max_models and played == max_models:
             break
@@ -837,8 +859,8 @@ def reprice_row(row: dict, *, journal: Journal, fal_key: str) -> dict:
     spec = items()
     item, key = spec["items"][0], f"{row['endpoint']}::price"
     urls, (schema, _) = upload_items(fal_key, [item]), model_inputs(row["endpoint"])
-    body = reference_inputs(schema, image=urls[item["still"]["file"]], guide=urls[item["guide"]["file"]], seconds=spec["seconds"], aspect=item["aspect"], resolution=spec["resolution"], direction=item["direction"])
-    made = make(journal, key, row["endpoint"], body, reserve_usd(row.get("list_price"), spec["seconds"]), seconds=spec["seconds"], fal_key=fal_key)
+    body = reference_inputs(schema, image=urls[item["still"]["file"]], guide=urls[item["guide"]["file"]], seconds=spec["seconds"], aspect=item["aspect"], direction=item["direction"])
+    made = make(journal, key, row["endpoint"], body, reserve_usd(row.get("list_price"), spec["seconds"], body["resolution"]), seconds=spec["seconds"], fal_key=fal_key)
     if "url" not in made:
         if not made["error"]:
             journal.update(key, status="over")

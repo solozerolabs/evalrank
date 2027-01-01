@@ -102,7 +102,7 @@ class MatchTests(unittest.TestCase):
 
     def test_a_schema_that_cannot_take_the_job_is_left_out_with_its_reason(self):
         for change, why in (
-            ({"video_urls": None}, "no_photo_and_guide_lists"), ({"resolution": {"enum": ["768P"]}}, "no_resolution_720p"),
+            ({"video_urls": None}, "no_photo_and_guide_lists"), ({"resolution": {"enum": ["480P", "2K", "4K"]}}, "no_resolution_720p_to_1080p"),
             ({"aspect_ratio": {"enum": ["16:9"]}}, "no_aspect_ratio_9:16"), ({"duration": {"type": "integer", "minimum": 8}}, "no_duration_5"),
             ({"duration": None}, "no_duration"),
         ):
@@ -114,13 +114,20 @@ class MatchTests(unittest.TestCase):
 
 class RequestTests(unittest.TestCase):
     def body(self, props):
-        return harness.reference_inputs(props, image="I", guide="G", seconds=5, aspect="9:16", resolution="720p", direction="She waves.")
+        return harness.reference_inputs(props, image="I", guide="G", seconds=5, aspect="9:16", direction="She waves.")
 
     def test_the_request_names_what_each_reference_is_for_and_is_silent(self):
         body = self.body(PROPS)
         self.assertEqual((["I"], ["G"], "9:16", "720p", "5", False), tuple(body[k] for k in ("image_urls", "video_urls", "aspect_ratio", "resolution", "duration", "generate_audio")))
         self.assertTrue(body["prompt"].startswith("Take the subject, clothes, product and setting from every reference image."))
         self.assertTrue(body["prompt"].endswith("\n\nShe waves."))
+
+    def test_the_resolution_is_720p_or_the_next_size_up_to_1080(self):
+        for enum, want in ((["480p", "720p", "1080p"], "720p"), (["480P", "768P", "2K", "4K"], "768P"), (["1080p", "768p"], "768p"), (["1080p", "4k"], "1080p")):
+            self.assertEqual(want, self.body({**PROPS, "resolution": {"enum": enum}})["resolution"])
+        for enum in (["480p", "540p"], ["1440p", "2k"], ["auto"], []):
+            with self.assertRaises(harness.Refused):
+                self.body({**PROPS, "resolution": {"enum": enum}})
 
     def test_a_short_prompt_cap_gets_the_direction_alone_and_mixed_keys_work(self):
         props = {**PROPS, "prompt": {"maxLength": 50}, "reference_video_urls": {}, "duration": {"anyOf": [{"type": "integer", "minimum": 2}, {"type": "null"}]}}
@@ -195,43 +202,47 @@ class StopTests(unittest.TestCase):
         clips, stopped = self.play("pepfpppp")
         self.assertEqual((8, False), (len(clips), stopped))
 
-    def test_after_one_fail_clips_run_one_at_a_time(self):
-        running, most, lock, failed = 0, [], threading.Lock(), threading.Event()
+    def in_flight(self, fails):
+        """How many clips run together at each clip's start, when the clips in ``fails`` fail."""
+        running, seen, lock = 0, {}, threading.Lock()
 
         def one(item):
             nonlocal running
             with lock:
                 running += 1
-                if failed.is_set():
-                    most.append(running)
-            if item["id"] != "0":
-                failed.wait(0.02)
+                seen[int(item["id"])] = running
+            threading.Event().wait(0.02)
             with lock:
                 running -= 1
-            return {"passed": item["id"] != "0", "error": False}
+            return {"passed": item["id"] not in fails, "error": False}
 
-        def wrapped(item):
-            out = one(item)
-            if item["id"] == "0":
-                failed.set()
-            return out
+        harness.play_model(self.ITEMS, one)
+        return seen
 
-        harness.play_model(self.ITEMS, wrapped)
-        self.assertLessEqual(max(most[2:]), 1)
+    def test_the_two_hardest_clips_go_one_at_a_time_then_two_together_until_a_fail(self):
+        seen = self.in_flight("")
+        self.assertEqual(([1, 1], 2), ([seen[0], seen[1]], max(seen.values())))
+        self.assertEqual({1}, set(self.in_flight("0").values()))
+        self.assertEqual({0, 1}, set(self.in_flight("01")))  # a weak model costs two clips
 
     def rows(self, *names):
         return [{"endpoint": n, "excluded": False, "pass_rate": 1.0, "score": 0.8} for n in names]
 
     FOUND = [
         {"endpoint": "a", "organization": "bytedance"}, {"endpoint": "b", "organization": "bytedance"}, {"endpoint": "c", "organization": "alibaba"},
-        {"endpoint": "d", "organization": "google"}, {"endpoint": "e", "organization": "kling"},
+        {"endpoint": "d", "organization": "google"}, {"endpoint": "e", "organization": "kling"}, {"endpoint": "f", "organization": "google"},
     ]
 
-    def test_a_round_needs_two_makers_one_from_the_us_or_eu(self):
-        self.assertFalse(harness.enough({"models": self.rows("a", "b")}, self.FOUND))
-        self.assertFalse(harness.enough({"models": self.rows("a", "c")}, self.FOUND))
-        self.assertTrue(harness.enough({"models": self.rows("a", "d")}, self.FOUND))
-        self.assertFalse(harness.enough({"models": self.rows("a", "d")}, self.FOUND[:3]))  # a better-ranked newcomer is still tried
+    def test_after_two_makers_only_the_us_and_eu_list_is_tried_until_one_passes(self):
+        outcome = dict.fromkeys("abcdef", "p")
+        self.assertEqual(["a", "c", "d"], self.round([], outcome))  # b is a's sibling; d ends it
+        self.assertEqual(["a", "c", "d", "f"], self.round([], outcome | {"d": "f"}))  # never e
+        self.assertEqual(["a", "b", "c", "d", "e"], self.round([], outcome | {"a": "f", "b": "f", "c": "f"}))  # d is on the list: two are enough
+
+    def test_a_failed_models_siblings_stay_and_a_better_ranked_newcomer_is_tried(self):
+        outcome = dict.fromkeys("abcdef", "p")
+        self.assertEqual(["a", "b", "c", "d"], self.round([], outcome | {"a": "f"}))
+        self.assertEqual(["a"], self.round(self.rows("c", "d"), outcome))
 
     def round(self, models, outcome, **options):
         journal, played = harness.Journal(None, max_usd=1), []
@@ -247,8 +258,7 @@ class StopTests(unittest.TestCase):
         return played
 
     def test_the_round_stops_and_a_stopped_model_is_never_tried_again(self):
-        outcome = dict.fromkeys("abcde", "p") | {"b": "f"}
-        self.assertEqual(["a", "b", "c", "d"], self.round([], outcome))
+        outcome = dict.fromkeys("abcdef", "p")
         stopped = {"endpoint": "a", "excluded": True, "stopped": True, "pass_rate": 0.0, "score": 0}
         errored = {"endpoint": "b", "excluded": True, "stopped": False, "pass_rate": 0.0, "score": 0, "attempts": 1}
         self.assertEqual(["b"], self.round([stopped, errored], outcome, max_models=1))
@@ -373,10 +383,10 @@ class JournalTests(unittest.TestCase):
             self.assertEqual({}, harness.Journal(path, max_usd=10, identity="other").state["jobs"])
 
     def test_the_reserve_is_above_the_listed_price(self):
-        self.assertEqual(2.0, harness.reserve_usd({"unit": "seconds", "unit_price": 0.1}, 5))  # 5 s in and out, doubled
-        self.assertEqual(5.05, harness.reserve_usd({"unit": "1000 tokens", "unit_price": 0.0234}, 5))
+        self.assertEqual(2.0, harness.reserve_usd({"unit": "seconds", "unit_price": 0.1}, 5, "720p"))  # 5 s in and out, doubled
+        self.assertEqual(5.05, harness.reserve_usd({"unit": "1000 tokens", "unit_price": 0.0234}, 5, "720p"))
         for price in (None, {"unit": "videos", "unit_price": 1}, {"unit": "tokens", "unit_price": 1}):
-            self.assertEqual(harness.UNKNOWN_UNIT_USD, harness.reserve_usd(price, 5))
+            self.assertEqual(harness.UNKNOWN_UNIT_USD, harness.reserve_usd(price, 5, "768P"))
 
 
 class RowTests(unittest.TestCase):
@@ -400,7 +410,7 @@ class RowTests(unittest.TestCase):
             urls = {part["file"]: "u" for i in harness.items()["items"] for part in (i["still"], i["guide"])}
             row = harness.score_model(candidate, urls, journal=journal, fal_key="k", api_key="k", keep=None)
         self.assertEqual((8, 7, 0, False, False, 0.875, 0.7), tuple(row[k] for k in ("clips", "passed", "errors", "stopped", "excluded", "pass_rate", "score")))
-        self.assertEqual((8, 5.04), (len(row["billing"]["tasks"]), row["billing"]["tasks"][0]["seconds"]))
+        self.assertEqual((8, 5.04, "720p"), (len(row["billing"]["tasks"]), row["billing"]["tasks"][0]["seconds"], row["resolution"]))
         check_row(self, row)
 
     def test_calibrate_reports_misses_and_the_bar(self):

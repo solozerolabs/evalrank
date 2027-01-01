@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       full_board:
-        description: "Score the queue until two makers pass, as well as renewing prices"
+        description: "Score the queue until the stop rule ends the round, as well as renewing prices"
         type: boolean
         default: false
       models:
@@ -65,8 +65,8 @@ jobs:
           MODELS: ${{ inputs.models }}
           MAX_USD: ${{ inputs.max_usd || '45' }}
         working-directory: boards/reference-motion
-        # A scheduled run scores at most one model and never restarts the board. Once two makers
-        # ahead in the queue pass, a quiet week is $0.
+        # A scheduled run scores at most one model and never restarts the board. Once the
+        # stop rule holds, a quiet week is $0.
         run: python3 harness.py run --results results.json --models "$MODELS" --max-usd "$MAX_USD" ${{ github.event_name == 'schedule' && '--max-models 1 --keep-board' || '' }}
       - name: Re-measure prices that are 20 days old
         id: prices

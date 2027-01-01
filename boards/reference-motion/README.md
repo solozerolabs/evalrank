@@ -14,7 +14,7 @@ clips judged by eye (see Check validation).
 
 ## Method
 
-- **Clips** (8 per model, `items.json`, every file sha256-pinned): 5 s at 720p, 4 tall and 4 wide,
+- **Clips** (8 per model, `items.json`, every file sha256-pinned): 5 s at 720p or the next size up, 4 tall and 4 wide,
   one photo and one guide each, hardest first. Photos and guides are generated or drawn; they show
   no real person. Guides are 30 fps, silent, exactly 5 s.
 
@@ -32,8 +32,10 @@ clips judged by eye (see Check validation).
   is joined to a live fal endpoint that ends in `reference-to-video` or `motion-control` only when
   brand, version and tier are all equal: "Seedance 2.6" is never "2.6 Flash". A regional twin
   stands in only when fal has no base endpoint. The endpoint's own input schema must take a list of
-  photos and a list of guide videos, 720p, 5 s, and both 9:16 and 16:9.
+  photos and a list of guide videos, a usable resolution, 5 s, and both 9:16 and 16:9.
   `python3 harness.py candidates` prints the queue and why each other ranked model is left out.
+- **Resolution:** `720p` when the schema offers it, else the smallest `<n>p` (any case) with
+  720 < n <= 1080, so "768P" counts and "2K" does not. The row's `resolution` says which was used.
 - **Input:** `reference_inputs` shapes the request a product sends: the photo and the guide as
   references, sound and captions off where the schema has the switch, and a prompt that says what
   each reference is for before the direction.
@@ -56,9 +58,13 @@ clips judged by eye (see Check validation).
   a pass and 0 for a fail. `pass_rate` (passed / judged) is beside it; the bar is 7 of 8.
 - **Errors:** a clip that could not be made or judged is an error, not a fail. A row with more than
   one is `excluded`, never ranked, and tried again (3 runs in all). The clips it already has are kept.
+- **Play order:** the two hardest clips go first, one at a time. Then two at a time, or one at a time
+  after a fail, so no clip is paid for once the result is known. A weak model costs two clips.
 - **Stop rules:** a model stops at its second failed clip, because 7 of 8 is then out of reach. Its
-  row has `stopped: true`, is `excluded`, and is final. A round stops once two makers pass, one of
-  them on the US and EU list (`US_EU_MAKERS`).
+  row has `stopped: true`, is `excluded`, and is final. Once a model passes, lower-ranked models of
+  its maker are skipped; if it fails, they stay. Once two makers pass, only makers on the US and EU
+  list (`US_EU_MAKERS`) are still tried, until one of them passes; if one already has, the round is
+  over. Only passers ranked ahead of a model count, so a better-ranked newcomer is always tried.
 - **Price:** `billing.tasks` has one line per task fal accepted, `{task_id, usd, seconds, wall_s, ok}`,
   with `usd: null`: a reader with a billing key prices the task by its id. The guide is as long as
   the clip, so the bill per output second is the dearest case. A passer's price is measured again
@@ -105,7 +111,7 @@ Needs Python 3.12, `ffmpeg`, `FAL_API_KEY` and `OPENROUTER_API_KEY`.
 
 ```sh
 python3 harness.py candidates
-python3 harness.py run --results results.json --max-usd 60
+python3 harness.py run --results results.json --max-usd 80
 python3 harness.py run --results results.json --max-usd 45 --models alibaba/wan-3.0/reference-to-video
 python3 harness.py reprice --results results.json --max-usd 11
 ```

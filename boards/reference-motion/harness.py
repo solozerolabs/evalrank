@@ -252,11 +252,11 @@ def catalogue() -> list[dict]:
     for category in FAL_CATEGORIES:
         cursor, more = "", True
         while more:
-            url = f"{clip.FAL_API}/models?category={category}&status=active&limit=100" + (f"&cursor={cursor}" if cursor else "")
+            url = f"{clip.FAL_API}/models?category={category}&status=active&limit=100&expand=enterprise_status" + (f"&cursor={cursor}" if cursor else "")
             body = json.loads(clip._retry(lambda url=url: clip._fetch(url)))
             for model in body["models"]:
                 meta = model["metadata"]
-                listed[model["endpoint_id"]] = {"endpoint": model["endpoint_id"], "name": meta.get("display_name") or model["endpoint_id"], "listed": (meta.get("date") or "")[:10]}
+                listed[model["endpoint_id"]] = {"endpoint": model["endpoint_id"], "name": meta.get("display_name") or model["endpoint_id"], "listed": (meta.get("date") or "")[:10], "terms": model.get("enterprise_status")}
             more, cursor = body.get("has_more"), body.get("next_cursor")
 
     def read(row: dict) -> dict | None:
@@ -308,7 +308,8 @@ def takes_both(props: dict) -> bool:
 
 def match(rows_by_board: dict[str, list[dict]], endpoints: list[dict], aside: dict[str, dict]) -> tuple[list[dict], list[dict]]:
     """``(candidates, left out)``. A candidate is any endpoint whose SCHEMA takes this board's request,
-    whatever it is called and whether or not a ranking knows it, unless ``aside`` records why not.
+    whatever it is called and whether or not a ranking knows it, unless ``aside`` records why not or fal does not mark it
+    ``ready`` for its enterprise data terms (also when fal says nothing).
 
     The rankings only set the order: ranked models first, in ``ARENA_BOARDS`` and rank order, then
     the others, newest fal listing first.
@@ -326,6 +327,8 @@ def match(rows_by_board: dict[str, list[dict]], endpoints: list[dict], aside: di
         why = left_out(row["props"], row["required"])
         if why is None and (decision := aside.get(row["endpoint"])):
             why = f"{decision['why']}: {decision['by']}"
+        if why is None and row["terms"] != "ready":
+            why = f"data_terms: enterprise_status is {row['terms'] or 'missing'}, not ready"
         if why is None:
             found.append((at, entry))
         elif takes_both(row["props"]):

@@ -65,10 +65,14 @@ models can do the job, not by how much one beats another.
 - **Newest version only:** an older version of a line is not a candidate once a newer one takes the same
   inputs. That is a person's decision, never a rule that reads version numbers out of names. Each one is
   recorded in `set_aside.json` with the newer endpoint, its listing date and a link. The same file lists
-  the fitting endpoints this round does not test (faster tiers, regions, variants tuned by the host) and
-  the open questions, such as whether HappyWan replaces Wan 3.0: not known, so both are candidates.
+  the fitting endpoints this round does not test (faster tiers, regions, variants tuned by the host), a
+  tier taken back as a line of its own (HappyWan Prime), and the open questions, such as whether HappyWan replaces Wan 3.0: not known, so both are candidates.
   `python3 harness.py candidates` prints the queue, and every other endpoint that takes some picture and
   some video with the reason it is left out.
+- **Data terms:** only a model fal marks `ready` for its enterprise terms (`enterprise_status` in its public
+  API) is bought, because this board ranks models a business can send its own photos to. Any other is listed
+  with that reason and never bought, and counts as a candidate again once fal marks it ready. A row
+  published before this rule stays: Magi 2 was still `pending` on 2027-01-01.
 - **Two small adapters:** PixVerse V7 takes lists of named references, so the request calls them `@photo`
   and `@guide` instead of "every reference image" and "the reference video". Magi 2 has no resolution
   setting and always makes 1080p, so none is sent and its price is its only price. The judges see

@@ -84,9 +84,9 @@ class MatchTests(unittest.TestCase):
         ):
             self.assertFalse(self.same(*args), args)
 
-    def match(self, edit, endpoints, aside=None, i2v=(), **props):
+    def match(self, edit, endpoints, aside=None, i2v=(), terms=None, **props):
         rows = lambda names: [{"model_name": n, "organization": "bytedance", "rank": r} for r, n in names]  # noqa: E731
-        found = [{**ep(e, e), "listed": day, "props": props.get(e.split("/")[0], PROPS), "required": ["prompt"]} for e, day in endpoints.items()]
+        found = [{**ep(e, e), "listed": day, "terms": (terms or {}).get(e, "ready"), "props": props.get(e.split("/")[0], PROPS), "required": ["prompt"]} for e, day in endpoints.items()]
         return harness.match({"video_edit": rows(edit), "image_to_video": rows(i2v)}, found, aside or {})
 
     def test_any_endpoint_that_takes_the_request_is_a_candidate_and_rankings_only_set_the_order(self):
@@ -109,6 +109,19 @@ class MatchTests(unittest.TestCase):
         self.assertEqual(["a/2/x"], [c["endpoint"] for c in found])
         self.assertEqual({"a/1/x": "replaced: a/2/x", "source/1/x": "no_photo_and_guide_lists"}, {c["endpoint"]: c["why"] for c in out})
 
+    def test_a_model_fal_does_not_mark_ready_is_listed_with_the_reason_and_never_bought(self):
+        days = {"a/1/x": "2026-01-01", "b/1/x": "2026-01-02", "c/1/x": "2026-01-03"}
+        found, out = self.match([], days, terms={"b/1/x": "pending", "c/1/x": None})
+        self.assertEqual(["a/1/x"], [c["endpoint"] for c in found])
+        self.assertEqual({"b/1/x": "data_terms: enterprise_status is pending, not ready", "c/1/x": "data_terms: enterprise_status is missing, not ready"}, {c["endpoint"]: c["why"] for c in out})
+        with (
+            tempfile.TemporaryDirectory() as tmp, patch.dict(harness.os.environ, {"FAL_API_KEY": "k", "OPENROUTER_API_KEY": "k"}),
+            patch.object(harness, "candidates", return_value=(found, out)), patch.object(harness, "make") as make,
+        ):
+            self.assertEqual(2, harness.main(["make", "--results", f"{tmp}/r.json", "--keep-clips", tmp, "--max-usd", "9", "--models", "b/1/x"]))
+            self.assertEqual(0, harness.main(["run", "--results", f"{tmp}/r.json", "--max-usd", "9", "--models", "b/1/x"]))
+            make.assert_not_called()
+
     def test_every_recorded_decision_has_a_reason_a_date_and_a_source(self):
         aside = json.loads((BOARD / "set_aside.json").read_text(encoding="utf-8"))["endpoints"]
         for endpoint, row in aside.items():
@@ -120,7 +133,7 @@ class MatchTests(unittest.TestCase):
 
     def test_the_catalogue_is_read_page_by_page_with_schemas_and_dates(self):
         doc = {"components": {"schemas": {"XInput": {"properties": {"prompt": {}, "image_urls": {}}, "required": ["prompt"]}}}}
-        row = lambda e: {"endpoint_id": e, "metadata": {"display_name": e.upper(), "date": "2026-12-09T11:00:00Z"}}  # noqa: E731
+        row = lambda e: {"endpoint_id": e, "metadata": {"display_name": e.upper(), "date": "2026-12-09T11:00:00Z"}, "enterprise_status": "pending"}  # noqa: E731
         pages = {"=image-to-video&": {"models": [row("a")], "has_more": True, "next_cursor": "2"}, "cursor=2": {"models": [row("c")], "has_more": False}, "=video-to-video&": {"models": [row("b"), row("gone")], "has_more": False}}
 
         def fetch(code):
@@ -135,7 +148,7 @@ class MatchTests(unittest.TestCase):
         with patch.object(clip, "_fetch", side_effect=fetch(404)):
             got = harness.catalogue()
         self.assertEqual([("a", "2026-12-09"), ("c", "2026-12-09"), ("b", "2026-12-09")], [(r["endpoint"], r["listed"]) for r in got])
-        self.assertEqual((["prompt", "image_urls"], ["prompt"]), (list(got[0]["props"]), got[0]["required"]))
+        self.assertEqual((["prompt", "image_urls"], ["prompt"], "pending"), (list(got[0]["props"]), got[0]["required"], got[0]["terms"]))
         with patch.object(clip, "_fetch", side_effect=fetch(500)), patch.object(clip.time, "sleep"), self.assertRaises(urllib.error.HTTPError):
             harness.catalogue()  # trouble never drops a model in silence
 
@@ -513,6 +526,7 @@ class JournalTests(unittest.TestCase):
         for endpoint, price in json.loads(harness.NORMAL_PRICES.read_text(encoding="utf-8"))["endpoints"].items():
             self.assertGreater(price["usd_per_second"], 0, endpoint)
             self.assertEqual(f"https://fal.ai/models/{endpoint}", price["source"])
+        self.assertEqual((0.12, 0.224), tuple(harness.normal_price(e) for e in ("minimax/h3/reference-to-video", "alibaba/happy-wan/prime/reference-to-video")))
 
     def test_the_reserve_is_above_the_listed_price(self):
         self.assertEqual(2.0, harness.reserve_usd({"unit": "seconds", "unit_price": 0.1}, 5, "720p"))  # 5 s in and out, doubled

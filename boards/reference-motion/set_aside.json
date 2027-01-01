@@ -15,8 +15,7 @@
     "kling/v4/flash/reference-to-video": {"why": "not_tested", "by": "a faster tier of kling/v4/reference-to-video", "listed": "2026-09-28", "source": "https://fal.ai/models/kling/v4/flash/reference-to-video"},
     "blackforestlabs/flux-3.1/fast/reference-to-video": {"why": "not_tested", "by": "a faster tier of blackforestlabs/flux-3.1/reference-to-video", "listed": "2026-12-09", "source": "https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video"},
     "alibaba/wan-3.0-prime/reference-to-video": {"why": "not_tested", "by": "another tier of alibaba/wan-3.0/reference-to-video", "listed": "2026-08-24", "source": "https://fal.ai/models/alibaba/wan-3.0-prime/reference-to-video"},
-    "alibaba/happy-wan/prime/reference-to-video": {"why": "not_tested", "by": "another tier of alibaba/happy-wan/reference-to-video", "listed": "2026-12-07", "source": "https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video"},
-    "alibaba/happy-wan/us/prime/reference-to-video": {"why": "not_tested", "by": "the US region of another tier of alibaba/happy-wan/reference-to-video", "listed": "2026-12-08", "source": "https://fal.ai/models/alibaba/happy-wan/us/prime/reference-to-video"},
+    "alibaba/happy-wan/us/prime/reference-to-video": {"why": "not_tested", "by": "the US region of alibaba/happy-wan/prime/reference-to-video", "listed": "2026-12-08", "source": "https://fal.ai/models/alibaba/happy-wan/us/prime/reference-to-video"},
     "minimax/h3-max/reference-to-video": {"why": "not_tested", "by": "the host's own tuned variant of minimax/h3/reference-to-video", "listed": "2026-08-29", "source": "https://fal.ai/models/minimax/h3-max/reference-to-video"},
     "minimax/h3-max-turbo/reference-to-video": {"why": "not_tested", "by": "the host's own tuned variant of minimax/h3/reference-to-video", "listed": "2026-10-09", "source": "https://fal.ai/models/minimax/h3-max-turbo/reference-to-video"}
   },
@@ -24,7 +23,19 @@
     {
       "question": "Does HappyWan (listed 2026-12-06) replace Wan 3.0 (listed 2026-08-03)?",
       "answer": "not known: the maker's launch post does not mention Wan 3.0. A news report says HappyWan is an architectural upgrade based on Wan and HappyHorse, and cites no statement by the maker. Both are candidates.",
-      "sources": ["https://www.alibabacloud.com/blog/from-brief-to-final-cut-happywan-is-now-available_603885", "https://technode.com/2026/12/08/alibaba-unveils-happywan-ai-video-model-with-up-to-45-seconds-of-video-generation-in-a-single-run/"]
+      "sources": [
+        "https://www.alibabacloud.com/blog/from-brief-to-final-cut-happywan-is-now-available_603885",
+        "https://technode.com/2026/12/08/alibaba-unveils-happywan-ai-video-model-with-up-to-45-seconds-of-video-generation-in-a-single-run/"
+      ]
+    }
+  ],
+  "taken_back": [
+    {
+      "endpoint": "alibaba/happy-wan/prime/reference-to-video",
+      "on": "2027-01-01",
+      "why": "first set aside as another tier of alibaba/happy-wan/reference-to-video. Prime is a line of its own, with nothing newer in it, so it is a candidate.",
+      "listed": "2026-12-07",
+      "source": "https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video"
     }
   ]
 }

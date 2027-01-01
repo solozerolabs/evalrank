@@ -14635,7 +14635,7 @@
           "topic": "scope",
           "research_flag": null,
           "basis": "direct_source",
-          "statement": "The board gives a fal video endpoint one photo of a subject and one silent guide clip, and asks for a video in which the subject performs the guide's action with its timing and camera path: 8 briefs, 4 tall and 4 wide, 720p, 5 seconds. Candidates are the endpoints whose input schema takes photos and one guide clip, discovered with no hand list and tried in the order of LMArena's video edit board, then its image to video board for a model the first does not list. A model stops at its second failed clip, and a round stops once models of two makers pass.",
+          "statement": "The board gives a fal video endpoint one photo of a subject and one silent guide clip, and asks for a video in which the subject performs the guide's action with its timing and camera path: 8 briefs, 4 tall and 4 wide, 5 seconds, at 720p or the next size up to 1080p. Candidates are the endpoints whose input schema takes photos and one guide clip, discovered with no hand list and tried in the order of LMArena's video edit board, then its image to video board for a model the first does not list. A model stops at its second failed clip, and a round stops once two makers pass and one of them is on the board's US and EU list.",
           "source_ids": [
             "board",
             "items"
@@ -14645,7 +14645,7 @@
           "topic": "scope",
           "research_flag": null,
           "basis": "direct_source",
-          "statement": "A clip passes only if it was delivered with the asked shape and length, has no sudden picture change the guide lacks, and a three-maker vision panel finds that the action was followed, the number and identity of subjects were kept, and nothing melts, appears or swaps. The panel also rates quality 1 to 5. The board metric is motion_score: the mean over judged clips of quality/5 for a passing clip and 0 otherwise, a unit interval, higher is better; each row also publishes pass_rate. A row that stopped early or has more than one unjudged clip is published but excluded. results.json records the item-set and prompt digests and the panel.",
+          "statement": "A clip passes only if it was delivered with the asked shape and length, has no sudden picture change the guide lacks, and every judge of a three-maker vision panel finds that the action was followed, the number and identity of subjects were kept, and nothing melts, appears or swaps. The panel also rates quality 1 to 5. The board metric is motion_score: the mean over judged clips of quality/5 for a passing clip and 0 otherwise, a unit interval, higher is better; each row also publishes pass_rate. A row that stopped early or has more than one unjudged clip is published but excluded. results.json records the item-set and prompt digests and the panel.",
           "source_ids": [
             "board",
             "results"

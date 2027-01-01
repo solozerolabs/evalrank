@@ -413,6 +413,22 @@ class RowTests(unittest.TestCase):
         self.assertEqual((8, 5.04, "720p"), (len(row["billing"]["tasks"]), row["billing"]["tasks"][0]["seconds"], row["resolution"]))
         check_row(self, row)
 
+    def test_answers_are_read_back_and_an_unanswered_call_keeps_its_reserve(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path, asked = Path(tmp) / "answers.jsonl", []
+            call = lambda verdict, usd: lambda: (asked.append(1), (verdict, usd))[1]  # noqa: E731
+            first = harness.Answers(path)
+            first.ask(("p1", "clip", "a"), 0.2, call({"quality": 4}, 0.05))
+            first.ask(("p1", "clip", "b"), 0.2, call(None, None))
+            with self.assertRaises(KeyboardInterrupt):
+                first.ask(("p1", "clip", "c"), 0.2, lambda: (_ for _ in ()).throw(KeyboardInterrupt()))
+            again = harness.Answers(path)
+            self.assertAlmostEqual(0.45, again.usd)
+            self.assertEqual(({"quality": 4}, 0.05), again.ask(("p1", "clip", "a"), 0.2, call(None, None)))
+            again.ask(("p2", "clip", "a"), 0.2, call({"quality": 2}, 0.05))  # a new prompt is a new try
+            self.assertEqual(3, len(asked))
+            self.assertAlmostEqual(0.5, again.usd)
+
     def test_calibrate_reports_misses_and_the_bar(self):
         sample = [{"video": v, "still": "s", "guide": "g", "direction": "d", "aspect": "9:16", "seconds": 5, "passed": ok, "critical": not ok, "labels": {"intact": ok}} for v, ok in (("good", True), ("bad", False))]
 

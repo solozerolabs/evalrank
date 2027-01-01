@@ -4,7 +4,7 @@ Last updated: 2026-12-27
 
 Native generation now covers Android and React Native. [Design taste](../boards/design-taste/README.md) measures visual preference prediction separately.
 
-Board added (2026-12-31). `boards/reference-motion` ranks models that make a clip from one photo and one guide clip. Its board is empty: the panel is calibrated first, and its weekly schedule is off until the first priced round. It has no catalog cell yet.
+Board added (2026-12-31). `boards/reference-motion` ranks models that make a clip from one photo and one guide clip. Its board is empty: the panel missed its calibration bar in three tries (2 of 8 critical clips let through at best), so no model is scored, and its weekly schedule is off. It has no catalog cell yet.
 
 Board update (2026-12-12). Clip and avatar boards renew their leading passers ahead of expiry. Bounded manual runs can prioritize a serving endpoint.
 

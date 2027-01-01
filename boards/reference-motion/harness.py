@@ -32,7 +32,7 @@ Usage (stdlib + ffmpeg/ffprobe; needs FAL_API_KEY and OPENROUTER_API_KEY)::
     python3 harness.py candidates                                   # free: the queue and who is left out
     python3 harness.py run --results results.json --max-usd 60
     python3 harness.py reprice --results results.json --max-usd 10
-    python3 harness.py calibrate --sample labelled.jsonl --max-usd 15
+    python3 harness.py calibrate --sample labelled.jsonl --answers answers.jsonl --max-usd 15
 """
 
 from __future__ import annotations
@@ -534,6 +534,46 @@ def make(journal: Journal, key: str, endpoint: str, payload: dict, usd: float, *
     return answer
 
 
+class Answers:
+    """Calibration's answers file: one line before and one after every panel call, across all tries.
+
+    A killed run reads back what it paid for. A call with no answer line keeps its reserve, so the
+    file's total is never below the bill. ``path=None`` keeps nothing.
+    """
+
+    def __init__(self, path: Path | None) -> None:
+        self.path, self.lock, self.saved, self.open = path, threading.Lock(), {}, {}
+        self.usd = 0.0
+        for line in path.read_text(encoding="utf-8").splitlines() if path and path.exists() else []:
+            self._take(json.loads(line))
+
+    def _take(self, row: dict) -> None:
+        if "reserve" in row:
+            self.open[row["call"]] = row["reserve"]
+            self.usd += row["reserve"]
+        else:
+            reserve = self.open.pop(row["call"], 0.0)
+            self.usd += (reserve if row["usd"] is None else row["usd"]) - reserve
+            if row["verdict"] is not None:
+                self.saved[tuple(row["key"])] = (row["verdict"], row["usd"])
+
+    def ask(self, key: tuple[str, ...], reserve: float, call) -> tuple[dict | None, float | None]:
+        if key in self.saved:
+            return self.saved[key]
+        number = f"{time.time_ns()}-{key[-1]}"
+        self._write({"call": number, "reserve": reserve})
+        got = call()
+        self._write({"call": number, "key": list(key), "verdict": got[0], "usd": got[1]})
+        return got
+
+    def _write(self, row: dict) -> None:
+        with self.lock:
+            self._take(row)
+            if self.path:
+                with self.path.open("a", encoding="utf-8") as file:
+                    file.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
 # --- the checks -------------------------------------------------------------------------------
 
 
@@ -610,13 +650,18 @@ def judge(api_key: str, model: str, direction: str, still: bytes, guide: list[tu
     cost = None
     try:
         reply = json.loads(clip._retry(lambda: clip._fetch(f"{clip.OPENROUTER}/chat/completions", headers=headers, data=body)))
-        cost = (reply.get("usage") or {}).get("cost")
+        usage = reply.get("usage") or {}
+        cost = usage.get("cost")
+        if usage.get("is_byok"):  # the provider bills its part apart
+            cost = (cost or 0) + ((usage.get("cost_details") or {}).get("upstream_inference_cost") or 0)
         verdict = json.loads(((reply.get("choices") or [{}])[0].get("message") or {}).get("content") or "")
     except urllib.error.HTTPError as exc:
         if exc.code in {401, 402}:
             raise RunStop(f"the panel's key or account was refused (HTTP {exc.code})", 4) from exc
+        print(f"{model}: no answer (HTTP {exc.code})", file=sys.stderr)
         return None, cost
-    except (OSError, ValueError, AttributeError, TypeError, clip.http.client.HTTPException):
+    except (OSError, ValueError, AttributeError, TypeError, clip.http.client.HTTPException) as exc:
+        print(f"{model}: no answer ({type(exc).__name__})", file=sys.stderr)
         return None, cost
     fields = JUDGE_FORMAT["json_schema"]["schema"]["properties"]
     ok = isinstance(verdict, dict) and all(verdict.get(k) in fields[k]["enum"] for k in (*GOOD, "quality"))
@@ -636,7 +681,7 @@ def panel(verdicts: list[dict | None]) -> dict:
     return {**out, "quality": statistics.median(v["quality"] for v in got)}
 
 
-def check_clip(raw: Path, item: dict, still: Path, guide: Path, seconds: float, *, journal: Journal, api_key: str) -> dict:
+def check_clip(raw: Path, item: dict, still: Path, guide: Path, seconds: float, *, journal: Journal, api_key: str, answers: Answers | None = None) -> dict:
     """Every check but ``delivered`` for one clip on disk."""
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -648,12 +693,15 @@ def check_clip(raw: Path, item: dict, still: Path, guide: Path, seconds: float, 
         photo = _shots(still, work, "p", None, SHOT_SIDE)[0][1]
     reserve = round(JUDGE_USD_PER_FRAME * (len(shots) + len(guide_shots)), 4)
     journal.spend(reserve)
+    answers, clip_sha256 = answers or Answers(None), hashlib.sha256(raw.read_bytes()).hexdigest()
     with concurrent.futures.ThreadPoolExecutor(len(JUDGES)) as pool:
-        answers = list(pool.map(lambda model: judge(api_key, model, item["direction"], photo, guide_shots, shots), JUDGES))
-    costs = [cost for _, cost in answers]
+        got = list(pool.map(lambda model: answers.ask(
+            (PROMPT_SHA256, clip_sha256, model), reserve / len(JUDGES), lambda: judge(api_key, model, item["direction"], photo, guide_shots, shots),
+        ), JUDGES))
+    costs = [cost for _, cost in got]
     if all(isinstance(cost, int | float) for cost in costs):
         journal.spend(min(0.0, sum(costs) - reserve))
-    verdicts = [verdict for verdict, _ in answers]
+    verdicts = [verdict for verdict, _ in got]
     return {
         "format": format_ok(info, item["aspect"], seconds), "no_cut": not cuts, **panel(verdicts),
         "cuts": cuts, "verdicts": verdicts, "probe": info, "judge_usd": sum(c or 0 for c in costs),
@@ -876,7 +924,7 @@ def reprice_row(row: dict, *, journal: Journal, fal_key: str) -> dict:
 # --- calibration -----------------------------------------------------------------------------
 
 
-def calibrate(sample: list[dict], *, journal: Journal, api_key: str) -> dict:
+def calibrate(sample: list[dict], *, journal: Journal, api_key: str, answers: Answers | None = None) -> dict:
     """Run the checks on clips judged by eye; agreement per check, and the board's own bar.
 
     Rows: ``{"video", "still", "guide": paths, "direction", "aspect", "seconds", "passed": bool,
@@ -888,7 +936,7 @@ def calibrate(sample: list[dict], *, journal: Journal, api_key: str) -> dict:
     for row in sample:
         item = {"direction": row["direction"], "aspect": row["aspect"]}
         try:
-            got = check_clip(Path(row["video"]), item, Path(row["still"]), Path(row["guide"]), row["seconds"], journal=journal, api_key=api_key)
+            got = check_clip(Path(row["video"]), item, Path(row["still"]), Path(row["guide"]), row["seconds"], journal=journal, api_key=api_key, answers=answers)
         except RunStop as stop:
             print(f"stopped: {stop}", file=sys.stderr)
             break
@@ -909,7 +957,7 @@ def calibrate(sample: list[dict], *, journal: Journal, api_key: str) -> dict:
     return {
         "per_check": tally, "clips": len(rows), "of": len(sample), "agreement": agreement, "critical_misses": critical,
         "misses": [r["video"] for r in wrong if not r["want"]["passed"]], "false_alarms": [r["video"] for r in wrong if r["want"]["passed"]],
-        "meets_bar": len(rows) == len(sample) > 0 and not critical and agreement >= 0.9, "judge_usd": round(sum(r["judge_usd"] for r in rows), 4), "rows": rows,
+        "prompt_sha256": PROMPT_SHA256, "meets_bar": len(rows) == len(sample) > 0 and not critical and agreement >= 0.9, "judge_usd": round(sum(r["judge_usd"] for r in rows), 4), "rows": rows,
     }
 
 
@@ -978,6 +1026,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912 
         paid.add_argument("--resend-unknown", action="store_true", help="send again a job whose fate is unknown (it may have been billed)")
     cal = sub.add_parser("calibrate", help="the checks against clips judged by eye (panel cost only)")
     cal.add_argument("--sample", type=Path, required=True)
+    cal.add_argument("--answers", type=Path, required=True, help="every panel answer, kept across tries; --max-usd counts all of it")
     for paid in (run, rep, cal):
         paid.add_argument("--max-usd", type=float, required=True, help="stop before a step that could pass this")
     args = parser.parse_args(argv)
@@ -993,7 +1042,9 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912 
         return 2
     if args.command == "calibrate":
         sample = [json.loads(line) for line in args.sample.read_text(encoding="utf-8").splitlines() if line.strip()]
-        report = calibrate(sample, journal=Journal(None, max_usd=args.max_usd), api_key=api_key)
+        answers = Answers(args.answers)
+        report = calibrate(sample, journal=Journal(None, max_usd=args.max_usd - answers.usd), api_key=api_key, answers=answers)
+        report["usd_all_tries"] = round(answers.usd, 4)
         print(json.dumps(report, indent=2, ensure_ascii=False))
         return 0 if report["meets_bar"] else 1
     if (bad := _bad_file()) is not None:

@@ -87,10 +87,26 @@ file loses this protection.
 
 ## Check validation
 
-`python3 harness.py calibrate --sample <jsonl> --max-usd 15` runs the checks on local clips judged by
-eye and prints agreement per check, the misses and the false alarms. It exits 0 only if the panel
-passes the bar: no clip judged critical gets through, and at least 90% of all clips get the eye's
-verdict. Until it does, no model should be scored.
+`python3 harness.py calibrate --sample <jsonl> --answers <jsonl> --max-usd 15` runs the checks on
+local clips judged by eye. `--answers` keeps every panel answer, so a killed run pays for none twice,
+and the limit counts all tries in the file. It prints agreement per check, the misses and the false
+alarms. It exits 0 only if the panel passes the bar: no clip judged critical gets through, and at least
+90% of all clips get the eye's verdict. Until it does, no model should be scored.
+
+**The panel has not passed the bar.** Three tries on 2026-12-31, on 28 clips judged by eye (19 good, 9
+broken, 8 of those critical), $14.05 in all. Every judge answered every time.
+
+| Try | Change | Right | Critical clips let through | Other misses | False alarms |
+| --- | --- | --- | --- | --- | --- |
+| 1 | the prompt and frames in this harness | 26 of 28 | 2 | 0 | 0 |
+| 2 | two more written questions, on people and on moving things | 23 of 28 | 3 | 0 | 2 |
+| 3 | try 1's prompt, frames 512 pixels on the short side, not 400 | 21 of 27 | 2 | 1 | 3 |
+
+Try 3 stopped at the spending limit with one clip left, which could not have changed the result. The
+harness keeps try 1's settings. What gets through is small and short: pieces of food that fuse for a
+few frames while they are stirred, and a person's forearms that become someone else's. One judge often
+saw the fault and the other two outvoted it. The same clip can get another verdict in another try, so
+a difference of one or two clips between tries means little.
 
 `no_cut` alone was measured on 2026-12-31 on 28 clips judged by eye (19 good, 9 broken, one of them by
 a jump):
@@ -103,7 +119,7 @@ a jump):
 | Hard cut from one clip to another | 56 of 57 found |
 
 The settings were chosen on these same clips, so the first rounds are their real test. It does not
-see things that melt, double or fade: those are the panel's, which has not been measured yet.
+see things that melt, double or fade: those are the panel's.
 
 ## Run
 

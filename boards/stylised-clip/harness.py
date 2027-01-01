@@ -58,6 +58,9 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import newest  # noqa: E402 - boards/newest.py
+
 HARNESS_VERSION = "1"
 HERE = Path(__file__).resolve().parent
 ITEMS = HERE / "items.json"
@@ -980,6 +983,7 @@ def main(argv: list[str] | None = None) -> int:
         found = with_kie(found, results)
     else:
         print("warning: KIE_API_KEY is not set; Kie offers are not measured", file=sys.stderr)
+    found = newest.only(found, key=row_key)
     if args.command == "reprice":
         due = due_for_price(results, found, now=datetime.now(UTC), leader_only=args.leader_only, endpoint=args.endpoint)
         due = due[: args.max_models] if args.max_models else due

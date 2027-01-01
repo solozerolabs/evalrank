@@ -56,6 +56,9 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import newest  # noqa: E402 - boards/newest.py
+
 HARNESS_VERSION = "1"
 OPENROUTER = "https://openrouter.ai/api/v1"
 HERE = Path(__file__).resolve().parent
@@ -736,7 +739,7 @@ def main(argv: list[str] | None = None) -> int:
 
     catalog = _models()
     by_id = {m["id"]: m for m in catalog}
-    pool = candidates(catalog, now=time.time())
+    pool = newest.only(candidates(catalog, now=time.time()), key=lambda m: m["id"])
     if args.command == "candidates":
         for model in pool:
             print(model["id"])

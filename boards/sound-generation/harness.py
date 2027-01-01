@@ -66,6 +66,9 @@ import urllib.parse
 from datetime import UTC, datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import newest  # noqa: E402 - boards/newest.py
+
 HERE = Path(__file__).resolve().parent
 # ponytail: the fal queue, upload and OpenRouter plumbing are the stylised-clip board's, loaded by
 # path; its harness version is part of this board's identity.
@@ -681,7 +684,8 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
     if args.keep_board and args.results.exists() and not results["models"] and json.loads(args.results.read_text(encoding="utf-8"))["models"]:
         print("error: the board's prompt, items or panel changed; rescoring every model is a manual run", file=sys.stderr)
         return 3
-    todo = pick(results, candidates(), {name for name in args.models.split(",") if name}, rescore=args.rescore)
+    found = newest.only(candidates(), key=lambda c: c["endpoint"])
+    todo = pick(results, found, {name for name in args.models.split(",") if name}, rescore=args.rescore)
     prices = {c["endpoint"]: clip.list_price(fal_key, c["endpoint"]) for c in todo}
     todo, left = within_budget(todo, args.budget_usd, prices.get)
     for c in left:

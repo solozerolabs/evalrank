@@ -6,12 +6,16 @@ import concurrent.futures
 import datetime
 import hashlib
 import json
+import sys
 import os
 import re
 import tempfile
 import time
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import newest  # noqa: E402 - boards/newest.py
 
 ROOT = Path(__file__).resolve().parent
 API = "https://openrouter.ai/api/v1/"
@@ -163,7 +167,7 @@ def main():
         raise ValueError("board version changed")
     done = {r["model"] for r in board["models"]}
     if args.model:
-        models = [m for m in dict.fromkeys(args.model) if m not in done]
+        models = newest.only([m for m in dict.fromkeys(args.model) if m not in done], key=str)
     else:
         with urllib.request.urlopen(API + "models", timeout=60) as response:
             catalog = json.load(response)["data"]
@@ -174,6 +178,8 @@ def main():
                     for r in json.loads((ROOT / "results.json").read_bytes())["models"]
                 }
                 catalog = [r for r in catalog if r["id"] in prior]
+            listed = set(newest.only(candidates(catalog, set()), key=str))
+            catalog = [r for r in catalog if r["id"] in listed]
             models = weekly_models(catalog, done, args.limit, week)
     if not models:
         return

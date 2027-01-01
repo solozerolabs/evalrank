@@ -27,6 +27,7 @@ See `TESTS.md` for the current test map.
 
 - Preserve the public boundary: no private imports, no secrets, no private fixtures, no hosted-only behavior.
 - Keep package READMEs, `NOTICE`, and `LICENSE` current when package contents change.
+- A paid test runs only on the newest version of a model line. Every board harness passes its candidates through `boards/newest.py` before the first paid call; an outdated, renamed or unplaced model is left out with its reason.
 - Prefer stdlib and small contracts over new dependencies.
 - Add tests for non-trivial contract logic, boundary rules, parsers, CLI behavior, and security-sensitive code.
 - Push directly to `main` only with explicit owner instruction in the current task; first run a pre-landing review with the available gstack or superpower review skill, then run the default checks.

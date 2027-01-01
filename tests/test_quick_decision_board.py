@@ -64,6 +64,13 @@ def _reply(content, finish="stop", cost=0.001):
     }
 
 
+def setUpModule():
+    """Every model is the newest of its line here; ``test_newest.py`` checks that rule."""
+    stand_in = mock.patch.object(harness.newest, "only", side_effect=lambda found, *, key: list(found))
+    stand_in.start()
+    unittest.addModuleCleanup(stand_in.stop)
+
+
 class ItemTests(unittest.TestCase):
     def setUp(self):
         self.items = harness.load_items()

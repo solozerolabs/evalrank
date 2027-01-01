@@ -52,6 +52,9 @@ import urllib.parse
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import newest  # noqa: E402 - boards/newest.py
+
 HERE = Path(__file__).resolve().parent
 # ponytail: the fal queue, upload and OpenRouter plumbing and the judge panel are the
 # stylised-clip board's, loaded by path; its harness version is part of this board's identity.
@@ -607,7 +610,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0915 
         return 2
 
     results = load_results(args.results)
-    found = candidates()
+    found = newest.only(candidates(), key=lambda c: c["endpoint"])
     if args.command == "reprice":
         due = due_for_price(results, found, now=datetime.now(UTC))
         due = due[: args.max_models] if args.max_models else due

@@ -21,6 +21,13 @@ _SPEC.loader.exec_module(harness)
 URL = "https://v3b.fal.media/files/still.png"
 
 
+def setUpModule():
+    """Every model is the newest of its line here; ``test_newest.py`` checks that rule."""
+    stand_in = patch.object(harness.newest, "only", side_effect=lambda found, *, key: list(found))
+    stand_in.start()
+    unittest.addModuleCleanup(stand_in.stop)
+
+
 class FalInputTests(unittest.TestCase):
     def test_gemini_omni_takes_vertical_1080p_and_an_integer_duration(self):
         props = {

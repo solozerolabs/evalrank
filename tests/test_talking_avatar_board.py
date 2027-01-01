@@ -22,6 +22,13 @@ _SPEC.loader.exec_module(harness)
 IMG, AUD = "https://fal.media/still.png", "https://fal.media/line.mp3"
 
 
+def setUpModule():
+    """Every model is the newest of its line here; ``test_newest.py`` checks that rule."""
+    stand_in = patch.object(harness.newest, "only", side_effect=lambda found, *, key: list(found))
+    stand_in.start()
+    unittest.addModuleCleanup(stand_in.stop)
+
+
 class DiscoveryTests(unittest.TestCase):
     def test_failed_rescore_keeps_prior_measurement_and_saves_success_on_both_sets(self):
         def score(candidate, *args, **kwargs):

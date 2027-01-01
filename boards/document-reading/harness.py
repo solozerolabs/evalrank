@@ -41,6 +41,9 @@ import urllib.request
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import newest  # noqa: E402 - boards/newest.py
+
 HERE = Path(__file__).resolve().parent
 ITEMS = HERE / "items.json"
 CACHE = HERE / ".cache"
@@ -583,7 +586,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("candidates")
     args = parser.parse_args(argv)
     models = json.loads(_fetch(f"{OPENROUTER}/models"))["data"]
-    found = candidates(models, now=time.time())
+    found = newest.only(candidates(models, now=time.time()), key=lambda m: m["id"])
     if args.command == "candidates":
         for m in found:
             print(f"{m['id']}\t~${estimated_usd_per_page(m):.5f}/page")

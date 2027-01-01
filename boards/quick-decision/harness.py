@@ -43,6 +43,9 @@ from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import newest  # noqa: E402 - boards/newest.py
+
 HARNESS_VERSION = "1"
 OPENROUTER = "https://openrouter.ai/api/v1"
 BOARD = Path(__file__).resolve().parent
@@ -716,6 +719,7 @@ def jobs(command: str, args: argparse.Namespace, results: dict) -> list[tuple[di
         pool = pick(_catalog("?output_modalities=decisions"), is_decision_model, now=time.time())
     else:
         pool = pick(_catalog(), is_candidate, now=time.time())
+    pool = newest.only(pool, key=lambda m: m["id"])
     if command == "medium":
         rows = {row["model"]: row for row in results["models"] if row["status"] == "scored"}
         names = wanted or {*best(results, MEDIUM_TOP), *MEDIUM_ALSO}

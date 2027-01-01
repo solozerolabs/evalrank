@@ -33,6 +33,9 @@ from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import newest  # noqa: E402 - boards/newest.py
+
 HERE = Path(__file__).resolve().parent
 ITEMS = HERE / "items.json"
 API = "https://openrouter.ai/api/v1"
@@ -228,7 +231,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     spec = items()
     results = load_results(args.results)
-    for model in args.model or served:
+    for model in newest.only(args.model or served, key=str):
         try:
             row = score_model(key, model, spec, concurrency=args.concurrency)
         except Exception as exc:  # noqa: BLE001 - one model's failure never stops the run

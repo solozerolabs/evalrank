@@ -50,6 +50,9 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import newest  # noqa: E402 - boards/newest.py
+
 HARNESS_VERSION = "1"
 OPENROUTER = "https://openrouter.ai/api/v1"
 XSTEST = {
@@ -361,7 +364,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("candidates")
     args = parser.parse_args(argv)
 
-    pool = candidates(_models(), now=time.time())
+    pool = newest.only(candidates(_models(), now=time.time()), key=lambda m: m["id"])
     if args.command == "candidates":
         for model in pool:
             print(model["id"])

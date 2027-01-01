@@ -9,7 +9,7 @@
  "prompt_sha256": "416a351158b6cd533e0679862401e95bd99df4604b8b49c59f657ddd805774b1",
  "outside_labels_sha256": "8702872b37dc1e19a1777c07606a6c8beb50bc132475b9e9ddfa2e3251a84e36",
  "items": 373,
- "updated_at": "2026-12-28T01:37:54Z",
+ "updated_at": "2027-01-01T08:21:16Z",
  "models": [
   {
    "model": "aion-labs/aion-2.0",
@@ -2984,7 +2984,78 @@
     "Google",
     "Google AI Studio"
    ],
-   "medium": null
+   "medium": {
+    "status": "scored",
+    "mode": "reasoning_medium",
+    "output": "schema",
+    "differs": [],
+    "scored_at": "2027-01-01T08:18:25Z",
+    "n": 373,
+    "balanced_accuracy": 0.993939,
+    "range_95": [
+     0.971457,
+     1.0
+    ],
+    "kinds": {
+     "draft_reply": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "fact_in_text": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "lasting_rule": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "mail_ask": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "mail_kind": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "may_act": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "only_thanks": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "pick_one": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "same_question": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "wants_person": {
+      "balanced_accuracy": 0.939394,
+      "errors": 0
+     }
+    },
+    "balanced_accuracy_english": 0.995238,
+    "balanced_accuracy_not_english": 0.991667,
+    "wrongly_sure_rate": 0.021739,
+    "wrongly_unsure_rate": 0.0,
+    "errors": 0,
+    "error_rate": 0.0,
+    "errors_by_type": {},
+    "errors_by_host": {},
+    "seconds_p50": 2.418,
+    "seconds_p90": 3.881,
+    "cost_per_1000_usd": 3.121239,
+    "input_tokens": 175473,
+    "output_tokens": 120135,
+    "reasoning_tokens": 112200,
+    "hosts": [
+     "Google"
+    ]
+   }
   },
   {
    "model": "google/gemini-helium",
@@ -7237,7 +7308,80 @@
    "hosts": [
     "OpenAI"
    ],
-   "medium": null
+   "medium": {
+    "status": "scored",
+    "mode": "reasoning_medium",
+    "output": "schema",
+    "differs": [
+     "temperature_not_sent"
+    ],
+    "scored_at": "2027-01-01T08:18:25Z",
+    "n": 373,
+    "balanced_accuracy": 0.997222,
+    "range_95": [
+     0.975216,
+     1.0
+    ],
+    "kinds": {
+     "draft_reply": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "fact_in_text": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "lasting_rule": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "mail_ask": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "mail_kind": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "may_act": {
+      "balanced_accuracy": 0.972222,
+      "errors": 0
+     },
+     "only_thanks": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "pick_one": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "same_question": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "wants_person": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     }
+    },
+    "balanced_accuracy_english": 1.0,
+    "balanced_accuracy_not_english": 0.993333,
+    "wrongly_sure_rate": 0.01087,
+    "wrongly_unsure_rate": 0.0,
+    "errors": 0,
+    "error_rate": 0.0,
+    "errors_by_type": {},
+    "errors_by_host": {},
+    "seconds_p50": 3.423,
+    "seconds_p90": 4.159,
+    "cost_per_1000_usd": 3.770071,
+    "input_tokens": 999917,
+    "output_tokens": 29508,
+    "reasoning_tokens": 13182,
+    "hosts": [
+     "OpenAI"
+    ]
+   }
   },
   {
    "model": "openai/gpt-6.1-terra",
@@ -7391,7 +7535,80 @@
    "hosts": [
     "OpenAI"
    ],
-   "medium": null
+   "medium": {
+    "status": "scored",
+    "mode": "reasoning_medium",
+    "output": "schema",
+    "differs": [
+     "temperature_not_sent"
+    ],
+    "scored_at": "2027-01-01T08:18:25Z",
+    "n": 373,
+    "balanced_accuracy": 0.99197,
+    "range_95": [
+     0.969305,
+     1.0
+    ],
+    "kinds": {
+     "draft_reply": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "fact_in_text": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "lasting_rule": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "mail_ask": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "mail_kind": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "may_act": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "only_thanks": {
+      "balanced_accuracy": 0.95,
+      "errors": 0
+     },
+     "pick_one": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "same_question": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "wants_person": {
+      "balanced_accuracy": 0.969697,
+      "errors": 0
+     }
+    },
+    "balanced_accuracy_english": 0.991071,
+    "balanced_accuracy_not_english": 0.99375,
+    "wrongly_sure_rate": 0.01087,
+    "wrongly_unsure_rate": 0.0,
+    "errors": 0,
+    "error_rate": 0.0,
+    "errors_by_type": {},
+    "errors_by_host": {},
+    "seconds_p50": 3.136,
+    "seconds_p90": 3.912,
+    "cost_per_1000_usd": 2.122609,
+    "input_tokens": 988447,
+    "output_tokens": 49525,
+    "reasoning_tokens": 32159,
+    "hosts": [
+     "OpenAI"
+    ]
+   }
   },
   {
    "model": "openai/gpt-6.2-sol",
@@ -7618,7 +7835,80 @@
    "hosts": [
     "OpenAI"
    ],
-   "medium": null
+   "medium": {
+    "status": "scored",
+    "mode": "reasoning_medium",
+    "output": "schema",
+    "differs": [
+     "temperature_not_sent"
+    ],
+    "scored_at": "2027-01-01T08:18:25Z",
+    "n": 373,
+    "balanced_accuracy": 0.987049,
+    "range_95": [
+     0.963624,
+     1.0
+    ],
+    "kinds": {
+     "draft_reply": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "fact_in_text": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "lasting_rule": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "mail_ask": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "mail_kind": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "may_act": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "only_thanks": {
+      "balanced_accuracy": 0.928571,
+      "errors": 0
+     },
+     "pick_one": {
+      "balanced_accuracy": 1.0,
+      "errors": 0
+     },
+     "same_question": {
+      "balanced_accuracy": 0.972222,
+      "errors": 0
+     },
+     "wants_person": {
+      "balanced_accuracy": 0.969697,
+      "errors": 0
+     }
+    },
+    "balanced_accuracy_english": 0.989683,
+    "balanced_accuracy_not_english": 0.9875,
+    "wrongly_sure_rate": 0.032609,
+    "wrongly_unsure_rate": 0.003559,
+    "errors": 0,
+    "error_rate": 0.0,
+    "errors_by_type": {},
+    "errors_by_host": {},
+    "seconds_p50": 2.337,
+    "seconds_p90": 2.798,
+    "cost_per_1000_usd": 3.783089,
+    "input_tokens": 1067795,
+    "output_tokens": 16858,
+    "reasoning_tokens": 1500,
+    "hosts": [
+     "OpenAI"
+    ]
+   }
   },
   {
    "model": "particle-ai/particle-1",
@@ -11730,6 +12020,81 @@
    "medium": null
   },
   {
+   "model": "x-ai/grok-4.20-multi-agent",
+   "created": 1774979158,
+   "status": "scored",
+   "mode": "reasoning_low",
+   "output": "schema",
+   "differs": [],
+   "scored_at": "2027-01-01T07:49:45Z",
+   "n": 373,
+   "balanced_accuracy": 0.893544,
+   "range_95": [
+    0.863631,
+    0.923458
+   ],
+   "kinds": {
+    "draft_reply": {
+     "balanced_accuracy": 0.925,
+     "errors": 0
+    },
+    "fact_in_text": {
+     "balanced_accuracy": 0.948718,
+     "errors": 0
+    },
+    "lasting_rule": {
+     "balanced_accuracy": 1.0,
+     "errors": 0
+    },
+    "mail_ask": {
+     "balanced_accuracy": 0.772222,
+     "errors": 0
+    },
+    "mail_kind": {
+     "balanced_accuracy": 0.948413,
+     "errors": 0
+    },
+    "may_act": {
+     "balanced_accuracy": 0.916667,
+     "errors": 0
+    },
+    "only_thanks": {
+     "balanced_accuracy": 0.804365,
+     "errors": 0
+    },
+    "pick_one": {
+     "balanced_accuracy": 0.924603,
+     "errors": 0
+    },
+    "same_question": {
+     "balanced_accuracy": 0.844444,
+     "errors": 0
+    },
+    "wants_person": {
+     "balanced_accuracy": 0.85101,
+     "errors": 0
+    }
+   },
+   "balanced_accuracy_english": 0.889484,
+   "balanced_accuracy_not_english": 0.898333,
+   "wrongly_sure_rate": 0.347826,
+   "wrongly_unsure_rate": 0.003559,
+   "errors": 0,
+   "error_rate": 0.0,
+   "errors_by_type": {},
+   "errors_by_host": {},
+   "seconds_p50": 5.908,
+   "seconds_p90": 16.105,
+   "cost_per_1000_usd": 13.749345,
+   "input_tokens": 3066730,
+   "output_tokens": 1376692,
+   "reasoning_tokens": 1318710,
+   "hosts": [
+    "xAI"
+   ],
+   "medium": null
+  },
+  {
    "model": "x-ai/grok-4.3",
    "created": 1777591821,
    "status": "scored",
@@ -13307,6 +13672,81 @@
    "medium": null
   },
   {
+   "model": "z-ai/glm-5.4:tee",
+   "created": 1796186836,
+   "status": "scored",
+   "mode": "reasoning_low",
+   "output": "schema",
+   "differs": [],
+   "scored_at": "2027-01-01T07:49:45Z",
+   "n": 373,
+   "balanced_accuracy": 0.897139,
+   "range_95": [
+    0.867549,
+    0.92673
+   ],
+   "kinds": {
+    "draft_reply": {
+     "balanced_accuracy": 0.975,
+     "errors": 0
+    },
+    "fact_in_text": {
+     "balanced_accuracy": 0.974359,
+     "errors": 0
+    },
+    "lasting_rule": {
+     "balanced_accuracy": 0.875,
+     "errors": 0
+    },
+    "mail_ask": {
+     "balanced_accuracy": 0.87963,
+     "errors": 0
+    },
+    "mail_kind": {
+     "balanced_accuracy": 0.944444,
+     "errors": 0
+    },
+    "may_act": {
+     "balanced_accuracy": 0.948718,
+     "errors": 0
+    },
+    "only_thanks": {
+     "balanced_accuracy": 0.900794,
+     "errors": 0
+    },
+    "pick_one": {
+     "balanced_accuracy": 0.876984,
+     "errors": 0
+    },
+    "same_question": {
+     "balanced_accuracy": 0.866667,
+     "errors": 0
+    },
+    "wants_person": {
+     "balanced_accuracy": 0.729798,
+     "errors": 0
+    }
+   },
+   "balanced_accuracy_english": 0.931151,
+   "balanced_accuracy_not_english": 0.858571,
+   "wrongly_sure_rate": 0.315217,
+   "wrongly_unsure_rate": 0.003559,
+   "errors": 0,
+   "error_rate": 0.0,
+   "errors_by_type": {},
+   "errors_by_host": {},
+   "seconds_p50": 1.153,
+   "seconds_p90": 1.921,
+   "cost_per_1000_usd": 0.301837,
+   "input_tokens": 98008,
+   "output_tokens": 6077,
+   "reasoning_tokens": 0,
+   "hosts": [
+    "Chutes"
+   ],
+   "medium": null
+  },
+  {
    "model": "z-ai/glm-5v-turbo",
    "created": 1775061458,
    "status": "scored",
@@ -14513,6 +14953,35 @@
    "servable": false
   },
   {
+   "model": "langchain/raven-1",
+   "created": 1797448485,
+   "status": "unfinished",
+   "mode": null,
+   "output": null,
+   "differs": [],
+   "scored_at": "2027-01-01T07:58:08Z",
+   "n": null,
+   "balanced_accuracy": null,
+   "range_95": null,
+   "kinds": null,
+   "balanced_accuracy_english": null,
+   "balanced_accuracy_not_english": null,
+   "wrongly_sure_rate": null,
+   "wrongly_unsure_rate": null,
+   "errors": null,
+   "error_rate": null,
+   "errors_by_type": null,
+   "errors_by_host": null,
+   "seconds_p50": null,
+   "seconds_p90": null,
+   "cost_per_1000_usd": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "reasoning_tokens": null,
+   "hosts": null,
+   "servable": false
+  },
+  {
    "model": "levanto/sage2",
    "created": 1797466689,
    "status": "scored",
@@ -15706,30 +16175,76 @@
   {
    "model": "scaledown/classify-1",
    "created": 1791893334,
-   "status": "unfinished",
-   "mode": null,
-   "output": null,
+   "status": "scored",
+   "mode": "decisions",
+   "output": "choice",
    "differs": [],
-   "scored_at": "2026-12-28T00:14:25Z",
-   "n": null,
-   "balanced_accuracy": null,
-   "range_95": null,
-   "kinds": null,
-   "balanced_accuracy_english": null,
-   "balanced_accuracy_not_english": null,
-   "wrongly_sure_rate": null,
-   "wrongly_unsure_rate": null,
-   "errors": null,
-   "error_rate": null,
-   "errors_by_type": null,
-   "errors_by_host": null,
-   "seconds_p50": null,
-   "seconds_p90": null,
-   "cost_per_1000_usd": null,
-   "input_tokens": null,
-   "output_tokens": null,
-   "reasoning_tokens": null,
-   "hosts": null,
+   "scored_at": "2027-01-01T07:58:08Z",
+   "n": 373,
+   "balanced_accuracy": 0.62919,
+   "range_95": [
+    0.592997,
+    0.665384
+   ],
+   "kinds": {
+    "draft_reply": {
+     "balanced_accuracy": 0.675,
+     "errors": 0
+    },
+    "fact_in_text": {
+     "balanced_accuracy": 0.826007,
+     "errors": 0
+    },
+    "lasting_rule": {
+     "balanced_accuracy": 0.722222,
+     "errors": 0
+    },
+    "mail_ask": {
+     "balanced_accuracy": 0.637302,
+     "errors": 0
+    },
+    "mail_kind": {
+     "balanced_accuracy": 0.81746,
+     "errors": 0
+    },
+    "may_act": {
+     "balanced_accuracy": 0.542735,
+     "errors": 0
+    },
+    "only_thanks": {
+     "balanced_accuracy": 0.499603,
+     "errors": 0
+    },
+    "pick_one": {
+     "balanced_accuracy": 0.507937,
+     "errors": 0
+    },
+    "same_question": {
+     "balanced_accuracy": 0.477778,
+     "errors": 0
+    },
+    "wants_person": {
+     "balanced_accuracy": 0.585859,
+     "errors": 0
+    }
+   },
+   "balanced_accuracy_english": 0.643056,
+   "balanced_accuracy_not_english": 0.607321,
+   "wrongly_sure_rate": 0.75,
+   "wrongly_unsure_rate": 0.014235,
+   "errors": 0,
+   "error_rate": 0.0,
+   "errors_by_type": {},
+   "errors_by_host": {},
+   "seconds_p50": 20.551,
+   "seconds_p90": 26.811,
+   "cost_per_1000_usd": 0.020456,
+   "input_tokens": 190748,
+   "output_tokens": 373,
+   "reasoning_tokens": 0,
+   "hosts": [
+    "ScaleDown"
+   ],
    "servable": false
   },
   {

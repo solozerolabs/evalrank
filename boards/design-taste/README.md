@@ -8,7 +8,7 @@ Selection excludes duplicate screenshot bytes and keeps pairs whose two-sided ex
 
 Each pair counts once. W requires the preferred physical design in both orders. L indicates the opposite in both. A reversal (R) or abstention (S) earns no win. Historical unresolved judgments (?) also earn no win. Rank by wins divided by all pairs. Failed requests and malformed answers after three attempts invalidate a run for that model. A failed recheck leaves its previous dated record intact.
 
-Run `python3 harness.py --model provider/name` here with DuckDB installed and OPENROUTER_API_KEY set. The weekly job samples up to five unscored image-input text models from the live catalog and rechecks one available result on rotation. Model defaults apply. Compare only identical version and digest sets. Small differences on these 27 comparisons are exploratory.
+Run `python3 harness.py --model provider/name` here with DuckDB installed and OPENROUTER_API_KEY set. The job (run by hand for now; the weekly run is paused) samples up to five unscored image-input text models from the live catalog and rechecks one available result on rotation. Model defaults apply. Compare only identical version and digest sets. Small differences on these 27 comparisons are exploratory.
 
 ## Independent website appeal comparison
 

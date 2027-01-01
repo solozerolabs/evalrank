@@ -56,7 +56,7 @@ can be compared with a person's scores for the very same files; nothing is gener
 
 ## Refresh
 
-`.github/workflows/mesh-generation-board.yml` runs weekly. A scheduled run scores only endpoints
+`.github/workflows/mesh-generation-board.yml` runs by hand for now; its weekly run is paused until a model is scored only once. A scheduled run scores only endpoints
 fal added since the last run (and retries an excluded row), at most 2, refuses rather than
 rescoring every model when the prompt, items, renderer or panel changed, and re-measures one
 passer's price (one twin, when its bill is missing or over 28 days old). A quiet week costs $0; a

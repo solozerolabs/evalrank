@@ -1,6 +1,8 @@
 # EvalRank Public Status
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
+
+Weekly board runs paused (2027-01-01). All boards and their published scores stay. New models are added again once a board scores each model only once; paid tests now run only on the newest version of a model line (`boards/newest.py`).
 
 Native generation now covers Android and React Native. [Design taste](../boards/design-taste/README.md) measures visual preference prediction separately.
 

@@ -1,8 +1,6 @@
 name: Site-translation board
 
 on:
-  schedule:
-    - cron: "47 7 * * 1"
   workflow_dispatch:
 
 permissions:

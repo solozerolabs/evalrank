@@ -44,7 +44,7 @@ share-alike. So EvalRank runs this board itself, on synthetic data no vendor has
 
 ## Refresh
 
-`.github/workflows/reranking-board.yml` runs weekly and re-scores every reranker OpenRouter
+`.github/workflows/reranking-board.yml` runs by hand for now; its weekly run is paused until a model is scored only once. A run re-scores every reranker OpenRouter
 serves (about $2 a run): a new one joins, one OpenRouter stops serving leaves, and a silently
 changed model shows. It needs the `OPENROUTER_API_KEY` repository secret.
 

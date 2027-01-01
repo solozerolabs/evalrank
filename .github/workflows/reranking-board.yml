@@ -1,8 +1,6 @@
 name: Reranking board
 
 on:
-  schedule:
-    - cron: "41 8 * * 1"
   workflow_dispatch:
 
 permissions:

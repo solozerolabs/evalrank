@@ -1,8 +1,6 @@
 name: Document-reading board
 
 on:
-  schedule:
-    - cron: "29 9 * * 4"
   workflow_dispatch:
 
 permissions:

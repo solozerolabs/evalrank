@@ -42,7 +42,7 @@ board itself and publishes every row.
 
 ## Refresh
 
-`.github/workflows/web-search-board.yml` runs weekly and scores at most 3 endpoints: ones the
+`.github/workflows/web-search-board.yml` runs by hand for now; its weekly run is paused until a model is scored only once. A run scores at most 3 endpoints: ones the
 gateway added since the last run, an excluded row's retry, then the stalest row older than 28
 days (search indexes drift, so every row is re-scored about monthly). A typical week costs about
 $0.50. It needs the `MONID_API_KEY` repository secret, and `SERPER_API_KEY` to re-score Serper.

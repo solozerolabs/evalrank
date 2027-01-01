@@ -107,7 +107,7 @@ reads the half-open window through the next minute after completion. Use a dedic
 for a concurrent manual run to keep its bill separate.
 
 
-`.github/workflows/talking-avatar-board.yml` runs weekly. It scores at most two new or
+`.github/workflows/talking-avatar-board.yml` runs by hand for now; its weekly run is paused until a model is scored only once. It scores at most two new or
 retryable endpoints per item set. It then measures at most one due passing endpoint on each
 of the stylised and photoreal sets. Board leaders renew eight days before their 28-day
 billing windows expire. A quiet week costs $0.

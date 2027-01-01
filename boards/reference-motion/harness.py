@@ -1254,6 +1254,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912 
     identity = hashlib.sha256(json.dumps([results[key] for key in IDENTITY]).encode()).hexdigest()
     journal = Journal(args.results.with_name("state.json"), max_usd=args.max_usd, identity=identity, resend_unknown=args.resend_unknown)
     found, _ = candidates()
+    found = clip.newest.only(found, key=lambda c: c["endpoint"])
     failed = 0
     if args.command == "make":
         chosen = [c for c in found if c["endpoint"] in args.models.split(",")]

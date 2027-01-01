@@ -77,7 +77,7 @@ the calibration whenever the panel or the judge prompt changes.
 
 ## Refresh
 
-`.github/workflows/site-translation-board.yml` runs weekly. It scores candidates not yet on
+`.github/workflows/site-translation-board.yml` runs by hand for now; its weekly run is paused until a model is scored only once. It scores candidates not yet on
 the board, retries excluded rows (a 404 costs nothing), and commits `results.json`. It needs the repository secret `OPENROUTER_API_KEY`;
 a scheduled run without it fails, so a stale board is never silent. A full board costs about
 $0.17 per model.

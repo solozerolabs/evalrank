@@ -1,8 +1,6 @@
 name: Web-search board
 
 on:
-  schedule:
-    - cron: "17 10 * * 3"
   workflow_dispatch:
 
 permissions:

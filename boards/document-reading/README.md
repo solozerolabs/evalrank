@@ -112,7 +112,7 @@ Models are scored cheapest first until the run's budget is billed. Left out, and
 
 ## Refresh
 
-`.github/workflows/document-reading-board.yml` runs weekly. It scores, cheapest first:
+`.github/workflows/document-reading-board.yml` runs by hand for now; its weekly run is paused until a model is scored only once. It scores, cheapest first:
 
 1. models OpenRouter added since the last run;
 2. an excluded row's retry;

@@ -96,7 +96,7 @@ reads the half-open window through the next minute after completion. Use a dedic
 for a concurrent manual run to keep its bill separate.
 
 
-`.github/workflows/stylised-clip-board.yml` runs weekly. A scheduled run scores up to two eligible
+`.github/workflows/stylised-clip-board.yml` runs by hand for now; its weekly run is paused until a model is scored only once. A scheduled run scores up to two eligible
 models in Arena order, including newcomers ranked below an existing passer. It
 retries an excluded row up to 3 runs in all, refuses rather than rescoring every model when the
 prompt, items or judge panel changed, and re-measures one passer's price (best first, when its

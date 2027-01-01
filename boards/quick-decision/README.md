@@ -254,7 +254,7 @@ None of them counts here: they share too few general models with this board.
 
 ## Refresh
 
-`.github/workflows/quick-decision-board.yml` runs weekly and commits `results.json`. It needs the
+`.github/workflows/quick-decision-board.yml` runs by hand for now; its weekly run is paused until a model is scored only once. A run commits `results.json`. It needs the
 repository secret `OPENROUTER_API_KEY` and fails without it. A scored row is not measured again, so its
 speed and cost are as of `scored_at`.
 

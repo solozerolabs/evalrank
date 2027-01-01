@@ -46,6 +46,13 @@ def judged(*faults: int, **changes) -> dict:
     return {"format": True, "no_cut": True, "action": True, "subject": True, "intact": not faults, "quality": 4, "probe": {"seconds": 5.04}, "judge_answers": answers, **changes}
 
 
+def setUpModule():
+    """Every model is the newest of its line here; ``test_newest.py`` checks that rule."""
+    stand_in = patch.object(harness.clip.newest, "only", side_effect=lambda found, *, key: list(found))
+    stand_in.start()
+    unittest.addModuleCleanup(stand_in.stop)
+
+
 class MatchTests(unittest.TestCase):
     def same(self, name, organization, endpoint, shown=""):
         return harness.same_model(name, organization, ep(endpoint, shown))

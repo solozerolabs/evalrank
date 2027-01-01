@@ -1,8 +1,6 @@
 name: Stylised-clip board
 
 on:
-  schedule:
-    - cron: "23 8 * * 2"
   workflow_dispatch:
     inputs:
       endpoint:

@@ -1,8 +1,6 @@
 name: Talking-avatar board
 
 on:
-  schedule:
-    - cron: "41 9 * * 2"
   workflow_dispatch:
     inputs:
       full_board:

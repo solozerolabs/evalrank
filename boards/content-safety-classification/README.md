@@ -46,7 +46,7 @@ public harness, and publishes every row.
 
 ## Refresh
 
-`.github/workflows/content-safety-board.yml` runs weekly. It scores only candidates not yet on
+`.github/workflows/content-safety-board.yml` runs by hand for now; its weekly run is paused until a model is scored only once. It scores only candidates not yet on
 the board and commits `results.json`. It needs the repository secret `OPENROUTER_API_KEY`; a
 scheduled run without it fails, so a stale board is never silent.
 

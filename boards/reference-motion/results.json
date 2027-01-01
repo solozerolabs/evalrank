@@ -24,12 +24,12 @@
   ],
   "eye_agreement": {
     "first_round": {
-      "clips": 53,
-      "agree": 43
+      "clips": 55,
+      "agree": 44
     },
     "all": {
-      "clips": 85,
-      "agree": 71
+      "clips": 87,
+      "agree": 72
     },
     "by_case": {
       "candle": {
@@ -53,11 +53,11 @@
         "agree": 6
       },
       "pouring": {
-        "clips": 15,
-        "agree": 15
+        "clips": 16,
+        "agree": 16
       },
       "stirring": {
-        "clips": 17,
+        "clips": 18,
         "agree": 10
       },
       "sunglasses": {
@@ -67,7 +67,7 @@
     },
     "critical_clips_passed": 0
   },
-  "updated_at": "2027-01-01T09:14:19Z",
+  "updated_at": "2027-01-01T09:18:38Z",
   "models": [
     {
       "model": "HappyWan Prime Reference to Video",
@@ -1656,33 +1656,139 @@
       "endpoint": "bytedance/seedance-2.6/flash/reference-to-video",
       "arena": null,
       "resolution": "720p",
-      "score": 0.8,
-      "pass_rate": 1.0,
-      "clips": 1,
+      "score": 0.2667,
+      "pass_rate": 0.3333,
+      "clips": 3,
       "passed": 1,
       "errors": 0,
-      "stopped": false,
-      "status": "undecided",
+      "stopped": true,
+      "status": "failed",
       "excluded": true,
       "check_passes": {
-        "delivered": 1,
-        "format": 1,
-        "no_cut": 1,
-        "action": 1,
-        "subject": 1,
-        "intact": 1
+        "delivered": 3,
+        "format": 3,
+        "no_cut": 3,
+        "action": 2,
+        "subject": 3,
+        "intact": 3
       },
       "quality_median": 4,
       "refusals": [],
-      "seconds_to_video_p50": 123.3,
+      "seconds_to_video_p50": 122.6,
       "list_price": {
         "unit_price": 0.0094,
         "unit": "1000 tokens",
         "currency": "USD"
       },
       "usd_per_second": 0.2429,
-      "scored_at": "2027-01-01T09:14:16Z",
+      "scored_at": "2027-01-01T09:18:38Z",
       "clip_results": [
+        {
+          "case_id": "stirring",
+          "aspect": "9:16",
+          "clip_sha256": "1c1964e530e0f660f143db31fdba464884fc4d8e347be95c1aad582278ac5b50",
+          "passed": false,
+          "panel_passed": true,
+          "eye_passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": true,
+          "action": true,
+          "subject": true,
+          "intact": true,
+          "quality": 4,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0-0.4s: spoon rests at right edge, no hand, pasta unchanged. 0.5-0.9s: hand appears at right edge and the spoon dips into the pasta. 1.0-4.4s: a hand stirs and lifts pasta, with motion blur on the lifted pasta. Basil and tomatoes move around as expected, and the bowl and camera stay still. 4.5-4.9s: hand withdraws and the spoon is left resting at the right edge. The final layout closely matches the start, with basil leaves and tomatoes back in nearly the same positions as at 0s, which is slightly suspicious. No guide elements (white bowl, cucumber, red tomato) appear.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "Top-down, static camera, stirring is done by one hand with a wooden spoon. The bowl stays in place. Photo subject is preserved. The return to a nearly identical arrangement at the end is a minor oddity."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From t=0.00s to 0.38s, the wooden spoon moves without being held by a hand. A hand enters around t=0.50s, grasping the spoon and stirring the pasta. After stirring, the hand lets go and leaves the frame around t=4.50s, leaving the spoon resting in the bowl.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The spoon starts moving slightly before the hand enters to hold it, but the overall motion and consistency remain solid."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00–0.38s: One wooden spoon moves into the right side of the black bowl. 0.50–1.25s: One hand enters from the right, scoops pasta and moves it toward the center. 1.38–2.75s: The spoon moves through the pasta and up toward the rim. 2.88–4.38s: The hand makes another scoop and sweeps it across the bowl. 4.50–4.88s: The hand retreats at the edge and the spoon returns to the right side. The bowl and camera remain still; no clear unexplained changes are visible.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The stirring is somewhat repetitive, but the scene remains consistent with the photo."
+              }
+            }
+          ],
+          "first_take": null
+        },
+        {
+          "case_id": "pouring",
+          "aspect": "16:9",
+          "clip_sha256": "d350a7d9f8e110b69d3dee7243c85997171f70d08f6947a83f5b6aef3f2b8d52",
+          "passed": false,
+          "panel_passed": false,
+          "eye_passed": false,
+          "error": false,
+          "code": null,
+          "delivered": true,
+          "format": true,
+          "no_cut": true,
+          "action": false,
+          "subject": true,
+          "intact": true,
+          "quality": 4,
+          "judge_answers": [
+            {
+              "judge": "anthropic/claude-sonnet-5.5",
+              "answer": {
+                "timeline": "0-0.75s: a hand already holds the sage jug tilted over the empty glass, tilting slightly more. 0.75s: juice first appears at the spout. 1.0-4.9s: a steady orange stream pours and the juice rises. It passes half full by about 2.5s and is nearly full (about 85%) by 4.9s. The stream is still pouring at the end. The camera is still and there are no cuts. The jug and glass keep their shape. The hand is mostly out of frame at the top, with no visible deformity.",
+                "action": "not_followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The juice goes well past half full, to about 85%, while the direction says about half. The jug is already tilted at the start, so the tipping step is mostly missing. Otherwise the jug, glass and kitchen match the photo and nothing else appears."
+              }
+            },
+            {
+              "judge": "google/gemini-3.8-flash",
+              "answer": {
+                "timeline": "From 0.00s to 0.75s, a hand lifts and tilts the sage green ceramic jug over the glass. At 0.88s, orange juice begins to pour into the glass. From 1.00s through 3.00s, orange juice fills the glass steadily. By 3.50s to 4.88s, the glass fills well past half full to nearly three-quarters full, while the jug continues pouring.",
+                "action": "followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The action accurately reflects the prompt and guide video timing, though the glass fills somewhat beyond the requested half-full level."
+              }
+            },
+            {
+              "judge": "openai/gpt-6.1-terra-pro",
+              "answer": {
+                "timeline": "0.00–0.62s: One hand tilts one sage green jug over one empty glass. 0.75–1.25s: Orange juice begins flowing into the glass. 1.38–2.75s: The juice rises to about half full. 2.88–4.88s: Pouring continues and the glass reaches roughly four-fifths full. The camera and background remain still; no unexplained object changes are apparent.",
+                "action": "not_followed",
+                "subject": "kept",
+                "intact": "intact",
+                "quality": 4,
+                "notes": "The glass ends substantially fuller than the requested half full, though the jug is still pouring."
+              }
+            }
+          ],
+          "first_take": null
+        },
         {
           "case_id": "gift-box",
           "aspect": "16:9",
@@ -1740,6 +1846,20 @@
       "billing": {
         "tasks": [
           {
+            "task_id": "01a2d083-f11e-7cc0-8fcb-499f180daba1",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 122.6,
+            "ok": true
+          },
+          {
+            "task_id": "01a2d084-2163-7e50-8e11-2eaf506fdde9",
+            "usd": null,
+            "seconds": 5.042,
+            "wall_s": 122.5,
+            "ok": true
+          },
+          {
             "task_id": "01a2d079-9415-73e0-a3bc-653bab97d404",
             "usd": null,
             "seconds": 5.042,
@@ -1747,7 +1867,7 @@
             "ok": true
           }
         ],
-        "billed_at": "2027-01-01T09:14:16Z"
+        "billed_at": "2027-01-01T09:18:38Z"
       },
       "attempts": 1
     },

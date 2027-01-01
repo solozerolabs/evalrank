@@ -792,6 +792,24 @@
    "eye": true,
    "critical": false,
    "panel": true
+  },
+  "d350a7d9f8e110b69d3dee7243c85997171f70d08f6947a83f5b6aef3f2b8d52": {
+   "endpoint": "bytedance/seedance-2.6/flash/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "1c1964e530e0f660f143db31fdba464884fc4d8e347be95c1aad582278ac5b50": {
+   "endpoint": "bytedance/seedance-2.6/flash/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": true
   }
  }
 }

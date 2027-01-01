@@ -4,7 +4,7 @@
   "harness_version": "3+clip1",
   "metric": "motion_score",
   "metric_direction": "higher",
-  "prompt_sha256": "0717828360d1f5066c40b049dedf1b0963906787b669e665af39a48f2c1a12a2",
+  "prompt_sha256": "4ef432d3e941705fe780e4b12de94feb892fed649f693d0c10d4e37fcfbf4c8b",
   "item_set_sha256": "d593891023ff7b478fedf42eca09612c0cc5852db5c03ab8c6401261b3fd8833",
   "judges": [
     "anthropic/claude-sonnet-5.5",

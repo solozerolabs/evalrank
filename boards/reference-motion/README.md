@@ -104,7 +104,7 @@ and the limit counts all tries in the file. A `run` can read the same file. It p
 alarms. It exits 0 only if the panel passes the bar: no clip judged critical gets through, and at least
 90% of all clips get the eye's verdict. Until it does, no model should be scored.
 
-**The panel has not passed the bar.** Three tries on 2026-12-31, on 28 clips judged by eye (19 good, 9
+**The panel has not passed the bar on clips it was not adjusted on.** Three tries on 2026-12-31, on 28 clips judged by eye (19 good, 9
 broken, 8 of those critical), $14.05 in all. Every judge answered every time.
 
 | Try | Change | Right | Critical clips let through | Other misses | False alarms |
@@ -124,6 +124,17 @@ These tries used a majority vote. The next rule was strict: one judge fails a ch
 none of the 4 broken clips through but failed 3 good ones: 13 of 16 agree, and the bar was 15. Each false
 alarm came from one judge, and so did the only alarm on one broken clip, so neither one vote nor two is
 the right bar. That is what the second look is for.
+
+The second look was tried on these 44 clips (28 good, 16 broken, 12 critical, the labels of 3 box clips
+and the candle's wording corrected first). The stored first answers were used again:
+
+| Second prompt | Right | Critical clips let through | False alarms | Cost |
+| --- | --- | --- | --- | --- |
+| 1: say whether the reported fault is there | 39 of 44 | 3 | 2 | $1.03 |
+| 2 (in this harness): also follow the named things frame by frame; a check sets no least size | 42 of 44 | 0 | 2 | $0.80 |
+
+Prompt 2 was written after seeing where prompt 1 failed, on the same clips, and three critical clips
+fail by one second answer out of two. So this is a reason to test it on new clips, not a proof.
 
 `no_cut` alone was measured on 2026-12-31 on 28 clips judged by eye (19 good, 9 broken, one of them by
 a jump):

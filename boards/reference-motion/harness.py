@@ -170,9 +170,13 @@ SECOND_PROMPT = (
     " describes with the guide's timing and camera path. Nothing else of the guide may appear in the"
     " clip.\n"
     "The report names faults in the clip. It may be right or wrong. Look at the frames yourself."
-    " First write in `seen` what the frames show at the places and times the report names. Then"
-    " answer for each check below: 'breaks' if the reported fault is really there and it breaks the"
-    " check as the check is written here, otherwise 'holds'.\n"
+    " First write in `seen`, for each fault the report names, what you find when you go through those"
+    " frames one after another and follow the things it names: their number, outline, size, colour and"
+    " texture, whether each frame follows from the one before, and whether each part of a person or"
+    " product fits its other parts and the PHOTO. Give times. A check sets no least size or length for"
+    " a fault, and only the exceptions written in it are not faults. Then answer for each check below:"
+    " 'breaks' if the reported fault is really there and it breaks the check as the check is written"
+    " here, otherwise 'holds'.\n"
 )
 SECOND_S = 0.5  # seconds of the clip shown on each side of a time the report names
 

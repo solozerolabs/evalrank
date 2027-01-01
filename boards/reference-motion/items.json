@@ -92,7 +92,7 @@
     {
       "id": "candle",
       "aspect": "9:16",
-      "direction": "The camera moves in slowly and smoothly toward the amber glass candle on the oak shelf, from a wide view to a close-up in which the candle fills most of the picture. The candle stays where it is. One shot, no cuts, no text.",
+      "direction": "The camera moves in slowly and smoothly toward the amber glass candle on the oak shelf, from a wide view to a close-up. In the last frame the candle is at least half as wide as the picture. The candle stays where it is. One shot, no cuts, no text.",
       "still": {
         "file": "stills/candle.jpg",
         "content_type": "image/jpeg",

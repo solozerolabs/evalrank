@@ -1,11 +1,11 @@
 {
   "object": "evalrank_reference_motion_board",
   "schema_version": "1",
-  "harness_version": "2+clip1",
+  "harness_version": "3+clip1",
   "metric": "motion_score",
   "metric_direction": "higher",
-  "prompt_sha256": "edd20885ebe485ed703c338e6807c111fb81a85bf9eefbd5f23f292e7fdb325a",
-  "item_set_sha256": "e0426aa9ffc8b3d52653bb342a31b68e546ab29b4402139ba0e0f7e0d6076e3c",
+  "prompt_sha256": "0717828360d1f5066c40b049dedf1b0963906787b669e665af39a48f2c1a12a2",
+  "item_set_sha256": "d593891023ff7b478fedf42eca09612c0cc5852db5c03ab8c6401261b3fd8833",
   "judges": [
     "anthropic/claude-sonnet-5.5",
     "google/gemini-3.8-flash",
@@ -16,7 +16,7 @@
     {
       "dataset_id": "evalrank-reference-motion",
       "url": "boards/reference-motion/items.json",
-      "sha256": "dc4f5353183377488068430cec986a4dae8ade1af10ff0b30d8f0fbaccc02c49",
+      "sha256": "7e70f8b04b766694e1de6d75dbdb10b8c45d216cbf248617399f910254f7bce3",
       "license": "Apache-2.0",
       "attribution": "EvalRank reference-motion board: generated stills and guide clips (no real person) and drawn screens (solozerolabs/evalrank)",
       "items": 8

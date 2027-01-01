@@ -53,8 +53,13 @@ clips judged by eye (see Check validation).
     and 8 frames a second of the clip, each labelled with its time. `action`: the direction is
     followed with the guide's timing and camera. `subject`: the photo's people, products and place,
     each the right number of times. `intact`: nothing melts, appears, vanishes, swaps or jumps, and
-    nothing of the guide's scene shows. One judge that finds a fault fails the check. A clip needs all
-    three answers: while one is missing the clip is an error, never a pass.
+    nothing of the guide's scene shows. Two judges that find a fault settle it, and every
+    check either of them fails is failed. A fault only one judge reports gets a **second look**: the
+    other two see the report, the photo, the guide, the direction and the clip's frames within 0.5 s
+    of the times its notes name (all frames when they name none), and say for each reported check
+    whether the fault is there and breaks it. It stands if either agrees; otherwise the check passes.
+    While any first or second answer is missing, the clip is an error, never a pass. Each clip's row
+    has `first_answers`, and `second_look` (null when none was needed).
 - **Board metric:** `motion_score`, the mean over judged clips of the panel's median quality / 5 for
   a pass and 0 for a fail. `pass_rate` (passed / judged) is beside it; the bar is 7 of 8.
 - **Errors:** a clip that could not be made or judged is an error, not a fail. A row with more than
@@ -71,7 +76,12 @@ clips judged by eye (see Check validation).
   the clip, so the bill per output second is the dearest case. A passer's price is measured again
   with one clip when its last bill is 20 days old.
 - **Identity:** a change to the items, the prompts, the judge schema, a frame or jump setting, the
-  panel, `HARNESS_VERSION` or the stylised-clip harness version starts a new board.
+  panel, `HARNESS_VERSION` or the stylised-clip harness version starts a new board. Clips already paid
+  for are kept and judged again. Each is stored under a fingerprint of what it was made from (the
+  request wording, direction, shape, photo, guide, length), so only a changed item is made again.
+- **The candle's ending:** the direction asks for a candle at least half as wide as the picture in the
+  last frame. It used to say "fills most of the picture", which judges read in two ways. The new
+  wording was written after seeing two clips that end at 58% and 52%, so those two prove nothing.
 
 ## Money
 
@@ -90,7 +100,7 @@ file loses this protection.
 
 `python3 harness.py calibrate --sample <jsonl> --answers <jsonl> --max-usd 15` runs the checks on
 local clips judged by eye. `--answers` keeps every panel answer, so a killed run pays for none twice,
-and the limit counts all tries in the file. It prints agreement per check, the misses and the false
+and the limit counts all tries in the file. A `run` can read the same file. It prints agreement per check, the misses and the false
 alarms. It exits 0 only if the panel passes the bar: no clip judged critical gets through, and at least
 90% of all clips get the eye's verdict. Until it does, no model should be scored.
 
@@ -109,11 +119,11 @@ few frames while they are stirred, and a person's forearms that become someone e
 saw the fault and the other two outvoted it. The same clip can get another verdict in another try, so
 a difference of one or two clips between tries means little.
 
-These tries used a majority vote. The rule is now strict: one judge fails a check. Applied afterwards
-to try 1's answers it lets none of the 9 broken clips through and fails 4 good ones (24 of 28). Three of
-those 4 do show another product than the photo and were then relabelled, which makes it 27 of 28. Both
-the rule and the new labels came after those answers were seen, so this proves nothing: the rule is fixed before 16 new clips are
-made, and those are labelled by eye before any judge sees them.
+These tries used a majority vote. The next rule was strict: one judge fails a check. It was fixed before
+16 new clips were made (8 each from two models) and labelled by eye before any judge saw them. It let
+none of the 4 broken clips through but failed 3 good ones: 13 of 16 agree, and the bar was 15. Each false
+alarm came from one judge, and so did the only alarm on one broken clip, so neither one vote nor two is
+the right bar. That is what the second look is for.
 
 `no_cut` alone was measured on 2026-12-31 on 28 clips judged by eye (19 good, 9 broken, one of them by
 a jump):

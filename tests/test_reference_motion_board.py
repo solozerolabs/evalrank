@@ -185,57 +185,31 @@ class CheckTests(unittest.TestCase):
         self.assertEqual("CLIP t=4.88s", asked[0][-2]["text"])
         self.assertAlmostEqual(0.15, journal.committed())  # the bill replaces the reserve
 
-    def second_look(self, firsts, seconds, notes="the cup melts at 2.0 s"):
-        """``check_clip`` on a real file with faked judges: ``(result, questions of the second look)``."""
+    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
+    def test_one_judge_fails_a_clip_and_nobody_is_asked_again(self):
         item = next(i for i in harness.items()["items"] if i["id"] == "checklist")
-        guide, asked = BOARD / item["guide"]["file"], []
+        guide = BOARD / item["guide"]["file"]
 
-        def fetch(_, *, headers, data):
-            body = json.loads(data)
-            at = harness.JUDGES.index(body["model"])
-            if body["response_format"]["json_schema"]["name"] == "motion_check":
-                answer = {"timeline": "", "action": "followed", "subject": "kept", "intact": "intact", "quality": 4, "notes": notes, **firsts[at]}
-            else:
-                asked.append((at, body))
-                answer = seconds[at]
-            return json.dumps({"choices": [{"message": {"content": json.dumps(answer) if answer else ""}}], "usage": {"cost": 0.01}}).encode()
+        def check(*changes):
+            asked = []
 
-        with patch.object(clip, "_fetch", side_effect=fetch):
-            return harness.check_clip(guide, item, BOARD / item["still"]["file"], guide, 5, journal=harness.Journal(None, max_usd=5), api_key="k"), asked
+            def fetch(_, *, headers, data):
+                asked.append(model := json.loads(data)["model"])
+                change = changes[harness.JUDGES.index(model)]
+                answer = {"timeline": "", "action": "followed", "subject": "kept", "intact": "intact", "quality": 4, "notes": ""}
+                return json.dumps({"choices": [{"message": {"content": "" if change is None else json.dumps({**answer, **change})}}], "usage": {"cost": 0.01}}).encode()
 
-    BROKEN = {"intact": "broken"}
+            with patch.object(clip, "_fetch", side_effect=fetch):
+                got = harness.check_clip(guide, item, BOARD / item["still"]["file"], guide, 5, journal=harness.Journal(None, max_usd=5), api_key="k")
+            self.assertEqual(sorted(harness.JUDGES), sorted(asked))
+            self.assertEqual(list(harness.JUDGES), [a["judge"] for a in got["judge_answers"]])
+            return got
 
-    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
-    def test_a_fault_one_judge_reports_stands_when_another_agrees(self):
-        got, asked = self.second_look([self.BROKEN, {}, {}], {1: {"seen": "x", "intact": "holds"}, 2: {"seen": "x", "intact": "breaks"}})
-        self.assertEqual((False, False), harness.verdict(got))
-        self.assertEqual([1, 2], sorted(at for at, _ in asked))
-        self.assertEqual((harness.JUDGES[0], ["intact"], [1, 2]), (got["second_look"]["reported_by"], got["second_look"]["checks"], [harness.JUDGES.index(a["judge"]) for a in got["second_look"]["answers"]]))
-        self.assertAlmostEqual(0.05, got["judge_usd"])
-        body = asked[0][1]
-        texts = [part["text"] for part in body["messages"][0]["content"] if part["type"] == "text"]
-        self.assertEqual(["intact", "seen"], sorted(body["response_format"]["json_schema"]["schema"]["properties"]))
-        self.assertIn(harness.CHECK_TEXT["intact"], texts[0])
-        self.assertNotIn(harness.CHECK_TEXT["subject"], texts[0])
-        self.assertEqual(("CLIP t=1.50s", "CLIP t=2.50s"), ([t for t in texts if t.startswith("CLIP t=")][0], texts[-1]))
-
-    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
-    def test_a_fault_one_judge_reports_is_dropped_when_no_other_agrees(self):
-        got, asked = self.second_look([{}, {**self.BROKEN, "quality": 2}, {}], {0: {"seen": "x", "intact": "holds"}, 2: {"seen": "x", "intact": "holds"}}, notes="it melts")
-        self.assertEqual(((True, False), 4), (harness.verdict(got), got["quality"]))
-        self.assertEqual("broken", got["first_answers"][1]["answer"]["intact"])
-        self.assertEqual(5 * harness.FPS, got["second_look"]["frames"])  # no time named: every frame
-
-    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
-    def test_two_judges_that_fail_a_clip_need_no_second_look(self):
-        got, asked = self.second_look([self.BROKEN, {"subject": "changed"}, {}], {})
-        self.assertEqual(((False, False), False, False, None, []), (harness.verdict(got), got["intact"], got["subject"], got["second_look"], asked))
-
-    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
-    def test_a_missing_second_answer_leaves_the_clip_undecided(self):
-        for other in ("holds", "breaks"):
-            got, _ = self.second_look([self.BROKEN, {}, {}], {1: {"seen": "x", "intact": other}, 2: None})
-            self.assertEqual(((False, True), None, True), (harness.verdict(got), got["intact"], got["subject"]))
+        got = check({}, {}, {"subject": "changed"})
+        self.assertEqual(((False, False), True, False, True), (harness.verdict(got), got["action"], got["subject"], got["intact"]))
+        for changes in (({}, None, {}), ({"intact": "broken"}, None, {})):  # a missing answer decides nothing
+            got = check(*changes)
+            self.assertEqual(((False, True), None), (harness.verdict(got), got["intact"]))
 
     def test_one_failed_check_decides_even_when_the_panel_could_not(self):
         checks = {"format": True, "no_cut": True, "action": True, "subject": True, "intact": True}
@@ -577,7 +551,7 @@ class RowTests(unittest.TestCase):
         sample = [{"video": v, "still": "s", "guide": "g", "direction": "d", "aspect": "9:16", "seconds": 5, "passed": ok, "critical": not ok, "labels": {"intact": ok}} for v, ok in (("good", True), ("bad", False))]
 
         def report(bad_intact):
-            got = {"format": True, "no_cut": True, "action": True, "subject": True, "quality": 4, "cuts": [], "first_answers": [], "second_look": None, "judge_usd": 0.1}
+            got = {"format": True, "no_cut": True, "action": True, "subject": True, "quality": 4, "cuts": [], "judge_answers": [], "judge_usd": 0.1}
             with patch.object(harness, "check_clip", side_effect=lambda v, *_, **__: {**got, "intact": str(v) == "good" or bad_intact}):
                 return harness.calibrate(sample, journal=harness.Journal(None, max_usd=1), api_key="k")
 
@@ -596,7 +570,7 @@ def check_row(test: unittest.TestCase, row: dict) -> None:
     test.assertAlmostEqual(sum(c["quality"] / 5 for c in judged if c["passed"]) / max(1, len(judged)), row["score"], places=4)
     test.assertEqual({"board", "name", "rank"}, set(row["arena"]))
     for c in clips:
-        test.assertEqual({"case_id", "aspect", "passed", "error", "code", *harness.CHECKS, "quality", "first_answers", "second_look"}, set(c))
+        test.assertEqual({"case_id", "aspect", "passed", "error", "code", *harness.CHECKS, "quality", "judge_answers"}, set(c))
         if c["passed"]:
             test.assertTrue(all(c[name] is True for name in harness.CHECKS))
 

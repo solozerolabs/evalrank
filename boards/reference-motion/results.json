@@ -1,10 +1,10 @@
 {
   "object": "evalrank_reference_motion_board",
   "schema_version": "1",
-  "harness_version": "3+clip1",
+  "harness_version": "4+clip1",
   "metric": "motion_score",
   "metric_direction": "higher",
-  "prompt_sha256": "4ef432d3e941705fe780e4b12de94feb892fed649f693d0c10d4e37fcfbf4c8b",
+  "prompt_sha256": "edd20885ebe485ed703c338e6807c111fb81a85bf9eefbd5f23f292e7fdb325a",
   "item_set_sha256": "d593891023ff7b478fedf42eca09612c0cc5852db5c03ab8c6401261b3fd8833",
   "judges": [
     "anthropic/claude-sonnet-5.5",

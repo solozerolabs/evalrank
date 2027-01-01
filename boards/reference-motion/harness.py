@@ -12,8 +12,8 @@ A clip PASSES only when every check passes:
   (``deliver`` drops the audio track, so a model that always adds sound is not failed for it);
 * no_cut: no sudden picture change the guide lacks, measured on EVERY frame (``jumps``);
 * action, subject, intact: a three-maker vision panel, shown the photo, the guide and
-  ``FPS`` frames a second of the clip, each labelled with its time. Two judges that find a fault
-  fail the clip. A fault only one reports is put to the other two, and stands if either agrees.
+  ``FPS`` frames a second of the clip, each labelled with its time. A fault any one judge
+  finds fails the clip; while a judge's answer is missing the clip is undecided, never passed.
 
 The panel also rates the clip 1-5 (``quality``). The metric is ``motion_score``: the mean over
 judged clips of ``quality / 5`` for a pass and 0 for a fail. ``pass_rate`` is beside it.
@@ -67,7 +67,7 @@ sys.modules.setdefault("_reference_motion_clip", clip)
 _SPEC.loader.exec_module(clip)
 Refused = clip.Refused
 
-HARNESS_VERSION = f"3+clip{clip.HARNESS_VERSION}"
+HARNESS_VERSION = f"4+clip{clip.HARNESS_VERSION}"
 ITEMS = HERE / "items.json"
 ARENA_BOARDS = ("video_edit", "image_to_video")  # the closest public job first
 FAL_CATEGORIES = ("image-to-video", "video-to-video")
@@ -105,29 +105,6 @@ PROMPT = (
     " action, timing and camera path from the reference video, not its people, clothes, background"
     " or text.\n\n{direction}"
 )
-#: What each check means, in the first prompt and again in the second look.
-CHECK_TEXT = {
-    "action": (
-        "'followed' if the clip does what the direction asks, from start to finish, with"
-        " roughly the guide's timing and camera movement. 'not_followed' if a step is missing, wrong or"
-        " in the wrong order, or the camera does something else."
-    ),
-    "subject": (
-        "'kept' if the people, products and place are the photo's and there is the right"
-        " number of each through the whole clip. 'changed' if there is a second copy of a person or"
-        " product, if one is missing, or if its identity, clothes, colour, shape or material is not the"
-        " photo's. A detail the photo cannot show may be invented."
-    ),
-    "intact": (
-        "'broken' if, at any time, something melts, smears or merges into another thing,"
-        " appears from nowhere, vanishes, fades in, swaps for another thing, or jumps to another place"
-        " or into a hand between two frames; if a person has an extra, missing or deformed hand, arm,"
-        " finger or face; if objects pass through each other; or if anything of the guide's scene shows."
-        " Otherwise 'intact'. These are NOT faults: motion blur, a thing that enters or leaves at the"
-        " edge of the picture, a thing uncovered by what was in front of it, a liquid that flows, food"
-        " that is moved by a spoon and keeps its shape, and a change the direction asks for."
-    ),
-}
 JUDGE_PROMPT = (
     "You check one AI-generated video clip for faults a viewer would notice. You are shown a"
     " reference PHOTO, a few frames of a GUIDE video, and then the CLIP as many frames in order,"
@@ -138,7 +115,20 @@ JUDGE_PROMPT = (
     " frame with the one before it. Count the people, hands, products and containers in each part"
     " of the clip. First write in `timeline` what happens, with times, and every place where"
     " something changes that the action does not explain. Then answer.\n"
-    f"1. action: {CHECK_TEXT['action']}\n2. subject: {CHECK_TEXT['subject']}\n3. intact: {CHECK_TEXT['intact']}\n"
+    "1. action: 'followed' if the clip does what the direction asks, from start to finish, with"
+    " roughly the guide's timing and camera movement. 'not_followed' if a step is missing, wrong or"
+    " in the wrong order, or the camera does something else.\n"
+    "2. subject: 'kept' if the people, products and place are the photo's and there is the right"
+    " number of each through the whole clip. 'changed' if there is a second copy of a person or"
+    " product, if one is missing, or if its identity, clothes, colour, shape or material is not the"
+    " photo's. A detail the photo cannot show may be invented.\n"
+    "3. intact: 'broken' if, at any time, something melts, smears or merges into another thing,"
+    " appears from nowhere, vanishes, fades in, swaps for another thing, or jumps to another place"
+    " or into a hand between two frames; if a person has an extra, missing or deformed hand, arm,"
+    " finger or face; if objects pass through each other; or if anything of the guide's scene shows."
+    " Otherwise 'intact'. These are NOT faults: motion blur, a thing that enters or leaves at the"
+    " edge of the picture, a thing uncovered by what was in front of it, a liquid that flows, food"
+    " that is moved by a spoon and keeps its shape, and a change the direction asks for.\n"
     "4. quality: 5: reads as real footage of this subject doing this action; 4: a small flaw most"
     " viewers miss; 3: plausible but stiff or odd; 2: a clear fault; 1: unusable.\n"
     "Reply with the JSON object only."
@@ -165,22 +155,6 @@ JUDGE_FORMAT = {
 }
 GOOD = {"action": "followed", "subject": "kept", "intact": "intact"}
 CHECKS = ("delivered", "format", "no_cut", *GOOD)
-SECOND_PROMPT = (
-    "You check a REPORT about one AI-generated video clip. You are shown a reference PHOTO, a few"
-    " frames of a GUIDE video, and then frames of the CLIP in order, each with its time. The clip"
-    " should show the photo's subject, clothes, product and place, doing the action the DIRECTION"
-    " describes with the guide's timing and camera path. Nothing else of the guide may appear in the"
-    " clip.\n"
-    "The report names faults in the clip. It may be right or wrong. Look at the frames yourself."
-    " First write in `seen`, for each fault the report names, what you find when you go through those"
-    " frames one after another and follow the things it names: their number, outline, size, colour and"
-    " texture, whether each frame follows from the one before, and whether each part of a person or"
-    " product fits its other parts and the PHOTO. Give times. A check sets no least size or length for"
-    " a fault, and only the exceptions written in it are not faults. Then answer for each check below:"
-    " 'breaks' if the reported fault is really there and it breaks the check as the check is written"
-    " here, otherwise 'holds'.\n"
-)
-SECOND_S = 0.5  # seconds of the clip shown on each side of a time the report names
 
 # The jump measure: a block of the small picture (1/64 of the long side) that changes by JUMP_STEP
 # of 255 in one frame, and by JUMP_ALONE times more than in any of the JUMP_NEAR frames around it.
@@ -189,23 +163,10 @@ JUMP_SIDE, JUMP_STEP, JUMP_ALONE, JUMP_NEAR = 64, 20, 3, 4
 JUMP_AREA = 0.08  # the share of blocks that makes a jump
 GUIDE_JUMP_AREA = 0.04  # a guide is read with a lower bar, so a cut the clip copied is excused
 GUIDE_JUMP_S = 0.35  # how far apart the copied cut may be
-#: The first look alone: answers to it stay valid when only the second look changes.
-FIRST_SHA256 = hashlib.sha256(json.dumps([
+PROMPT_SHA256 = hashlib.sha256(json.dumps([
     PROMPT, JUDGE_PROMPT, JUDGE_FORMAT, FPS, GUIDE_SHOTS, SHOT_SIDE, GUIDE_SIDE, SHORTER_OK, LONGER_OK, ASPECT_SLACK,
     JUMP_SIDE, JUMP_STEP, JUMP_ALONE, JUMP_NEAR, JUMP_AREA, GUIDE_JUMP_AREA, GUIDE_JUMP_S,
 ]).encode()).hexdigest()
-
-
-def second_format(checks: list[str]) -> dict:
-    """The second look's answer: what the frames show, and one decision per reported check."""
-    fields = {"seen": {"type": "string"}, **{name: {"type": "string", "enum": ["breaks", "holds"]} for name in checks}}
-    return {"type": "json_schema", "json_schema": {"name": "motion_report", "strict": True, "schema": {
-        "type": "object", "properties": fields, "required": list(fields), "additionalProperties": False,
-    }}}
-
-
-SECOND_SHA256 = hashlib.sha256(json.dumps([SECOND_PROMPT, CHECK_TEXT, second_format(list(GOOD)), SECOND_S]).encode()).hexdigest()
-PROMPT_SHA256 = hashlib.sha256((FIRST_SHA256 + SECOND_SHA256).encode()).hexdigest()
 
 
 def items() -> dict:
@@ -703,21 +664,17 @@ def _image(jpeg: bytes) -> dict:
     return {"type": "image_url", "image_url": {"url": clip._data_url(jpeg)}}
 
 
-def _pictures(still: bytes, guide: list[tuple[float, bytes]], shots: list[tuple[float, bytes]]) -> list[dict]:
-    content = [{"type": "text", "text": "PHOTO"}, _image(still)]
+def judge(api_key: str, model: str, direction: str, still: bytes, guide: list[tuple[float, bytes]], shots: list[tuple[float, bytes]]) -> tuple[dict | None, float | None]:
+    """``(verdict, cost)``: one judge's answer on one clip; None for what it did not give."""
+    content: list[dict] = [{"type": "text", "text": JUDGE_PROMPT}, {"type": "text", "text": f"DIRECTION: {direction}"}, {"type": "text", "text": "PHOTO"}, _image(still)]
     for label, frames in (("GUIDE", guide), ("CLIP", shots)):
         for at, jpeg in frames:
             content += [{"type": "text", "text": f"{label} t={at:.2f}s"}, _image(jpeg)]
-    return content
-
-
-def _answer(api_key: str, model: str, content: list[dict], form: dict) -> tuple[dict | None, float | None]:
-    """``(answer, cost)``: one judge's answer in ``form``; None for what it did not give."""
     body = json.dumps({
         "model": model,
         "max_tokens": 8000,
         "messages": [{"role": "user", "content": content}],
-        "response_format": form,
+        "response_format": JUDGE_FORMAT,
         "provider": {"require_parameters": True},
         "reasoning": {"effort": JUDGE_EFFORT, "exclude": True},
     }).encode()
@@ -729,7 +686,7 @@ def _answer(api_key: str, model: str, content: list[dict], form: dict) -> tuple[
         cost = usage.get("cost")
         if usage.get("is_byok"):  # the provider bills its part apart
             cost = (cost or 0) + ((usage.get("cost_details") or {}).get("upstream_inference_cost") or 0)
-        answer = json.loads(((reply.get("choices") or [{}])[0].get("message") or {}).get("content") or "")
+        verdict = json.loads(((reply.get("choices") or [{}])[0].get("message") or {}).get("content") or "")
     except urllib.error.HTTPError as exc:
         if exc.code in {401, 402}:
             raise RunStop(f"the panel's key or account was refused (HTTP {exc.code})", 4) from exc
@@ -738,54 +695,18 @@ def _answer(api_key: str, model: str, content: list[dict], form: dict) -> tuple[
     except (OSError, ValueError, AttributeError, TypeError, clip.http.client.HTTPException) as exc:
         print(f"{model}: no answer ({type(exc).__name__})", file=sys.stderr)
         return None, cost
-    fields = form["json_schema"]["schema"]["properties"]
-    ok = isinstance(answer, dict) and all(answer.get(k) in f["enum"] for k, f in fields.items() if "enum" in f)
-    return (answer if ok else None), cost
+    fields = JUDGE_FORMAT["json_schema"]["schema"]["properties"]
+    ok = isinstance(verdict, dict) and all(verdict.get(k) in fields[k]["enum"] for k in (*GOOD, "quality"))
+    return (verdict if ok else None), cost
 
 
-def judge(api_key: str, model: str, direction: str, still: bytes, guide: list[tuple[float, bytes]], shots: list[tuple[float, bytes]]) -> tuple[dict | None, float | None]:
-    """One judge's first answer on one clip."""
-    content = [{"type": "text", "text": JUDGE_PROMPT}, {"type": "text", "text": f"DIRECTION: {direction}"}, *_pictures(still, guide, shots)]
-    return _answer(api_key, model, content, JUDGE_FORMAT)
-
-
-def failed_checks(verdict: dict) -> list[str]:
-    return [name for name, good in GOOD.items() if verdict[name] != good]
-
-
-def second_look(api_key: str, model: str, report: dict, direction: str, still: bytes, guide: list[tuple[float, bytes]], shots: list[tuple[float, bytes]]) -> tuple[dict | None, float | None]:
-    """Another judge's answer on the one fault report: per reported check, ``breaks`` or ``holds``."""
-    checks = failed_checks(report)
-    text = SECOND_PROMPT + "".join(f"{name}: {CHECK_TEXT[name]}\n" for name in checks) + "Reply with the JSON object only."
-    fault = "\n".join(f"{name}: '{report[name]}'" for name in checks) + f"\n{report.get('notes', '')}\n{report.get('timeline', '')}"
-    content = [{"type": "text", "text": part} for part in (text, f"DIRECTION: {direction}", f"REPORT:\n{fault}")]
-    return _answer(api_key, model, [*content, *_pictures(still, guide, shots)], second_format(checks))
-
-
-_TIMES = re.compile(r"(\d+(?:\.\d+)?)\s*(?:s|sec|seconds)?\s*(?:-|\u2013|to)\s*(?:t=)?(\d+(?:\.\d+)?)\s*(?:s|sec|seconds)\b|(\d+(?:\.\d+)?)\s*(?:s|sec|seconds)\b")
-
-
-def named_shots(reason: str, shots: list[tuple[float, bytes]]) -> list[tuple[float, bytes]]:
-    """The frames around the times a fault report names; all of them when it names none."""
-    spans = [(float(a or one), float(b or one)) for a, b, one in _TIMES.findall(reason)]
-    near = [shot for shot in shots if any(a - SECOND_S <= shot[0] <= b + SECOND_S for a, b in spans)]
-    return near or shots
-
-
-def panel(first: list[dict | None], second: list[dict | None] | None = None) -> dict:
-    """Per check, whether the clip passes it, and the median quality of the first answers.
-
-    Two judges that find a fault settle it: every check either of them fails is failed. A fault only
-    one judge reports goes to ``second``, the other two judges' second look: it stands when either
-    agrees. None (undecided) for all checks while a first answer is missing, and for the reported
-    checks while a second one is."""
-    if any(v is None for v in first):
+def panel(verdicts: list[dict | None]) -> dict:
+    """Per check, whether EVERY judge passes it, and the median quality. One judge's fault fails
+    the check: a fault is small and short, and two judges that overlook it prove nothing. None for
+    all of them while any judge's answer is missing."""
+    if any(v is None for v in verdicts):
         return dict.fromkeys((*GOOD, "quality"))
-    out: dict = {name: all(v[name] == good for v in first) for name, good in GOOD.items()}
-    if second is not None:
-        for name in [name for name in GOOD if not out[name]]:
-            out[name] = None if any(v is None for v in second) else all(v[name] == "holds" for v in second)
-    return {**out, "quality": statistics.median(v["quality"] for v in first)}
+    return {**{name: all(v[name] == good for v in verdicts) for name, good in GOOD.items()}, "quality": statistics.median(v["quality"] for v in verdicts)}
 
 
 def check_clip(raw: Path, item: dict, still: Path, guide: Path, seconds: float, *, journal: Journal, api_key: str, answers: Answers | None = None) -> dict:
@@ -800,35 +721,18 @@ def check_clip(raw: Path, item: dict, still: Path, guide: Path, seconds: float, 
         photo = _shots(still, work, "p", None, SHOT_SIDE)[0][1]
     answers, direction = answers or Answers(None), item["direction"]
     about = (hashlib.sha256(raw.read_bytes()).hexdigest(), hashlib.sha256(direction.encode()).hexdigest()[:16])
-    paid = 0.0
-
-    def ask(calls: dict[tuple[str, ...], object], frames: int) -> list[dict | None]:
-        nonlocal paid
-        new, each = [key for key in calls if key not in answers.saved], round(JUDGE_USD_PER_FRAME * frames / len(JUDGES), 4)
-        journal.spend(each * len(new))
-        with concurrent.futures.ThreadPoolExecutor(len(JUDGES)) as pool:
-            got = dict(zip(calls, pool.map(lambda key: answers.ask(key, each, calls[key]), calls), strict=True))
-        costs = [got[key][1] for key in new]
-        if all(isinstance(cost, int | float) for cost in costs):
-            journal.spend(min(0.0, sum(costs) - each * len(new)))
-        paid += sum(cost or 0 for cost in costs)
-        return [answer for answer, _ in got.values()]
-
-    first = ask({
-        (FIRST_SHA256, *about, model): lambda model=model: judge(api_key, model, direction, photo, guide_shots, shots) for model in JUDGES
-    }, len(shots) + len(guide_shots))
-    look = second = None
-    if None not in first and len(finders := [(m, v) for m, v in zip(JUDGES, first, strict=True) if failed_checks(v)]) == 1:
-        finder, report = finders[0]
-        near, others = named_shots(report.get("notes", ""), shots), [m for m in JUDGES if m != finder]
-        claim = hashlib.sha256(json.dumps(report, sort_keys=True).encode()).hexdigest()[:16]
-        second = ask({
-            (SECOND_SHA256, *about, claim, model): lambda model=model: second_look(api_key, model, report, direction, photo, guide_shots, near) for model in others
-        }, len(near) + len(guide_shots))
-        look = {"reported_by": finder, "checks": failed_checks(report), "frames": len(near), "answers": [{"judge": m, "answer": v} for m, v in zip(others, second, strict=True)]}
+    keys = [(PROMPT_SHA256, *about, model) for model in JUDGES]
+    new, each = [key for key in keys if key not in answers.saved], round(JUDGE_USD_PER_FRAME * (len(shots) + len(guide_shots)) / len(JUDGES), 4)
+    journal.spend(each * len(new))
+    with concurrent.futures.ThreadPoolExecutor(len(JUDGES)) as pool:
+        got = dict(zip(keys, pool.map(lambda key: answers.ask(key, each, lambda: judge(api_key, key[-1], direction, photo, guide_shots, shots)), keys), strict=True))
+    costs = [got[key][1] for key in new]
+    if all(isinstance(cost, int | float) for cost in costs):
+        journal.spend(min(0.0, sum(costs) - each * len(new)))
+    verdicts = [got[key][0] for key in keys]
     return {
-        "format": format_ok(info, item["aspect"], seconds), "no_cut": not cuts, **panel(first, second), "cuts": cuts, "probe": info, "judge_usd": paid,
-        "first_answers": [{"judge": m, "answer": v} for m, v in zip(JUDGES, first, strict=True)], "second_look": look,
+        "format": format_ok(info, item["aspect"], seconds), "no_cut": not cuts, **panel(verdicts), "cuts": cuts, "probe": info, "judge_usd": sum(cost or 0 for cost in costs),
+        "judge_answers": [{"judge": m, "answer": v} for m, v in zip(JUDGES, verdicts, strict=True)],
     }
 
 
@@ -963,7 +867,7 @@ def summarize(candidate: dict, clips: list[dict], stopped: bool, price: dict | N
         "seconds_to_video_p50": round(statistics.median(seconds), 1) if seconds else None,
         "list_price": price,
         "scored_at": clip._now(),
-        "clip_results": [{k: c.get(k) for k in ("case_id", "aspect", "passed", "error", "code", *CHECKS, "quality", "first_answers", "second_look")} for c in clips],
+        "clip_results": [{k: c.get(k) for k in ("case_id", "aspect", "passed", "error", "code", *CHECKS, "quality", "judge_answers")} for c in clips],
     }
 
 
@@ -1110,7 +1014,7 @@ def calibrate(sample: list[dict], *, journal: Journal, api_key: str, answers: An
             t["undecided" if got[name] is None else "agree" if got[name] == label else "disagree"] += 1
         rows.append({
             "video": row["video"], "critical": row.get("critical", False), "want": want,
-            "got": {k: got[k] for k in (*CHECKS[1:], "passed", "quality", "cuts")}, "first_answers": got["first_answers"], "second_look": got["second_look"], "judge_usd": got["judge_usd"],
+            "got": {k: got[k] for k in (*CHECKS[1:], "passed", "quality", "cuts")}, "judge_answers": got["judge_answers"], "judge_usd": got["judge_usd"],
         })
         print(f"{row['video']}: want={row['passed']} got={got['passed']}", file=sys.stderr)
     wrong = [r for r in rows if r["got"]["passed"] != r["want"]["passed"]]

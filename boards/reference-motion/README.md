@@ -9,8 +9,9 @@ No public leaderboard measures following a guide clip (checked 2026-12-31). The 
 LMArena's video-edit ranking, where the model is also given a source video, so it sets the order
 in which models are tried here. This board then decides.
 
-**No model has been scored yet.** `results.json` is an empty board: the panel must first agree with
-clips judged by eye (see Check validation).
+**No model has been scored yet.** `results.json` is an empty board. The panel has missed its bar in both
+blind tests (see Check validation), so the clips of the first round are also judged by eye, before the
+panel sees them.
 
 ## Method
 
@@ -53,13 +54,10 @@ clips judged by eye (see Check validation).
     and 8 frames a second of the clip, each labelled with its time. `action`: the direction is
     followed with the guide's timing and camera. `subject`: the photo's people, products and place,
     each the right number of times. `intact`: nothing melts, appears, vanishes, swaps or jumps, and
-    nothing of the guide's scene shows. Two judges that find a fault settle it, and every
-    check either of them fails is failed. A fault only one judge reports gets a **second look**: the
-    other two see the report, the photo, the guide, the direction and the clip's frames within 0.5 s
-    of the times its notes name (all frames when they name none), and say for each reported check
-    whether the fault is there and breaks it. It stands if either agrees; otherwise the check passes.
-    While any first or second answer is missing, the clip is an error, never a pass. Each clip's row
-    has `first_answers`, and `second_look` (null when none was needed).
+    nothing of the guide's scene shows. **Any one judge that fails a check
+    fails the clip.** While any judge's answer is missing, the clip is an error, never a pass. A clip
+    that fails `format` or `no_cut` fails whatever the judges say. Each clip's row has every judge's
+    answer in `judge_answers`.
 - **Board metric:** `motion_score`, the mean over judged clips of the panel's median quality / 5 for
   a pass and 0 for a fail. `pass_rate` (passed / judged) is beside it; the bar is 7 of 8.
 - **Errors:** a clip that could not be made or judged is an error, not a fail. A row with more than
@@ -106,9 +104,9 @@ file loses this protection.
 local clips judged by eye. `--answers` keeps every panel answer, so a killed run pays for none twice,
 and the limit counts all tries in the file. A `run` can read the same file. It prints agreement per check, the misses and the false
 alarms. It exits 0 only if the panel passes the bar: no clip judged critical gets through, and at least
-90% of all clips get the eye's verdict. Until it does, no model should be scored.
+90% of all clips get the eye's verdict.
 
-**The panel has not passed the bar on clips it was not adjusted on.** Three tries on 2026-12-31, on 28 clips judged by eye (19 good, 9
+**The panel has not passed the bar on clips it was not adjusted on.** It began with three tries on 2026-12-31, on 28 clips judged by eye (19 good, 9
 broken, 8 of those critical), $14.05 in all. Every judge answered every time.
 
 | Try | Change | Right | Critical clips let through | Other misses | False alarms |
@@ -123,22 +121,32 @@ few frames while they are stirred, and a person's forearms that become someone e
 saw the fault and the other two outvoted it. The same clip can get another verdict in another try, so
 a difference of one or two clips between tries means little.
 
-These tries used a majority vote. The next rule was strict: one judge fails a check. It was fixed before
-16 new clips were made (8 each from two models) and labelled by eye before any judge saw them. It let
-none of the 4 broken clips through but failed 3 good ones: 13 of 16 agree, and the bar was 15. Each false
-alarm came from one judge, and so did the only alarm on one broken clip, so neither one vote nor two is
-the right bar. That is what the second look is for.
+These tries used a majority vote. Two blind tests followed. Each had 16 new clips, 8 from each of two
+models, judged by eye before any judge saw them, and a rule fixed before the clips were made. The bar was
+15 of 16 and no critical clip let through. **Both missed it:**
 
-The second look was tried on these 44 clips (28 good, 16 broken, 12 critical, the labels of 3 box clips
-and the candle's wording corrected first). The stored first answers were used again:
+| Blind test | Rule | Right | Critical clips let through | Other misses | False alarms |
+| --- | --- | --- | --- | --- | --- |
+| 1 | strict: any one judge fails a clip; the candle's old wording | 13 of 16 | 0 | 0 | 3 |
+| 2 | second look: a fault only one judge reports counts only if another judge agrees; the candle's new wording | 14 of 16 | 1 | 1 | 0 |
 
-| Second prompt | Right | Critical clips let through | False alarms | Cost |
-| --- | --- | --- | --- | --- |
-| 1: say whether the reported fault is there | 39 of 44 | 3 | 2 | $1.03 |
-| 2 (in this harness): also follow the named things frame by frame; a check sets no least size | 42 of 44 | 0 | 2 | $0.80 |
+The second look is removed. The harness uses the strict rule with the candle's new wording. Counted again
+from the stored answers, at no cost:
 
-Prompt 2 was written after seeing where prompt 1 failed, on the same clips, and three critical clips
-fail by one second answer out of two. So this is a reason to test it on new clips, not a proof.
+| Clips | Strict rule, right | Critical clips let through |
+| --- | --- | --- |
+| 28 older clips | 27 of 28 | 0 |
+| blind test 1 | 15 of 16 | 0 |
+| blind test 2 | 15 of 16 | 0 |
+
+**These counts are hindsight, not a passed test.** The strict rule was written before both tests, but it
+was chosen again after seeing their answers, and the candle's wording was changed after test 1. False
+alarms are thinly tested: only 16 of the 32 blind clips were good, and the rule fails 1 of them. One
+broken clip got past all three judges (a watch that vanishes from a wrist), which no voting rule can
+catch.
+
+So the first round is the next blind test. Each of its clips is judged by eye first, and the round stops
+if the panel passes a clip the eye calls critical or disagrees on more than 1 in 10 clips.
 
 `no_cut` alone was measured on 2026-12-31 on 28 clips judged by eye (19 good, 9 broken, one of them by
 a jump):
@@ -155,7 +163,7 @@ see things that melt, double or fade: those are the panel's.
 
 ## Run
 
-`make` makes clips and judges none, all 8 per model, so they can be labelled first. Its spend stays in
+`make` makes clips and judges none, all 8 per model, so they can be labelled first (`--cases` makes only some). Its spend stays in
 the open round: a later `run` with the same `--results` and `--keep-clips` counts it, judges those
 clips and does not pay for them again.
 

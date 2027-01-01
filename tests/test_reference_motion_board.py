@@ -167,6 +167,23 @@ class RequestTests(unittest.TestCase):
         body = self.body(props)
         self.assertEqual((["I"], ["G"], "9:16"), (body["reference_image_urls"], body["video_urls"], body["aspect_ratio"]))
 
+    def test_named_references_are_called_by_name_in_the_prompt(self):
+        props = {k: v for k, v in PROPS.items() if k not in {"image_urls", "video_urls"}} | {"image_references": {}, "video_references": {}}
+        body = self.body(props)
+        self.assertEqual(([{"ref_name": "photo", "image_url": "I"}], [{"ref_name": "guide", "video_url": "G"}]), (body["image_references"], body["video_references"]))
+        self.assertIn("from @photo.", body["prompt"])
+        self.assertIn("from @guide,", body["prompt"])
+        self.assertNotIn("reference", body["prompt"])
+
+    def test_a_model_of_one_size_is_sent_no_size(self):
+        doc = {"components": {"schemas": {"XInput": {"properties": {k: v for k, v in PROPS.items() if k != "resolution"}, "required": []}}}}
+        with patch.object(clip, "_fetch", return_value=json.dumps(doc).encode()):
+            props, _ = harness.model_inputs("sand-ai/magi-2/reference-to-video")
+            other, _ = harness.model_inputs("other/model")
+        self.assertEqual("1080p", harness.pick_resolution(props))
+        self.assertNotIn("resolution", self.body(props))
+        self.assertNotIn("resolution", other)
+
     def test_the_resolution_is_720p_or_the_next_size_up_to_1080(self):
         for enum, want in ((["480p", "720p", "1080p"], "720p"), (["480P", "768P", "2K", "4K"], "768P"), (["1080p", "768p"], "768p"), (["1080p", "4k"], "1080p")):
             self.assertEqual(want, self.body({**PROPS, "resolution": {"enum": enum}})["resolution"])
@@ -504,7 +521,43 @@ class JournalTests(unittest.TestCase):
             self.assertEqual(harness.UNKNOWN_UNIT_USD, harness.reserve_usd(price, 5, "768P"))
 
 
+class EyeTests(unittest.TestCase):
+    CLIP = {"clip_sha256": "s", "passed": True, "error": False, "code": None}
+
+    def test_a_clip_counts_only_when_the_panel_and_the_eye_pass_it(self):
+        for panel, eye, want in ((True, True, True), (True, False, False), (False, True, False), (False, False, False)):
+            got = harness.with_eye({**self.CLIP, "passed": panel}, {"s": {"eye": eye}})
+            self.assertEqual((want, panel, eye, False), (got["passed"], got["panel_passed"], got["eye_passed"], got["error"]))
+
+    def test_a_clip_nobody_checked_is_undecided_and_a_panel_fail_stays_a_fail(self):
+        got = harness.with_eye(self.CLIP, {})
+        self.assertEqual((False, True, True, None, "eye_missing"), tuple(got[k] for k in ("passed", "error", "panel_passed", "eye_passed", "code")))
+        self.assertFalse(harness.with_eye({**self.CLIP, "passed": False}, {})["error"])
+        self.assertIsNone(harness.with_eye({**self.CLIP, "passed": False, "error": True}, {})["panel_passed"])
+
+    def test_an_eye_fail_after_a_panel_pass_gets_no_retake(self):
+        self.assertFalse(harness.retake_due({**judged(), "error": False, "delivered": True}))  # the eye is not asked
+
+    def test_the_published_agreement_is_counted_from_the_recorded_verdicts(self):
+        got = harness.eye_agreement()
+        self.assertEqual(0, got["critical_clips_passed"])
+        self.assertEqual(got["all"]["clips"], sum(c["clips"] for c in got["by_case"].values()))
+        self.assertGreaterEqual(got["all"]["clips"], 49)
+        for sha, row in harness.eye_verdicts().items():
+            self.assertRegex(sha, r"^[0-9a-f]{64}$")
+            self.assertIn(row["eye"], (True, False))
+            self.assertIn(row["panel"], (True, False, None))  # None: not judged yet
+
+
 class RowTests(unittest.TestCase):
+    def setUp(self):
+        class Everyone(dict):
+            def get(self, *_):
+                return {"eye": True}
+        patcher = patch.object(harness, "eye_verdicts", return_value=Everyone())
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_a_model_is_made_judged_and_written_as_the_contract_row(self):
         candidate = {"model": "M 1", "endpoint": "m/1/reference-to-video", "organization": "m", "arena": {"board": "video_edit", "name": "M 1", "rank": 3}}
         made = {"url": "https://v/1.mp4", "seconds_to_video": 60.0}

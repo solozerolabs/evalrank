@@ -1,0 +1,446 @@
+{
+ "note": "Clips checked by eye, by clip sha256. `eye` was written down before the panel judged the clip and is never changed; `panel` is the panel's own verdict under the rule of this board (one judge fails it). Clips from before the first round were judged under earlier rules and recounted.",
+ "clips": {
+  "32b7eb582ce9dc278bdea7155a42b834c3c3617775a66f76177c10425b8ac48f": {
+   "endpoint": "minimax/h3/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "0bef5b5681268538238894817b7268f8ccf32a885f33bb9c13531e1adcd0ba0d": {
+   "endpoint": "alibaba/wan-3.0/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "672a36107b8e267ddd0dc6d5ac334e459aa2be8e35af097493d39548e328c397": {
+   "endpoint": "minimax/h3/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "f0f02cdd170b7829d7951f165d5fceb1ae9038f6864b4c1f50be7d6810d18517": {
+   "endpoint": "alibaba/wan-3.0/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "a16615e5854fd94893fc493e2738c69227fc9d62eaa296b6d43710dec3ba678b": {
+   "endpoint": "minimax/h3/reference-to-video",
+   "case": "sunglasses",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": false
+  },
+  "11ed590b8f787ca96ea55cf72c7988001a7ffb8a9a64c049e69d701cff1efc96": {
+   "endpoint": "alibaba/wan-3.0/reference-to-video",
+   "case": "sunglasses",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "90ae6f4b5d109cf967a25ed438385a667bb0a885e39c9e2842cadd445f1ccf6f": {
+   "endpoint": "minimax/h3/reference-to-video",
+   "case": "introduction",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "f600994bd0ef6f74238f775727e02bdf0d8420c926b9c314b19c26cab4d79943": {
+   "endpoint": "alibaba/wan-3.0/reference-to-video",
+   "case": "introduction",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "9eb9857de90cfb6a1195189fd698124438601db9a5523d59a236ae57d820ff68": {
+   "endpoint": "minimax/h3/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "bc71f280aeb3c26da2f1e622f5aa9a02a2b9a15bdfeed9cb91d8711c5482e54d": {
+   "endpoint": "alibaba/wan-3.0/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "975aeef165ef424d3a794721c8314fdb0a7f414ff1e74d643c1c2309cc967fa0": {
+   "endpoint": "minimax/h3/reference-to-video",
+   "case": "plant-shop",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "fc711ba02aa39c2cf3da869793d609ba90f05c258781c8a54fa4e61d9f8250df": {
+   "endpoint": "alibaba/wan-3.0/reference-to-video",
+   "case": "plant-shop",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "2bcf77fe48ddccd52f7e2e0391e00ceced452fd141ed746399bdf9d04865e337": {
+   "endpoint": "minimax/h3/reference-to-video",
+   "case": "candle",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": false
+  },
+  "e3f097c561fa87dabb6ceedef023ccc0aecd3c2e16ba8892351ccb0608f5b770": {
+   "endpoint": "alibaba/wan-3.0/reference-to-video",
+   "case": "candle",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": false
+  },
+  "24e795036555f343529c166913233e18a708352173c4705524dcceef2389a9c1": {
+   "endpoint": "minimax/h3/reference-to-video",
+   "case": "checklist",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "7384078554ffba8fbc0c26423e60b791909b4128750c7ebba2306312cac78055": {
+   "endpoint": "alibaba/wan-3.0/reference-to-video",
+   "case": "checklist",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "ed884caf981e081a1bc309ddf253d4a5d1d73a608f30c61e47e5bb9febb370ee": {
+   "endpoint": "kling/v4/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "99512348ad82699d9a4aa191914e88a7ed5afbeba992a8446c488e34c94f9fa0": {
+   "endpoint": "google/gemini-omni-flash/v1.2/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "98d23cdabe6f1bf1ddcdd1c9c15907097baa707e6ac3cc641cfbd6c250881569": {
+   "endpoint": "google/gemini-omni-flash/v1.2/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "91744c775913f6aabea0605a3597bec55232c2362a743b9415f0aca725f7fb7d": {
+   "endpoint": "kling/v4/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "679bf2bf2626be2f3370f68ec242120e7a1cd981b5a4433db0baa4bea1f09b78": {
+   "endpoint": "kling/v4/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "8bab6c56ff889fa80ad7ce73299ea26468814c41d18122c2e823f576a032bf5d": {
+   "endpoint": "google/gemini-omni-flash/v1.2/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "7c49470dafae0211ddb1e74f8031e634740f6392f19a6e4f8df32fdfb8a6e91a": {
+   "endpoint": "kling/v4/reference-to-video",
+   "case": "sunglasses",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "9a608d1b3e8a087b3bdacde81757389daa713ed0b12361940e8653eb35d12aa6": {
+   "endpoint": "google/gemini-omni-flash/v1.2/reference-to-video",
+   "case": "sunglasses",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "007a4c33e94872a3f8445d0e64790ceb1230a52d05e45e2b9af3d98e12ee145e": {
+   "endpoint": "kling/v4/reference-to-video",
+   "case": "introduction",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": false,
+   "panel": true
+  },
+  "6d729a9a3902c5bac733f68eb7b6692cd89bcb9d77e3a8c5bc1a6b50da712f31": {
+   "endpoint": "google/gemini-omni-flash/v1.2/reference-to-video",
+   "case": "introduction",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "e8c115dca046f433614d5c4a0bf95600d011d41be576798c53ba57e4a368615b": {
+   "endpoint": "kling/v4/reference-to-video",
+   "case": "plant-shop",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "a63e1067394adb48324b359d4fa923fc35963cd29f97783fa81f4791ebde2244": {
+   "endpoint": "google/gemini-omni-flash/v1.2/reference-to-video",
+   "case": "plant-shop",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "b4df037320aab8e30df745e3540998b70fbb23348dc62c309b845a81b976699d": {
+   "endpoint": "kling/v4/reference-to-video",
+   "case": "candle",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "2cde4616bd557a02e301e732832551a356c8fc3d8c7c991cc882798707e32a38": {
+   "endpoint": "google/gemini-omni-flash/v1.2/reference-to-video",
+   "case": "candle",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "72d86afa3b6b27b0cb4e48d7ecd156747f4b9b6e3e1f6981d046e2f5d3664d67": {
+   "endpoint": "kling/v4/reference-to-video",
+   "case": "checklist",
+   "take": 1,
+   "round": "before the first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "f3e654ac35866bc72d40159e91cba1078aef2f2913f2e8fa283b6f614b097eac": {
+   "endpoint": "google/gemini-omni-flash/v1.2/reference-to-video",
+   "case": "checklist",
+   "take": 1,
+   "round": "before the first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "31c26d9369f58b41c2429d8dc3371b1648155127394aab1f87216c131228a0be": {
+   "endpoint": "bytedance/seedance-2.6/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": false
+  },
+  "38c3e330329be9b36885f656bc32c163303e364f828b0fa5c9d36f9feb1755f8": {
+   "endpoint": "bytedance/seedance-2.6/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "0257096c006fb0695662d76fe6b459c4224f574247ecd22a729b8a6b00d5363e": {
+   "endpoint": "bytedance/seedance-2.6/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "aaea725ebf5540b49fb2ddbd17d62cce5d19e3f89c692ad575c58056a9fdda94": {
+   "endpoint": "bytedance/seedance-2.6/reference-to-video",
+   "case": "checklist",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "7d827a7e2249a6364cb6c1b815576a98fd47eaab4b8cf3fe088d3852b248a0a9": {
+   "endpoint": "bytedance/seedance-2.5/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "cbbf9e7efa08c2308ef5d027b7a91ec9a788bd314a536700f27c8dd40938846c": {
+   "endpoint": "bytedance/seedance-2.5/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "53016ae3c2fbdfaff752353114655934a206f282e120ac96f32190134558781c": {
+   "endpoint": "bytedance/seedance-2.5/reference-to-video",
+   "case": "gift-box",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "74eb88e580ef9c5609b5b8e91105cfcf36d5fddb2a0a71545e8312eacfdd15e4": {
+   "endpoint": "bytedance/seedance-2.5/reference-to-video",
+   "case": "checklist",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "d59c389fefbaff9160241fc8597f8c20f5914ffa2b86d007ca0098cd6ce3c08f": {
+   "endpoint": "bytedance/seedance-2.6/reference-to-video",
+   "case": "stirring",
+   "take": 2,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  },
+  "77595c80a263ab16efc1bd3a2783d66087933f71a57907f732fa50abd386dbcb": {
+   "endpoint": "alibaba/happy-wan/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": false
+  },
+  "a4d0dbfeac292121ba762d7e6f7401f4ccd73ada71994eda5f48888d4808be41": {
+   "endpoint": "alibaba/happy-wan/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "42796dce7c4ae2dc063369f9ce96f48c893700457c6d494704d4112db585caa4": {
+   "endpoint": "blackforestlabs/flux-3.1/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": false
+  },
+  "cf313875ba3e0bda5fbb863df30dd380b6967d89d11f61259f15a16ad2850134": {
+   "endpoint": "blackforestlabs/flux-3.1/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "cc022d7a151a5cdb9f54904f987f4739ed251fbec8ca6c19d9884fef8c81dc20": {
+   "endpoint": "heygen/heygen-video/reference-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": true
+  },
+  "10bfde4e81be7032d284416eb584adf5eba06906ce70311fede2465839a42ccb": {
+   "endpoint": "heygen/heygen-video/reference-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": false,
+   "panel": false
+  },
+  "0207b454f7fd9e61c2c6e35b9d413ba93e61704b44416435206336d5feffe644": {
+   "endpoint": "meta/muse-video-2/video-to-video",
+   "case": "stirring",
+   "take": 1,
+   "round": "first round",
+   "eye": false,
+   "critical": true,
+   "panel": false
+  },
+  "284add805bded974540d7e7663af171b6d48440d31b4fe760bcafd030be27204": {
+   "endpoint": "meta/muse-video-2/video-to-video",
+   "case": "pouring",
+   "take": 1,
+   "round": "first round",
+   "eye": true,
+   "critical": false,
+   "panel": true
+  }
+ }
+}

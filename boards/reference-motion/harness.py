@@ -18,6 +18,8 @@ A clip PASSES only when every check passes:
 A clip that exactly ONE judge fails, with nothing else wrong, is made once more from the same inputs.
 The second clip's verdict is final (``retake_due``).
 
+This round a clip counts only when a person passed it by eye too (``with_eye``).
+
 The panel also rates the clip 1-5 (``quality``). The metric is ``motion_score``: the mean over
 judged clips of ``quality / 5`` for a pass and 0 for a fail. ``pass_rate`` is beside it.
 
@@ -70,9 +72,10 @@ sys.modules.setdefault("_reference_motion_clip", clip)
 _SPEC.loader.exec_module(clip)
 Refused = clip.Refused
 
-HARNESS_VERSION = f"5+clip{clip.HARNESS_VERSION}"
+HARNESS_VERSION = f"6+clip{clip.HARNESS_VERSION}"
 ITEMS = HERE / "items.json"
 NORMAL_PRICES = HERE / "normal_prices.json"  # list prices without limited-time offers
+EYE_VERDICTS = HERE / "eye_verdicts.json"  # clips checked by a person before the panel judged them
 SET_ASIDE = HERE / "set_aside.json"  # fitting endpoints left out of the round, each with its reason and source
 ARENA_BOARDS = ("video_edit", "image_to_video")  # the closest public job first
 #: Every category whose endpoints make a video. Which of them fit is read from their input schemas.
@@ -99,7 +102,11 @@ _IMAGE_KEYS = ("reference_image_urls", "image_urls")
 _VIDEO_KEYS = ("reference_video_urls", "video_urls")
 #: The pairs of reference lists a schema may name.
 REFERENCE_KEYS = tuple((photo, guide) for photo in _IMAGE_KEYS for guide in _VIDEO_KEYS)
-_OFF_KEYS = ("generate_audio", "audio", "enable_audio", "with_audio", "caption", "captions", "enable_captions", "add_captions")
+#: Lists of named references, which the prompt calls ``@name``.
+NAMED_KEYS = ("image_references", "video_references")
+#: Endpoints with no resolution field, and the one size their page says they make.
+FIXED_RESOLUTION = {"sand-ai/magi-2/reference-to-video": "1080p"}
+_OFF_KEYS = ("generate_audio", "audio", "enable_audio", "with_audio", "generate_audio_switch", "caption", "captions", "enable_captions", "add_captions")
 
 PROMPT = (
     "Take the subject, clothes, product and setting from every reference image. Take only the"
@@ -276,7 +283,10 @@ def request_schema(doc: dict) -> tuple[dict, list[str]]:
 
 def model_inputs(endpoint: str) -> tuple[dict, list[str]]:
     url = f"{clip.FAL_OPENAPI}?endpoint_id={urllib.parse.quote(endpoint, safe='/')}"
-    return request_schema(json.loads(clip._retry(lambda: clip._fetch(url))))
+    props, required = request_schema(json.loads(clip._retry(lambda: clip._fetch(url))))
+    if (size := FIXED_RESOLUTION.get(endpoint)) and "resolution" not in props:
+        props = {**props, "resolution": {"enum": [size], "fixed": True}}
+    return props, required
 
 
 def left_out(props: dict, required: list[str]) -> str | None:
@@ -350,7 +360,7 @@ def reference_inputs(props: dict, *, image: str, guide: str, seconds: float, asp
     """The body a product sends: the photo and the guide as references, this exact shape and
     length, ``pick_resolution``, sound and captions off where the schema has the switch. ``Refused``
     when the schema cannot take it."""
-    pair = next(((i, v) for i, v in REFERENCE_KEYS if i in props and v in props), None)
+    pair = next(((i, v) for i, v in (*REFERENCE_KEYS, NAMED_KEYS) if i in props and v in props), None)
     if pair is None:
         raise Refused("no_photo_and_guide_lists")
     if aspect not in choices(props.get("aspect_ratio")):
@@ -361,10 +371,16 @@ def reference_inputs(props: dict, *, image: str, guide: str, seconds: float, asp
     if float(length["duration"]) != seconds:
         raise Refused(f"no_duration_{seconds}")
     prompt, limit = PROMPT.format(direction=direction), (props.get("prompt") or {}).get("maxLength")
+    photo, motion, size = image, guide, {"resolution": pick_resolution(props)}
+    if pair == NAMED_KEYS:
+        photo, motion = {"ref_name": "photo", "image_url": image}, {"ref_name": "guide", "video_url": guide}
+        prompt = prompt.replace("every reference image", "@photo").replace("the reference video", "@guide")
+    if props["resolution"].get("fixed"):
+        size = {}
     off = {k: False for k in _OFF_KEYS if (props.get(k) or {}).get("type") == "boolean"}
     return {
         "prompt": direction if isinstance(limit, int) and len(prompt) > limit else prompt,
-        pair[0]: [image], pair[1]: [guide], "aspect_ratio": aspect, "resolution": pick_resolution(props), **length, **off,
+        pair[0]: [photo], pair[1]: [motion], "aspect_ratio": aspect, **size, **length, **off,
     }
 
 
@@ -381,7 +397,7 @@ def model_refusal(exc: urllib.error.HTTPError) -> str | None:
         return code
     detail = exc.detail  # type: ignore[attr-defined]  # cached by _detail_once: a body reads once
     loc = detail.get("loc") or []
-    ours = loc == ["body"] or any(part in (*_IMAGE_KEYS, *_VIDEO_KEYS) for part in loc)
+    ours = loc == ["body"] or any(part in (*_IMAGE_KEYS, *_VIDEO_KEYS, *NAMED_KEYS) for part in loc)
     return f"http_422:{detail['type']}" if detail.get("type") in {"input_value_error", "value_error"} and ours else None
 
 
@@ -866,6 +882,7 @@ def _take(endpoint: str, key: str, item: dict, schema: dict, urls: dict, usd: fl
     try:
         with tempfile.TemporaryDirectory() as tmp:
             raw = fetch_clip(journal, key, made["url"], keep or Path(tmp))
+            out["clip_sha256"] = hashlib.sha256(raw.read_bytes()).hexdigest()
             checks = check_clip(raw, item, HERE / item["still"]["file"], HERE / item["guide"]["file"], spec["seconds"], journal=journal, api_key=api_key, answers=answers)
     except RunStop:
         raise
@@ -901,7 +918,7 @@ def play_model(todo: list[dict], play_one) -> tuple[list[dict], bool]:
     return [clips[i["id"]] for i in todo if i["id"] in clips], fails >= MAX_FAILS
 
 
-CLIP_FIELDS = ("case_id", "aspect", "passed", "error", "code", *CHECKS, "quality", "judge_answers")
+CLIP_FIELDS = ("case_id", "aspect", "clip_sha256", "passed", "panel_passed", "eye_passed", "error", "code", *CHECKS, "quality", "judge_answers")
 
 
 def normal_price(endpoint: str) -> float | None:
@@ -909,6 +926,33 @@ def normal_price(endpoint: str) -> float | None:
     nobody has recorded it, and then the row has no price to publish."""
     row = json.loads(NORMAL_PRICES.read_text(encoding="utf-8"))["endpoints"].get(endpoint)
     return row["usd_per_second"] if row else None
+
+
+def eye_verdicts() -> dict[str, dict]:
+    return json.loads(EYE_VERDICTS.read_text(encoding="utf-8"))["clips"]
+
+
+def with_eye(out: dict, eyes: dict[str, dict]) -> dict:
+    """``passed`` when the panel AND a person passed the clip. Each verdict keeps its own field. A clip
+    the panel passes and nobody has checked by eye is undecided."""
+    eye = (eyes.get(out.get("clip_sha256") or "") or {}).get("eye")
+    new = {**out, "panel_passed": None if out["error"] else out["passed"], "eye_passed": eye, "passed": out["passed"] and eye is True}
+    if out["passed"] and eye is None:
+        new |= {"error": True, "code": "eye_missing"}
+    if out.get("first_take"):
+        new["first_take"] = with_eye(out["first_take"], eyes)
+    return new
+
+
+def eye_agreement() -> dict:
+    """How often the panel and the eye gave one clip the same verdict, printed with every result."""
+    both = [c for c in eye_verdicts().values() if c["panel"] is not None]
+    count = lambda rows: {"clips": len(rows), "agree": sum(c["panel"] == c["eye"] for c in rows)}  # noqa: E731
+    return {
+        "first_round": count([c for c in both if c["round"] == "first round"]), "all": count(both),
+        "by_case": {case: count([c for c in both if c["case"] == case]) for case in sorted({c["case"] for c in both})},
+        "critical_clips_passed": sum(c["critical"] and c["panel"] for c in both),
+    }
 
 
 def summarize(candidate: dict, clips: list[dict], stopped: bool, price: dict | None, resolution: str) -> dict:
@@ -956,7 +1000,8 @@ def score_model(candidate: dict, urls: dict, *, journal: Journal, fal_key: str, 
     price = clip.list_price(fal_key, endpoint)
     resolution = pick_resolution(schema)
     usd = reserve_usd(price, spec["seconds"], resolution)
-    clips, stopped = play_model(spec["items"], lambda item: play(candidate, item, schema, urls, usd, journal=journal, fal_key=fal_key, api_key=api_key, keep=keep, answers=answers))
+    eyes = eye_verdicts()
+    clips, stopped = play_model(spec["items"], lambda item: with_eye(play(candidate, item, schema, urls, usd, journal=journal, fal_key=fal_key, api_key=api_key, keep=keep, answers=answers), eyes))
     if not stopped and (missing := [c["case_id"] for c in clips if c["code"] == NOT_MADE]):
         raise RuntimeError(f"undecided, the provider was down for {', '.join(missing)}")  # no row: a later run makes only these
     played = {c["case_id"] for c in clips}
@@ -1124,6 +1169,7 @@ def empty_results() -> dict:
             "attribution": spec["attribution"],
             "items": len(spec["items"]),
         }],
+        "eye_agreement": eye_agreement(),
         "updated_at": None,
         "models": [],
     }
@@ -1137,7 +1183,7 @@ def load_results(path: Path) -> dict:
     if not path.exists():
         return fresh
     current = json.loads(path.read_text(encoding="utf-8"))
-    return current if all(current.get(key) == fresh[key] for key in IDENTITY) else fresh
+    return {**current, "eye_agreement": fresh["eye_agreement"]} if all(current.get(key) == fresh[key] for key in IDENTITY) else fresh
 
 
 def _bad_file() -> str | None:

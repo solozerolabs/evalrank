@@ -43,6 +43,10 @@ panel sees them.
   the open questions, such as whether HappyWan replaces Wan 3.0: not known, so both are candidates.
   `python3 harness.py candidates` prints the queue, and every other endpoint that takes some picture and
   some video with the reason it is left out.
+- **Two small adapters:** PixVerse V7 takes lists of named references, so the request calls them `@photo`
+  and `@guide` instead of "every reference image" and "the reference video". Magi 2 has no resolution
+  setting and always makes 1080p, so none is sent and its price is its only price. The judges see
+  every clip's frames at the same size (400 pixels on the short side), so the extra pixels do not help it.
 - **Resolution:** `720p` when the schema offers it, else the smallest `<n>p` (any case) with
   720 < n <= 1080, so "768P" counts and "2K" does not. The row's `resolution` says which was used.
 - **Input:** `reference_inputs` shapes the request a product sends: the photo and the guide as
@@ -170,7 +174,34 @@ if the panel passes a clip the eye calls critical or disagrees on more than 1 in
 
 **The first round stopped on that rule after 17 clips** (2026-12-31): the panel agreed with the eye on 13.
 It passed no critical clip. It failed three clips the eye passed, each on one judge's word, and passed one
-the eye failed. All four are the stirring brief. No model has a final result.
+the eye failed. All four are the stirring brief.
+
+Counted over every clip checked by eye so far, the 17 and the 32 of the two blind tests recounted under
+the strict rule, they agree on 41 of 49. **No critical clip ever passed.**
+
+| Brief | Agree |
+|---|---|
+| stirring | 7 of 11 |
+| candle | 2 of 4 |
+| sunglasses | 3 of 4 |
+| introduction | 3 of 4 |
+| pouring | 10 of 10 |
+| gift-box | 6 of 6 |
+| checklist | 6 of 6 |
+| plant-shop | 4 of 4 |
+
+**The owner then chose to go on, with one more condition for this round only** (2026-12-31, set after those
+results and before any further clip):
+
+- A clip counts as passed only when the panel passes it **and** the check by eye passes it. This holds for
+  every clip of every model, the ones already judged included.
+- The eye verdict is written down before the panel judges, in `eye_verdicts.json`, by the clip's sha256.
+  A row's clip has both, `panel_passed` and `eye_passed`, and `passed` only when both are true. Neither
+  is ever changed to match the other. A clip nobody has checked by eye is undecided.
+- A clip the panel passes and the eye fails gets no retake. The retake stays for one judge's fail.
+- The 1 in 10 bar no longer blocks publishing this round. Instead `results.json` carries the real
+  agreement, `eye_agreement`, counted from that file. So the results rest on a person's check as much as on
+  the panel, and the weekly run stays off until the judges pass a fresh blind check alone.
 
 **The retake rule was added after seeing results** (2026-12-31, 8 clips into the first round). Two models
 had been put out by a clip that one judge alone failed and the eye had passed. Up to then the strict rule
@@ -215,4 +246,4 @@ python3 harness.py reprice --results results.json --max-usd 11
 ```
 
 The weekly workflow (`.github/workflows/reference-motion-board.yml`) scores at most one new model and
-renews old prices. Its schedule is off until the first priced round.
+renews old prices. Its schedule is off until the judges pass a fresh blind check without the eye.

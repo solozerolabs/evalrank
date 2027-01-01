@@ -1,7 +1,7 @@
 {
   "object": "evalrank_reference_motion_board",
   "schema_version": "1",
-  "harness_version": "5+clip1",
+  "harness_version": "6+clip1",
   "metric": "motion_score",
   "metric_direction": "higher",
   "prompt_sha256": "edd20885ebe485ed703c338e6807c111fb81a85bf9eefbd5f23f292e7fdb325a",
@@ -22,6 +22,51 @@
       "items": 8
     }
   ],
+  "eye_agreement": {
+    "first_round": {
+      "clips": 17,
+      "agree": 13
+    },
+    "all": {
+      "clips": 49,
+      "agree": 41
+    },
+    "by_case": {
+      "candle": {
+        "clips": 4,
+        "agree": 2
+      },
+      "checklist": {
+        "clips": 6,
+        "agree": 6
+      },
+      "gift-box": {
+        "clips": 6,
+        "agree": 6
+      },
+      "introduction": {
+        "clips": 4,
+        "agree": 3
+      },
+      "plant-shop": {
+        "clips": 4,
+        "agree": 4
+      },
+      "pouring": {
+        "clips": 10,
+        "agree": 10
+      },
+      "stirring": {
+        "clips": 11,
+        "agree": 7
+      },
+      "sunglasses": {
+        "clips": 4,
+        "agree": 3
+      }
+    },
+    "critical_clips_passed": 0
+  },
   "updated_at": null,
   "models": []
 }

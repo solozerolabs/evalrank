@@ -64,6 +64,10 @@ clips judged by eye (see Check validation).
   a pass and 0 for a fail. `pass_rate` (passed / judged) is beside it; the bar is 7 of 8.
 - **Errors:** a clip that could not be made or judged is an error, not a fail. A row with more than
   one is `excluded`, never ranked, and tried again (3 runs in all). The clips it already has are kept.
+- **Provider outages:** when fal's final answer is that the provider behind it was down, that request is
+  over and not billed. A run sends at most 2 new requests for a clip. Then the clip is `not_made` and
+  the model is undecided: it gets no row, and a later run makes only what is missing. A refusal or a
+  bad format is the model's own result and is never sent again.
 - **Play order:** the two hardest clips go first, one at a time. Then two at a time, or one at a time
   after a fail, so no clip is paid for once the result is known. A weak model costs two clips.
 - **Stop rules:** a model stops at its second failed clip, because 7 of 8 is then out of reach. Its

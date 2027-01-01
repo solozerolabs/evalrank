@@ -81,7 +81,9 @@ PASS_BAR = 0.875  # 7 of 8
 MAKERS_TO_PASS = 2
 #: LMArena organizations on the US and EU list. One left off only makes a round longer.
 US_EU_MAKERS = frozenset({"bfl", "google", "heygen", "krea", "meta", "nvidia", "openai", "runway", "xai"})
-TRIES = 3  # per clip and run, for a job fal itself reports as failed (fal does not bill those)
+TRIES = 2  # new requests per clip and run, after one fal itself reports as failed (fal does not bill those)
+#: fal's final answer when the provider behind it was down: nothing was made and nothing is billed.
+OUTAGES = frozenset({"downstream_service_unavailable", "downstream_service_error"})
 FPS = 8  # frames a second the panel sees of the clip
 GUIDE_SHOTS = 10  # frames the panel sees of the guide
 SHOT_SIDE, GUIDE_SIDE = 400, 240  # the frames' short side in pixels
@@ -539,14 +541,18 @@ def _journaled_submit(url: str, headers: dict[str, str], body: bytes) -> bytes:
 clip._submit, clip.model_refusal, clip._detail = _journaled_submit, model_refusal, _detail_once
 
 
-def _fal_failed(journal: Journal, key: str, fal_key: str) -> bool:
-    """Whether fal itself says the accepted job ended in an error (nothing billed). Any doubt is
-    False: the job stays accepted and is polled again next run."""
+def _fal_failed(journal: Journal, key: str, fal_key: str, *, outage: bool) -> bool:
+    """Whether fal itself says the accepted job ended in an error (nothing billed): in its status, or
+    as a finished job whose result is a provider ``outage``. Any doubt is False: the job stays
+    accepted and is polled again next run."""
     try:
         status = json.loads(clip._retry(lambda: clip._fetch(journal.job(key)["receipt"]["status_url"], headers=clip._fal_headers(fal_key))))
     except (OSError, ValueError, KeyError, TypeError):
         return False
-    return status.get("status") == "COMPLETED" and bool(status.get("error") or status.get("error_type"))
+    return status.get("status") == "COMPLETED" and bool(outage or status.get("error") or status.get("error_type"))
+
+
+NOT_MADE = "not_made"  # the provider was down for every request: no clip, and nothing said about the model
 
 
 def make(journal: Journal, key: str, endpoint: str, payload: dict, usd: float, *, seconds: float, fal_key: str) -> dict:
@@ -555,7 +561,8 @@ def make(journal: Journal, key: str, endpoint: str, payload: dict, usd: float, *
     ``error`` False is the model's own refusal. Everything else that goes wrong is an error:
     fal's reported failures are tried again here, the rest waits for the next run.
     """
-    for _ in range(TRIES):
+    sent = 0
+    while True:
         job = journal.job(key)
         if job.get("status") in {"made", "done"}:
             return job["made"]
@@ -564,6 +571,7 @@ def make(journal: Journal, key: str, endpoint: str, payload: dict, usd: float, *
                 return {"code": "unknown_job", "error": True}
             journal.release(key, refund=False)
         resumed = job.get("status") == "accepted"
+        sent += not resumed
         _CALL.job, task, started = (journal, key, usd), clip.new_task(seconds), time.monotonic()
         over, answer = False, {}
         try:
@@ -576,7 +584,10 @@ def make(journal: Journal, key: str, endpoint: str, payload: dict, usd: float, *
             answer = {"code": str(exc), "error": False}
         except Exception as exc:  # noqa: BLE001 - trouble on the way is an error, never a fail
             answer = {"code": f"http_{exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__, "error": True}
-            over = journal.job(key).get("status") == "accepted" and _fal_failed(journal, key, fal_key)
+            outage = isinstance(exc, urllib.error.HTTPError) and exc.code >= 500 and clip._detail(exc).get("type") in OUTAGES  # noqa: PLR2004
+            over = journal.job(key).get("status") == "accepted" and _fal_failed(journal, key, fal_key, outage=outage)
+            if over and outage:
+                answer["code"] = NOT_MADE
         if resumed:
             task["wall_s"] = None
         if task["task_id"] and (not answer.get("error") or over):
@@ -590,7 +601,8 @@ def make(journal: Journal, key: str, endpoint: str, payload: dict, usd: float, *
         if not over:
             return answer
         journal.release(key, refund=True)
-    return answer
+        if sent >= TRIES:
+            return answer
 
 
 class Answers:
@@ -967,6 +979,8 @@ def score_model(candidate: dict, urls: dict, *, journal: Journal, fal_key: str, 
     resolution = pick_resolution(schema)
     usd = reserve_usd(price, spec["seconds"], resolution)
     clips, stopped = play_model(spec["items"], lambda item: play(candidate, item, schema, urls, usd, journal=journal, fal_key=fal_key, api_key=api_key, keep=keep, answers=answers))
+    if not stopped and (missing := [c["case_id"] for c in clips if c["code"] == NOT_MADE]):
+        raise RuntimeError(f"undecided, the provider was down for {', '.join(missing)}")  # no row: a later run makes only these
     played = {c["case_id"] for c in clips}
     tasks = [t for key in (clip_key(endpoint, i) for i in spec["items"] if i["id"] in played) for t in journal.job(key).get("tasks", [])]
     return {**summarize(candidate, clips, stopped, price, resolution), **clip.row_billing(tasks)}

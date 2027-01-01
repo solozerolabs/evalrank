@@ -399,6 +399,29 @@ class JournalTests(unittest.TestCase):
         self.assertEqual((True, harness.TRIES, 0.0), (out["error"], self.sent, journal.committed()))
         self.assertEqual([False] * harness.TRIES, [t["ok"] for t in journal.job("e::x")["tasks"]])
 
+    OUTAGE = {"detail": [{"type": "downstream_service_unavailable", "loc": ["body"], "msg": "x"}]}
+
+    def outage(self):
+        return self.fal(response=http_error(504, self.OUTAGE))
+
+    def test_a_provider_outage_is_final_for_its_request_and_sends_two_at_most(self):
+        journal = self.journal()
+        with self.outage():
+            out = self.make(journal)
+        self.assertEqual((harness.NOT_MADE, True, 2, 0.0, "over"), (out["code"], out["error"], self.sent, journal.committed(), journal.job("e::x")["status"]))
+        with self.fal():  # a later run sends a new one
+            self.assertIn("url", self.make(journal))
+        self.assertEqual((3, 2.0), (self.sent, journal.committed()))
+
+    def test_an_outage_left_accepted_by_an_earlier_run_is_followed_by_two_new_requests(self):
+        journal = self.journal()
+        with self.fal(status=ConnectionResetError()):
+            self.make(journal)
+        self.sent = 0
+        with self.outage():
+            self.assertEqual(harness.NOT_MADE, self.make(journal)["code"])
+        self.assertEqual((2, 0.0), (self.sent, journal.committed()))
+
     def test_a_server_error_fal_does_not_confirm_is_never_sent_again(self):
         journal = self.journal()
         with self.fal(response=http_error(500)):
@@ -476,6 +499,29 @@ class RowTests(unittest.TestCase):
         self.assertEqual((8, 7, 0, False, False, 0.875, 0.7), tuple(row[k] for k in ("clips", "passed", "errors", "stopped", "excluded", "pass_rate", "score")))
         self.assertEqual((8, 5.04, "720p"), (len(row["billing"]["tasks"]), row["billing"]["tasks"][0]["seconds"], row["resolution"]))
         check_row(self, row)
+
+    def test_an_outage_leaves_the_model_undecided_and_a_refusal_or_bad_format_fails_it(self):
+        candidate = {"model": "M", "organization": "v", "arena": {"board": "video_edit", "name": "M", "rank": 1}, "endpoint": "e"}
+        ok = {"passed": True, "error": False, "code": None, "delivered": True, "quality": 4}
+        lost = {**ok, "passed": False, "error": True, "code": harness.NOT_MADE, "delivered": None}
+        refused = {**ok, "passed": False, "delivered": False, "code": "http_422:content_policy_violation", "quality": None}
+        bad_format = {**ok, "passed": False, "format": False}
+
+        def score(first, second):
+            clips = {"stirring": first, "pouring": second}
+            with (
+                patch.object(harness, "model_inputs", return_value=(PROPS, [])), patch.object(clip, "list_price", return_value=None),
+                patch.object(harness, "play", side_effect=lambda _, item, *__, **___: {"case_id": item["id"], "aspect": item["aspect"], **clips.get(item["id"], ok)}),
+            ):
+                return harness.score_model(candidate, {}, journal=harness.Journal(None, max_usd=1), fal_key="k", api_key="k", keep=None)
+
+        for second in (ok, bad_format):
+            with self.assertRaisesRegex(RuntimeError, "undecided.*stirring"):
+                score(lost, second)
+        for fail in (refused, bad_format):
+            row = score(fail, ok)
+            self.assertEqual((7, 0, False), (row["passed"], row["errors"], row["stopped"]))
+            self.assertTrue(score(fail, fail)["stopped"])
 
     def test_make_judges_nothing_and_the_later_run_judges_the_same_clips_without_paying_again(self):
         endpoint = "v/m/reference-to-video"

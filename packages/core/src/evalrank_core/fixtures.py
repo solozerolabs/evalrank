@@ -117,6 +117,7 @@ _USE_CASE_ROWS = (
     ("coding-native", "Coding (native mobile)", "Build native mobile interfaces from a specification", ("model", "agent")),
     ("design-taste", "Design taste", "Predict human visual design preferences between two interfaces across both presentation orders", ("model",)),
     ("quick-decision", "Quick decision", "Make one short, typed choice about a text (what a mail is, what a reply means, which record is meant, whether an act is allowed), and say so when the text leaves it open", ("model",)),
+    ("reference-motion", "Reference motion", "Make a video from photos of a subject that follows the action, timing and camera path of a guide clip", ("model",)),
 )
 
 

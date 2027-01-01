@@ -58,6 +58,7 @@ EXPECTED_CELL_IDS = (
     "coding-native",
     "design-taste",
     "quick-decision",
+    "reference-motion",
 )
 
 EXPECTED_FAMILY_IDS = (
@@ -203,6 +204,8 @@ EXPECTED_FAMILY_IDS = (
     "evalrank-design-taste",
     "evalrank-design-calista",
     "evalrank-quick-decision",
+    "evalrank-reference-motion",
+    "lmarena-video-edit",
 )
 
 # MTEB families expose an embedder feed (a retrieval component) rather than a
@@ -270,6 +273,7 @@ EXPECTED_FEED_IDS = tuple(
         "evalrank-reranking": ("evalrank-reranking-board-discovery",),
         "evalrank-company-fit": ("evalrank-company-fit-board-discovery",),
         "evalrank-quick-decision": ("evalrank-quick-decision-board-discovery",),
+        "evalrank-reference-motion": ("evalrank-reference-motion-board-discovery",),
         "music-arena-instrumental": ("music-arena-instrumental-discovery",),
         "artificialanalysis-big-bench-audio": ("artificialanalysis-big-bench-audio-discovery",),
         "artificialanalysis-full-duplex-bench": ("artificialanalysis-full-duplex-bench-discovery",),
@@ -515,7 +519,7 @@ class CatalogManifestTests(unittest.TestCase):
 
         self.assertEqual("evalrank_manifest", payload["object"])
         self.assertEqual("1", payload["schema_version"])
-        self.assertEqual("2026-12-27.1", payload["manifest_version"])
+        self.assertEqual("2026-12-31.1", payload["manifest_version"])
         for key, id_key in (
             ("cells", "cell_id"),
             ("ranking_groups", "ranking_group_id"),
@@ -803,6 +807,7 @@ class CatalogManifestTests(unittest.TestCase):
             "lmarena-text-to-image": ("image-generation", "lmarena-text-to-image"),
             "lmarena-text-to-video": ("video-generation", "lmarena-text-to-video"),
             "lmarena-image-to-video": ("video-generation", "lmarena-image-to-video"),
+            "lmarena-video-edit": ("reference-motion", "lmarena-video-edit"),
             "lmarena-text-factuality": ("factuality", "lmarena-text-factuality"),
         }
         for family_id, (cell_id, correlated) in expected.items():
@@ -1322,6 +1327,27 @@ class CatalogManifestTests(unittest.TestCase):
         for key in ("cadence", "retention"):
             self.assertEqual(translation[key], feed[key])
         self.assertEqual("evalrank-stylised-clip-tasks", feed["lineage"]["task_lineage_id"])
+
+    def test_reference_motion_splits_evalranks_own_board_from_the_video_edit_arena(self):
+        payload = manifest()
+        feeds = {row["feed_id"]: row for row in payload["feeds"]}
+        groups = {row["ranking_group_id"]: row for row in payload["ranking_groups"]}
+        own = "rg-reference-motion-model-configuration-direct-prompt-model-configuration-v1"
+        arena = "rg-reference-motion-arena-system-crowd-pairwise-arena-system-v1"
+        self.assertEqual({own, arena}, {key for key, row in groups.items() if row["cell_id"] == "reference-motion"})
+        for group_id in (own, arena):
+            twin = group_id.replace("reference-motion", "video-generation")
+            self.assertEqual(groups[twin]["eligibility"], groups[group_id]["eligibility"])
+        bound = {key: row["ranking_group_ids"] for key, row in feeds.items() if "reference-motion" in row["candidate_cells"]}
+        self.assertEqual(
+            {"evalrank-reference-motion-board-discovery": [own], "lmarena-video-edit-discovery": [arena]}, bound
+        )
+        feed = feeds["evalrank-reference-motion-board-discovery"]
+        self.assertEqual("evalrank-reference-motion-board-json-v1", feed["adapter_id"])
+        avatar = feeds["evalrank-talking-avatar-board-discovery"]
+        for key in ("rights", "cadence", "retention"):
+            self.assertEqual(avatar[key], feed[key])
+        self.assertEqual("evalrank-reference-motion-tasks", feed["lineage"]["task_lineage_id"])
 
     def test_talking_avatar_ranks_only_on_evalranks_own_board(self):
         payload = manifest()
@@ -1916,6 +1942,14 @@ class CatalogManifestTests(unittest.TestCase):
                     ),
                     "entity_kinds": ["model"],
                 },
+                "reference-motion": {
+                    "name": "Reference motion",
+                    "definition": (
+                        "Make a video from photos of a subject that follows the action, timing and "
+                        "camera path of a guide clip"
+                    ),
+                    "entity_kinds": ["model"],
+                },
                 "company-fit-decision": {
                     "name": "Company-fit decision",
                     "definition": (
@@ -1943,7 +1977,7 @@ class CatalogManifestTests(unittest.TestCase):
     def test_every_cell_has_explicit_ordered_ranking_group_eligibility(self):
         payload = manifest()
         cell_ids = {cell["cell_id"] for cell in payload["cells"]}
-        self.assertEqual(63, len(payload["ranking_groups"]))
+        self.assertEqual(65, len(payload["ranking_groups"]))
         group_keys = set()
         covered_cells = set()
 
@@ -2278,10 +2312,13 @@ class CatalogManifestTests(unittest.TestCase):
                 "evalrank-design-calista",
                 # 2026-12-27: the quick-decision cell's one family, EvalRank's own board.
                 "evalrank-quick-decision",
+                # 2026-12-31: the reference-motion cell: EvalRank's own board and LMArena's video edit.
+                "evalrank-reference-motion",
+                "lmarena-video-edit",
             },
             active,
         )
-        self.assertEqual(142, len(families))
+        self.assertEqual(144, len(families))
         self.assertEqual(EXPECTED_FAMILY_IDS, tuple(row["benchmark_family_id"] for row in families))
         self.assertTrue(all(row["rank_eligible_count"] is None for row in families))
         self.assertTrue(all(set(row["candidate_cells"]) <= cell_ids for row in families))
@@ -2369,6 +2406,7 @@ class CatalogManifestTests(unittest.TestCase):
                 "lmarena-image-edit": "lmarena-image-edit",
                 "lmarena-text-to-video": "lmarena-text-to-video",
                 "lmarena-image-to-video": "lmarena-image-to-video",
+                "lmarena-video-edit": "lmarena-video-edit",
                 "lmarena-text-factuality": "lmarena-text-factuality",
                 # Music Arena's votes are their own pool, separate from every LMArena arena.
                 "music-arena-instrumental": "music-arena-instrumental",
@@ -2377,7 +2415,7 @@ class CatalogManifestTests(unittest.TestCase):
             declared_correlations,
         )
         feeds = manifest()["feeds"]
-        self.assertEqual(149, len(feeds))
+        self.assertEqual(151, len(feeds))
         self.assertEqual(EXPECTED_FEED_IDS, tuple(row["feed_id"] for row in feeds))
 
     def test_itbench_is_not_executable_without_exact_configuration_identity(self):
@@ -2880,6 +2918,8 @@ class CatalogManifestTests(unittest.TestCase):
                 "evalrank-design-taste-discovery": "higher",
                 "evalrank-design-calista-discovery": "higher",
                 "evalrank-quick-decision-board-discovery": "higher",
+                "evalrank-reference-motion-board-discovery": "higher",
+                "lmarena-video-edit-discovery": "higher",
             },
             recovered_directions,
         )

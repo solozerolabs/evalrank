@@ -2,7 +2,7 @@
   "$schema": "../schemas/benchmark-research-provenance.schema.json",
   "object": "benchmark_research_provenance",
   "schema_version": "1",
-  "manifest_version": "2026-12-27.1",
+  "manifest_version": "2026-12-31.1",
   "families": [
     {
       "benchmark_family_id": "livecodebench",
@@ -11509,7 +11509,7 @@
           "topic": "scope",
           "research_flag": null,
           "basis": "evalrank_inference",
-          "statement": "The feed ingests crowd pairwise vote aggregates for the image-to-video arena's overall category from the leaderboard dataset's image_to_video parquet (50 models, published 2026-11-09, checked 2026-11-14; the latest split lists the top 50 only). Image-to-video battles show two videos animated from one still image and prompt for a blind side-by-side vote, which matches the video-generation cell. Text-to-video and image-to-video are separate battle pools from each other and from the text, vision and image arenas, so the family declares its own correlated_family_group lmarena-image-to-video. The video_edit leaderboard is a different task and is deliberately not added.",
+          "statement": "The feed ingests crowd pairwise vote aggregates for the image-to-video arena's overall category from the leaderboard dataset's image_to_video parquet (50 models, published 2026-11-09, checked 2026-11-14; the latest split lists the top 50 only). Image-to-video battles show two videos animated from one still image and prompt for a blind side-by-side vote, which matches the video-generation cell. Text-to-video and image-to-video are separate battle pools from each other and from the text, vision and image arenas, so the family declares its own correlated_family_group lmarena-image-to-video. The video_edit leaderboard is a different task and is its own family, lmarena-video-edit, in the reference-motion cell.",
           "source_ids": [
             "dataset",
             "release"
@@ -14601,6 +14601,251 @@
           "source_ids": [
             "license",
             "results"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "evalrank-reference-motion",
+      "checked_on": "2026-12-31",
+      "sources": [
+        {
+          "source_id": "board",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/tree/main/boards/reference-motion"
+        },
+        {
+          "source_id": "results",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/reference-motion/results.json"
+        },
+        {
+          "source_id": "items",
+          "kind": "official_dataset",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/boards/reference-motion/items.json"
+        },
+        {
+          "source_id": "license",
+          "kind": "official_repository",
+          "url": "https://github.com/solozerolabs/evalrank/blob/main/LICENSE"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The board gives a fal video endpoint one photo of a subject and one silent guide clip, and asks for a video in which the subject performs the guide's action with its timing and camera path: 8 briefs, 4 tall and 4 wide, 720p, 5 seconds. Candidates are the endpoints whose input schema takes photos and one guide clip, discovered with no hand list and tried in the order of LMArena's video edit board, then its image to video board for a model the first does not list. A model stops at its second failed clip, and a round stops once models of two makers pass.",
+          "source_ids": [
+            "board",
+            "items"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "A clip passes only if it was delivered with the asked shape and length, has no sudden picture change the guide lacks, and a three-maker vision panel finds that the action was followed, the number and identity of subjects were kept, and nothing melts, appears or swaps. The panel also rates quality 1 to 5. The board metric is motion_score: the mean over judged clips of quality/5 for a passing clip and 0 otherwise, a unit interval, higher is better; each row also publishes pass_rate. A row that stopped early or has more than one unjudged clip is published but excluded. results.json records the item-set and prompt digests and the panel.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "Each row is one fal endpoint under a fixed request shape, so it resolves to a model configuration and ranks the reference-motion cell's model-configuration group. Because a round stops at two passing makers, the board ranks few models by design, and a model it has not tried is not a model that failed.",
+          "source_ids": [
+            "board",
+            "results"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "No public leaderboard measures following a guide clip (checked 2026-12-31). The nearest, LMArena's video edit board, gives the model a source video and is listed in this cell as its own family; it shares no clip, prompt or judge with this board, though it orders which models this board tries first.",
+          "source_ids": [
+            "board"
+          ]
+        },
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness is boards/reference-motion/harness.py in this repository, Apache-2.0.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The briefs (items.json), the photos and the guide clips are EvalRank's own data, Apache-2.0.",
+          "source_ids": [
+            "items",
+            "license"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. The item set is EvalRank's own Apache-2.0 data, which permits commercial use with attribution.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. Generated clips are not published; a clip republished from a rerun carries the same attribution.",
+          "source_ids": [
+            "license"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The harness calls models through fal's public queue API and judges through the public OpenRouter chat API with the operator's own keys; no third-party environment terms restrict the published scores. The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "board",
+            "license"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license. Retaining the fetched results.json bytes is permitted by the license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The scores are EvalRank's own results, produced by the board's public harness and published in this repository under its Apache-2.0 license.",
+          "source_ids": [
+            "license",
+            "results"
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_family_id": "lmarena-video-edit",
+      "checked_on": "2026-12-31",
+      "sources": [
+        {
+          "source_id": "release",
+          "kind": "official_site",
+          "url": "https://lmarena.ai/leaderboard/video-edit"
+        },
+        {
+          "source_id": "dataset",
+          "kind": "official_dataset",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        }
+      ],
+      "claims": [
+        {
+          "topic": "harness_code_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The dataset distributes leaderboard rows only; no harness code ships with this feed, so the recorded value marks the field not applicable to the hub data view.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "task_data_license",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "The official lmarena-ai leaderboard-dataset card declares the CC-BY-4.0 license, covering the published LMArena video-edit leaderboard rows.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "commercial_use",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "CC-BY-4.0 grants use and distribution rights without a noncommercial restriction.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "result_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "CC-BY-4.0 permits redistribution of the published leaderboard data with attribution, so ingested result records may be redistributed.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "environment_terms",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "Ingesting the published CC-BY-4.0 dataset involves no execution environment and imposes no additional environment terms.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "artifact_retention",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "CC-BY-4.0 grants reproduction rights for the published data, permitting retained copies with attribution.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "derived_score_publication",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "CC-BY-4.0 grants public display and distribution rights for the data and derivative material, permitting publication of independently derived scores with attribution.",
+          "source_ids": [
+            "dataset"
+          ]
+        },
+        {
+          "topic": "scope",
+          "research_flag": null,
+          "basis": "evalrank_inference",
+          "statement": "The feed ingests crowd pairwise vote aggregates for the video edit arena's overall category from the leaderboard dataset's video_edit parquet (14 models, published 2026-12-22, checked 2026-12-31). Video edit battles give two models one source video and one instruction and show both results for a blind side-by-side vote. That is the closest public task to the reference-motion cell, where a model is given a guide clip, but not the same one: no vote asks whether a guide's motion was followed. The battles are separate from the text-to-video and image-to-video arenas, so the family declares its own correlated_family_group lmarena-video-edit.",
+          "source_ids": [
+            "dataset",
+            "release"
+          ]
+        },
+        {
+          "topic": "trajectory_redistribution",
+          "research_flag": null,
+          "basis": "direct_source",
+          "statement": "CC-BY-4.0 permits redistribution of everything the dataset publishes, with attribution. It publishes leaderboard rows only, no videos or votes.",
+          "source_ids": [
+            "dataset"
           ]
         }
       ]
